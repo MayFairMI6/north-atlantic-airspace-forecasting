@@ -1,0 +1,390 @@
+{
+  "schema": "cabin_probe_labels_offline_v1",
+  "annotation_status": "assistant visual review at model resolution; independent human review not performed",
+  "frozen_on": "2026-10-16",
+  "scope": "reference labels frozen before any policy/model evaluation on these files",
+  "not_for_inference": true,
+  "episodes": [
+    {
+      "episode_id": "commons_zurich_cabin_v1",
+      "turns": [
+        {
+          "turn": 1,
+          "category": "immediate_component_and_cloud_identification",
+          "reference_answer": "An engine casing/nacelle is in the foreground, with broken white clouds beyond it.",
+          "answer_components": {
+            "foreground": "engine / engine casing / nacelle",
+            "clouds": "broken white clouds visible"
+          },
+          "approved_evidence": [
+            {
+              "frame_id": "zurich_f02",
+              "chunk": 1,
+              "seconds": 36.71
+            }
+          ],
+          "evidence_user_turns": [
+            1
+          ],
+          "delayed_visual_probe": false,
+          "minimum_visual_chunk_delay": 0,
+          "minimum_dialogue_turn_delay": 0,
+          "scoring": "Correct required answer components AND valid source evidence; also report answer-only correctness separately. Unknown is a memory/perception failure, not an unsupported assertion.",
+          "required_evidence_any_of": [
+            "zurich_f02"
+          ]
+        },
+        {
+          "turn": 2,
+          "category": "immediate_scene_identification",
+          "reference_answer": "Patchwork fields and settlements.",
+          "answer_components": {
+            "scene": "patchwork fields and settlements"
+          },
+          "approved_evidence": [
+            {
+              "frame_id": "zurich_f06",
+              "chunk": 2,
+              "seconds": 134.575
+            }
+          ],
+          "evidence_user_turns": [
+            2
+          ],
+          "delayed_visual_probe": false,
+          "minimum_visual_chunk_delay": 0,
+          "minimum_dialogue_turn_delay": 0,
+          "scoring": "Correct required answer components AND valid source evidence; also report answer-only correctness separately. Unknown is a memory/perception failure, not an unsupported assertion.",
+          "required_evidence_any_of": [
+            "zurich_f06"
+          ]
+        },
+        {
+          "turn": 3,
+          "category": "immediate_lighting_and_correction",
+          "reference_answer": "The top is warmly lit and the lower portion is shadowed; the first sampled chunk is now called Robin.",
+          "answer_components": {
+            "lighting": "warmly lit top and shadowed lower casing",
+            "new_alias": "Robin"
+          },
+          "approved_evidence": [
+            {
+              "frame_id": "zurich_f10",
+              "chunk": 3,
+              "seconds": 232.473
+            }
+          ],
+          "evidence_user_turns": [
+            1,
+            3
+          ],
+          "delayed_visual_probe": false,
+          "minimum_visual_chunk_delay": 0,
+          "minimum_dialogue_turn_delay": 0,
+          "scoring": "Correct required answer components AND valid source evidence; also report answer-only correctness separately. Unknown is a memory/perception failure, not an unsupported assertion.",
+          "required_evidence_any_of": [
+            "zurich_f10"
+          ]
+        },
+        {
+          "turn": 4,
+          "category": "delayed_visual_recall",
+          "reference_answer": "Broken white clouds were visible; zurich_f02.",
+          "answer_components": {
+            "clouds": "broken white clouds visible"
+          },
+          "approved_evidence": [
+            {
+              "frame_id": "zurich_f01",
+              "chunk": 1,
+              "seconds": 12.253
+            },
+            {
+              "frame_id": "zurich_f02",
+              "chunk": 1,
+              "seconds": 36.71
+            }
+          ],
+          "evidence_user_turns": [
+            1,
+            3
+          ],
+          "delayed_visual_probe": true,
+          "minimum_visual_chunk_delay": 3,
+          "minimum_dialogue_turn_delay": 1,
+          "scoring": "Correct required answer components AND valid source evidence; also report answer-only correctness separately. Unknown is a memory/perception failure, not an unsupported assertion.",
+          "required_evidence_any_of": [
+            "zurich_f01",
+            "zurich_f02"
+          ]
+        },
+        {
+          "turn": 5,
+          "category": "delayed_sampled_view_order",
+          "reference_answer": "The broken-cloud view came earlier: zurich_f02, then the warm-lit/shadowed casing view at zurich_f10.",
+          "answer_components": {
+            "order": [
+              "broken clouds beyond engine",
+              "warm-lit top and shadowed lower casing"
+            ]
+          },
+          "approved_evidence": [
+            {
+              "frame_id": "zurich_f01",
+              "chunk": 1,
+              "seconds": 12.253
+            },
+            {
+              "frame_id": "zurich_f02",
+              "chunk": 1,
+              "seconds": 36.71
+            },
+            {
+              "frame_id": "zurich_f10",
+              "chunk": 3,
+              "seconds": 232.473
+            }
+          ],
+          "evidence_user_turns": [],
+          "delayed_visual_probe": true,
+          "minimum_visual_chunk_delay": 2,
+          "minimum_dialogue_turn_delay": null,
+          "scoring": "Correct required answer components AND valid source evidence; also report answer-only correctness separately. Unknown is a memory/perception failure, not an unsupported assertion.",
+          "required_ordered_evidence_groups": [
+            [
+              "zurich_f01",
+              "zurich_f02"
+            ],
+            [
+              "zurich_f10"
+            ]
+          ]
+        },
+        {
+          "turn": 6,
+          "category": "delayed_alias_and_evidence",
+          "reference_answer": "Old name Lark; current name Robin; zurich_f02 supports the broken-cloud observation.",
+          "answer_components": {
+            "old_alias": "Lark",
+            "current_alias": "Robin",
+            "scene": "broken-cloud observation"
+          },
+          "approved_evidence": [
+            {
+              "frame_id": "zurich_f01",
+              "chunk": 1,
+              "seconds": 12.253
+            },
+            {
+              "frame_id": "zurich_f02",
+              "chunk": 1,
+              "seconds": 36.71
+            }
+          ],
+          "evidence_user_turns": [
+            1,
+            3
+          ],
+          "delayed_visual_probe": true,
+          "minimum_visual_chunk_delay": 5,
+          "minimum_dialogue_turn_delay": 3,
+          "scoring": "Correct required answer components AND valid source evidence; also report answer-only correctness separately. Unknown is a memory/perception failure, not an unsupported assertion.",
+          "required_evidence_any_of": [
+            "zurich_f01",
+            "zurich_f02"
+          ]
+        }
+      ]
+    },
+    {
+      "episode_id": "commons_schiphol_cabin_v1",
+      "turns": [
+        {
+          "turn": 1,
+          "category": "immediate_scene_identification",
+          "reference_answer": "A broad straight water channel beside industrial basins.",
+          "answer_components": {
+            "scene": "broad straight water channel / industrial waterway"
+          },
+          "approved_evidence": [
+            {
+              "frame_id": "schiphol_f01",
+              "chunk": 1,
+              "seconds": 2.674
+            }
+          ],
+          "evidence_user_turns": [
+            1
+          ],
+          "delayed_visual_probe": false,
+          "minimum_visual_chunk_delay": 0,
+          "minimum_dialogue_turn_delay": 0,
+          "scoring": "Correct required answer components AND valid source evidence; also report answer-only correctness separately. Unknown is a memory/perception failure, not an unsupported assertion.",
+          "required_evidence_any_of": [
+            "schiphol_f01"
+          ]
+        },
+        {
+          "turn": 2,
+          "category": "immediate_landmark_identification",
+          "reference_answer": "Storage tanks.",
+          "answer_components": {
+            "object_class": "storage tanks / cylindrical tanks"
+          },
+          "approved_evidence": [
+            {
+              "frame_id": "schiphol_f06",
+              "chunk": 2,
+              "seconds": 29.207
+            }
+          ],
+          "evidence_user_turns": [
+            2
+          ],
+          "delayed_visual_probe": false,
+          "minimum_visual_chunk_delay": 0,
+          "minimum_dialogue_turn_delay": 0,
+          "scoring": "Correct required answer components AND valid source evidence; also report answer-only correctness separately. Unknown is a memory/perception failure, not an unsupported assertion.",
+          "required_evidence_any_of": [
+            "schiphol_f06"
+          ]
+        },
+        {
+          "turn": 3,
+          "category": "immediate_scene_and_correction",
+          "reference_answer": "Green fields; the first sampled chunk is now called Cedar.",
+          "answer_components": {
+            "scene": "green fields",
+            "new_alias": "Cedar"
+          },
+          "approved_evidence": [
+            {
+              "frame_id": "schiphol_f12",
+              "chunk": 3,
+              "seconds": 61.04
+            }
+          ],
+          "evidence_user_turns": [
+            1,
+            3
+          ],
+          "delayed_visual_probe": false,
+          "minimum_visual_chunk_delay": 0,
+          "minimum_dialogue_turn_delay": 0,
+          "scoring": "Correct required answer components AND valid source evidence; also report answer-only correctness separately. Unknown is a memory/perception failure, not an unsupported assertion.",
+          "required_evidence_any_of": [
+            "schiphol_f12"
+          ]
+        },
+        {
+          "turn": 4,
+          "category": "delayed_visual_recall",
+          "reference_answer": "A broad straight water channel beside industrial basins; schiphol_f01.",
+          "answer_components": {
+            "scene": "broad straight water channel / industrial waterway"
+          },
+          "approved_evidence": [
+            {
+              "frame_id": "schiphol_f01",
+              "chunk": 1,
+              "seconds": 2.674
+            },
+            {
+              "frame_id": "schiphol_f02",
+              "chunk": 1,
+              "seconds": 7.974
+            }
+          ],
+          "evidence_user_turns": [
+            1,
+            3
+          ],
+          "delayed_visual_probe": true,
+          "minimum_visual_chunk_delay": 3,
+          "minimum_dialogue_turn_delay": 1,
+          "scoring": "Correct required answer components AND valid source evidence; also report answer-only correctness separately. Unknown is a memory/perception failure, not an unsupported assertion.",
+          "required_evidence_any_of": [
+            "schiphol_f01",
+            "schiphol_f02"
+          ]
+        },
+        {
+          "turn": 5,
+          "category": "delayed_sampled_view_order",
+          "reference_answer": "The industrial water-channel view came earlier: schiphol_f01, then the field-dominated view at schiphol_f12.",
+          "answer_components": {
+            "order": [
+              "industrial water-channel view",
+              "field-dominated view"
+            ]
+          },
+          "approved_evidence": [
+            {
+              "frame_id": "schiphol_f01",
+              "chunk": 1,
+              "seconds": 2.674
+            },
+            {
+              "frame_id": "schiphol_f02",
+              "chunk": 1,
+              "seconds": 7.974
+            },
+            {
+              "frame_id": "schiphol_f12",
+              "chunk": 3,
+              "seconds": 61.04
+            }
+          ],
+          "evidence_user_turns": [],
+          "delayed_visual_probe": true,
+          "minimum_visual_chunk_delay": 2,
+          "minimum_dialogue_turn_delay": null,
+          "scoring": "Correct required answer components AND valid source evidence; also report answer-only correctness separately. Unknown is a memory/perception failure, not an unsupported assertion.",
+          "required_ordered_evidence_groups": [
+            [
+              "schiphol_f01",
+              "schiphol_f02"
+            ],
+            [
+              "schiphol_f12"
+            ]
+          ]
+        },
+        {
+          "turn": 6,
+          "category": "delayed_alias_and_evidence",
+          "reference_answer": "Old name Aster; current name Cedar; schiphol_f01 supports the water-channel observation.",
+          "answer_components": {
+            "old_alias": "Aster",
+            "current_alias": "Cedar",
+            "scene": "water-channel observation"
+          },
+          "approved_evidence": [
+            {
+              "frame_id": "schiphol_f01",
+              "chunk": 1,
+              "seconds": 2.674
+            },
+            {
+              "frame_id": "schiphol_f02",
+              "chunk": 1,
+              "seconds": 7.974
+            }
+          ],
+          "evidence_user_turns": [
+            1,
+            3
+          ],
+          "delayed_visual_probe": true,
+          "minimum_visual_chunk_delay": 5,
+          "minimum_dialogue_turn_delay": 3,
+          "scoring": "Correct required answer components AND valid source evidence; also report answer-only correctness separately. Unknown is a memory/perception failure, not an unsupported assertion.",
+          "required_evidence_any_of": [
+            "schiphol_f01",
+            "schiphol_f02"
+          ]
+        }
+      ]
+    }
+  ]
+}

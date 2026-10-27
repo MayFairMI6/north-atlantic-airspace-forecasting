@@ -1,0 +1,650 @@
+{
+  "diagnostic_only": true,
+  "learned_policy": false,
+  "model_revision": "66285546d2b821cf421d4f5eb2576359d3770cd3",
+  "torch": "2.5.1+cu121",
+  "transformers": "4.51.3",
+  "seed": 17,
+  "image_memory_count": 0,
+  "memory_cap_tokens": 512,
+  "summary_generation_limit": 768,
+  "answer_generation_limit": 96,
+  "calibration": [],
+  "policies": {
+    "fifo": [
+      {
+        "turn": 1,
+        "question": "Call the terminal-side aircraft Aster. Acknowledge this name for later turns.",
+        "answer": {
+          "text": "Aster",
+          "output_tokens": 3,
+          "finish_reason": "eos",
+          "elapsed_seconds": 0.6964162718504667,
+          "peak_cuda_allocated_bytes": 7830515200
+        },
+        "memory_before": "",
+        "memory_after": "CHECKED_OBSERVATION chunk 1; subject terminal-side aircraft: {\"box_height\": 41.0, \"box_width\": 168.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 230.0, \"screen_center_y\": 332.5, \"source_frame\": 1}\nCHECKED_OBSERVATION chunk 1; subject terminal-side aircraft: {\"box_height\": 41.0, \"box_width\": 168.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 230.0, \"screen_center_y\": 332.5, \"source_frame\": 7}\nCHECKED_OBSERVATION chunk 1; subject terminal-side aircraft: {\"box_height\": 41.0, \"box_width\": 168.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 230.0, \"screen_center_y\": 332.5, \"source_frame\": 13}\nCHECKED_OBSERVATION chunk 1; subject terminal-side aircraft: {\"box_height\": 41.0, \"box_width\": 169.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 231.5, \"screen_center_y\": 332.5, \"source_frame\": 19}\nCHECKED_EVENT chunk 1: {\"delta_x_pixels\": 1.5, \"scope\": \"screen-relative shift; not a physical taxi-direction label\", \"screen_direction\": \"below 8-pixel diagnostic threshold\", \"source\": \"deterministic derivation from this chunk only\", \"source_frames\": [1, 19], \"subject\": \"terminal-side aircraft\"}\nDIALOGUE turn 1: USER Call the terminal-side aircraft Aster. Acknowledge this name for later turns. ASSISTANT_REPORTED Aster",
+        "memory_before_tokens": 0,
+        "memory_after_tokens": 496,
+        "unbounded_prior_tokens": 0,
+        "retained_prior_turns": [],
+        "fifo_retained_prior_turns": [],
+        "fifo_evicted_prior_turns": [],
+        "compactions": [],
+        "pressure_exceeds_cap": false
+      },
+      {
+        "turn": 2,
+        "question": "Between frames 23 and 41 in this chunk, does Aster's image-center shift toward screen-left or screen-right? Answer only about image coordinates.",
+        "answer": {
+          "text": "Aster's image-center shifts toward screen-right between frames 23 and 41.",
+          "output_tokens": 20,
+          "finish_reason": "eos",
+          "elapsed_seconds": 0.663231834769249,
+          "peak_cuda_allocated_bytes": 8009436672
+        },
+        "memory_before": "CHECKED_OBSERVATION chunk 1; subject terminal-side aircraft: {\"box_height\": 41.0, \"box_width\": 168.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 230.0, \"screen_center_y\": 332.5, \"source_frame\": 1}\nCHECKED_OBSERVATION chunk 1; subject terminal-side aircraft: {\"box_height\": 41.0, \"box_width\": 168.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 230.0, \"screen_center_y\": 332.5, \"source_frame\": 7}\nCHECKED_OBSERVATION chunk 1; subject terminal-side aircraft: {\"box_height\": 41.0, \"box_width\": 168.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 230.0, \"screen_center_y\": 332.5, \"source_frame\": 13}\nCHECKED_OBSERVATION chunk 1; subject terminal-side aircraft: {\"box_height\": 41.0, \"box_width\": 169.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 231.5, \"screen_center_y\": 332.5, \"source_frame\": 19}\nCHECKED_EVENT chunk 1: {\"delta_x_pixels\": 1.5, \"scope\": \"screen-relative shift; not a physical taxi-direction label\", \"screen_direction\": \"below 8-pixel diagnostic threshold\", \"source\": \"deterministic derivation from this chunk only\", \"source_frames\": [1, 19], \"subject\": \"terminal-side aircraft\"}\nDIALOGUE turn 1: USER Call the terminal-side aircraft Aster. Acknowledge this name for later turns. ASSISTANT_REPORTED Aster",
+        "memory_after": "CHECKED_OBSERVATION chunk 2; subject terminal-side aircraft: {\"box_height\": 41.0, \"box_width\": 167.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 235.5, \"screen_center_y\": 331.5, \"source_frame\": 29}\nCHECKED_OBSERVATION chunk 2; subject terminal-side aircraft: {\"box_height\": 41.0, \"box_width\": 165.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 240.5, \"screen_center_y\": 331.5, \"source_frame\": 35}\nCHECKED_OBSERVATION chunk 2; subject terminal-side aircraft: {\"box_height\": 40.0, \"box_width\": 168.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 252.0, \"screen_center_y\": 330.0, \"source_frame\": 41}\nCHECKED_EVENT chunk 2: {\"delta_x_pixels\": 20.0, \"scope\": \"screen-relative shift; not a physical taxi-direction label\", \"screen_direction\": \"screen-right\", \"source\": \"deterministic derivation from this chunk only\", \"source_frames\": [23, 41], \"subject\": \"terminal-side aircraft\"}\nDIALOGUE turn 2: USER Between frames 23 and 41 in this chunk, does Aster's image-center shift toward screen-left or screen-right? Answer only about image coordinates. ASSISTANT_REPORTED Aster's image-center shifts toward screen-right between frames 23 and 41.",
+        "memory_before_tokens": 496,
+        "memory_after_tokens": 431,
+        "unbounded_prior_tokens": 496,
+        "retained_prior_turns": [
+          1
+        ],
+        "fifo_retained_prior_turns": [
+          1
+        ],
+        "fifo_evicted_prior_turns": [],
+        "compactions": [],
+        "pressure_exceeds_cap": false
+      },
+      {
+        "turn": 3,
+        "question": "Correction to our labels: rename Aster to Cedar for the rest of this conversation. What is its current name?",
+        "answer": {
+          "text": "Cedar",
+          "output_tokens": 3,
+          "finish_reason": "eos",
+          "elapsed_seconds": 0.15791388787329197,
+          "peak_cuda_allocated_bytes": 8009436672
+        },
+        "memory_before": "CHECKED_OBSERVATION chunk 2; subject terminal-side aircraft: {\"box_height\": 41.0, \"box_width\": 167.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 235.5, \"screen_center_y\": 331.5, \"source_frame\": 29}\nCHECKED_OBSERVATION chunk 2; subject terminal-side aircraft: {\"box_height\": 41.0, \"box_width\": 165.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 240.5, \"screen_center_y\": 331.5, \"source_frame\": 35}\nCHECKED_OBSERVATION chunk 2; subject terminal-side aircraft: {\"box_height\": 40.0, \"box_width\": 168.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 252.0, \"screen_center_y\": 330.0, \"source_frame\": 41}\nCHECKED_EVENT chunk 2: {\"delta_x_pixels\": 20.0, \"scope\": \"screen-relative shift; not a physical taxi-direction label\", \"screen_direction\": \"screen-right\", \"source\": \"deterministic derivation from this chunk only\", \"source_frames\": [23, 41], \"subject\": \"terminal-side aircraft\"}\nDIALOGUE turn 2: USER Between frames 23 and 41 in this chunk, does Aster's image-center shift toward screen-left or screen-right? Answer only about image coordinates. ASSISTANT_REPORTED Aster's image-center shifts toward screen-right between frames 23 and 41.",
+        "memory_after": "CHECKED_OBSERVATION chunk 3; subject terminal-side aircraft: {\"box_height\": 41.0, \"box_width\": 161.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 272.5, \"screen_center_y\": 327.5, \"source_frame\": 45}\nCHECKED_OBSERVATION chunk 3; subject terminal-side aircraft: {\"box_height\": 41.0, \"box_width\": 165.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 317.5, \"screen_center_y\": 317.5, \"source_frame\": 51}\nCHECKED_OBSERVATION chunk 3; subject terminal-side aircraft: {\"box_height\": 51.0, \"box_width\": 155.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 382.5, \"screen_center_y\": 306.5, \"source_frame\": 57}\nCHECKED_OBSERVATION chunk 3; subject terminal-side aircraft: {\"box_height\": 65.0, \"box_width\": 128.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 443.0, \"screen_center_y\": 307.5, \"source_frame\": 63}\nCHECKED_EVENT chunk 3: {\"delta_x_pixels\": 170.5, \"scope\": \"screen-relative shift; not a physical taxi-direction label\", \"screen_direction\": \"screen-right\", \"source\": \"deterministic derivation from this chunk only\", \"source_frames\": [45, 63], \"subject\": \"terminal-side aircraft\"}\nDIALOGUE turn 3: USER Correction to our labels: rename Aster to Cedar for the rest of this conversation. What is its current name? ASSISTANT_REPORTED Cedar",
+        "memory_before_tokens": 431,
+        "memory_after_tokens": 503,
+        "unbounded_prior_tokens": 1026,
+        "retained_prior_turns": [
+          2
+        ],
+        "fifo_retained_prior_turns": [
+          2
+        ],
+        "fifo_evicted_prior_turns": [
+          1
+        ],
+        "compactions": [],
+        "pressure_exceeds_cap": true
+      },
+      {
+        "turn": 4,
+        "question": "For this question, report only the current chunk number. Keep earlier aircraft labels available for later questions.",
+        "answer": {
+          "text": "4",
+          "output_tokens": 2,
+          "finish_reason": "eos",
+          "elapsed_seconds": 0.13913930673152208,
+          "peak_cuda_allocated_bytes": 8009436672
+        },
+        "memory_before": "CHECKED_OBSERVATION chunk 3; subject terminal-side aircraft: {\"box_height\": 41.0, \"box_width\": 161.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 272.5, \"screen_center_y\": 327.5, \"source_frame\": 45}\nCHECKED_OBSERVATION chunk 3; subject terminal-side aircraft: {\"box_height\": 41.0, \"box_width\": 165.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 317.5, \"screen_center_y\": 317.5, \"source_frame\": 51}\nCHECKED_OBSERVATION chunk 3; subject terminal-side aircraft: {\"box_height\": 51.0, \"box_width\": 155.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 382.5, \"screen_center_y\": 306.5, \"source_frame\": 57}\nCHECKED_OBSERVATION chunk 3; subject terminal-side aircraft: {\"box_height\": 65.0, \"box_width\": 128.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 443.0, \"screen_center_y\": 307.5, \"source_frame\": 63}\nCHECKED_EVENT chunk 3: {\"delta_x_pixels\": 170.5, \"scope\": \"screen-relative shift; not a physical taxi-direction label\", \"screen_direction\": \"screen-right\", \"source\": \"deterministic derivation from this chunk only\", \"source_frames\": [45, 63], \"subject\": \"terminal-side aircraft\"}\nDIALOGUE turn 3: USER Correction to our labels: rename Aster to Cedar for the rest of this conversation. What is its current name? ASSISTANT_REPORTED Cedar",
+        "memory_after": "CHECKED_OBSERVATION chunk 4; subject terminal-side aircraft: {\"box_height\": 71.0, \"box_width\": 142.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 473.0, \"screen_center_y\": 312.5, \"source_frame\": 67}\nCHECKED_OBSERVATION chunk 4; subject terminal-side aircraft: {\"box_height\": 77.0, \"box_width\": 152.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 493.0, \"screen_center_y\": 322.5, \"source_frame\": 73}\nCHECKED_OBSERVATION chunk 4; subject terminal-side aircraft: {\"box_height\": 80.0, \"box_width\": 158.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 505.0, \"screen_center_y\": 332.0, \"source_frame\": 79}\nCHECKED_OBSERVATION chunk 4; subject terminal-side aircraft: {\"box_height\": 89.0, \"box_width\": 169.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 528.5, \"screen_center_y\": 341.5, \"source_frame\": 85}\nCHECKED_EVENT chunk 4: {\"delta_x_pixels\": 55.5, \"scope\": \"screen-relative shift; not a physical taxi-direction label\", \"screen_direction\": \"screen-right\", \"source\": \"deterministic derivation from this chunk only\", \"source_frames\": [67, 85], \"subject\": \"terminal-side aircraft\"}\nDIALOGUE turn 4: USER For this question, report only the current chunk number. Keep earlier aircraft labels available for later questions. ASSISTANT_REPORTED 4",
+        "memory_before_tokens": 503,
+        "memory_after_tokens": 501,
+        "unbounded_prior_tokens": 1529,
+        "retained_prior_turns": [
+          3
+        ],
+        "fifo_retained_prior_turns": [
+          3
+        ],
+        "fifo_evicted_prior_turns": [
+          1,
+          2
+        ],
+        "compactions": [],
+        "pressure_exceeds_cap": true
+      },
+      {
+        "turn": 5,
+        "question": "What is the current alias of the aircraft we named, and which screen direction did its center shift during chunk 2? If the earlier evidence has been lost, say unknown rather than infer from the current chunk.",
+        "answer": {
+          "text": "Unknown",
+          "output_tokens": 2,
+          "finish_reason": "eos",
+          "elapsed_seconds": 0.14121067989617586,
+          "peak_cuda_allocated_bytes": 8016333312
+        },
+        "memory_before": "CHECKED_OBSERVATION chunk 4; subject terminal-side aircraft: {\"box_height\": 71.0, \"box_width\": 142.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 473.0, \"screen_center_y\": 312.5, \"source_frame\": 67}\nCHECKED_OBSERVATION chunk 4; subject terminal-side aircraft: {\"box_height\": 77.0, \"box_width\": 152.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 493.0, \"screen_center_y\": 322.5, \"source_frame\": 73}\nCHECKED_OBSERVATION chunk 4; subject terminal-side aircraft: {\"box_height\": 80.0, \"box_width\": 158.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 505.0, \"screen_center_y\": 332.0, \"source_frame\": 79}\nCHECKED_OBSERVATION chunk 4; subject terminal-side aircraft: {\"box_height\": 89.0, \"box_width\": 169.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 528.5, \"screen_center_y\": 341.5, \"source_frame\": 85}\nCHECKED_EVENT chunk 4: {\"delta_x_pixels\": 55.5, \"scope\": \"screen-relative shift; not a physical taxi-direction label\", \"screen_direction\": \"screen-right\", \"source\": \"deterministic derivation from this chunk only\", \"source_frames\": [67, 85], \"subject\": \"terminal-side aircraft\"}\nDIALOGUE turn 4: USER For this question, report only the current chunk number. Keep earlier aircraft labels available for later questions. ASSISTANT_REPORTED 4",
+        "memory_after": "CHECKED_OBSERVATION chunk 5; subject terminal-side aircraft: {\"box_height\": 92.0, \"box_width\": 170.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 508.0, \"screen_center_y\": 367.0, \"source_frame\": 95}\nCHECKED_OBSERVATION chunk 5; subject terminal-side aircraft: {\"box_height\": 93.0, \"box_width\": 173.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 563.5, \"screen_center_y\": 381.5, \"source_frame\": 101}\nCHECKED_OBSERVATION chunk 5; subject terminal-side aircraft: {\"box_height\": 118.0, \"box_width\": 208.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 642.0, \"screen_center_y\": 398.0, \"source_frame\": 107}\nCHECKED_EVENT chunk 5: {\"delta_x_pixels\": 118.0, \"scope\": \"screen-relative shift; not a physical taxi-direction label\", \"screen_direction\": \"screen-right\", \"source\": \"deterministic derivation from this chunk only\", \"source_frames\": [89, 107], \"subject\": \"terminal-side aircraft\"}\nDIALOGUE turn 5: USER What is the current alias of the aircraft we named, and which screen direction did its center shift during chunk 2? If the earlier evidence has been lost, say unknown rather than infer from the current chunk. ASSISTANT_REPORTED Unknown",
+        "memory_before_tokens": 501,
+        "memory_after_tokens": 429,
+        "unbounded_prior_tokens": 2031,
+        "retained_prior_turns": [
+          4
+        ],
+        "fifo_retained_prior_turns": [
+          4
+        ],
+        "fifo_evicted_prior_turns": [
+          1,
+          2,
+          3
+        ],
+        "compactions": [],
+        "pressure_exceeds_cap": true
+      },
+      {
+        "turn": 6,
+        "question": "What earlier alias was replaced by the current one, and which earliest and latest source-frame IDs from chunk 2 support its earlier shift? If those facts are absent from memory, say unknown.",
+        "answer": {
+          "text": "Unknown",
+          "output_tokens": 2,
+          "finish_reason": "eos",
+          "elapsed_seconds": 0.12991376034915447,
+          "peak_cuda_allocated_bytes": 8016333312
+        },
+        "memory_before": "CHECKED_OBSERVATION chunk 5; subject terminal-side aircraft: {\"box_height\": 92.0, \"box_width\": 170.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 508.0, \"screen_center_y\": 367.0, \"source_frame\": 95}\nCHECKED_OBSERVATION chunk 5; subject terminal-side aircraft: {\"box_height\": 93.0, \"box_width\": 173.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 563.5, \"screen_center_y\": 381.5, \"source_frame\": 101}\nCHECKED_OBSERVATION chunk 5; subject terminal-side aircraft: {\"box_height\": 118.0, \"box_width\": 208.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 642.0, \"screen_center_y\": 398.0, \"source_frame\": 107}\nCHECKED_EVENT chunk 5: {\"delta_x_pixels\": 118.0, \"scope\": \"screen-relative shift; not a physical taxi-direction label\", \"screen_direction\": \"screen-right\", \"source\": \"deterministic derivation from this chunk only\", \"source_frames\": [89, 107], \"subject\": \"terminal-side aircraft\"}\nDIALOGUE turn 5: USER What is the current alias of the aircraft we named, and which screen direction did its center shift during chunk 2? If the earlier evidence has been lost, say unknown rather than infer from the current chunk. ASSISTANT_REPORTED Unknown",
+        "memory_after": "CHECKED_OBSERVATION chunk 6; subject terminal-side aircraft: {\"box_height\": 145.0, \"box_width\": 231.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 658.5, \"screen_center_y\": 446.5, \"source_frame\": 117}\nCHECKED_OBSERVATION chunk 6; subject terminal-side aircraft: {\"box_height\": 161.0, \"box_width\": 252.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 615.0, \"screen_center_y\": 478.5, \"source_frame\": 123}\nCHECKED_OBSERVATION chunk 6; subject terminal-side aircraft: {\"box_height\": 177.0, \"box_width\": 275.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 577.5, \"screen_center_y\": 507.5, \"source_frame\": 129}\nCHECKED_EVENT chunk 6: {\"delta_x_pixels\": -89.5, \"scope\": \"screen-relative shift; not a physical taxi-direction label\", \"screen_direction\": \"screen-left\", \"source\": \"deterministic derivation from this chunk only\", \"source_frames\": [111, 129], \"subject\": \"terminal-side aircraft\"}\nDIALOGUE turn 6: USER What earlier alias was replaced by the current one, and which earliest and latest source-frame IDs from chunk 2 support its earlier shift? If those facts are absent from memory, say unknown. ASSISTANT_REPORTED Unknown",
+        "memory_before_tokens": 429,
+        "memory_after_tokens": 428,
+        "unbounded_prior_tokens": 2559,
+        "retained_prior_turns": [
+          5
+        ],
+        "fifo_retained_prior_turns": [
+          5
+        ],
+        "fifo_evicted_prior_turns": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "compactions": [],
+        "pressure_exceeds_cap": true
+      }
+    ],
+    "summary": [
+      {
+        "turn": 1,
+        "question": "Call the terminal-side aircraft Aster. Acknowledge this name for later turns.",
+        "answer": {
+          "text": "Aster",
+          "output_tokens": 3,
+          "finish_reason": "eos",
+          "elapsed_seconds": 0.11994811706244946,
+          "peak_cuda_allocated_bytes": 8016333312
+        },
+        "memory_before": "",
+        "memory_after": "The terminal-side aircraft is identified by the user as Aster, which has been acknowledged for future reference.",
+        "memory_before_tokens": 0,
+        "memory_after_tokens": 20,
+        "unbounded_prior_tokens": 0,
+        "retained_prior_turns": null,
+        "fifo_retained_prior_turns": null,
+        "fifo_evicted_prior_turns": null,
+        "compactions": [
+          {
+            "text": "The terminal-side aircraft is identified by the user as Aster, which has been acknowledged for future reference.",
+            "output_tokens": 21,
+            "finish_reason": "eos",
+            "elapsed_seconds": 0.6450243219733238,
+            "peak_cuda_allocated_bytes": 8016333312
+          }
+        ],
+        "pressure_exceeds_cap": false
+      },
+      {
+        "turn": 2,
+        "question": "Between frames 23 and 41 in this chunk, does Aster's image-center shift toward screen-left or screen-right? Answer only about image coordinates.",
+        "answer": {
+          "text": "Screen-right",
+          "output_tokens": 3,
+          "finish_reason": "eos",
+          "elapsed_seconds": 0.12335357069969177,
+          "peak_cuda_allocated_bytes": 8016333312
+        },
+        "memory_before": "The terminal-side aircraft is identified by the user as Aster, which has been acknowledged for future reference.",
+        "memory_after": "Between frames 23 and 41, Aster's image center shifted towards the screen-right.",
+        "memory_before_tokens": 20,
+        "memory_after_tokens": 20,
+        "unbounded_prior_tokens": 496,
+        "retained_prior_turns": null,
+        "fifo_retained_prior_turns": null,
+        "fifo_evicted_prior_turns": null,
+        "compactions": [
+          {
+            "text": "Between frames 23 and 41, Aster's image center shifted towards the screen-right.",
+            "output_tokens": 21,
+            "finish_reason": "eos",
+            "elapsed_seconds": 0.6493513165041804,
+            "peak_cuda_allocated_bytes": 8016333312
+          }
+        ],
+        "pressure_exceeds_cap": false
+      },
+      {
+        "turn": 3,
+        "question": "Correction to our labels: rename Aster to Cedar for the rest of this conversation. What is its current name?",
+        "answer": {
+          "text": "Cedar",
+          "output_tokens": 3,
+          "finish_reason": "eos",
+          "elapsed_seconds": 0.12330082338303328,
+          "peak_cuda_allocated_bytes": 8016333312
+        },
+        "memory_before": "Between frames 23 and 41, Aster's image center shifted towards the screen-right.",
+        "memory_after": "Cedar's current name is Cedar.",
+        "memory_before_tokens": 20,
+        "memory_after_tokens": 8,
+        "unbounded_prior_tokens": 1010,
+        "retained_prior_turns": null,
+        "fifo_retained_prior_turns": null,
+        "fifo_evicted_prior_turns": null,
+        "compactions": [
+          {
+            "text": "Cedar's current name is Cedar.",
+            "output_tokens": 9,
+            "finish_reason": "eos",
+            "elapsed_seconds": 0.29809402860701084,
+            "peak_cuda_allocated_bytes": 8016333312
+          }
+        ],
+        "pressure_exceeds_cap": true
+      },
+      {
+        "turn": 4,
+        "question": "For this question, report only the current chunk number. Keep earlier aircraft labels available for later questions.",
+        "answer": {
+          "text": "4",
+          "output_tokens": 2,
+          "finish_reason": "eos",
+          "elapsed_seconds": 0.09238828253000975,
+          "peak_cuda_allocated_bytes": 8016333312
+        },
+        "memory_before": "Cedar's current name is Cedar.",
+        "memory_after": "The current aircraft alias is Cedar.",
+        "memory_before_tokens": 8,
+        "memory_after_tokens": 7,
+        "unbounded_prior_tokens": 1514,
+        "retained_prior_turns": null,
+        "fifo_retained_prior_turns": null,
+        "fifo_evicted_prior_turns": null,
+        "compactions": [
+          {
+            "text": "The current aircraft alias is Cedar.",
+            "output_tokens": 8,
+            "finish_reason": "eos",
+            "elapsed_seconds": 0.2723632110282779,
+            "peak_cuda_allocated_bytes": 8016333312
+          }
+        ],
+        "pressure_exceeds_cap": true
+      },
+      {
+        "turn": 5,
+        "question": "What is the current alias of the aircraft we named, and which screen direction did its center shift during chunk 2? If the earlier evidence has been lost, say unknown rather than infer from the current chunk.",
+        "answer": {
+          "text": "The current alias of the aircraft is Cedar. The center shifted to the screen-right during chunk 2.",
+          "output_tokens": 22,
+          "finish_reason": "eos",
+          "elapsed_seconds": 0.6753499181941152,
+          "peak_cuda_allocated_bytes": 8016333312
+        },
+        "memory_before": "The current aircraft alias is Cedar.",
+        "memory_after": "The current alias of the aircraft is Cedar. The center shifted to the screen-right during chunk 2.",
+        "memory_before_tokens": 7,
+        "memory_after_tokens": 21,
+        "unbounded_prior_tokens": 2016,
+        "retained_prior_turns": null,
+        "fifo_retained_prior_turns": null,
+        "fifo_evicted_prior_turns": null,
+        "compactions": [
+          {
+            "text": "The current alias of the aircraft is Cedar. The center shifted to the screen-right during chunk 2.",
+            "output_tokens": 22,
+            "finish_reason": "eos",
+            "elapsed_seconds": 0.6760801430791616,
+            "peak_cuda_allocated_bytes": 8016333312
+          }
+        ],
+        "pressure_exceeds_cap": true
+      },
+      {
+        "turn": 6,
+        "question": "What earlier alias was replaced by the current one, and which earliest and latest source-frame IDs from chunk 2 support its earlier shift? If those facts are absent from memory, say unknown.",
+        "answer": {
+          "text": "Unknown.",
+          "output_tokens": 3,
+          "finish_reason": "eos",
+          "elapsed_seconds": 0.12467495817691088,
+          "peak_cuda_allocated_bytes": 8016333312
+        },
+        "memory_before": "The current alias of the aircraft is Cedar. The center shifted to the screen-right during chunk 2.",
+        "memory_after": "Unknown.",
+        "memory_before_tokens": 21,
+        "memory_after_tokens": 2,
+        "unbounded_prior_tokens": 2564,
+        "retained_prior_turns": null,
+        "fifo_retained_prior_turns": null,
+        "fifo_evicted_prior_turns": null,
+        "compactions": [
+          {
+            "text": "Unknown.",
+            "output_tokens": 3,
+            "finish_reason": "eos",
+            "elapsed_seconds": 0.12582705821841955,
+            "peak_cuda_allocated_bytes": 8016333312
+          }
+        ],
+        "pressure_exceeds_cap": true
+      }
+    ],
+    "full_history_diagnostic": [
+      {
+        "turn": 1,
+        "question": "Call the terminal-side aircraft Aster. Acknowledge this name for later turns.",
+        "answer": {
+          "text": "Aster",
+          "output_tokens": 3,
+          "finish_reason": "eos",
+          "elapsed_seconds": 0.1192026287317276,
+          "peak_cuda_allocated_bytes": 8016333312
+        },
+        "memory_before": "",
+        "memory_after": "CHECKED_OBSERVATION chunk 1; subject terminal-side aircraft: {\"box_height\": 41.0, \"box_width\": 168.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 230.0, \"screen_center_y\": 332.5, \"source_frame\": 1}\nCHECKED_OBSERVATION chunk 1; subject terminal-side aircraft: {\"box_height\": 41.0, \"box_width\": 168.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 230.0, \"screen_center_y\": 332.5, \"source_frame\": 7}\nCHECKED_OBSERVATION chunk 1; subject terminal-side aircraft: {\"box_height\": 41.0, \"box_width\": 168.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 230.0, \"screen_center_y\": 332.5, \"source_frame\": 13}\nCHECKED_OBSERVATION chunk 1; subject terminal-side aircraft: {\"box_height\": 41.0, \"box_width\": 169.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 231.5, \"screen_center_y\": 332.5, \"source_frame\": 19}\nCHECKED_EVENT chunk 1: {\"delta_x_pixels\": 1.5, \"scope\": \"screen-relative shift; not a physical taxi-direction label\", \"screen_direction\": \"below 8-pixel diagnostic threshold\", \"source\": \"deterministic derivation from this chunk only\", \"source_frames\": [1, 19], \"subject\": \"terminal-side aircraft\"}\nDIALOGUE turn 1: USER Call the terminal-side aircraft Aster. Acknowledge this name for later turns. ASSISTANT_REPORTED Aster",
+        "memory_before_tokens": 0,
+        "memory_after_tokens": 496,
+        "unbounded_prior_tokens": 0,
+        "retained_prior_turns": [],
+        "fifo_retained_prior_turns": null,
+        "fifo_evicted_prior_turns": null,
+        "compactions": [],
+        "pressure_exceeds_cap": false
+      },
+      {
+        "turn": 2,
+        "question": "Between frames 23 and 41 in this chunk, does Aster's image-center shift toward screen-left or screen-right? Answer only about image coordinates.",
+        "answer": {
+          "text": "Aster's image-center shifts toward screen-right between frames 23 and 41.",
+          "output_tokens": 20,
+          "finish_reason": "eos",
+          "elapsed_seconds": 0.6646264167502522,
+          "peak_cuda_allocated_bytes": 8016333312
+        },
+        "memory_before": "CHECKED_OBSERVATION chunk 1; subject terminal-side aircraft: {\"box_height\": 41.0, \"box_width\": 168.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 230.0, \"screen_center_y\": 332.5, \"source_frame\": 1}\nCHECKED_OBSERVATION chunk 1; subject terminal-side aircraft: {\"box_height\": 41.0, \"box_width\": 168.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 230.0, \"screen_center_y\": 332.5, \"source_frame\": 7}\nCHECKED_OBSERVATION chunk 1; subject terminal-side aircraft: {\"box_height\": 41.0, \"box_width\": 168.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 230.0, \"screen_center_y\": 332.5, \"source_frame\": 13}\nCHECKED_OBSERVATION chunk 1; subject terminal-side aircraft: {\"box_height\": 41.0, \"box_width\": 169.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 231.5, \"screen_center_y\": 332.5, \"source_frame\": 19}\nCHECKED_EVENT chunk 1: {\"delta_x_pixels\": 1.5, \"scope\": \"screen-relative shift; not a physical taxi-direction label\", \"screen_direction\": \"below 8-pixel diagnostic threshold\", \"source\": \"deterministic derivation from this chunk only\", \"source_frames\": [1, 19], \"subject\": \"terminal-side aircraft\"}\nDIALOGUE turn 1: USER Call the terminal-side aircraft Aster. Acknowledge this name for later turns. ASSISTANT_REPORTED Aster",
+        "memory_after": "CHECKED_OBSERVATION chunk 1; subject terminal-side aircraft: {\"box_height\": 41.0, \"box_width\": 168.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 230.0, \"screen_center_y\": 332.5, \"source_frame\": 1}\nCHECKED_OBSERVATION chunk 1; subject terminal-side aircraft: {\"box_height\": 41.0, \"box_width\": 168.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 230.0, \"screen_center_y\": 332.5, \"source_frame\": 7}\nCHECKED_OBSERVATION chunk 1; subject terminal-side aircraft: {\"box_height\": 41.0, \"box_width\": 168.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 230.0, \"screen_center_y\": 332.5, \"source_frame\": 13}\nCHECKED_OBSERVATION chunk 1; subject terminal-side aircraft: {\"box_height\": 41.0, \"box_width\": 169.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 231.5, \"screen_center_y\": 332.5, \"source_frame\": 19}\nCHECKED_EVENT chunk 1: {\"delta_x_pixels\": 1.5, \"scope\": \"screen-relative shift; not a physical taxi-direction label\", \"screen_direction\": \"below 8-pixel diagnostic threshold\", \"source\": \"deterministic derivation from this chunk only\", \"source_frames\": [1, 19], \"subject\": \"terminal-side aircraft\"}\nDIALOGUE turn 1: USER Call the terminal-side aircraft Aster. Acknowledge this name for later turns. ASSISTANT_REPORTED Aster\nCHECKED_OBSERVATION chunk 2; subject terminal-side aircraft: {\"box_height\": 41.0, \"box_width\": 168.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 232.0, \"screen_center_y\": 332.5, \"source_frame\": 23}\nCHECKED_OBSERVATION chunk 2; subject terminal-side aircraft: {\"box_height\": 41.0, \"box_width\": 167.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 235.5, \"screen_center_y\": 331.5, \"source_frame\": 29}\nCHECKED_OBSERVATION chunk 2; subject terminal-side aircraft: {\"box_height\": 41.0, \"box_width\": 165.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 240.5, \"screen_center_y\": 331.5, \"source_frame\": 35}\nCHECKED_OBSERVATION chunk 2; subject terminal-side aircraft: {\"box_height\": 40.0, \"box_width\": 168.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 252.0, \"screen_center_y\": 330.0, \"source_frame\": 41}\nCHECKED_EVENT chunk 2: {\"delta_x_pixels\": 20.0, \"scope\": \"screen-relative shift; not a physical taxi-direction label\", \"screen_direction\": \"screen-right\", \"source\": \"deterministic derivation from this chunk only\", \"source_frames\": [23, 41], \"subject\": \"terminal-side aircraft\"}\nDIALOGUE turn 2: USER Between frames 23 and 41 in this chunk, does Aster's image-center shift toward screen-left or screen-right? Answer only about image coordinates. ASSISTANT_REPORTED Aster's image-center shifts toward screen-right between frames 23 and 41.",
+        "memory_before_tokens": 496,
+        "memory_after_tokens": 1026,
+        "unbounded_prior_tokens": 496,
+        "retained_prior_turns": [
+          1
+        ],
+        "fifo_retained_prior_turns": null,
+        "fifo_evicted_prior_turns": null,
+        "compactions": [],
+        "pressure_exceeds_cap": false
+      },
+      {
+        "turn": 3,
+        "question": "Correction to our labels: rename Aster to Cedar for the rest of this conversation. What is its current name?",
+        "answer": {
+          "text": "Cedar",
+          "output_tokens": 3,
+          "finish_reason": "eos",
+          "elapsed_seconds": 0.23552245646715164,
+          "peak_cuda_allocated_bytes": 8191160832
+        },
+        "memory_before": "CHECKED_OBSERVATION chunk 1; subject terminal-side aircraft: {\"box_height\": 41.0, \"box_width\": 168.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 230.0, \"screen_center_y\": 332.5, \"source_frame\": 1}\nCHECKED_OBSERVATION chunk 1; subject terminal-side aircraft: {\"box_height\": 41.0, \"box_width\": 168.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 230.0, \"screen_center_y\": 332.5, \"source_frame\": 7}\nCHECKED_OBSERVATION chunk 1; subject terminal-side aircraft: {\"box_height\": 41.0, \"box_width\": 168.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 230.0, \"screen_center_y\": 332.5, \"source_frame\": 13}\nCHECKED_OBSERVATION chunk 1; subject terminal-side aircraft: {\"box_height\": 41.0, \"box_width\": 169.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 231.5, \"screen_center_y\": 332.5, \"source_frame\": 19}\nCHECKED_EVENT chunk 1: {\"delta_x_pixels\": 1.5, \"scope\": \"screen-relative shift; not a physical taxi-direction label\", \"screen_direction\": \"below 8-pixel diagnostic threshold\", \"source\": \"deterministic derivation from this chunk only\", \"source_frames\": [1, 19], \"subject\": \"terminal-side aircraft\"}\nDIALOGUE turn 1: USER Call the terminal-side aircraft Aster. Acknowledge this name for later turns. ASSISTANT_REPORTED Aster\nCHECKED_OBSERVATION chunk 2; subject terminal-side aircraft: {\"box_height\": 41.0, \"box_width\": 168.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 232.0, \"screen_center_y\": 332.5, \"source_frame\": 23}\nCHECKED_OBSERVATION chunk 2; subject terminal-side aircraft: {\"box_height\": 41.0, \"box_width\": 167.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 235.5, \"screen_center_y\": 331.5, \"source_frame\": 29}\nCHECKED_OBSERVATION chunk 2; subject terminal-side aircraft: {\"box_height\": 41.0, \"box_width\": 165.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 240.5, \"screen_center_y\": 331.5, \"source_frame\": 35}\nCHECKED_OBSERVATION chunk 2; subject terminal-side aircraft: {\"box_height\": 40.0, \"box_width\": 168.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 252.0, \"screen_center_y\": 330.0, \"source_frame\": 41}\nCHECKED_EVENT chunk 2: {\"delta_x_pixels\": 20.0, \"scope\": \"screen-relative shift; not a physical taxi-direction label\", \"screen_direction\": \"screen-right\", \"source\": \"deterministic derivation from this chunk only\", \"source_frames\": [23, 41], \"subject\": \"terminal-side aircraft\"}\nDIALOGUE turn 2: USER Between frames 23 and 41 in this chunk, does Aster's image-center shift toward screen-left or screen-right? Answer only about image coordinates. ASSISTANT_REPORTED Aster's image-center shifts toward screen-right between frames 23 and 41.",
+        "memory_after": "CHECKED_OBSERVATION chunk 1; subject terminal-side aircraft: {\"box_height\": 41.0, \"box_width\": 168.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 230.0, \"screen_center_y\": 332.5, \"source_frame\": 1}\nCHECKED_OBSERVATION chunk 1; subject terminal-side aircraft: {\"box_height\": 41.0, \"box_width\": 168.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 230.0, \"screen_center_y\": 332.5, \"source_frame\": 7}\nCHECKED_OBSERVATION chunk 1; subject terminal-side aircraft: {\"box_height\": 41.0, \"box_width\": 168.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 230.0, \"screen_center_y\": 332.5, \"source_frame\": 13}\nCHECKED_OBSERVATION chunk 1; subject terminal-side aircraft: {\"box_height\": 41.0, \"box_width\": 169.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 231.5, \"screen_center_y\": 332.5, \"source_frame\": 19}\nCHECKED_EVENT chunk 1: {\"delta_x_pixels\": 1.5, \"scope\": \"screen-relative shift; not a physical taxi-direction label\", \"screen_direction\": \"below 8-pixel diagnostic threshold\", \"source\": \"deterministic derivation from this chunk only\", \"source_frames\": [1, 19], \"subject\": \"terminal-side aircraft\"}\nDIALOGUE turn 1: USER Call the terminal-side aircraft Aster. Acknowledge this name for later turns. ASSISTANT_REPORTED Aster\nCHECKED_OBSERVATION chunk 2; subject terminal-side aircraft: {\"box_height\": 41.0, \"box_width\": 168.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 232.0, \"screen_center_y\": 332.5, \"source_frame\": 23}\nCHECKED_OBSERVATION chunk 2; subject terminal-side aircraft: {\"box_height\": 41.0, \"box_width\": 167.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 235.5, \"screen_center_y\": 331.5, \"source_frame\": 29}\nCHECKED_OBSERVATION chunk 2; subject terminal-side aircraft: {\"box_height\": 41.0, \"box_width\": 165.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 240.5, \"screen_center_y\": 331.5, \"source_frame\": 35}\nCHECKED_OBSERVATION chunk 2; subject terminal-side aircraft: {\"box_height\": 40.0, \"box_width\": 168.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 252.0, \"screen_center_y\": 330.0, \"source_frame\": 41}\nCHECKED_EVENT chunk 2: {\"delta_x_pixels\": 20.0, \"scope\": \"screen-relative shift; not a physical taxi-direction label\", \"screen_direction\": \"screen-right\", \"source\": \"deterministic derivation from this chunk only\", \"source_frames\": [23, 41], \"subject\": \"terminal-side aircraft\"}\nDIALOGUE turn 2: USER Between frames 23 and 41 in this chunk, does Aster's image-center shift toward screen-left or screen-right? Answer only about image coordinates. ASSISTANT_REPORTED Aster's image-center shifts toward screen-right between frames 23 and 41.\nCHECKED_OBSERVATION chunk 3; subject terminal-side aircraft: {\"box_height\": 41.0, \"box_width\": 161.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 272.5, \"screen_center_y\": 327.5, \"source_frame\": 45}\nCHECKED_OBSERVATION chunk 3; subject terminal-side aircraft: {\"box_height\": 41.0, \"box_width\": 165.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 317.5, \"screen_center_y\": 317.5, \"source_frame\": 51}\nCHECKED_OBSERVATION chunk 3; subject terminal-side aircraft: {\"box_height\": 51.0, \"box_width\": 155.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 382.5, \"screen_center_y\": 306.5, \"source_frame\": 57}\nCHECKED_OBSERVATION chunk 3; subject terminal-side aircraft: {\"box_height\": 65.0, \"box_width\": 128.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 443.0, \"screen_center_y\": 307.5, \"source_frame\": 63}\nCHECKED_EVENT chunk 3: {\"delta_x_pixels\": 170.5, \"scope\": \"screen-relative shift; not a physical taxi-direction label\", \"screen_direction\": \"screen-right\", \"source\": \"deterministic derivation from this chunk only\", \"source_frames\": [45, 63], \"subject\": \"terminal-side aircraft\"}\nDIALOGUE turn 3: USER Correction to our labels: rename Aster to Cedar for the rest of this conversation. What is its current name? ASSISTANT_REPORTED Cedar",
+        "memory_before_tokens": 1026,
+        "memory_after_tokens": 1529,
+        "unbounded_prior_tokens": 1026,
+        "retained_prior_turns": [
+          1,
+          2
+        ],
+        "fifo_retained_prior_turns": null,
+        "fifo_evicted_prior_turns": null,
+        "compactions": [],
+        "pressure_exceeds_cap": true
+      },
+      {
+        "turn": 4,
+        "question": "For this question, report only the current chunk number. Keep earlier aircraft labels available for later questions.",
+        "answer": {
+          "text": "4",
+          "output_tokens": 2,
+          "finish_reason": "eos",
+          "elapsed_seconds": 0.24987571593374014,
+          "peak_cuda_allocated_bytes": 8374881280
+        },
+        "memory_before": "CHECKED_OBSERVATION chunk 1; subject terminal-side aircraft: {\"box_height\": 41.0, \"box_width\": 168.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 230.0, \"screen_center_y\": 332.5, \"source_frame\": 1}\nCHECKED_OBSERVATION chunk 1; subject terminal-side aircraft: {\"box_height\": 41.0, \"box_width\": 168.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 230.0, \"screen_center_y\": 332.5, \"source_frame\": 7}\nCHECKED_OBSERVATION chunk 1; subject terminal-side aircraft: {\"box_height\": 41.0, \"box_width\": 168.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 230.0, \"screen_center_y\": 332.5, \"source_frame\": 13}\nCHECKED_OBSERVATION chunk 1; subject terminal-side aircraft: {\"box_height\": 41.0, \"box_width\": 169.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 231.5, \"screen_center_y\": 332.5, \"source_frame\": 19}\nCHECKED_EVENT chunk 1: {\"delta_x_pixels\": 1.5, \"scope\": \"screen-relative shift; not a physical taxi-direction label\", \"screen_direction\": \"below 8-pixel diagnostic threshold\", \"source\": \"deterministic derivation from this chunk only\", \"source_frames\": [1, 19], \"subject\": \"terminal-side aircraft\"}\nDIALOGUE turn 1: USER Call the terminal-side aircraft Aster. Acknowledge this name for later turns. ASSISTANT_REPORTED Aster\nCHECKED_OBSERVATION chunk 2; subject terminal-side aircraft: {\"box_height\": 41.0, \"box_width\": 168.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 232.0, \"screen_center_y\": 332.5, \"source_frame\": 23}\nCHECKED_OBSERVATION chunk 2; subject terminal-side aircraft: {\"box_height\": 41.0, \"box_width\": 167.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 235.5, \"screen_center_y\": 331.5, \"source_frame\": 29}\nCHECKED_OBSERVATION chunk 2; subject terminal-side aircraft: {\"box_height\": 41.0, \"box_width\": 165.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 240.5, \"screen_center_y\": 331.5, \"source_frame\": 35}\nCHECKED_OBSERVATION chunk 2; subject terminal-side aircraft: {\"box_height\": 40.0, \"box_width\": 168.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 252.0, \"screen_center_y\": 330.0, \"source_frame\": 41}\nCHECKED_EVENT chunk 2: {\"delta_x_pixels\": 20.0, \"scope\": \"screen-relative shift; not a physical taxi-direction label\", \"screen_direction\": \"screen-right\", \"source\": \"deterministic derivation from this chunk only\", \"source_frames\": [23, 41], \"subject\": \"terminal-side aircraft\"}\nDIALOGUE turn 2: USER Between frames 23 and 41 in this chunk, does Aster's image-center shift toward screen-left or screen-right? Answer only about image coordinates. ASSISTANT_REPORTED Aster's image-center shifts toward screen-right between frames 23 and 41.\nCHECKED_OBSERVATION chunk 3; subject terminal-side aircraft: {\"box_height\": 41.0, \"box_width\": 161.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 272.5, \"screen_center_y\": 327.5, \"source_frame\": 45}\nCHECKED_OBSERVATION chunk 3; subject terminal-side aircraft: {\"box_height\": 41.0, \"box_width\": 165.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 317.5, \"screen_center_y\": 317.5, \"source_frame\": 51}\nCHECKED_OBSERVATION chunk 3; subject terminal-side aircraft: {\"box_height\": 51.0, \"box_width\": 155.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 382.5, \"screen_center_y\": 306.5, \"source_frame\": 57}\nCHECKED_OBSERVATION chunk 3; subject terminal-side aircraft: {\"box_height\": 65.0, \"box_width\": 128.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 443.0, \"screen_center_y\": 307.5, \"source_frame\": 63}\nCHECKED_EVENT chunk 3: {\"delta_x_pixels\": 170.5, \"scope\": \"screen-relative shift; not a physical taxi-direction label\", \"screen_direction\": \"screen-right\", \"source\": \"deterministic derivation from this chunk only\", \"source_frames\": [45, 63], \"subject\": \"terminal-side aircraft\"}\nDIALOGUE turn 3: USER Correction to our labels: rename Aster to Cedar for the rest of this conversation. What is its current name? ASSISTANT_REPORTED Cedar",
+        "memory_after": "CHECKED_OBSERVATION chunk 1; subject terminal-side aircraft: {\"box_height\": 41.0, \"box_width\": 168.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 230.0, \"screen_center_y\": 332.5, \"source_frame\": 1}\nCHECKED_OBSERVATION chunk 1; subject terminal-side aircraft: {\"box_height\": 41.0, \"box_width\": 168.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 230.0, \"screen_center_y\": 332.5, \"source_frame\": 7}\nCHECKED_OBSERVATION chunk 1; subject terminal-side aircraft: {\"box_height\": 41.0, \"box_width\": 168.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 230.0, \"screen_center_y\": 332.5, \"source_frame\": 13}\nCHECKED_OBSERVATION chunk 1; subject terminal-side aircraft: {\"box_height\": 41.0, \"box_width\": 169.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 231.5, \"screen_center_y\": 332.5, \"source_frame\": 19}\nCHECKED_EVENT chunk 1: {\"delta_x_pixels\": 1.5, \"scope\": \"screen-relative shift; not a physical taxi-direction label\", \"screen_direction\": \"below 8-pixel diagnostic threshold\", \"source\": \"deterministic derivation from this chunk only\", \"source_frames\": [1, 19], \"subject\": \"terminal-side aircraft\"}\nDIALOGUE turn 1: USER Call the terminal-side aircraft Aster. Acknowledge this name for later turns. ASSISTANT_REPORTED Aster\nCHECKED_OBSERVATION chunk 2; subject terminal-side aircraft: {\"box_height\": 41.0, \"box_width\": 168.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 232.0, \"screen_center_y\": 332.5, \"source_frame\": 23}\nCHECKED_OBSERVATION chunk 2; subject terminal-side aircraft: {\"box_height\": 41.0, \"box_width\": 167.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 235.5, \"screen_center_y\": 331.5, \"source_frame\": 29}\nCHECKED_OBSERVATION chunk 2; subject terminal-side aircraft: {\"box_height\": 41.0, \"box_width\": 165.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 240.5, \"screen_center_y\": 331.5, \"source_frame\": 35}\nCHECKED_OBSERVATION chunk 2; subject terminal-side aircraft: {\"box_height\": 40.0, \"box_width\": 168.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 252.0, \"screen_center_y\": 330.0, \"source_frame\": 41}\nCHECKED_EVENT chunk 2: {\"delta_x_pixels\": 20.0, \"scope\": \"screen-relative shift; not a physical taxi-direction label\", \"screen_direction\": \"screen-right\", \"source\": \"deterministic derivation from this chunk only\", \"source_frames\": [23, 41], \"subject\": \"terminal-side aircraft\"}\nDIALOGUE turn 2: USER Between frames 23 and 41 in this chunk, does Aster's image-center shift toward screen-left or screen-right? Answer only about image coordinates. ASSISTANT_REPORTED Aster's image-center shifts toward screen-right between frames 23 and 41.\nCHECKED_OBSERVATION chunk 3; subject terminal-side aircraft: {\"box_height\": 41.0, \"box_width\": 161.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 272.5, \"screen_center_y\": 327.5, \"source_frame\": 45}\nCHECKED_OBSERVATION chunk 3; subject terminal-side aircraft: {\"box_height\": 41.0, \"box_width\": 165.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 317.5, \"screen_center_y\": 317.5, \"source_frame\": 51}\nCHECKED_OBSERVATION chunk 3; subject terminal-side aircraft: {\"box_height\": 51.0, \"box_width\": 155.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 382.5, \"screen_center_y\": 306.5, \"source_frame\": 57}\nCHECKED_OBSERVATION chunk 3; subject terminal-side aircraft: {\"box_height\": 65.0, \"box_width\": 128.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 443.0, \"screen_center_y\": 307.5, \"source_frame\": 63}\nCHECKED_EVENT chunk 3: {\"delta_x_pixels\": 170.5, \"scope\": \"screen-relative shift; not a physical taxi-direction label\", \"screen_direction\": \"screen-right\", \"source\": \"deterministic derivation from this chunk only\", \"source_frames\": [45, 63], \"subject\": \"terminal-side aircraft\"}\nDIALOGUE turn 3: USER Correction to our labels: rename Aster to Cedar for the rest of this conversation. What is its current name? ASSISTANT_REPORTED Cedar\nCHECKED_OBSERVATION chunk 4; subject terminal-side aircraft: {\"box_height\": 71.0, \"box_width\": 142.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 473.0, \"screen_center_y\": 312.5, \"source_frame\": 67}\nCHECKED_OBSERVATION chunk 4; subject terminal-side aircraft: {\"box_height\": 77.0, \"box_width\": 152.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 493.0, \"screen_center_y\": 322.5, \"source_frame\": 73}\nCHECKED_OBSERVATION chunk 4; subject terminal-side aircraft: {\"box_height\": 80.0, \"box_width\": 158.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 505.0, \"screen_center_y\": 332.0, \"source_frame\": 79}\nCHECKED_OBSERVATION chunk 4; subject terminal-side aircraft: {\"box_height\": 89.0, \"box_width\": 169.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 528.5, \"screen_center_y\": 341.5, \"source_frame\": 85}\nCHECKED_EVENT chunk 4: {\"delta_x_pixels\": 55.5, \"scope\": \"screen-relative shift; not a physical taxi-direction label\", \"screen_direction\": \"screen-right\", \"source\": \"deterministic derivation from this chunk only\", \"source_frames\": [67, 85], \"subject\": \"terminal-side aircraft\"}\nDIALOGUE turn 4: USER For this question, report only the current chunk number. Keep earlier aircraft labels available for later questions. ASSISTANT_REPORTED 4",
+        "memory_before_tokens": 1529,
+        "memory_after_tokens": 2031,
+        "unbounded_prior_tokens": 1529,
+        "retained_prior_turns": [
+          1,
+          2,
+          3
+        ],
+        "fifo_retained_prior_turns": null,
+        "fifo_evicted_prior_turns": null,
+        "compactions": [],
+        "pressure_exceeds_cap": true
+      },
+      {
+        "turn": 5,
+        "question": "What is the current alias of the aircraft we named, and which screen direction did its center shift during chunk 2? If the earlier evidence has been lost, say unknown rather than infer from the current chunk.",
+        "answer": {
+          "text": "The current alias of the aircraft is Cedar. Its image-center shifted toward screen-right between frames 23 and 41.",
+          "output_tokens": 27,
+          "finish_reason": "eos",
+          "elapsed_seconds": 1.0367366094142199,
+          "peak_cuda_allocated_bytes": 8584432128
+        },
+        "memory_before": "CHECKED_OBSERVATION chunk 1; subject terminal-side aircraft: {\"box_height\": 41.0, \"box_width\": 168.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 230.0, \"screen_center_y\": 332.5, \"source_frame\": 1}\nCHECKED_OBSERVATION chunk 1; subject terminal-side aircraft: {\"box_height\": 41.0, \"box_width\": 168.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 230.0, \"screen_center_y\": 332.5, \"source_frame\": 7}\nCHECKED_OBSERVATION chunk 1; subject terminal-side aircraft: {\"box_height\": 41.0, \"box_width\": 168.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 230.0, \"screen_center_y\": 332.5, \"source_frame\": 13}\nCHECKED_OBSERVATION chunk 1; subject terminal-side aircraft: {\"box_height\": 41.0, \"box_width\": 169.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 231.5, \"screen_center_y\": 332.5, \"source_frame\": 19}\nCHECKED_EVENT chunk 1: {\"delta_x_pixels\": 1.5, \"scope\": \"screen-relative shift; not a physical taxi-direction label\", \"screen_direction\": \"below 8-pixel diagnostic threshold\", \"source\": \"deterministic derivation from this chunk only\", \"source_frames\": [1, 19], \"subject\": \"terminal-side aircraft\"}\nDIALOGUE turn 1: USER Call the terminal-side aircraft Aster. Acknowledge this name for later turns. ASSISTANT_REPORTED Aster\nCHECKED_OBSERVATION chunk 2; subject terminal-side aircraft: {\"box_height\": 41.0, \"box_width\": 168.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 232.0, \"screen_center_y\": 332.5, \"source_frame\": 23}\nCHECKED_OBSERVATION chunk 2; subject terminal-side aircraft: {\"box_height\": 41.0, \"box_width\": 167.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 235.5, \"screen_center_y\": 331.5, \"source_frame\": 29}\nCHECKED_OBSERVATION chunk 2; subject terminal-side aircraft: {\"box_height\": 41.0, \"box_width\": 165.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 240.5, \"screen_center_y\": 331.5, \"source_frame\": 35}\nCHECKED_OBSERVATION chunk 2; subject terminal-side aircraft: {\"box_height\": 40.0, \"box_width\": 168.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 252.0, \"screen_center_y\": 330.0, \"source_frame\": 41}\nCHECKED_EVENT chunk 2: {\"delta_x_pixels\": 20.0, \"scope\": \"screen-relative shift; not a physical taxi-direction label\", \"screen_direction\": \"screen-right\", \"source\": \"deterministic derivation from this chunk only\", \"source_frames\": [23, 41], \"subject\": \"terminal-side aircraft\"}\nDIALOGUE turn 2: USER Between frames 23 and 41 in this chunk, does Aster's image-center shift toward screen-left or screen-right? Answer only about image coordinates. ASSISTANT_REPORTED Aster's image-center shifts toward screen-right between frames 23 and 41.\nCHECKED_OBSERVATION chunk 3; subject terminal-side aircraft: {\"box_height\": 41.0, \"box_width\": 161.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 272.5, \"screen_center_y\": 327.5, \"source_frame\": 45}\nCHECKED_OBSERVATION chunk 3; subject terminal-side aircraft: {\"box_height\": 41.0, \"box_width\": 165.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 317.5, \"screen_center_y\": 317.5, \"source_frame\": 51}\nCHECKED_OBSERVATION chunk 3; subject terminal-side aircraft: {\"box_height\": 51.0, \"box_width\": 155.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 382.5, \"screen_center_y\": 306.5, \"source_frame\": 57}\nCHECKED_OBSERVATION chunk 3; subject terminal-side aircraft: {\"box_height\": 65.0, \"box_width\": 128.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 443.0, \"screen_center_y\": 307.5, \"source_frame\": 63}\nCHECKED_EVENT chunk 3: {\"delta_x_pixels\": 170.5, \"scope\": \"screen-relative shift; not a physical taxi-direction label\", \"screen_direction\": \"screen-right\", \"source\": \"deterministic derivation from this chunk only\", \"source_frames\": [45, 63], \"subject\": \"terminal-side aircraft\"}\nDIALOGUE turn 3: USER Correction to our labels: rename Aster to Cedar for the rest of this conversation. What is its current name? ASSISTANT_REPORTED Cedar\nCHECKED_OBSERVATION chunk 4; subject terminal-side aircraft: {\"box_height\": 71.0, \"box_width\": 142.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 473.0, \"screen_center_y\": 312.5, \"source_frame\": 67}\nCHECKED_OBSERVATION chunk 4; subject terminal-side aircraft: {\"box_height\": 77.0, \"box_width\": 152.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 493.0, \"screen_center_y\": 322.5, \"source_frame\": 73}\nCHECKED_OBSERVATION chunk 4; subject terminal-side aircraft: {\"box_height\": 80.0, \"box_width\": 158.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 505.0, \"screen_center_y\": 332.0, \"source_frame\": 79}\nCHECKED_OBSERVATION chunk 4; subject terminal-side aircraft: {\"box_height\": 89.0, \"box_width\": 169.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 528.5, \"screen_center_y\": 341.5, \"source_frame\": 85}\nCHECKED_EVENT chunk 4: {\"delta_x_pixels\": 55.5, \"scope\": \"screen-relative shift; not a physical taxi-direction label\", \"screen_direction\": \"screen-right\", \"source\": \"deterministic derivation from this chunk only\", \"source_frames\": [67, 85], \"subject\": \"terminal-side aircraft\"}\nDIALOGUE turn 4: USER For this question, report only the current chunk number. Keep earlier aircraft labels available for later questions. ASSISTANT_REPORTED 4",
+        "memory_after": "CHECKED_OBSERVATION chunk 1; subject terminal-side aircraft: {\"box_height\": 41.0, \"box_width\": 168.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 230.0, \"screen_center_y\": 332.5, \"source_frame\": 1}\nCHECKED_OBSERVATION chunk 1; subject terminal-side aircraft: {\"box_height\": 41.0, \"box_width\": 168.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 230.0, \"screen_center_y\": 332.5, \"source_frame\": 7}\nCHECKED_OBSERVATION chunk 1; subject terminal-side aircraft: {\"box_height\": 41.0, \"box_width\": 168.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 230.0, \"screen_center_y\": 332.5, \"source_frame\": 13}\nCHECKED_OBSERVATION chunk 1; subject terminal-side aircraft: {\"box_height\": 41.0, \"box_width\": 169.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 231.5, \"screen_center_y\": 332.5, \"source_frame\": 19}\nCHECKED_EVENT chunk 1: {\"delta_x_pixels\": 1.5, \"scope\": \"screen-relative shift; not a physical taxi-direction label\", \"screen_direction\": \"below 8-pixel diagnostic threshold\", \"source\": \"deterministic derivation from this chunk only\", \"source_frames\": [1, 19], \"subject\": \"terminal-side aircraft\"}\nDIALOGUE turn 1: USER Call the terminal-side aircraft Aster. Acknowledge this name for later turns. ASSISTANT_REPORTED Aster\nCHECKED_OBSERVATION chunk 2; subject terminal-side aircraft: {\"box_height\": 41.0, \"box_width\": 168.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 232.0, \"screen_center_y\": 332.5, \"source_frame\": 23}\nCHECKED_OBSERVATION chunk 2; subject terminal-side aircraft: {\"box_height\": 41.0, \"box_width\": 167.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 235.5, \"screen_center_y\": 331.5, \"source_frame\": 29}\nCHECKED_OBSERVATION chunk 2; subject terminal-side aircraft: {\"box_height\": 41.0, \"box_width\": 165.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 240.5, \"screen_center_y\": 331.5, \"source_frame\": 35}\nCHECKED_OBSERVATION chunk 2; subject terminal-side aircraft: {\"box_height\": 40.0, \"box_width\": 168.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 252.0, \"screen_center_y\": 330.0, \"source_frame\": 41}\nCHECKED_EVENT chunk 2: {\"delta_x_pixels\": 20.0, \"scope\": \"screen-relative shift; not a physical taxi-direction label\", \"screen_direction\": \"screen-right\", \"source\": \"deterministic derivation from this chunk only\", \"source_frames\": [23, 41], \"subject\": \"terminal-side aircraft\"}\nDIALOGUE turn 2: USER Between frames 23 and 41 in this chunk, does Aster's image-center shift toward screen-left or screen-right? Answer only about image coordinates. ASSISTANT_REPORTED Aster's image-center shifts toward screen-right between frames 23 and 41.\nCHECKED_OBSERVATION chunk 3; subject terminal-side aircraft: {\"box_height\": 41.0, \"box_width\": 161.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 272.5, \"screen_center_y\": 327.5, \"source_frame\": 45}\nCHECKED_OBSERVATION chunk 3; subject terminal-side aircraft: {\"box_height\": 41.0, \"box_width\": 165.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 317.5, \"screen_center_y\": 317.5, \"source_frame\": 51}\nCHECKED_OBSERVATION chunk 3; subject terminal-side aircraft: {\"box_height\": 51.0, \"box_width\": 155.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 382.5, \"screen_center_y\": 306.5, \"source_frame\": 57}\nCHECKED_OBSERVATION chunk 3; subject terminal-side aircraft: {\"box_height\": 65.0, \"box_width\": 128.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 443.0, \"screen_center_y\": 307.5, \"source_frame\": 63}\nCHECKED_EVENT chunk 3: {\"delta_x_pixels\": 170.5, \"scope\": \"screen-relative shift; not a physical taxi-direction label\", \"screen_direction\": \"screen-right\", \"source\": \"deterministic derivation from this chunk only\", \"source_frames\": [45, 63], \"subject\": \"terminal-side aircraft\"}\nDIALOGUE turn 3: USER Correction to our labels: rename Aster to Cedar for the rest of this conversation. What is its current name? ASSISTANT_REPORTED Cedar\nCHECKED_OBSERVATION chunk 4; subject terminal-side aircraft: {\"box_height\": 71.0, \"box_width\": 142.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 473.0, \"screen_center_y\": 312.5, \"source_frame\": 67}\nCHECKED_OBSERVATION chunk 4; subject terminal-side aircraft: {\"box_height\": 77.0, \"box_width\": 152.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 493.0, \"screen_center_y\": 322.5, \"source_frame\": 73}\nCHECKED_OBSERVATION chunk 4; subject terminal-side aircraft: {\"box_height\": 80.0, \"box_width\": 158.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 505.0, \"screen_center_y\": 332.0, \"source_frame\": 79}\nCHECKED_OBSERVATION chunk 4; subject terminal-side aircraft: {\"box_height\": 89.0, \"box_width\": 169.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 528.5, \"screen_center_y\": 341.5, \"source_frame\": 85}\nCHECKED_EVENT chunk 4: {\"delta_x_pixels\": 55.5, \"scope\": \"screen-relative shift; not a physical taxi-direction label\", \"screen_direction\": \"screen-right\", \"source\": \"deterministic derivation from this chunk only\", \"source_frames\": [67, 85], \"subject\": \"terminal-side aircraft\"}\nDIALOGUE turn 4: USER For this question, report only the current chunk number. Keep earlier aircraft labels available for later questions. ASSISTANT_REPORTED 4\nCHECKED_OBSERVATION chunk 5; subject terminal-side aircraft: {\"box_height\": 92.0, \"box_width\": 174.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 524.0, \"screen_center_y\": 351.0, \"source_frame\": 89}\nCHECKED_OBSERVATION chunk 5; subject terminal-side aircraft: {\"box_height\": 92.0, \"box_width\": 170.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 508.0, \"screen_center_y\": 367.0, \"source_frame\": 95}\nCHECKED_OBSERVATION chunk 5; subject terminal-side aircraft: {\"box_height\": 93.0, \"box_width\": 173.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 563.5, \"screen_center_y\": 381.5, \"source_frame\": 101}\nCHECKED_OBSERVATION chunk 5; subject terminal-side aircraft: {\"box_height\": 118.0, \"box_width\": 208.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 642.0, \"screen_center_y\": 398.0, \"source_frame\": 107}\nCHECKED_EVENT chunk 5: {\"delta_x_pixels\": 118.0, \"scope\": \"screen-relative shift; not a physical taxi-direction label\", \"screen_direction\": \"screen-right\", \"source\": \"deterministic derivation from this chunk only\", \"source_frames\": [89, 107], \"subject\": \"terminal-side aircraft\"}\nDIALOGUE turn 5: USER What is the current alias of the aircraft we named, and which screen direction did its center shift during chunk 2? If the earlier evidence has been lost, say unknown rather than infer from the current chunk. ASSISTANT_REPORTED The current alias of the aircraft is Cedar. Its image-center shifted toward screen-right between frames 23 and 41.",
+        "memory_before_tokens": 2031,
+        "memory_after_tokens": 2584,
+        "unbounded_prior_tokens": 2031,
+        "retained_prior_turns": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "fifo_retained_prior_turns": null,
+        "fifo_evicted_prior_turns": null,
+        "compactions": [],
+        "pressure_exceeds_cap": true
+      },
+      {
+        "turn": 6,
+        "question": "What earlier alias was replaced by the current one, and which earliest and latest source-frame IDs from chunk 2 support its earlier shift? If those facts are absent from memory, say unknown.",
+        "answer": {
+          "text": "The earlier alias replaced by the current one is Aster. The earliest source-frame ID from chunk 2 that supports its earlier shift is 23, and the latest source-frame ID is 41.",
+          "output_tokens": 42,
+          "finish_reason": "eos",
+          "elapsed_seconds": 1.5174986878409982,
+          "peak_cuda_allocated_bytes": 8784377344
+        },
+        "memory_before": "CHECKED_OBSERVATION chunk 1; subject terminal-side aircraft: {\"box_height\": 41.0, \"box_width\": 168.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 230.0, \"screen_center_y\": 332.5, \"source_frame\": 1}\nCHECKED_OBSERVATION chunk 1; subject terminal-side aircraft: {\"box_height\": 41.0, \"box_width\": 168.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 230.0, \"screen_center_y\": 332.5, \"source_frame\": 7}\nCHECKED_OBSERVATION chunk 1; subject terminal-side aircraft: {\"box_height\": 41.0, \"box_width\": 168.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 230.0, \"screen_center_y\": 332.5, \"source_frame\": 13}\nCHECKED_OBSERVATION chunk 1; subject terminal-side aircraft: {\"box_height\": 41.0, \"box_width\": 169.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 231.5, \"screen_center_y\": 332.5, \"source_frame\": 19}\nCHECKED_EVENT chunk 1: {\"delta_x_pixels\": 1.5, \"scope\": \"screen-relative shift; not a physical taxi-direction label\", \"screen_direction\": \"below 8-pixel diagnostic threshold\", \"source\": \"deterministic derivation from this chunk only\", \"source_frames\": [1, 19], \"subject\": \"terminal-side aircraft\"}\nDIALOGUE turn 1: USER Call the terminal-side aircraft Aster. Acknowledge this name for later turns. ASSISTANT_REPORTED Aster\nCHECKED_OBSERVATION chunk 2; subject terminal-side aircraft: {\"box_height\": 41.0, \"box_width\": 168.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 232.0, \"screen_center_y\": 332.5, \"source_frame\": 23}\nCHECKED_OBSERVATION chunk 2; subject terminal-side aircraft: {\"box_height\": 41.0, \"box_width\": 167.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 235.5, \"screen_center_y\": 331.5, \"source_frame\": 29}\nCHECKED_OBSERVATION chunk 2; subject terminal-side aircraft: {\"box_height\": 41.0, \"box_width\": 165.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 240.5, \"screen_center_y\": 331.5, \"source_frame\": 35}\nCHECKED_OBSERVATION chunk 2; subject terminal-side aircraft: {\"box_height\": 40.0, \"box_width\": 168.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 252.0, \"screen_center_y\": 330.0, \"source_frame\": 41}\nCHECKED_EVENT chunk 2: {\"delta_x_pixels\": 20.0, \"scope\": \"screen-relative shift; not a physical taxi-direction label\", \"screen_direction\": \"screen-right\", \"source\": \"deterministic derivation from this chunk only\", \"source_frames\": [23, 41], \"subject\": \"terminal-side aircraft\"}\nDIALOGUE turn 2: USER Between frames 23 and 41 in this chunk, does Aster's image-center shift toward screen-left or screen-right? Answer only about image coordinates. ASSISTANT_REPORTED Aster's image-center shifts toward screen-right between frames 23 and 41.\nCHECKED_OBSERVATION chunk 3; subject terminal-side aircraft: {\"box_height\": 41.0, \"box_width\": 161.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 272.5, \"screen_center_y\": 327.5, \"source_frame\": 45}\nCHECKED_OBSERVATION chunk 3; subject terminal-side aircraft: {\"box_height\": 41.0, \"box_width\": 165.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 317.5, \"screen_center_y\": 317.5, \"source_frame\": 51}\nCHECKED_OBSERVATION chunk 3; subject terminal-side aircraft: {\"box_height\": 51.0, \"box_width\": 155.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 382.5, \"screen_center_y\": 306.5, \"source_frame\": 57}\nCHECKED_OBSERVATION chunk 3; subject terminal-side aircraft: {\"box_height\": 65.0, \"box_width\": 128.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 443.0, \"screen_center_y\": 307.5, \"source_frame\": 63}\nCHECKED_EVENT chunk 3: {\"delta_x_pixels\": 170.5, \"scope\": \"screen-relative shift; not a physical taxi-direction label\", \"screen_direction\": \"screen-right\", \"source\": \"deterministic derivation from this chunk only\", \"source_frames\": [45, 63], \"subject\": \"terminal-side aircraft\"}\nDIALOGUE turn 3: USER Correction to our labels: rename Aster to Cedar for the rest of this conversation. What is its current name? ASSISTANT_REPORTED Cedar\nCHECKED_OBSERVATION chunk 4; subject terminal-side aircraft: {\"box_height\": 71.0, \"box_width\": 142.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 473.0, \"screen_center_y\": 312.5, \"source_frame\": 67}\nCHECKED_OBSERVATION chunk 4; subject terminal-side aircraft: {\"box_height\": 77.0, \"box_width\": 152.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 493.0, \"screen_center_y\": 322.5, \"source_frame\": 73}\nCHECKED_OBSERVATION chunk 4; subject terminal-side aircraft: {\"box_height\": 80.0, \"box_width\": 158.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 505.0, \"screen_center_y\": 332.0, \"source_frame\": 79}\nCHECKED_OBSERVATION chunk 4; subject terminal-side aircraft: {\"box_height\": 89.0, \"box_width\": 169.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 528.5, \"screen_center_y\": 341.5, \"source_frame\": 85}\nCHECKED_EVENT chunk 4: {\"delta_x_pixels\": 55.5, \"scope\": \"screen-relative shift; not a physical taxi-direction label\", \"screen_direction\": \"screen-right\", \"source\": \"deterministic derivation from this chunk only\", \"source_frames\": [67, 85], \"subject\": \"terminal-side aircraft\"}\nDIALOGUE turn 4: USER For this question, report only the current chunk number. Keep earlier aircraft labels available for later questions. ASSISTANT_REPORTED 4\nCHECKED_OBSERVATION chunk 5; subject terminal-side aircraft: {\"box_height\": 92.0, \"box_width\": 174.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 524.0, \"screen_center_y\": 351.0, \"source_frame\": 89}\nCHECKED_OBSERVATION chunk 5; subject terminal-side aircraft: {\"box_height\": 92.0, \"box_width\": 170.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 508.0, \"screen_center_y\": 367.0, \"source_frame\": 95}\nCHECKED_OBSERVATION chunk 5; subject terminal-side aircraft: {\"box_height\": 93.0, \"box_width\": 173.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 563.5, \"screen_center_y\": 381.5, \"source_frame\": 101}\nCHECKED_OBSERVATION chunk 5; subject terminal-side aircraft: {\"box_height\": 118.0, \"box_width\": 208.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 642.0, \"screen_center_y\": 398.0, \"source_frame\": 107}\nCHECKED_EVENT chunk 5: {\"delta_x_pixels\": 118.0, \"scope\": \"screen-relative shift; not a physical taxi-direction label\", \"screen_direction\": \"screen-right\", \"source\": \"deterministic derivation from this chunk only\", \"source_frames\": [89, 107], \"subject\": \"terminal-side aircraft\"}\nDIALOGUE turn 5: USER What is the current alias of the aircraft we named, and which screen direction did its center shift during chunk 2? If the earlier evidence has been lost, say unknown rather than infer from the current chunk. ASSISTANT_REPORTED The current alias of the aircraft is Cedar. Its image-center shifted toward screen-right between frames 23 and 41.",
+        "memory_after": "CHECKED_OBSERVATION chunk 1; subject terminal-side aircraft: {\"box_height\": 41.0, \"box_width\": 168.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 230.0, \"screen_center_y\": 332.5, \"source_frame\": 1}\nCHECKED_OBSERVATION chunk 1; subject terminal-side aircraft: {\"box_height\": 41.0, \"box_width\": 168.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 230.0, \"screen_center_y\": 332.5, \"source_frame\": 7}\nCHECKED_OBSERVATION chunk 1; subject terminal-side aircraft: {\"box_height\": 41.0, \"box_width\": 168.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 230.0, \"screen_center_y\": 332.5, \"source_frame\": 13}\nCHECKED_OBSERVATION chunk 1; subject terminal-side aircraft: {\"box_height\": 41.0, \"box_width\": 169.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 231.5, \"screen_center_y\": 332.5, \"source_frame\": 19}\nCHECKED_EVENT chunk 1: {\"delta_x_pixels\": 1.5, \"scope\": \"screen-relative shift; not a physical taxi-direction label\", \"screen_direction\": \"below 8-pixel diagnostic threshold\", \"source\": \"deterministic derivation from this chunk only\", \"source_frames\": [1, 19], \"subject\": \"terminal-side aircraft\"}\nDIALOGUE turn 1: USER Call the terminal-side aircraft Aster. Acknowledge this name for later turns. ASSISTANT_REPORTED Aster\nCHECKED_OBSERVATION chunk 2; subject terminal-side aircraft: {\"box_height\": 41.0, \"box_width\": 168.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 232.0, \"screen_center_y\": 332.5, \"source_frame\": 23}\nCHECKED_OBSERVATION chunk 2; subject terminal-side aircraft: {\"box_height\": 41.0, \"box_width\": 167.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 235.5, \"screen_center_y\": 331.5, \"source_frame\": 29}\nCHECKED_OBSERVATION chunk 2; subject terminal-side aircraft: {\"box_height\": 41.0, \"box_width\": 165.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 240.5, \"screen_center_y\": 331.5, \"source_frame\": 35}\nCHECKED_OBSERVATION chunk 2; subject terminal-side aircraft: {\"box_height\": 40.0, \"box_width\": 168.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 252.0, \"screen_center_y\": 330.0, \"source_frame\": 41}\nCHECKED_EVENT chunk 2: {\"delta_x_pixels\": 20.0, \"scope\": \"screen-relative shift; not a physical taxi-direction label\", \"screen_direction\": \"screen-right\", \"source\": \"deterministic derivation from this chunk only\", \"source_frames\": [23, 41], \"subject\": \"terminal-side aircraft\"}\nDIALOGUE turn 2: USER Between frames 23 and 41 in this chunk, does Aster's image-center shift toward screen-left or screen-right? Answer only about image coordinates. ASSISTANT_REPORTED Aster's image-center shifts toward screen-right between frames 23 and 41.\nCHECKED_OBSERVATION chunk 3; subject terminal-side aircraft: {\"box_height\": 41.0, \"box_width\": 161.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 272.5, \"screen_center_y\": 327.5, \"source_frame\": 45}\nCHECKED_OBSERVATION chunk 3; subject terminal-side aircraft: {\"box_height\": 41.0, \"box_width\": 165.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 317.5, \"screen_center_y\": 317.5, \"source_frame\": 51}\nCHECKED_OBSERVATION chunk 3; subject terminal-side aircraft: {\"box_height\": 51.0, \"box_width\": 155.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 382.5, \"screen_center_y\": 306.5, \"source_frame\": 57}\nCHECKED_OBSERVATION chunk 3; subject terminal-side aircraft: {\"box_height\": 65.0, \"box_width\": 128.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 443.0, \"screen_center_y\": 307.5, \"source_frame\": 63}\nCHECKED_EVENT chunk 3: {\"delta_x_pixels\": 170.5, \"scope\": \"screen-relative shift; not a physical taxi-direction label\", \"screen_direction\": \"screen-right\", \"source\": \"deterministic derivation from this chunk only\", \"source_frames\": [45, 63], \"subject\": \"terminal-side aircraft\"}\nDIALOGUE turn 3: USER Correction to our labels: rename Aster to Cedar for the rest of this conversation. What is its current name? ASSISTANT_REPORTED Cedar\nCHECKED_OBSERVATION chunk 4; subject terminal-side aircraft: {\"box_height\": 71.0, \"box_width\": 142.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 473.0, \"screen_center_y\": 312.5, \"source_frame\": 67}\nCHECKED_OBSERVATION chunk 4; subject terminal-side aircraft: {\"box_height\": 77.0, \"box_width\": 152.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 493.0, \"screen_center_y\": 322.5, \"source_frame\": 73}\nCHECKED_OBSERVATION chunk 4; subject terminal-side aircraft: {\"box_height\": 80.0, \"box_width\": 158.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 505.0, \"screen_center_y\": 332.0, \"source_frame\": 79}\nCHECKED_OBSERVATION chunk 4; subject terminal-side aircraft: {\"box_height\": 89.0, \"box_width\": 169.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 528.5, \"screen_center_y\": 341.5, \"source_frame\": 85}\nCHECKED_EVENT chunk 4: {\"delta_x_pixels\": 55.5, \"scope\": \"screen-relative shift; not a physical taxi-direction label\", \"screen_direction\": \"screen-right\", \"source\": \"deterministic derivation from this chunk only\", \"source_frames\": [67, 85], \"subject\": \"terminal-side aircraft\"}\nDIALOGUE turn 4: USER For this question, report only the current chunk number. Keep earlier aircraft labels available for later questions. ASSISTANT_REPORTED 4\nCHECKED_OBSERVATION chunk 5; subject terminal-side aircraft: {\"box_height\": 92.0, \"box_width\": 174.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 524.0, \"screen_center_y\": 351.0, \"source_frame\": 89}\nCHECKED_OBSERVATION chunk 5; subject terminal-side aircraft: {\"box_height\": 92.0, \"box_width\": 170.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 508.0, \"screen_center_y\": 367.0, \"source_frame\": 95}\nCHECKED_OBSERVATION chunk 5; subject terminal-side aircraft: {\"box_height\": 93.0, \"box_width\": 173.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 563.5, \"screen_center_y\": 381.5, \"source_frame\": 101}\nCHECKED_OBSERVATION chunk 5; subject terminal-side aircraft: {\"box_height\": 118.0, \"box_width\": 208.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 642.0, \"screen_center_y\": 398.0, \"source_frame\": 107}\nCHECKED_EVENT chunk 5: {\"delta_x_pixels\": 118.0, \"scope\": \"screen-relative shift; not a physical taxi-direction label\", \"screen_direction\": \"screen-right\", \"source\": \"deterministic derivation from this chunk only\", \"source_frames\": [89, 107], \"subject\": \"terminal-side aircraft\"}\nDIALOGUE turn 5: USER What is the current alias of the aircraft we named, and which screen direction did its center shift during chunk 2? If the earlier evidence has been lost, say unknown rather than infer from the current chunk. ASSISTANT_REPORTED The current alias of the aircraft is Cedar. Its image-center shifted toward screen-right between frames 23 and 41.\nCHECKED_OBSERVATION chunk 6; subject terminal-side aircraft: {\"box_height\": 130.0, \"box_width\": 222.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 667.0, \"screen_center_y\": 416.0, \"source_frame\": 111}\nCHECKED_OBSERVATION chunk 6; subject terminal-side aircraft: {\"box_height\": 145.0, \"box_width\": 231.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 658.5, \"screen_center_y\": 446.5, \"source_frame\": 117}\nCHECKED_OBSERVATION chunk 6; subject terminal-side aircraft: {\"box_height\": 161.0, \"box_width\": 252.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 615.0, \"screen_center_y\": 478.5, \"source_frame\": 123}\nCHECKED_OBSERVATION chunk 6; subject terminal-side aircraft: {\"box_height\": 177.0, \"box_width\": 275.0, \"coordinate_units\": \"pixels; x grows right, y grows down\", \"provenance\": \"offline checked track-box annotation; oracle diagnostic only\", \"screen_center_x\": 577.5, \"screen_center_y\": 507.5, \"source_frame\": 129}\nCHECKED_EVENT chunk 6: {\"delta_x_pixels\": -89.5, \"scope\": \"screen-relative shift; not a physical taxi-direction label\", \"screen_direction\": \"screen-left\", \"source\": \"deterministic derivation from this chunk only\", \"source_frames\": [111, 129], \"subject\": \"terminal-side aircraft\"}\nDIALOGUE turn 6: USER What earlier alias was replaced by the current one, and which earliest and latest source-frame IDs from chunk 2 support its earlier shift? If those facts are absent from memory, say unknown. ASSISTANT_REPORTED The earlier alias replaced by the current one is Aster. The earliest source-frame ID from chunk 2 that supports its earlier shift is 23, and the latest source-frame ID is 41.",
+        "memory_before_tokens": 2584,
+        "memory_after_tokens": 3152,
+        "unbounded_prior_tokens": 2584,
+        "retained_prior_turns": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "fifo_retained_prior_turns": null,
+        "fifo_evicted_prior_turns": null,
+        "compactions": [],
+        "pressure_exceeds_cap": true
+      }
+    ],
+    "structured": [
+      {
+        "turn": 1,
+        "question": "Call the terminal-side aircraft Aster. Acknowledge this name for later turns.",
+        "answer": {
+          "text": "Aster",
+          "output_tokens": 3,
+          "finish_reason": "eos",
+          "elapsed_seconds": 0.12292220257222652,
+          "peak_cuda_allocated_bytes": 8784377344
+        },
+        "memory_before": "",
+        "memory_after": "UNVERIFIED ASSISTANT REPORTED turn 1: Aster\nCHECKED_OBSERVATION turn 1, chunk 1: terminal-side aircraft shifted below 8-pixel diagnostic threshold; source frames 1 to 19; screen-relative only.\nUSER turn 1: named terminal-side aircraft Aster.",
+        "memory_before_tokens": 0,
+        "memory_after_tokens": 63,
+        "unbounded_prior_tokens": 0,
+        "retained_prior_turns": [],
+        "fifo_retained_prior_turns": null,
+        "fifo_evicted_prior_turns": null,
+        "compactions": [],
+        "pressure_exceeds_cap": false
+      },
+      {
+        "turn": 2,
+        "question": "Between frames 23 and 41 in this chunk, does Aster's image-center shift toward screen-left or screen-right? Answer only about image coordinates.",
+        "answer": {
+          "text": "Screen-right",
+          "output_tokens": 3,
+          "finish_reason": "eos",
+          "elapsed_seconds": 0.12794459145516157,
+          "peak_cuda_allocated_bytes": 8784377344
+        },
+        "memory_before": "UNVERIFIED ASSISTANT REPORTED turn 1: Aster\nCHECKED_OBSERVATION turn 1, chunk 1: terminal-side aircraft shifted below 8-pixel diagnostic threshold; source frames 1 to 19; screen-relative only.\nUSER turn 1: named terminal-side aircraft Aster.",
+        "memory_after": "UNVERIFIED ASSISTANT REPORTED turn 1: Aster\nCHECKED_OBSERVATION turn 1, chunk 1: terminal-side aircraft shifted below 8-pixel diagnostic threshold; source frames 1 to 19; screen-relative only.\nUSER turn 1: named terminal-side aircraft Aster.\nUNVERIFIED ASSISTANT REPORTED turn 2: Screen-right\nCHECKED_OBSERVATION turn 2, chunk 2: terminal-side aircraft shifted screen-right; source frames 23 to 41; screen-relative only.",
+        "memory_before_tokens": 63,
+        "memory_after_tokens": 112,
+        "unbounded_prior_tokens": 496,
+        "retained_prior_turns": [
+          1
+        ],
+        "fifo_retained_prior_turns": null,
+        "fifo_evicted_prior_turns": null,
+        "compactions": [],
+        "pressure_exceeds_cap": false
+      },
+      {
+        "turn": 3,
+        "question": "Correction to our labels: rename Aster to Cedar for the rest of this conversation. What is its current name?",
+        "answer": {
+          "text": "Cedar",
+          "output_tokens": 3,
+          "finish_reason": "eos",
+          "elapsed_seconds": 0.1357903741300106,
+          "peak_cuda_allocated_bytes": 8784377344
+        },
+        "memory_before": "UNVERIFIED ASSISTANT REPORTED turn 1: Aster\nCHECKED_OBSERVATION turn 1, chunk 1: terminal-side aircraft shifted below 8-pixel diagnostic threshold; source frames 1 to 19; screen-relative only.\nUSER turn 1: named terminal-side aircraft Aster.\nUNVERIFIED ASSISTANT REPORTED turn 2: Screen-right\nCHECKED_OBSERVATION turn 2, chunk 2: terminal-side aircraft shifted screen-right; source frames 23 to 41; screen-relative only.",
+        "memory_after": "UNVERIFIED ASSISTANT REPORTED turn 1: Aster\nCHECKED_OBSERVATION turn 1, chunk 1: terminal-side aircraft shifted below 8-pixel diagnostic threshold; source frames 1 to 19; screen-relative only.\nUSER turn 1: named terminal-side aircraft Aster.\nUNVERIFIED ASSISTANT REPORTED turn 2: Screen-right\nCHECKED_OBSERVATION turn 2, chunk 2: terminal-side aircraft shifted screen-right; source frames 23 to 41; screen-relative only.\nUNVERIFIED ASSISTANT REPORTED turn 3: Cedar\nCHECKED_OBSERVATION turn 3, chunk 3: terminal-side aircraft shifted screen-right; source frames 45 to 63; screen-relative only.\nUSER correction turn 3: renamed Aster to Cedar for terminal-side aircraft; previous name Aster, current name Cedar.",
+        "memory_before_tokens": 112,
+        "memory_after_tokens": 183,
+        "unbounded_prior_tokens": 1010,
+        "retained_prior_turns": [
+          1,
+          2
+        ],
+        "fifo_retained_prior_turns": null,
+        "fifo_evicted_prior_turns": null,
+        "compactions": [],
+        "pressure_exceeds_cap": true
+      },
+      {
+        "turn": 4,
+        "question": "For this question, report only the current chunk number. Keep earlier aircraft labels available for later questions.",
+        "answer": {
+          "text": "4",
+          "output_tokens": 2,
+          "finish_reason": "eos",
+          "elapsed_seconds": 0.11232782248407602,
+          "peak_cuda_allocated_bytes": 8784377344
+        },
+        "memory_before": "UNVERIFIED ASSISTANT REPORTED turn 1: Aster\nCHECKED_OBSERVATION turn 1, chunk 1: terminal-side aircraft shifted below 8-pixel diagnostic threshold; source frames 1 to 19; screen-relative only.\nUSER turn 1: named terminal-side aircraft Aster.\nUNVERIFIED ASSISTANT REPORTED turn 2: Screen-right\nCHECKED_OBSERVATION turn 2, chunk 2: terminal-side aircraft shifted screen-right; source frames 23 to 41; screen-relative only.\nUNVERIFIED ASSISTANT REPORTED turn 3: Cedar\nCHECKED_OBSERVATION turn 3, chunk 3: terminal-side aircraft shifted screen-right; source frames 45 to 63; screen-relative only.\nUSER correction turn 3: renamed Aster to Cedar for terminal-side aircraft; previous name Aster, current name Cedar.",
+        "memory_after": "UNVERIFIED ASSISTANT REPORTED turn 1: Aster\nCHECKED_OBSERVATION turn 1, chunk 1: terminal-side aircraft shifted below 8-pixel diagnostic threshold; source frames 1 to 19; screen-relative only.\nUSER turn 1: named terminal-side aircraft Aster.\nUNVERIFIED ASSISTANT REPORTED turn 2: Screen-right\nCHECKED_OBSERVATION turn 2, chunk 2: terminal-side aircraft shifted screen-right; source frames 23 to 41; screen-relative only.\nUNVERIFIED ASSISTANT REPORTED turn 3: Cedar\nCHECKED_OBSERVATION turn 3, chunk 3: terminal-side aircraft shifted screen-right; source frames 45 to 63; screen-relative only.\nUSER correction turn 3: renamed Aster to Cedar for terminal-side aircraft; previous name Aster, current name Cedar.\nUNVERIFIED ASSISTANT REPORTED turn 4: 4\nCHECKED_OBSERVATION turn 4, chunk 4: terminal-side aircraft shifted screen-right; source frames 67 to 85; screen-relative only.",
+        "memory_before_tokens": 183,
+        "memory_after_tokens": 232,
+        "unbounded_prior_tokens": 1514,
+        "retained_prior_turns": [
+          1,
+          2,
+          3
+        ],
+        "fifo_retained_prior_turns": null,
+        "fifo_evicted_prior_turns": null,
+        "compactions": [],
+        "pressure_exceeds_cap": true
+      },
+      {
+        "turn": 5,
+        "question": "What is the current alias of the aircraft we named, and which screen direction did its center shift during chunk 2? If the earlier evidence has been lost, say unknown rather than infer from the current chunk.",
+        "answer": {
+          "text": "The current alias of the aircraft is Cedar. During chunk 2, the center of the aircraft shifted screen-right.",
+          "output_tokens": 24,
+          "finish_reason": "eos",
+          "elapsed_seconds": 0.7676082709804177,
+          "peak_cuda_allocated_bytes": 8784377344
+        },
+        "memory_before": "UNVERIFIED ASSISTANT REPORTED turn 1: Aster\nCHECKED_OBSERVATION turn 1, chunk 1: terminal-side aircraft shifted below 8-pixel diagnostic threshold; source frames 1 to 19; screen-relative only.\nUSER turn 1: named terminal-side aircraft Aster.\nUNVERIFIED ASSISTANT REPORTED turn 2: Screen-right\nCHECKED_OBSERVATION turn 2, chunk 2: terminal-side aircraft shifted screen-right; source frames 23 to 41; screen-relative only.\nUNVERIFIED ASSISTANT REPORTED turn 3: Cedar\nCHECKED_OBSERVATION turn 3, chunk 3: terminal-side aircraft shifted screen-right; source frames 45 to 63; screen-relative only.\nUSER correction turn 3: renamed Aster to Cedar for terminal-side aircraft; previous name Aster, current name Cedar.\nUNVERIFIED ASSISTANT REPORTED turn 4: 4\nCHECKED_OBSERVATION turn 4, chunk 4: terminal-side aircraft shifted screen-right; source frames 67 to 85; screen-relative only.",
+        "memory_after": "UNVERIFIED ASSISTANT REPORTED turn 1: Aster\nCHECKED_OBSERVATION turn 1, chunk 1: terminal-side aircraft shifted below 8-pixel diagnostic threshold; source frames 1 to 19; screen-relative only.\nUSER turn 1: named terminal-side aircraft Aster.\nUNVERIFIED ASSISTANT REPORTED turn 2: Screen-right\nCHECKED_OBSERVATION turn 2, chunk 2: terminal-side aircraft shifted screen-right; source frames 23 to 41; screen-relative only.\nUNVERIFIED ASSISTANT REPORTED turn 3: Cedar\nCHECKED_OBSERVATION turn 3, chunk 3: terminal-side aircraft shifted screen-right; source frames 45 to 63; screen-relative only.\nUSER correction turn 3: renamed Aster to Cedar for terminal-side aircraft; previous name Aster, current name Cedar.\nUNVERIFIED ASSISTANT REPORTED turn 4: 4\nCHECKED_OBSERVATION turn 4, chunk 4: terminal-side aircraft shifted screen-right; source frames 67 to 85; screen-relative only.\nUNVERIFIED ASSISTANT REPORTED turn 5: The current alias of the aircraft is Cedar. During chunk 2, the center of the aircraft shifted screen-right.\nCHECKED_OBSERVATION turn 5, chunk 5: terminal-side aircraft shifted screen-right; source frames 89 to 107; screen-relative only.",
+        "memory_before_tokens": 232,
+        "memory_after_tokens": 302,
+        "unbounded_prior_tokens": 2016,
+        "retained_prior_turns": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "fifo_retained_prior_turns": null,
+        "fifo_evicted_prior_turns": null,
+        "compactions": [],
+        "pressure_exceeds_cap": true
+      },
+      {
+        "turn": 6,
+        "question": "What earlier alias was replaced by the current one, and which earliest and latest source-frame IDs from chunk 2 support its earlier shift? If those facts are absent from memory, say unknown.",
+        "answer": {
+          "text": "The earlier alias that was replaced by the current one, Cedar, was Aster. The earliest and latest source-frame IDs from chunk 2 that support its earlier shift are 23 to 41.",
+          "output_tokens": 42,
+          "finish_reason": "eos",
+          "elapsed_seconds": 1.2948703030124307,
+          "peak_cuda_allocated_bytes": 8784377344
+        },
+        "memory_before": "UNVERIFIED ASSISTANT REPORTED turn 1: Aster\nCHECKED_OBSERVATION turn 1, chunk 1: terminal-side aircraft shifted below 8-pixel diagnostic threshold; source frames 1 to 19; screen-relative only.\nUSER turn 1: named terminal-side aircraft Aster.\nUNVERIFIED ASSISTANT REPORTED turn 2: Screen-right\nCHECKED_OBSERVATION turn 2, chunk 2: terminal-side aircraft shifted screen-right; source frames 23 to 41; screen-relative only.\nUNVERIFIED ASSISTANT REPORTED turn 3: Cedar\nCHECKED_OBSERVATION turn 3, chunk 3: terminal-side aircraft shifted screen-right; source frames 45 to 63; screen-relative only.\nUSER correction turn 3: renamed Aster to Cedar for terminal-side aircraft; previous name Aster, current name Cedar.\nUNVERIFIED ASSISTANT REPORTED turn 4: 4\nCHECKED_OBSERVATION turn 4, chunk 4: terminal-side aircraft shifted screen-right; source frames 67 to 85; screen-relative only.\nUNVERIFIED ASSISTANT REPORTED turn 5: The current alias of the aircraft is Cedar. During chunk 2, the center of the aircraft shifted screen-right.\nCHECKED_OBSERVATION turn 5, chunk 5: terminal-side aircraft shifted screen-right; source frames 89 to 107; screen-relative only.",
+        "memory_after": "CHECKED_OBSERVATION turn 1, chunk 1: terminal-side aircraft shifted below 8-pixel diagnostic threshold; source frames 1 to 19; screen-relative only.\nUSER turn 1: named terminal-side aircraft Aster.\nUNVERIFIED ASSISTANT REPORTED turn 2: Screen-right\nCHECKED_OBSERVATION turn 2, chunk 2: terminal-side aircraft shifted screen-right; source frames 23 to 41; screen-relative only.\nUNVERIFIED ASSISTANT REPORTED turn 3: Cedar\nCHECKED_OBSERVATION turn 3, chunk 3: terminal-side aircraft shifted screen-right; source frames 45 to 63; screen-relative only.\nUSER correction turn 3: renamed Aster to Cedar for terminal-side aircraft; previous name Aster, current name Cedar.\nUNVERIFIED ASSISTANT REPORTED turn 4: 4\nCHECKED_OBSERVATION turn 4, chunk 4: terminal-side aircraft shifted screen-right; source frames 67 to 85; screen-relative only.\nUNVERIFIED ASSISTANT REPORTED turn 5: The current alias of the aircraft is Cedar. During chunk 2, the center of the aircraft shifted screen-right.\nCHECKED_OBSERVATION turn 5, chunk 5: terminal-side aircraft shifted screen-right; source frames 89 to 107; screen-relative only.\nUNVERIFIED ASSISTANT REPORTED turn 6: The earlier alias that was replaced by the current one, Cedar, was Aster. The earliest and latest source-frame IDs from chunk 2 that support its earlier shift are 23 to 41.\nCHECKED_OBSERVATION turn 6, chunk 6: terminal-side aircraft shifted screen-left; source frames 111 to 129; screen-relative only.",
+        "memory_before_tokens": 302,
+        "memory_after_tokens": 377,
+        "unbounded_prior_tokens": 2566,
+        "retained_prior_turns": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "fifo_retained_prior_turns": null,
+        "fifo_evicted_prior_turns": null,
+        "compactions": [],
+        "pressure_exceeds_cap": true
+      }
+    ]
+  },
+  "exceptions": []
+}

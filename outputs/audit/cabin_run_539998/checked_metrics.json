@@ -1,0 +1,66 @@
+{
+  "run_date_local": "2026-10-16",
+  "review_saved_on": "2026-10-27",
+  "job_id": 539998,
+  "state": "COMPLETED",
+  "elapsed_seconds": 111,
+  "exit_code": "0:0",
+  "cases": 36,
+  "captions_accepted": 45,
+  "captions_total": 48,
+  "caption_errors": [
+    {
+      "stage": "observation_adapter",
+      "episode": "commons_zurich_cabin_v1",
+      "turn": 4,
+      "error": "Caption incomplete, empty or overlong"
+    },
+    {
+      "stage": "observation_adapter",
+      "episode": "commons_schiphol_cabin_v1",
+      "turn": 2,
+      "error": "Caption incomplete, empty or overlong"
+    },
+    {
+      "stage": "observation_adapter",
+      "episode": "commons_schiphol_cabin_v1",
+      "turn": 3,
+      "error": "Caption incomplete, empty or overlong"
+    }
+  ],
+  "integrity_errors": [],
+  "max_serialized_state_tokens": 512,
+  "max_rendered_memory_tokens": 403,
+  "max_answer_image_count": 8,
+  "policies": {
+    "fifo": {
+      "questions": 12,
+      "complete_content_correct": 3,
+      "valid_frame_citations": 0,
+      "delayed_questions": 6,
+      "complete_supported_delayed": 0,
+      "original_alias_component_correct": 0,
+      "original_alias_cases": 2
+    },
+    "summary": {
+      "questions": 12,
+      "complete_content_correct": 3,
+      "valid_frame_citations": 2,
+      "delayed_questions": 6,
+      "complete_supported_delayed": 0,
+      "original_alias_component_correct": 0,
+      "original_alias_cases": 2
+    },
+    "structured": {
+      "questions": 12,
+      "complete_content_correct": 3,
+      "valid_frame_citations": 1,
+      "delayed_questions": 6,
+      "complete_supported_delayed": 0,
+      "original_alias_component_correct": 2,
+      "original_alias_cases": 2
+    }
+  },
+  "scope": "Two development source files after v1 debugging; no independent test/generalization claim",
+  "adjudication": "Codex assistant review of frozen reference components and exact saved model outputs; no independent human review."
+}

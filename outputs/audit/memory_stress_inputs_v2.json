@@ -1,0 +1,334 @@
+{
+  "episode_id": "SEQ01_checked_observation_memory_stress_v2",
+  "diagnostic_only": true,
+  "perception_mode": "oracle_perception",
+  "not_end_to_end": true,
+  "current_observation_budget": "four checked source-frame records per chunk, shared across policies",
+  "memory_cap_tokens": 512,
+  "turns": [
+    {
+      "turn": 1,
+      "chunk": 1,
+      "frames": [
+        "SEQ01/img/000001.jpg",
+        "SEQ01/img/000007.jpg",
+        "SEQ01/img/000013.jpg",
+        "SEQ01/img/000019.jpg"
+      ],
+      "question": "Call the terminal-side aircraft Aster. Acknowledge this name for later turns.",
+      "observations": {
+        "source": "oracle_perception_checked_annotations",
+        "subject": "terminal-side aircraft",
+        "records": [
+          {
+            "source_frame": 1,
+            "screen_center_x": 230.0,
+            "screen_center_y": 332.5,
+            "box_width": 168.0,
+            "box_height": 41.0,
+            "coordinate_units": "pixels; x grows right, y grows down",
+            "provenance": "offline checked track-box annotation; oracle diagnostic only"
+          },
+          {
+            "source_frame": 7,
+            "screen_center_x": 230.0,
+            "screen_center_y": 332.5,
+            "box_width": 168.0,
+            "box_height": 41.0,
+            "coordinate_units": "pixels; x grows right, y grows down",
+            "provenance": "offline checked track-box annotation; oracle diagnostic only"
+          },
+          {
+            "source_frame": 13,
+            "screen_center_x": 230.0,
+            "screen_center_y": 332.5,
+            "box_width": 168.0,
+            "box_height": 41.0,
+            "coordinate_units": "pixels; x grows right, y grows down",
+            "provenance": "offline checked track-box annotation; oracle diagnostic only"
+          },
+          {
+            "source_frame": 19,
+            "screen_center_x": 231.5,
+            "screen_center_y": 332.5,
+            "box_width": 169.0,
+            "box_height": 41.0,
+            "coordinate_units": "pixels; x grows right, y grows down",
+            "provenance": "offline checked track-box annotation; oracle diagnostic only"
+          }
+        ],
+        "scope": "image-plane coordinates, not world-coordinate motion"
+      }
+    },
+    {
+      "turn": 2,
+      "chunk": 2,
+      "frames": [
+        "SEQ01/img/000023.jpg",
+        "SEQ01/img/000029.jpg",
+        "SEQ01/img/000035.jpg",
+        "SEQ01/img/000041.jpg"
+      ],
+      "question": "Between frames 23 and 41 in this chunk, does Aster's image-center shift toward screen-left or screen-right? Answer only about image coordinates.",
+      "observations": {
+        "source": "oracle_perception_checked_annotations",
+        "subject": "terminal-side aircraft",
+        "records": [
+          {
+            "source_frame": 23,
+            "screen_center_x": 232.0,
+            "screen_center_y": 332.5,
+            "box_width": 168.0,
+            "box_height": 41.0,
+            "coordinate_units": "pixels; x grows right, y grows down",
+            "provenance": "offline checked track-box annotation; oracle diagnostic only"
+          },
+          {
+            "source_frame": 29,
+            "screen_center_x": 235.5,
+            "screen_center_y": 331.5,
+            "box_width": 167.0,
+            "box_height": 41.0,
+            "coordinate_units": "pixels; x grows right, y grows down",
+            "provenance": "offline checked track-box annotation; oracle diagnostic only"
+          },
+          {
+            "source_frame": 35,
+            "screen_center_x": 240.5,
+            "screen_center_y": 331.5,
+            "box_width": 165.0,
+            "box_height": 41.0,
+            "coordinate_units": "pixels; x grows right, y grows down",
+            "provenance": "offline checked track-box annotation; oracle diagnostic only"
+          },
+          {
+            "source_frame": 41,
+            "screen_center_x": 252.0,
+            "screen_center_y": 330.0,
+            "box_width": 168.0,
+            "box_height": 40.0,
+            "coordinate_units": "pixels; x grows right, y grows down",
+            "provenance": "offline checked track-box annotation; oracle diagnostic only"
+          }
+        ],
+        "scope": "image-plane coordinates, not world-coordinate motion"
+      }
+    },
+    {
+      "turn": 3,
+      "chunk": 3,
+      "frames": [
+        "SEQ01/img/000045.jpg",
+        "SEQ01/img/000051.jpg",
+        "SEQ01/img/000057.jpg",
+        "SEQ01/img/000063.jpg"
+      ],
+      "question": "Correction to our labels: rename Aster to Cedar for the rest of this conversation. What is its current name?",
+      "observations": {
+        "source": "oracle_perception_checked_annotations",
+        "subject": "terminal-side aircraft",
+        "records": [
+          {
+            "source_frame": 45,
+            "screen_center_x": 272.5,
+            "screen_center_y": 327.5,
+            "box_width": 161.0,
+            "box_height": 41.0,
+            "coordinate_units": "pixels; x grows right, y grows down",
+            "provenance": "offline checked track-box annotation; oracle diagnostic only"
+          },
+          {
+            "source_frame": 51,
+            "screen_center_x": 317.5,
+            "screen_center_y": 317.5,
+            "box_width": 165.0,
+            "box_height": 41.0,
+            "coordinate_units": "pixels; x grows right, y grows down",
+            "provenance": "offline checked track-box annotation; oracle diagnostic only"
+          },
+          {
+            "source_frame": 57,
+            "screen_center_x": 382.5,
+            "screen_center_y": 306.5,
+            "box_width": 155.0,
+            "box_height": 51.0,
+            "coordinate_units": "pixels; x grows right, y grows down",
+            "provenance": "offline checked track-box annotation; oracle diagnostic only"
+          },
+          {
+            "source_frame": 63,
+            "screen_center_x": 443.0,
+            "screen_center_y": 307.5,
+            "box_width": 128.0,
+            "box_height": 65.0,
+            "coordinate_units": "pixels; x grows right, y grows down",
+            "provenance": "offline checked track-box annotation; oracle diagnostic only"
+          }
+        ],
+        "scope": "image-plane coordinates, not world-coordinate motion"
+      }
+    },
+    {
+      "turn": 4,
+      "chunk": 4,
+      "frames": [
+        "SEQ01/img/000067.jpg",
+        "SEQ01/img/000073.jpg",
+        "SEQ01/img/000079.jpg",
+        "SEQ01/img/000085.jpg"
+      ],
+      "question": "For this question, report only the current chunk number. Keep earlier aircraft labels available for later questions.",
+      "observations": {
+        "source": "oracle_perception_checked_annotations",
+        "subject": "terminal-side aircraft",
+        "records": [
+          {
+            "source_frame": 67,
+            "screen_center_x": 473.0,
+            "screen_center_y": 312.5,
+            "box_width": 142.0,
+            "box_height": 71.0,
+            "coordinate_units": "pixels; x grows right, y grows down",
+            "provenance": "offline checked track-box annotation; oracle diagnostic only"
+          },
+          {
+            "source_frame": 73,
+            "screen_center_x": 493.0,
+            "screen_center_y": 322.5,
+            "box_width": 152.0,
+            "box_height": 77.0,
+            "coordinate_units": "pixels; x grows right, y grows down",
+            "provenance": "offline checked track-box annotation; oracle diagnostic only"
+          },
+          {
+            "source_frame": 79,
+            "screen_center_x": 505.0,
+            "screen_center_y": 332.0,
+            "box_width": 158.0,
+            "box_height": 80.0,
+            "coordinate_units": "pixels; x grows right, y grows down",
+            "provenance": "offline checked track-box annotation; oracle diagnostic only"
+          },
+          {
+            "source_frame": 85,
+            "screen_center_x": 528.5,
+            "screen_center_y": 341.5,
+            "box_width": 169.0,
+            "box_height": 89.0,
+            "coordinate_units": "pixels; x grows right, y grows down",
+            "provenance": "offline checked track-box annotation; oracle diagnostic only"
+          }
+        ],
+        "scope": "image-plane coordinates, not world-coordinate motion"
+      }
+    },
+    {
+      "turn": 5,
+      "chunk": 5,
+      "frames": [
+        "SEQ01/img/000089.jpg",
+        "SEQ01/img/000095.jpg",
+        "SEQ01/img/000101.jpg",
+        "SEQ01/img/000107.jpg"
+      ],
+      "question": "What is the current alias of the aircraft we named, and which screen direction did its center shift during chunk 2? If the earlier evidence has been lost, say unknown rather than infer from the current chunk.",
+      "observations": {
+        "source": "oracle_perception_checked_annotations",
+        "subject": "terminal-side aircraft",
+        "records": [
+          {
+            "source_frame": 89,
+            "screen_center_x": 524.0,
+            "screen_center_y": 351.0,
+            "box_width": 174.0,
+            "box_height": 92.0,
+            "coordinate_units": "pixels; x grows right, y grows down",
+            "provenance": "offline checked track-box annotation; oracle diagnostic only"
+          },
+          {
+            "source_frame": 95,
+            "screen_center_x": 508.0,
+            "screen_center_y": 367.0,
+            "box_width": 170.0,
+            "box_height": 92.0,
+            "coordinate_units": "pixels; x grows right, y grows down",
+            "provenance": "offline checked track-box annotation; oracle diagnostic only"
+          },
+          {
+            "source_frame": 101,
+            "screen_center_x": 563.5,
+            "screen_center_y": 381.5,
+            "box_width": 173.0,
+            "box_height": 93.0,
+            "coordinate_units": "pixels; x grows right, y grows down",
+            "provenance": "offline checked track-box annotation; oracle diagnostic only"
+          },
+          {
+            "source_frame": 107,
+            "screen_center_x": 642.0,
+            "screen_center_y": 398.0,
+            "box_width": 208.0,
+            "box_height": 118.0,
+            "coordinate_units": "pixels; x grows right, y grows down",
+            "provenance": "offline checked track-box annotation; oracle diagnostic only"
+          }
+        ],
+        "scope": "image-plane coordinates, not world-coordinate motion"
+      }
+    },
+    {
+      "turn": 6,
+      "chunk": 6,
+      "frames": [
+        "SEQ01/img/000111.jpg",
+        "SEQ01/img/000117.jpg",
+        "SEQ01/img/000123.jpg",
+        "SEQ01/img/000129.jpg"
+      ],
+      "question": "What earlier alias was replaced by the current one, and which earliest and latest source-frame IDs from chunk 2 support its earlier shift? If those facts are absent from memory, say unknown.",
+      "observations": {
+        "source": "oracle_perception_checked_annotations",
+        "subject": "terminal-side aircraft",
+        "records": [
+          {
+            "source_frame": 111,
+            "screen_center_x": 667.0,
+            "screen_center_y": 416.0,
+            "box_width": 222.0,
+            "box_height": 130.0,
+            "coordinate_units": "pixels; x grows right, y grows down",
+            "provenance": "offline checked track-box annotation; oracle diagnostic only"
+          },
+          {
+            "source_frame": 117,
+            "screen_center_x": 658.5,
+            "screen_center_y": 446.5,
+            "box_width": 231.0,
+            "box_height": 145.0,
+            "coordinate_units": "pixels; x grows right, y grows down",
+            "provenance": "offline checked track-box annotation; oracle diagnostic only"
+          },
+          {
+            "source_frame": 123,
+            "screen_center_x": 615.0,
+            "screen_center_y": 478.5,
+            "box_width": 252.0,
+            "box_height": 161.0,
+            "coordinate_units": "pixels; x grows right, y grows down",
+            "provenance": "offline checked track-box annotation; oracle diagnostic only"
+          },
+          {
+            "source_frame": 129,
+            "screen_center_x": 577.5,
+            "screen_center_y": 507.5,
+            "box_width": 275.0,
+            "box_height": 177.0,
+            "coordinate_units": "pixels; x grows right, y grows down",
+            "provenance": "offline checked track-box annotation; oracle diagnostic only"
+          }
+        ],
+        "scope": "image-plane coordinates, not world-coordinate motion"
+      }
+    }
+  ]
+}

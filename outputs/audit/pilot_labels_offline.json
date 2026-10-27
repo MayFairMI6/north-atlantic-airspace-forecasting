@@ -1,0 +1,93 @@
+{
+  "episode_id": "SEQ01_pilot_001",
+  "offline_only": true,
+  "track_id_for_audit": 2,
+  "visual_review": "Raw-frame contact sheet and full-size frame 19 inspected by assistant; human review still pending.",
+  "screen_x_centers": {
+    "23": 232.0,
+    "29": 235.5,
+    "35": 240.5,
+    "41": 252.0
+  },
+  "delta_x_23_41": 20.0,
+  "turns": [
+    {
+      "turn": 1,
+      "reference_answer": "screen-right",
+      "probe_type": "visual_grounding",
+      "supporting_frames": [
+        1,
+        7,
+        13,
+        19
+      ],
+      "dialogue_support_turns": [],
+      "evaluated_model_answer": null
+    },
+    {
+      "turn": 2,
+      "reference_answer": "screen-right",
+      "probe_type": "screen_relative_displacement",
+      "supporting_frames": [
+        23,
+        41
+      ],
+      "dialogue_support_turns": [],
+      "evaluated_model_answer": null
+    },
+    {
+      "turn": 3,
+      "reference_answer": "Cedar",
+      "probe_type": "explicit_correction",
+      "supporting_frames": [],
+      "dialogue_support_turns": [],
+      "evaluated_model_answer": null
+    },
+    {
+      "turn": 4,
+      "reference_answer": "left",
+      "probe_type": "intervening_visual_question",
+      "supporting_frames": [
+        67,
+        73,
+        79,
+        85
+      ],
+      "dialogue_support_turns": [],
+      "evaluated_model_answer": null
+    },
+    {
+      "turn": 5,
+      "reference_answer": "Cedar; screen-right",
+      "probe_type": "delayed_recall_and_alias",
+      "supporting_frames": [
+        23,
+        41
+      ],
+      "dialogue_support_turns": [
+        3
+      ],
+      "evaluated_model_answer": null
+    },
+    {
+      "turn": 6,
+      "reference_answer": "Aster; frames 23 and 41",
+      "probe_type": "history_and_evidence_tracing",
+      "supporting_frames": [
+        23,
+        41
+      ],
+      "dialogue_support_turns": [
+        1,
+        3
+      ],
+      "evaluated_model_answer": null
+    }
+  ],
+  "limitations": [
+    "Only the final two questions have deliberately delayed supporting observations.",
+    "Reference answers are checked annotations, not executed solver results.",
+    "This short development pilot establishes a harness, not long-duration memory performance.",
+    "Timeline grouping remains unresolved; no independent train/test split assigned."
+  ]
+}
