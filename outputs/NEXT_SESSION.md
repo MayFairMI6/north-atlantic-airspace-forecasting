@@ -1,24 +1,28 @@
-# Current checkpoint — October 27, 2026
+# Current checkpoint — November 7, 2026
 
-Completed: scene-observation adapter; seven scene tests; frozen Qwen-tokenizer preflight; GAIVI development run 539998 (October 16, completed, 111 seconds, exit 0:0). Both videos ran all six questions under FIFO, summary and structured policies: 36 answers. The review found no budget/causality/restoration/retrieval violation. 45/48 captions accepted; three overlong ones rejected. See audit/SCENE_ADAPTER_RESULTS.md.
+The StreamChat-based proposal is approved and Slot A is confirmed for November 13. The narrowed development experiment preserves the approved motivation: retaining earlier visual evidence and dialogue corrections within bounded persistent context. Learned record scoring remains the final research objective, not a completed result.
 
-Complete supported delayed answers: 0/6 for each policy. Structured memory recovered both original aliases, but omitted the current names and frame evidence required for full answers. Solver readout is the immediate blocker. Both Schiphol/Zurich files are development sources after v1 contract debugging; fresh footage is needed for later external claims.
+GAIVI job 581676 completed successfully on November 7 in 189 seconds. It compares untrained structured and FIFO retention using shared cached observations, matched images, the same candidate encoder and a common answer/source-selection contract. All 33 cluster tests passed. Post-run checks found no budget, matched-image, reset, causal-candidate or archive-retrieval violation. Both policies scored 2/12 fully supported answers, including 0/6 delayed. Structured recovered both old/current alias pairs and retained all required approved source-ID groups for 4/6 delayed questions; FIFO scored 0/2 and 0/6 respectively. These are retention subcomponents, not end-to-end gains. See nov13/RESULTS.md and its archived run files.
 
-## Pending, in priority order
+A separate Astra review found no demonstrated contamination or fairness defect requiring a rerun. It confirmed that structural field presence is not semantic correctness and that unvalidated citations embedded in answer prose cannot be counted. Both videos remain development sources. The MLP scorer, independently sourced train/validation/test groups and held-out evaluation remain unfinished.
 
-1. Establish a complete answer/citation contract on development fixtures. Separate content errors, omitted subparts, missing/wrong citations and uncertain visual observations. Review the three rejected captions. Use High for new readout or retention semantics; Medium once those rules are fixed.
-2. Obtain AirTrack SEQ-to-simulation-run provenance or select independently sourced replacement core data. All 12 released sequences remain conservatively grouped for development; 60 episodes/36-12-12 split is conditional. Do not random-split correlated frames/questions.
-3. Independently review labels and reserve fresh source files before external evaluation. Cabin scenes and external aircraft tracking remain separate task families. Hong Kong remains excluded at present visibility.
-4. Implement/train the learned retention scorer only after eligible training/validation sources are established. Then run seeds, baselines and ablations under a pinned backend. Current structured retention is untrained.
-5. Benchmark Mac/GAIVI compatibility, runtime and memory before claiming a reduction in cluster use. No equivalent local-backend result is established.
-6. Export the current proposal PDF from the verified source/preview. The old saved PDF is not the current deliverable. Verify the two-body-page limit in the current export before submission.
+## Finish the November 13 presentation
 
-## Next Saturday: October 31, 6–9 p.m. Eastern
+1. Build the ten-minute presentation around the task, StreamChat connection, causal pipeline, matched comparison, negative result and next experiment. Show one successful immediate answer, one retained alias example and one delayed citation failure. Use no learned-method or unseen-source claims.
+2. Use CODE_WALKTHROUGH.md and the synthetic VS Code fixture to trace current input, before-state, selection, packing, answer fields and the separate offline checks. Explain the mechanism in your own words, then practice the six-minute unscripted Q&A without notes.
+3. Submit slides by November 12 at 11:59 p.m.; presentation November 13. The working pipeline, one baseline and a main negative result are now available. Slides/rehearsal/delivery are not finished by the experiment alone.
+4. The proposal source was updated for the confirmed slot and preliminary untrained scope, and compiled successfully in the desktop editor. The local saved PDF remains an older export. Verify the current two-body-page limit and export the current preview before any PDF submission.
 
-- 6–6:30: review failure cases and choose a fixed readout-development plan; check any new source-provenance evidence.
-- 6:30–8: implement/test the chosen change on development fixtures; submit one bounded GAIVI check only if needed. Do not treat these two clips as fresh tests.
-- 8–9: adjudicate complete answers/citations, update the checkpoint and decide whether the data gate permits training. Keep minimal job/status/runtime/environment records, with no cumulative usage ledger.
+## Next research session — Saturday evening, 6–9 p.m. Eastern
 
-## Presentation and final delivery
+Use one session: 30 minutes to review sources/protocol, 90 minutes for a bounded implementation or run, 60 minutes for adjudication and checkpointing. Cluster queue time can continue asynchronously; do not create a multiple-day work plan.
 
-The earlier October 24/31 scorer timeline is superseded by the remaining data/readout gates; training is not complete. Use the November 7 Saturday session for a defensible one-seed result or clearly labeled development/failure analysis and presentation materials. Previously stated slides deadline: November 12, 11:59 p.m.; planned Slot A presentation November 13, with sign-up still unverified. December 5 is the final packaging session for the previously stated December 11, 11:59 p.m. deadline. Verify current course dates before external submission.
+- Before another inference version, validate cached observations before their first model call, normalize punctuated abstentions, and define responsiveness separately from structural field presence. Preserve job 581676 unchanged.
+- Review perception errors and source selection on development fixtures. Any changed readout requires a new configuration and separately reported run; do not relabel these files as held-out.
+- Obtain AirTrack SEQ-to-simulation-run provenance or independently sourced replacement core footage. Fewer/randomly split episodes do not resolve correlated sources.
+- Obtain independent visual label review and reserve fresh footage before external evaluation.
+- Train the proposed small retention scorer only after eligible training/validation sources exist. Specify frozen features, binary cross-entropy, validation selection and packing; compare against the archived untrained baseline.
+- Keep Qwen as the controlled primary backbone for Slot A. A frozen API backbone is a separate transfer/solver diagnostic, not an automatic replacement or backbone fine-tuning claim. Do not launch paid calls without a chosen model and bounded run plan.
+- Mac preprocessing/tests/replay need no cluster. Local full-VLM equivalence is not benchmarked. Keep minimal job/status/runtime/environment provenance; no cumulative GPU ledger.
+
+Use Astra High for experimental design, leakage/causality review and interpretation; Sol Medium for routine implementation, tests and documentation after semantics are fixed. The project model used as the frozen solver and the model assisting in this chat are separate choices.

@@ -1,0 +1,21 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Run synthetic retention fixture",
+      "type": "process",
+      "command": "python3",
+      "args": ["${workspaceFolder}/scripts/demo_retention.py", "--cap", "1800"],
+      "options": {"cwd": "${workspaceFolder}"},
+      "problemMatcher": []
+    },
+    {
+      "label": "Check fair comparison contracts",
+      "type": "process",
+      "command": "python3",
+      "args": ["-m", "unittest", "discover", "-s", "scripts", "-p", "test_fair_comparison.py", "-v"],
+      "options": {"cwd": "${workspaceFolder}"},
+      "problemMatcher": []
+    }
+  ]
+}
