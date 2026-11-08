@@ -10,8 +10,10 @@ import json
 import os
 from pathlib import Path
 import struct
+import stat
 import time
 import urllib.request
+from zoneinfo import ZoneInfo
 
 from answer_contract import answer_question
 from api_budget import Budget, BudgetError, LEDGER, ROOT, atomic_json, digest, exclusive_lock
@@ -58,7 +60,7 @@ def execution_gate(cfg, path=VERIFICATION):
                 'project_has_no_other_clients', 'paid_execution_authorized')
     if any(value.get(k) is not True for k in required):
         raise BudgetError('Account verification incomplete; credits/provider cap are not confirmed')
-    today = dt.datetime.now(dt.timezone.utc).date().isoformat()
+    today = dt.datetime.now(ZoneInfo('America/New_York')).date().isoformat()
     if value.get('verified_date') != today:
         raise BudgetError('Account and pricing verification must be refreshed today')
     if (not isinstance(value.get('project_id'), str) or not value['project_id'] or
@@ -67,6 +69,25 @@ def execution_gate(cfg, path=VERIFICATION):
             not 0 < value['monthly_provider_cap_nanousd'] <= 5_000_000_000):
         raise BudgetError('Project/model/config/provider cap verification does not match')
     return value
+
+
+def load_api_key(path=ROOT/'data/private/gemini_budget/api_key'):
+    """Read only after execution approval; never print or serialize the secret."""
+    key = os.environ.get('GEMINI_API_KEY')
+    if key:
+        return key
+    try:
+        fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW)
+    except OSError:
+        raise BudgetError('Private Gemini API key is not configured') from None
+    with os.fdopen(fd) as stream:
+        info = os.fstat(stream.fileno())
+        if not stat.S_ISREG(info.st_mode) or info.st_uid != os.getuid() or info.st_mode & 0o077:
+            raise BudgetError('API key file must be a regular owner-only file')
+        key = stream.read(512).strip()
+    if not key or len(key) >= 512 or any(ch.isspace() for ch in key):
+        raise BudgetError('Private API key file is empty or malformed')
+    return key
 
 
 class NoRedirect(urllib.request.HTTPRedirectHandler):
@@ -256,9 +277,7 @@ def run(cfg, args, verification):
     transport, budget = None, None
     if args.execute:
         # No key lookup occurs during preparation, testing or account gating.
-        key = os.environ.get('GEMINI_API_KEY')
-        if not key:
-            raise BudgetError('GEMINI_API_KEY is not set in the execution environment')
+        key = load_api_key()
         transport, budget = Rest(key, verification['project_id']), Budget()
     backend = Backend(cfg, ROOT/cfg['data'], manifest, args.execute, transport, budget,
                       verification['project_id'] if verification else None)

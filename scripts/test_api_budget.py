@@ -8,7 +8,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 from api_budget import Budget, BudgetError, CAP_NANOUSD
-from gemini_comparison import CONFIG, Backend, execution_gate, usage
+from gemini_comparison import CONFIG, Backend, execution_gate, usage, load_api_key
 
 
 class BudgetTests(unittest.TestCase):
@@ -94,13 +94,14 @@ class BudgetTests(unittest.TestCase):
     def test_applied_credit_and_cap_cannot_bypass_prepay_activation(self):
         from api_budget import atomic_json, digest
         import datetime as dt
+        from zoneinfo import ZoneInfo
         path=Path(self.tmp.name)/'account.json'
         value={key:True for key in ('credits_checked','credit_eligibility_verified',
             'credits_applied','billing_available','dedicated_project',
             'monthly_provider_cap_enforced','project_has_no_other_clients',
             'paid_execution_authorized')}
         value.update(api_billing_active=False,project_id='test-project',
-            verified_date=dt.datetime.now(dt.timezone.utc).date().isoformat(),
+            verified_date=dt.datetime.now(ZoneInfo('America/New_York')).date().isoformat(),
             model=self.cfg['model'],config_sha256=digest(self.cfg),
             monthly_provider_cap_nanousd=5_000_000_000)
         atomic_json(path,value)
@@ -109,6 +110,20 @@ class BudgetTests(unittest.TestCase):
         value['api_billing_active']=True
         atomic_json(path,value)
         self.assertEqual(execution_gate(self.cfg,path)['project_id'],'test-project')
+
+    def test_private_key_loader_rejects_shared_files_and_symlinks(self):
+        path=Path(self.tmp.name)/'key'
+        path.write_text('synthetic-test-value')
+        with patch.dict('os.environ',{},clear=True):
+            path.chmod(0o644)
+            with self.assertRaises(BudgetError):
+                load_api_key(path)
+            path.chmod(0o600)
+            self.assertEqual(load_api_key(path),'synthetic-test-value')
+            link=Path(self.tmp.name)/'link'
+            link.symlink_to(path)
+            with self.assertRaises(BudgetError):
+                load_api_key(link)
 
     def test_rest_bound_unverified_is_a_hard_gate(self):
         with self.assertRaisesRegex(BudgetError,'billing bound is not verified'):
