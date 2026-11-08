@@ -1,0 +1,111 @@
+{
+  "schema_version": "heathrow_queue_design_v1",
+  "status": "templates_only_not_executable",
+  "ready_for_inference": false,
+  "source_url": "https://www.youtube.com/watch?v=TqKO7DffMuc",
+  "source_status": "candidate_only",
+  "reuse_verified": false,
+  "visual_review_complete": false,
+  "independent_label_review": false,
+  "source_sha256": null,
+  "split": "development_candidate",
+  "anchor": "StreamChat",
+  "gates": [
+    "verify reuse rights and permitted acquisition",
+    "inspect continuous queue interval and stable identities",
+    "fill source-relative timestamps, exact frame IDs, answers and evidence groups",
+    "independent label review",
+    "verify delayed cues absent from current/recent images",
+    "version and validate queue answer contract before running"
+  ],
+  "budget": {
+    "retained_text_qwen_tokens": 512,
+    "retained_images": 4,
+    "current_images": 4
+  },
+  "turns": [
+    {
+      "turn": 1,
+      "kind": "immediate_count",
+      "question_template": "How many distinct aircraft are visibly lined up along the indicated taxiway segment in this chunk? Cite the frame.",
+      "causal_setup_requirements": [],
+      "reference_turn": 1,
+      "chunk_start_ms": null,
+      "chunk_end_ms": null,
+      "frame_ids": [],
+      "reference_answer": null,
+      "reference_evidence_groups": [],
+      "scored": false
+    },
+    {
+      "turn": 2,
+      "kind": "immediate_identity",
+      "question_template": "Describe the tail marking of the aircraft identified as Cedar in this chunk. Cite the frame.",
+      "causal_setup_requirements": [
+        "Bind Cedar to one unambiguous visible aircraft through a causal user declaration; finalize only after visual review."
+      ],
+      "reference_turn": 2,
+      "chunk_start_ms": null,
+      "chunk_end_ms": null,
+      "frame_ids": [],
+      "reference_answer": null,
+      "reference_evidence_groups": [],
+      "scored": false
+    },
+    {
+      "turn": 3,
+      "kind": "immediate_relation",
+      "question_template": "In this chunk, is Cedar ahead of or behind Birch along that same visible taxiway segment? Cite the frame, or say it cannot be established.",
+      "causal_setup_requirements": [
+        "Bind Birch to a second unambiguous visible aircraft before the question.",
+        "After the answer, provide the user correction: From now on, call Cedar Maple."
+      ],
+      "reference_turn": 3,
+      "chunk_start_ms": null,
+      "chunk_end_ms": null,
+      "frame_ids": [],
+      "reference_answer": null,
+      "reference_evidence_groups": [],
+      "scored": false
+    },
+    {
+      "turn": 4,
+      "kind": "delayed_identity",
+      "question_template": "What tail marking did Cedar have when we first identified it? Cite that earlier frame.",
+      "causal_setup_requirements": [],
+      "reference_turn": 2,
+      "chunk_start_ms": null,
+      "chunk_end_ms": null,
+      "frame_ids": [],
+      "reference_answer": null,
+      "reference_evidence_groups": [],
+      "scored": false
+    },
+    {
+      "turn": 5,
+      "kind": "delayed_correction",
+      "question_template": "What were the original and corrected names of the aircraft we discussed, and which earlier frame shows its tail marking?",
+      "causal_setup_requirements": [],
+      "reference_turn": 2,
+      "chunk_start_ms": null,
+      "chunk_end_ms": null,
+      "frame_ids": [],
+      "reference_answer": null,
+      "reference_evidence_groups": [],
+      "scored": false
+    },
+    {
+      "turn": 6,
+      "kind": "delayed_relation",
+      "question_template": "In the earlier comparison, was that aircraft ahead of or behind Birch? Cite the earlier frame; do not substitute their current positions.",
+      "causal_setup_requirements": [],
+      "reference_turn": 3,
+      "chunk_start_ms": null,
+      "chunk_end_ms": null,
+      "frame_ids": [],
+      "reference_answer": null,
+      "reference_evidence_groups": [],
+      "scored": false
+    }
+  ]
+}

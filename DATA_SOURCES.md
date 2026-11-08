@@ -19,3 +19,7 @@ Exact file identities, sizes, checksums, creator metadata and license URLs are i
 ## Other references
 
 StreamChat (Xiong et al., ICLR 2025) remains the methodological anchor; the contribution table in the proposal records the pinned base and license. AVIS is supporting literature, not a second primary paper. Qwen supplies the frozen backbone; model weights are not included. TartanAviation remains an unacquired alternate pending data-specific terms/visibility checks. No third-party license is replaced or expanded by this repository.
+
+## Real Heathrow queue candidates
+
+A November 7 source review identified a 27:01 Galt cabin-view departure and a 33:29 Approach and Departure Videos cockpit-view candidate. Neither is cleared for dataset use: continuous queue visibility, stable identities and reuse permission remain unverified. Openly licensed Commons Heathrow videos were also identified, without verified departure-queue content. See [source review and protocol](outputs/nov13/heathrow_queue/README.md). The six-turn question packet is explicitly non-executable, with unfilled reference answers/timestamps. No Heathrow result is included in the November 7 comparisons.
