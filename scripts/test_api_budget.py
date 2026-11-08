@@ -1,0 +1,133 @@
+"""Offline tests only: synthetic usage and temporary ledgers, no credentials."""
+import concurrent.futures
+import copy
+import json
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+from api_budget import Budget, BudgetError, CAP_NANOUSD
+from gemini_comparison import CONFIG, Backend, execution_gate, usage
+
+
+class BudgetTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.path = Path(self.tmp.name)/'ledger.json'
+        self.budget = Budget(self.path)
+        self.cfg = json.loads(CONFIG.read_text())
+
+    def reserve(self, name, amount, kind='generate'):
+        return self.budget.reserve(name, name, amount, kind, {})
+
+    def test_cap_is_cumulative_across_runs_not_per_run(self):
+        self.reserve('first-run',3_000_000_000)
+        second = Budget(self.path)
+        with self.assertRaises(BudgetError):
+            second.reserve('second-run','second-run',2_000_000_001,'generate',{})
+        self.assertEqual(second.snapshot()['gross_committed_nanousd'],3_000_000_000)
+
+    def test_crash_and_http_failure_keep_entire_reservation(self):
+        self.reserve('crashed-before-or-after-dispatch',2_000_000_000)
+        with self.assertRaises(BudgetError):
+            self.reserve('crashed-before-or-after-dispatch',2_000_000_000)
+        self.reserve('http-error',3_000_000_000)
+        self.budget.ambiguous('http-error','HTTPError')
+        with self.assertRaises(BudgetError):
+            self.reserve('another',1)
+        self.assertEqual(self.budget.snapshot()['gross_committed_nanousd'],CAP_NANOUSD)
+
+    def test_concurrent_duplicate_gets_one_dispatch_reservation(self):
+        def reserve(_):
+            try:
+                Budget(self.path).reserve('same','hash',1_000_000,'generate',{})
+                return True
+            except BudgetError:
+                return False
+        with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
+            self.assertEqual(sum(pool.map(reserve,range(20))),1)
+        self.assertEqual(self.budget.snapshot()['generation_attempts'],1)
+
+    def test_success_reconciles_known_usage_and_resumes_without_dispatch(self):
+        self.reserve('request',1_000_000_000)
+        self.budget.settle('request',100,{'answer':'test'})
+        self.assertEqual(self.reserve('request',1_000_000_000),{'answer':'test'})
+        self.assertEqual(self.budget.snapshot()['gross_committed_nanousd'],100)
+        self.assertEqual(self.budget.snapshot()['generation_attempts'],1)
+
+    def test_response_hash_prevents_tampered_cache_reuse(self):
+        self.reserve('request',100)
+        self.budget.settle('request',10,{'answer':'test'})
+        state=json.loads(self.path.read_text())
+        state['entries']['request']['response']['answer']='altered'
+        self.path.write_text(json.dumps(state))
+        with self.assertRaises(BudgetError):
+            self.reserve('request',100)
+
+    def test_actual_usage_above_reservation_durably_halts(self):
+        self.reserve('request',100)
+        with self.assertRaises(BudgetError):
+            self.budget.settle('request',101,{'usage':'excess'})
+        self.assertTrue(Budget(self.path).snapshot()['halted'])
+        with self.assertRaises(BudgetError):
+            self.reserve('next',1)
+
+    def test_generation_limit_shared_across_runs(self):
+        for number in range(60):
+            self.reserve(str(number),1)
+        with self.assertRaises(BudgetError):
+            Budget(self.path).reserve('61','61',1,'generate',{})
+
+    def test_missing_credit_gate_prevents_any_network_or_key_lookup(self):
+        cfg=copy.deepcopy(self.cfg)
+        cfg['rest_total_output_bound_verified']=True
+        cfg['count_tokens_pricing_verified']=True
+        with patch('urllib.request.OpenerDirector.open',side_effect=AssertionError('network forbidden')) as network, \
+             patch('os.environ.get',side_effect=AssertionError('credential lookup forbidden')) as keys:
+            with self.assertRaises(BudgetError):
+                execution_gate(cfg,Path(self.tmp.name)/'missing.json')
+        network.assert_not_called()
+        keys.assert_not_called()
+
+    def test_rest_bound_unverified_is_a_hard_gate(self):
+        with self.assertRaisesRegex(BudgetError,'billing bound is not verified'):
+            execution_gate(self.cfg,Path(self.tmp.name)/'missing.json')
+
+    def test_usage_counts_thinking_and_full_uncached_input(self):
+        response=dict(modelVersion=self.cfg['model'],usageMetadata=dict(promptTokenCount=100,
+            candidatesTokenCount=20,thoughtsTokenCount=30,totalTokenCount=150,cachedContentTokenCount=90))
+        self.assertEqual(usage(response,self.cfg,100),100*750+50*3750)
+        del response['usageMetadata']['thoughtsTokenCount']
+        with self.assertRaises(BudgetError):
+            usage(response,self.cfg,100)
+
+    def test_dry_run_backend_never_reads_key_or_calls_transport(self):
+        class Forbidden:
+            def post(self,*args):
+                raise AssertionError('Network forbidden')
+        backend=Backend(self.cfg,Path(self.tmp.name),{},False,Forbidden(),self.budget)
+        backend.context=['test',1,'fifo']
+        with patch('os.environ.get',side_effect=AssertionError('Key lookup forbidden')):
+            result=backend.generate('system','prompt',[],128)
+        self.assertEqual(result['finish_reason'],'dry_run')
+        self.assertFalse(self.path.exists())
+
+    def test_backend_excess_usage_halts_even_with_unknown_model(self):
+        cfg=self.cfg
+        class Synthetic:
+            def post(self,model,method,payload):
+                if method=='countTokens':
+                    return {'totalTokens':100}
+                return dict(modelVersion='unexpected',usageMetadata=dict(promptTokenCount=100,
+                    candidatesTokenCount=10,thoughtsTokenCount=100000,totalTokenCount=100110))
+        backend=Backend(cfg,Path(self.tmp.name),{},True,Synthetic(),self.budget,'test-project')
+        backend.context=['test',1,'fifo']
+        with self.assertRaises(BudgetError):
+            backend.generate('system','prompt',[],128)
+        self.assertTrue(self.budget.snapshot()['halted'])
+
+
+if __name__=='__main__':
+    unittest.main()

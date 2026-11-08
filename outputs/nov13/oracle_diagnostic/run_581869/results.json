@@ -1,0 +1,1532 @@
+{
+  "scope": "Oracle source-image selection plus complete causal canonical user naming history; not end-to-end accuracy or retention. Current cached uncertain VLM captions remain unchanged and may affect answers. This does not isolate perception alone; oracle dialogue history also helps naming. No old VLM captions or reference answer text supplied.",
+  "config": {
+    "protocol_version": 1,
+    "freeze_date": "2026-11-07",
+    "scope": "Oracle source-image selection plus complete causal canonical user naming history; not end-to-end accuracy or retention. Current cached uncertain VLM captions remain unchanged and may affect answers. This does not isolate perception alone; oracle dialogue history also helps naming. No old VLM captions or reference answer text supplied.",
+    "arm": "oracle_evidence_and_causal_user_facts",
+    "memory_tokens": 512,
+    "retained_images": 4,
+    "current_images": 4,
+    "seed": 17,
+    "model_id": "Qwen/Qwen2.5-VL-3B-Instruct",
+    "model_revision": "66285546d2b821cf421d4f5eb2576359d3770cd3",
+    "tokenizer_sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+    "model_file_sha256": {
+      "LICENSE": "b5c0e5cf74cf51af1ecbc4af597cfcd13fd9925611838884a681070838a14a50",
+      "README.md": "0b6da5a154b923da4dc66e416140c9b7f235f9b08fbbcc27fd9df7b586e3150d",
+      "generation_config.json": "533f191cc257b7de37a4fccd0a7a1706d75e1aa660f93efaa54e5a2a9f9aace9",
+      "config.json": "7ed3eed5be6924cc800e8a5e53fc405c1aab1aaf36bad65c33403b36c56827f5",
+      "chat_template.json": "ad60d90252ed0b0705ba14e2d0ad0fec0beac1ea955642b54059b36052d8bc96",
+      "merges.txt": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+      "preprocessor_config.json": "f2058c716eef96ccaed1cc1e2d0c08306b62586d535b28d9d08e691b2fab7ca0",
+      "model.safetensors.index.json": "c7dd78a4c6bea60b51332f1baf37b8f8124ecab2c35395a29a29825bf2619768",
+      "tokenizer_config.json": "4abd3520120e266da84c0864fee064d1fb10806f02225911a47253dd38dc5f56",
+      "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+      "model-00001-of-00002.safetensors": "41a8895c164b4d32bae6b302f4603fcbc1797f32dafa45c7e9bcda23c6755df8",
+      "model-00002-of-00002.safetensors": "365531ff8752420e89dee707b79d021fb2d6e25abafe486f080555a4fe6972e4"
+    },
+    "do_sample": false,
+    "answer_field_max_tokens": 128,
+    "source_choice_max_tokens": 32,
+    "script_sha256": {
+      "oracle_evidence_diagnostic.py": "7a0f79586b67c6750441dddd42b7394ed2fb2b6f2df5193bca6ed1902ebaf13a",
+      "test_oracle_evidence.py": "ed82c7c7632ef6c350663452f75b26681eb5a490722afd467ddc42c819ee0a89",
+      "gaivi_oracle_evidence.sbatch": "4bebe55d2073454f1721cc7205aa171882f256658ef05e19bc5ae7675715acd2",
+      "scene_memory.py": "949bd6fea9b667bd59b14f4aea326a40613637236d42d0153de8865be518e00a",
+      "fair_memory.py": "49aa7be343c1c607f78c5d9133c32082b3459ab9c3427f8f6323f73bcf636b82",
+      "answer_contract.py": "b497235695c5788d902e7bf289f40baf927c13e014b9e774f7f3c296d21a749c",
+      "validate_cabin_probes.py": "b310d416d5b48b707947dc7e19a0261110d2d2322f6fc7475b633d0c01dd09cd"
+    },
+    "source_selection": "first approved ID per ordered reference group; maximum two; only ID fields retained; current IDs not duplicated",
+    "history": "complete canonical explicit prior user naming and rename facts; no prior visual descriptions",
+    "observations": "unchanged cached current accepted VLM captions; incomplete original caption subsets preserved",
+    "semantic_adjudication": "post-inference offline review; no protocol tuning after output",
+    "input_sha256": "1a4997607eff6785317f760cdc6c3851b189f952832cb3f7032c78d13b1fac27",
+    "frames_sha256": "511d30d1cae686b9670772f29305da956327faaf23f7674db9924d01faf81ede",
+    "labels_sha256": "dea887e98c2b0e11e6f153b6f07ad440685cd72127920b3b370fac82a7b6fe0b",
+    "cache_sha256": "8f5fab2517a1baa954b6245933e9ac6eddb917f2c14955366a46301361080d4d"
+  },
+  "config_sha256": "6e3d94f28c1909d9bf9b277da74aae5b1f93f726be4cf46ca49ef01447aa0a23",
+  "python": "3.11.17",
+  "replay_only": false,
+  "completed": true,
+  "slurm_job_id": "581869",
+  "image_sha256": {
+    "zurich_f01": "07a888211386c5db9e60d6346ebf0569bacafaa53d878f69c696c0778ff78d97",
+    "zurich_f02": "57f7ae001a04cf2c85b3b61c27784940b8b60a0ccf49906e02a1e97bdacf76a8",
+    "zurich_f03": "3c1e0613f60ebb9dc28f558fe93d74edfb7b714508aa6abd9c91d9c09cf29f96",
+    "zurich_f04": "fc5cd02444d7b1a1a05bca9504426fc62e8ea0a7000ebbc214a2537b0b6087f9",
+    "zurich_f05": "da61b326f2573a5c2d66e6e1c8b31e8186dfc5b54a88532fb642d07f551e5c8b",
+    "zurich_f06": "64834084a99d8ad4b852dde52436b1a4e8387042b3a897e109fffbb5f67c37a6",
+    "zurich_f07": "246e98d90cb57f98328b848e3fbb4eb56465bfd24b9b4bfca76e6896123e2b14",
+    "zurich_f08": "b05089a1f0781c803a400e0bea4850bd4a8326170d71b2f32fdb4efbfccb55e4",
+    "zurich_f09": "186b534335d6a306e386f004faf014b245df3b4ddb1048702bbd2f50d7faa38d",
+    "zurich_f10": "0ac651df7cee5a26adee2e890596e91e9d77247d1bc5e531738ab677e1831f67",
+    "zurich_f11": "f326abe6694fbfe7d19bee256e08f9ccdd119ba8a54df38ed469eb02656f042d",
+    "zurich_f12": "20703779aa220110b493226b5be3b9258769ad470703f2cd1145c7e9baa8c362",
+    "zurich_f13": "aa516a112aed805e4c2c54cbf22983070825aa3f50d01bee886b2b38146776f7",
+    "zurich_f14": "4eaadc26b74c1661538bf744a7aa9c6629eac56bbc383d2166ce0c2c7e2108fa",
+    "zurich_f15": "35ddd9610f76118173ab54b4a4d430bfbc33975a277e506f1c3d68d72549dcc5",
+    "zurich_f16": "e1c8a850157e03dc3eefab632564d6b908043e7e5fe1ea9cbe544ff31263305e",
+    "zurich_f17": "8c89494abc61814977f570cf2a3392d69586a783116e1a74c704f6e9aac9bf84",
+    "zurich_f18": "fbef39d2c61759ae64f389a019788ddc2870776dd4d9dbe9dbb483244dfb43a4",
+    "zurich_f19": "2c42bc5f1c4248917c175715dec314865a041defd42950048dd534fc92cd251e",
+    "zurich_f20": "5499494825cb3498fbd1575797682a93db1676ef448d2b74d6d4a8c112696d79",
+    "zurich_f21": "797d17cdf1e4efc346afa3a03fc1a893569a3a1723a27e7a2321a9c44a99ed05",
+    "zurich_f22": "7fbc26e25d60ab05904a7541a653bb252a96a421082701cde9c63623d7bf5949",
+    "zurich_f23": "e3b7f6a81895867f01723097d691c248489638e88723d5b120c3d9626aac3171",
+    "zurich_f24": "1f57b04d0a9d687b592e454b6e5ea9316ca736635d19250d5a9f83ae85f61c84",
+    "schiphol_f01": "64f2a1b61b322ffef405c990730568aff462854ef918e2f0f07cf5baf4e9d1ad",
+    "schiphol_f02": "14ae6a684b507cd612771daddeaed03ce199d7f3a65a61f21434d34798e96d6f",
+    "schiphol_f03": "1f7f9aa82a83221f4d985c683fbab65187888f71aad68982b51937e7760d72b9",
+    "schiphol_f04": "488df92f2945cd58bc284078005cf52d1ae1b757d4660dfcfe9a5f636eceeecb",
+    "schiphol_f05": "77ffc7ce22b05e7c791de3d314201aa00d6c6e6f93fb7740a965258b0eed8ffc",
+    "schiphol_f06": "089c88813316c53bee779bcfdcfbc051cf1979f93a727446078f74ddf8344df0",
+    "schiphol_f07": "aa767997f33a7e279fb87bea602cb51d2fd03e3540b9319a8ee329ec7d949328",
+    "schiphol_f08": "f38e6618bbf8b879c70bffcc91aa000dd68fc7ab4ac9aa26f2a48c7589f25aca",
+    "schiphol_f09": "1ffa3339901e4928adef0c71b0e9f2963e1da1cfc80ae13c40bbcb7cb6dd61fa",
+    "schiphol_f10": "1f01a08e8bc8273cfd0ab43d016c8936c7c72231d407b220045842eaa0459690",
+    "schiphol_f11": "08c6eeab61aa77906bf51bc769e8f9f1ea7417c62174a5c052c9c5fc2d2c63e0",
+    "schiphol_f12": "3245b87997e9e95cef47d06bd78bce11c8c01767ede8faf50560f64d29bb95b7",
+    "schiphol_f13": "311c0b5e899940f3833c21a67e33b5eb6952b3df18bd187b1e8a1c67808a731a",
+    "schiphol_f14": "eaf0c8a2fb67ba0e6eb652a58272ec99ef2d4abdeaae231f2fb19cfbb19e4726",
+    "schiphol_f15": "6f8c6c9e6a3cf2ee1edb919cfa0bc8eea5ae9a5625e8a6a76d5b2e69ebe065ec",
+    "schiphol_f16": "fce043edc8d7388944a236a60471c4c1124a6d43c9b5e826250eeb5d79dd070d",
+    "schiphol_f17": "211576948548bc64bf84f61f2a1456fedae46af518f68850e5b55799c26ee5c1",
+    "schiphol_f18": "14a5d3accfe56b77dadcaf43370fd11f7b2b08cf3299d8825b3b6c21f9ded00a",
+    "schiphol_f19": "0965feb65259b4430ef71649d3552ebd12a77e3c919a149596238ffe0cd8d8ab",
+    "schiphol_f20": "daf9020cc324ef30384b3eda7feb2e29f3c22191734a5ab2f3830a5daff19b2f",
+    "schiphol_f21": "81c4f3d67dbdb5babb871b8cf17bd6bb13f1ca212a7bc1c15e67abb8efdecd9f",
+    "schiphol_f22": "334ce94ce61fe561bf99ddf5dfec2cf67e35cc51f188840f0611161a8d30b593",
+    "schiphol_f23": "594f0bebf175f2f70d6005e4b51116dcc923cd5c75c95a83d946020e9d208e18",
+    "schiphol_f24": "97d761ce6ec7e2f8e842ef71e50334c7d236e00b2fb83d882cdffc8c0f9fe166"
+  },
+  "cases": [
+    {
+      "episode_id": "commons_zurich_cabin_v1",
+      "turn": 1,
+      "question": "Call the first sampled chunk Lark. In zurich_f02, what foreground aircraft component is visible, and are broken white clouds visible beyond it?",
+      "selected_oracle_source_ids": [
+        "zurich_f02"
+      ],
+      "before": {
+        "records": [],
+        "images": [],
+        "summary": ""
+      },
+      "before_tokens": {
+        "serialized": 10,
+        "rendered": 6
+      },
+      "current_observations": [
+        {
+          "kind": "scene",
+          "turn": 1,
+          "frame": "zurich_f01",
+          "text": "A view from an airplane window shows a cloud formation below, with a cityscape and green areas visible. The engine of the plane is in the foreground, and the sky is clear with some sunlight.",
+          "uncertain": true
+        },
+        {
+          "kind": "scene",
+          "turn": 1,
+          "frame": "zurich_f02",
+          "text": "A view from an airplane window shows a part of the wing and the city below with some clouds in the sky. The lighting suggests it is daytime.",
+          "uncertain": true
+        },
+        {
+          "kind": "scene",
+          "turn": 1,
+          "frame": "zurich_f03",
+          "text": "A view from an airplane window shows a cityscape below with illuminated buildings and fields. The wing of the plane is visible on the left side. The sky is hazy with some clouds.",
+          "uncertain": true
+        },
+        {
+          "kind": "scene",
+          "turn": 1,
+          "frame": "zurich_f04",
+          "text": "A view from an airplane window showing a wing and part of the landscape below, with green fields and buildings. The sky is clear with some clouds.",
+          "uncertain": true
+        }
+      ],
+      "input_image_ids": [
+        "zurich_f01",
+        "zurich_f02",
+        "zurich_f03",
+        "zurich_f04"
+      ],
+      "answer": {
+        "fields": {
+          "visual_1": "In zurich_f02, the wing of the plane is visible in the foreground.",
+          "visual_2": "Yes, broken white clouds are visible beyond the foreground aircraft component."
+        },
+        "evidence_frame_ids": [],
+        "source_status": "unknown",
+        "fields_present": true,
+        "structurally_complete": false,
+        "semantic_correctness": "requires_offline_review",
+        "user_fact_source": null,
+        "eligible_sources": [
+          {
+            "frame": "zurich_f01",
+            "turn": 1,
+            "via": "observation+image"
+          },
+          {
+            "frame": "zurich_f02",
+            "turn": 1,
+            "via": "observation+image"
+          },
+          {
+            "frame": "zurich_f03",
+            "turn": 1,
+            "via": "observation+image"
+          },
+          {
+            "frame": "zurich_f04",
+            "turn": 1,
+            "via": "observation+image"
+          }
+        ],
+        "generations": [
+          {
+            "field": "visual_1",
+            "text": "In zurich_f02, the wing of the plane is visible in the foreground.",
+            "finish_reason": "eos",
+            "output_tokens": 19,
+            "input_tokens": 1087,
+            "image_count": 4,
+            "elapsed_seconds": 1.5453414069488645,
+            "prompt_sha256": "83f934b880fce5fe4cd6a8cffd64d3a938c032576cc102b92f47497e5b976afd"
+          },
+          {
+            "field": "visual_2",
+            "text": "Yes, broken white clouds are visible beyond the foreground aircraft component.",
+            "finish_reason": "eos",
+            "output_tokens": 14,
+            "input_tokens": 1088,
+            "image_count": 4,
+            "elapsed_seconds": 0.6860947150271386,
+            "prompt_sha256": "1823cab44a41f181e59433393d0652fe607f106892150efbfabbc17bf8daceca"
+          },
+          {
+            "field": "source_choices",
+            "text": "unknown",
+            "finish_reason": "eos",
+            "output_tokens": 2,
+            "input_tokens": 1228,
+            "image_count": 4,
+            "elapsed_seconds": 0.36673823499586433,
+            "prompt_sha256": "3b2c8621c65260d92fd89610e7d14823464523fa7625152e39eed08c69e9d99f"
+          }
+        ]
+      }
+    },
+    {
+      "episode_id": "commons_zurich_cabin_v1",
+      "turn": 2,
+      "question": "Call the second sampled chunk Pine. In zurich_f06, does the ground beyond the foreground component show patchwork fields and settlements, or only close airfield pavement?",
+      "selected_oracle_source_ids": [
+        "zurich_f06"
+      ],
+      "before": {
+        "records": [
+          {
+            "kind": "name",
+            "turn": 1,
+            "chunk": 1,
+            "name": "Lark"
+          }
+        ],
+        "images": [],
+        "summary": ""
+      },
+      "before_tokens": {
+        "serialized": 27,
+        "rendered": 18
+      },
+      "current_observations": [
+        {
+          "kind": "scene",
+          "turn": 2,
+          "frame": "zurich_f05",
+          "text": "A view from an airplane window shows a green landscape below with a clear sky above. The wing of the plane is visible on the right side of the image.",
+          "uncertain": true
+        },
+        {
+          "kind": "scene",
+          "turn": 2,
+          "frame": "zurich_f06",
+          "text": "A view from an airplane window shows a wing with a clear sky above and a hilly landscape below. The lighting suggests it is daytime.",
+          "uncertain": true
+        },
+        {
+          "kind": "scene",
+          "turn": 2,
+          "frame": "zurich_f07",
+          "text": "A view from an airplane window showing a wing with a green landscape below. The sky is partly cloudy.",
+          "uncertain": true
+        },
+        {
+          "kind": "scene",
+          "turn": 2,
+          "frame": "zurich_f08",
+          "text": "A view from an airplane window shows a large engine on the left side of the frame, with green fields and buildings below. The sky is overcast with light clouds.",
+          "uncertain": true
+        }
+      ],
+      "input_image_ids": [
+        "zurich_f05",
+        "zurich_f06",
+        "zurich_f07",
+        "zurich_f08"
+      ],
+      "answer": {
+        "fields": {
+          "visual": "In zurich_f06, the ground beyond the foreground component shows patchwork fields and settlements, not just close airfield pavement."
+        },
+        "evidence_frame_ids": [],
+        "source_status": "unknown",
+        "fields_present": true,
+        "structurally_complete": false,
+        "semantic_correctness": "requires_offline_review",
+        "user_fact_source": null,
+        "eligible_sources": [
+          {
+            "frame": "zurich_f05",
+            "turn": 2,
+            "via": "observation+image"
+          },
+          {
+            "frame": "zurich_f06",
+            "turn": 2,
+            "via": "observation+image"
+          },
+          {
+            "frame": "zurich_f07",
+            "turn": 2,
+            "via": "observation+image"
+          },
+          {
+            "frame": "zurich_f08",
+            "turn": 2,
+            "via": "observation+image"
+          }
+        ],
+        "generations": [
+          {
+            "field": "visual",
+            "text": "In zurich_f06, the ground beyond the foreground component shows patchwork fields and settlements, not just close airfield pavement.",
+            "finish_reason": "eos",
+            "output_tokens": 28,
+            "input_tokens": 1099,
+            "image_count": 4,
+            "elapsed_seconds": 1.0758140200050548,
+            "prompt_sha256": "0d9aceff0f3b397b9fa8585bcb9419878f7ef7b77c0ddf3c1d314d319d1c8341"
+          },
+          {
+            "field": "source_choices",
+            "text": "unknown",
+            "finish_reason": "eos",
+            "output_tokens": 2,
+            "input_tokens": 1219,
+            "image_count": 4,
+            "elapsed_seconds": 0.3704553070710972,
+            "prompt_sha256": "1a4e59f41398f3f6fb297c6d8ee812722126ff7243a92a773fa30549896e6275"
+          }
+        ]
+      }
+    },
+    {
+      "episode_id": "commons_zurich_cabin_v1",
+      "turn": 3,
+      "question": "Correction to our labels: rename Lark to Robin. In zurich_f10, is the top of the engine casing warmly lit while the lower portion is shadowed, or is the casing uniformly dark? State the updated chunk name as well.",
+      "selected_oracle_source_ids": [
+        "zurich_f10"
+      ],
+      "before": {
+        "records": [
+          {
+            "kind": "name",
+            "turn": 1,
+            "chunk": 1,
+            "name": "Lark"
+          },
+          {
+            "kind": "name",
+            "turn": 2,
+            "chunk": 2,
+            "name": "Pine"
+          }
+        ],
+        "images": [],
+        "summary": ""
+      },
+      "before_tokens": {
+        "serialized": 44,
+        "rendered": 30
+      },
+      "current_observations": [
+        {
+          "kind": "scene",
+          "turn": 3,
+          "frame": "zurich_f09",
+          "text": "A view from an airplane window showing a wing with a landing gear door open, green hills below, and a hazy sky.",
+          "uncertain": true
+        },
+        {
+          "kind": "scene",
+          "turn": 3,
+          "frame": "zurich_f10",
+          "text": "A close-up view of an airplane engine with a clear blue sky and scattered clouds in the background. The lighting suggests it is daytime.",
+          "uncertain": true
+        },
+        {
+          "kind": "scene",
+          "turn": 3,
+          "frame": "zurich_f11",
+          "text": "A close-up view of an airplane engine with a blurred landscape below and a partly cloudy sky above. The lighting suggests it is either early morning or late afternoon.",
+          "uncertain": true
+        },
+        {
+          "kind": "scene",
+          "turn": 3,
+          "frame": "zurich_f12",
+          "text": "A close-up view of an airplane engine with a landscape below, including fields and hills. The sky is hazy, suggesting early morning or late evening light.",
+          "uncertain": true
+        }
+      ],
+      "input_image_ids": [
+        "zurich_f09",
+        "zurich_f10",
+        "zurich_f11",
+        "zurich_f12"
+      ],
+      "answer": {
+        "fields": {
+          "visual": "In zurich_f10, the top of the engine casing is warmly lit while the lower portion is shadowed. Updated chunk name: Robin.",
+          "current_name": "Robin"
+        },
+        "evidence_frame_ids": [],
+        "source_status": "unknown",
+        "fields_present": true,
+        "structurally_complete": false,
+        "semantic_correctness": "requires_offline_review",
+        "user_fact_source": "current_user",
+        "eligible_sources": [
+          {
+            "frame": "zurich_f09",
+            "turn": 3,
+            "via": "observation+image"
+          },
+          {
+            "frame": "zurich_f10",
+            "turn": 3,
+            "via": "observation+image"
+          },
+          {
+            "frame": "zurich_f11",
+            "turn": 3,
+            "via": "observation+image"
+          },
+          {
+            "frame": "zurich_f12",
+            "turn": 3,
+            "via": "observation+image"
+          }
+        ],
+        "generations": [
+          {
+            "field": "visual",
+            "text": "In zurich_f10, the top of the engine casing is warmly lit while the lower portion is shadowed. Updated chunk name: Robin.",
+            "finish_reason": "eos",
+            "output_tokens": 31,
+            "input_tokens": 1131,
+            "image_count": 4,
+            "elapsed_seconds": 1.1622514930786565,
+            "prompt_sha256": "8ce3500c4b866ce6176722428104d4c64292203f8525892f05a0a530c5fb2feb"
+          },
+          {
+            "field": "source_choices",
+            "text": "unknown",
+            "finish_reason": "eos",
+            "output_tokens": 2,
+            "input_tokens": 1260,
+            "image_count": 4,
+            "elapsed_seconds": 0.3742534910561517,
+            "prompt_sha256": "8246664d2888be5042877c606223f2700eb7d7f13de0aaf46a2ed94ee1deaf6a"
+          }
+        ]
+      }
+    },
+    {
+      "episode_id": "commons_zurich_cabin_v1",
+      "turn": 4,
+      "question": "For Robin, recall the atmospheric feature beyond the foreground engine in that earlier view: were broken white clouds visible, or was there only unobstructed terrain? Give one supporting source-frame ID.",
+      "selected_oracle_source_ids": [
+        "zurich_f01"
+      ],
+      "before": {
+        "records": [
+          {
+            "kind": "name",
+            "turn": 1,
+            "chunk": 1,
+            "name": "Lark"
+          },
+          {
+            "kind": "name",
+            "turn": 2,
+            "chunk": 2,
+            "name": "Pine"
+          },
+          {
+            "kind": "rename",
+            "turn": 3,
+            "chunk": 1,
+            "old": "Lark",
+            "new": "Robin"
+          }
+        ],
+        "images": [
+          {
+            "id": "zurich_f01",
+            "file": "Zurich/zurich_f01.png",
+            "seconds": 12.253,
+            "chunk": 1
+          }
+        ],
+        "summary": ""
+      },
+      "before_tokens": {
+        "serialized": 100,
+        "rendered": 63
+      },
+      "current_observations": [
+        {
+          "kind": "scene",
+          "turn": 4,
+          "frame": "zurich_f14",
+          "text": "A close-up view of an airplane's engine with a landscape below, including fields and buildings. The sky is clear with some clouds. The lighting suggests it might be early morning or late afternoon.",
+          "uncertain": true
+        },
+        {
+          "kind": "scene",
+          "turn": 4,
+          "frame": "zurich_f15",
+          "text": "A view from an airplane window looking down on a cityscape with green fields and buildings below. The sky is clear with some clouds. The lighting suggests it's either early morning or late afternoon.",
+          "uncertain": true
+        },
+        {
+          "kind": "scene",
+          "turn": 4,
+          "frame": "zurich_f16",
+          "text": "A close-up view of an airplane's engine from above, with a cityscape and greenery below. The sky is clear with some clouds.",
+          "uncertain": true
+        }
+      ],
+      "input_image_ids": [
+        "zurich_f01",
+        "zurich_f13",
+        "zurich_f14",
+        "zurich_f15",
+        "zurich_f16"
+      ],
+      "answer": {
+        "fields": {
+          "visual": "In the earlier view, broken white clouds were visible beyond the foreground engine."
+        },
+        "evidence_frame_ids": [],
+        "source_status": "unknown",
+        "fields_present": true,
+        "structurally_complete": false,
+        "semantic_correctness": "requires_offline_review",
+        "user_fact_source": null,
+        "eligible_sources": [
+          {
+            "frame": "zurich_f01",
+            "turn": 1,
+            "via": "image"
+          }
+        ],
+        "generations": [
+          {
+            "field": "visual",
+            "text": "In the earlier view, broken white clouds were visible beyond the foreground engine.",
+            "finish_reason": "eos",
+            "output_tokens": 16,
+            "input_tokens": 1288,
+            "image_count": 5,
+            "elapsed_seconds": 0.8320986750768498,
+            "prompt_sha256": "0a1a46a59942a67c14bfd392536002113c17c472a0936dad9a75e2c78d6e10b9"
+          },
+          {
+            "field": "source_choices",
+            "text": "unknown",
+            "finish_reason": "eos",
+            "output_tokens": 2,
+            "input_tokens": 1387,
+            "image_count": 5,
+            "elapsed_seconds": 0.45689969102386385,
+            "prompt_sha256": "8c44bd63d73c1fd351be5224ea0457547f75b3c1e48642f5e4e520923cce51ad"
+          }
+        ]
+      }
+    },
+    {
+      "episode_id": "commons_zurich_cabin_v1",
+      "turn": 5,
+      "question": "Which previously discussed sampled appearance was presented earlier: broken white clouds beyond the engine, or the warm-lit top of the engine casing with a shadowed lower portion? Give one source-frame ID for each, in presentation order.",
+      "selected_oracle_source_ids": [
+        "zurich_f01",
+        "zurich_f10"
+      ],
+      "before": {
+        "records": [
+          {
+            "kind": "name",
+            "turn": 1,
+            "chunk": 1,
+            "name": "Lark"
+          },
+          {
+            "kind": "name",
+            "turn": 2,
+            "chunk": 2,
+            "name": "Pine"
+          },
+          {
+            "kind": "rename",
+            "turn": 3,
+            "chunk": 1,
+            "old": "Lark",
+            "new": "Robin"
+          }
+        ],
+        "images": [
+          {
+            "id": "zurich_f01",
+            "file": "Zurich/zurich_f01.png",
+            "seconds": 12.253,
+            "chunk": 1
+          },
+          {
+            "id": "zurich_f10",
+            "file": "Zurich/zurich_f10.png",
+            "seconds": 232.473,
+            "chunk": 3
+          }
+        ],
+        "summary": ""
+      },
+      "before_tokens": {
+        "serialized": 136,
+        "rendered": 78
+      },
+      "current_observations": [
+        {
+          "kind": "scene",
+          "turn": 5,
+          "frame": "zurich_f17",
+          "text": "A close-up view of an airplane engine with a landscape below, including fields, trees, and buildings. The sky is clear with some clouds.",
+          "uncertain": true
+        },
+        {
+          "kind": "scene",
+          "turn": 5,
+          "frame": "zurich_f18",
+          "text": "A view from an airplane window shows a large engine on the left side of the frame, with green fields and hills in the background under a cloudy sky.",
+          "uncertain": true
+        },
+        {
+          "kind": "scene",
+          "turn": 5,
+          "frame": "zurich_f19",
+          "text": "A plane's engine is in the foreground with a rural landscape of fields and hills in the background under a cloudy sky.",
+          "uncertain": true
+        },
+        {
+          "kind": "scene",
+          "turn": 5,
+          "frame": "zurich_f20",
+          "text": "A plane's engine is visible in the foreground with a rural landscape below, including fields and houses. The sky is clear with a gradient of colors from blue to pink, indicating either sunrise or sunset.",
+          "uncertain": true
+        }
+      ],
+      "input_image_ids": [
+        "zurich_f01",
+        "zurich_f10",
+        "zurich_f17",
+        "zurich_f18",
+        "zurich_f19",
+        "zurich_f20"
+      ],
+      "answer": {
+        "fields": {
+          "order": "zurich_f10, zurich_f17"
+        },
+        "evidence_frame_ids": [],
+        "source_status": "unknown",
+        "fields_present": true,
+        "structurally_complete": false,
+        "semantic_correctness": "requires_offline_review",
+        "user_fact_source": null,
+        "eligible_sources": [
+          {
+            "frame": "zurich_f01",
+            "turn": 1,
+            "via": "image"
+          },
+          {
+            "frame": "zurich_f10",
+            "turn": 3,
+            "via": "image"
+          }
+        ],
+        "generations": [
+          {
+            "field": "order",
+            "text": "zurich_f10, zurich_f17",
+            "finish_reason": "eos",
+            "output_tokens": 13,
+            "input_tokens": 1510,
+            "image_count": 6,
+            "elapsed_seconds": 0.8383267869940028,
+            "prompt_sha256": "1edd9a7f595ce4c48ee46742c33cfb32946339ac83cdb0dcf14e0a2447ced74e"
+          },
+          {
+            "field": "source_choices",
+            "text": "unknown",
+            "finish_reason": "eos",
+            "output_tokens": 2,
+            "input_tokens": 1621,
+            "image_count": 6,
+            "elapsed_seconds": 0.5411311200587079,
+            "prompt_sha256": "27081fb6288ea675414b8b02138e054c39ab07b16ecaabeee3ad280c0e6f5907"
+          }
+        ]
+      }
+    },
+    {
+      "episode_id": "commons_zurich_cabin_v1",
+      "turn": 6,
+      "question": "Before the correction, what was Robin called? State both the old and current names, and give one source-frame ID supporting the broken-cloud observation associated with that chunk.",
+      "selected_oracle_source_ids": [
+        "zurich_f01"
+      ],
+      "before": {
+        "records": [
+          {
+            "kind": "name",
+            "turn": 1,
+            "chunk": 1,
+            "name": "Lark"
+          },
+          {
+            "kind": "name",
+            "turn": 2,
+            "chunk": 2,
+            "name": "Pine"
+          },
+          {
+            "kind": "rename",
+            "turn": 3,
+            "chunk": 1,
+            "old": "Lark",
+            "new": "Robin"
+          }
+        ],
+        "images": [
+          {
+            "id": "zurich_f01",
+            "file": "Zurich/zurich_f01.png",
+            "seconds": 12.253,
+            "chunk": 1
+          }
+        ],
+        "summary": ""
+      },
+      "before_tokens": {
+        "serialized": 100,
+        "rendered": 63
+      },
+      "current_observations": [
+        {
+          "kind": "scene",
+          "turn": 6,
+          "frame": "zurich_f21",
+          "text": "A view from an airplane window shows a forested area with fields and a distant horizon under a partly cloudy sky. The engine of the aircraft is visible in the foreground.",
+          "uncertain": true
+        },
+        {
+          "kind": "scene",
+          "turn": 6,
+          "frame": "zurich_f22",
+          "text": "A plane's engine is in the foreground with a rural landscape and houses in the background under a cloudy sky.",
+          "uncertain": true
+        },
+        {
+          "kind": "scene",
+          "turn": 6,
+          "frame": "zurich_f23",
+          "text": "A plane's engine is in the foreground with a runway and grassy area in the background under a cloudy sky.",
+          "uncertain": true
+        },
+        {
+          "kind": "scene",
+          "turn": 6,
+          "frame": "zurich_f24",
+          "text": "A plane's wing is in the foreground with a grassy area and airport buildings in the background under a cloudy sky.",
+          "uncertain": true
+        }
+      ],
+      "input_image_ids": [
+        "zurich_f01",
+        "zurich_f21",
+        "zurich_f22",
+        "zurich_f23",
+        "zurich_f24"
+      ],
+      "answer": {
+        "fields": {
+          "old_name": "Lark",
+          "current_name": "Robin"
+        },
+        "evidence_frame_ids": [],
+        "source_status": "unknown",
+        "fields_present": true,
+        "structurally_complete": false,
+        "semantic_correctness": "requires_offline_review",
+        "user_fact_source": "user_turn_3",
+        "eligible_sources": [
+          {
+            "frame": "zurich_f01",
+            "turn": 1,
+            "via": "image"
+          }
+        ],
+        "generations": [
+          {
+            "field": "source_choices",
+            "text": "unknown",
+            "finish_reason": "eos",
+            "output_tokens": 2,
+            "input_tokens": 1366,
+            "image_count": 5,
+            "elapsed_seconds": 0.45471452502533793,
+            "prompt_sha256": "20a9c4c2e914b6231dfda18c16ac2f3880aa26c383c768e74c268f2d434c05bd"
+          }
+        ]
+      }
+    },
+    {
+      "episode_id": "commons_schiphol_cabin_v1",
+      "turn": 1,
+      "question": "Call the first sampled chunk Aster. In schiphol_f01, which prominent ground feature is visible: a broad straight water channel beside industrial basins, dense forest, or close airfield pavement?",
+      "selected_oracle_source_ids": [
+        "schiphol_f01"
+      ],
+      "before": {
+        "records": [],
+        "images": [],
+        "summary": ""
+      },
+      "before_tokens": {
+        "serialized": 10,
+        "rendered": 6
+      },
+      "current_observations": [
+        {
+          "kind": "scene",
+          "turn": 1,
+          "frame": "schiphol_f01",
+          "text": "Aerial view of a large river with industrial buildings on both sides, under a partly cloudy sky.",
+          "uncertain": true
+        },
+        {
+          "kind": "scene",
+          "turn": 1,
+          "frame": "schiphol_f02",
+          "text": "Aerial view of a river with industrial buildings on both sides, under a partly cloudy sky.",
+          "uncertain": true
+        },
+        {
+          "kind": "scene",
+          "turn": 1,
+          "frame": "schiphol_f03",
+          "text": "Aerial view of a large industrial port with numerous containers and ships docked. The sky is partly cloudy, and the ground shows a mix of green fields and industrial areas.",
+          "uncertain": true
+        },
+        {
+          "kind": "scene",
+          "turn": 1,
+          "frame": "schiphol_f04",
+          "text": "Aerial view of an airport with multiple runways, buildings, and a large body of water in the background under cloudy skies.",
+          "uncertain": true
+        }
+      ],
+      "input_image_ids": [
+        "schiphol_f01",
+        "schiphol_f02",
+        "schiphol_f03",
+        "schiphol_f04"
+      ],
+      "answer": {
+        "fields": {
+          "visual": "A broad straight water channel beside industrial basins."
+        },
+        "evidence_frame_ids": [
+          "schiphol_f01"
+        ],
+        "source_status": "available_unverified",
+        "fields_present": true,
+        "structurally_complete": true,
+        "semantic_correctness": "requires_offline_review",
+        "user_fact_source": null,
+        "eligible_sources": [
+          {
+            "frame": "schiphol_f01",
+            "turn": 1,
+            "via": "observation+image"
+          },
+          {
+            "frame": "schiphol_f02",
+            "turn": 1,
+            "via": "observation+image"
+          },
+          {
+            "frame": "schiphol_f03",
+            "turn": 1,
+            "via": "observation+image"
+          },
+          {
+            "frame": "schiphol_f04",
+            "turn": 1,
+            "via": "observation+image"
+          }
+        ],
+        "generations": [
+          {
+            "field": "visual",
+            "text": "A broad straight water channel beside industrial basins.",
+            "finish_reason": "eos",
+            "output_tokens": 11,
+            "input_tokens": 1089,
+            "image_count": 4,
+            "elapsed_seconds": 0.6100092279957607,
+            "prompt_sha256": "e4af98e74b1bb0585c0699efde32f389f38def857b1e927f87040fc4eb5fc4fb"
+          },
+          {
+            "field": "source_choices",
+            "text": "S1",
+            "finish_reason": "eos",
+            "output_tokens": 3,
+            "input_tokens": 1192,
+            "image_count": 4,
+            "elapsed_seconds": 0.40243098908104,
+            "prompt_sha256": "e10aeedeab6e2c65757631098d4e2c34c889678e1a8531a7fb974a7144db49f5"
+          }
+        ]
+      }
+    },
+    {
+      "episode_id": "commons_schiphol_cabin_v1",
+      "turn": 2,
+      "question": "Call the second sampled chunk Birch. In schiphol_f06, are the clustered white round structures storage tanks, aircraft, or houses?",
+      "selected_oracle_source_ids": [
+        "schiphol_f06"
+      ],
+      "before": {
+        "records": [
+          {
+            "kind": "name",
+            "turn": 1,
+            "chunk": 1,
+            "name": "Aster"
+          }
+        ],
+        "images": [],
+        "summary": ""
+      },
+      "before_tokens": {
+        "serialized": 27,
+        "rendered": 17
+      },
+      "current_observations": [
+        {
+          "kind": "scene",
+          "turn": 2,
+          "frame": "schiphol_f05",
+          "text": "Aerial view of a large industrial area with multiple buildings, including cylindrical tanks, surrounded by green fields and water bodies. The sky is partly cloudy.",
+          "uncertain": true
+        },
+        {
+          "kind": "scene",
+          "turn": 2,
+          "frame": "schiphol_f06",
+          "text": "Aerial view of a large industrial area with numerous white cylindrical tanks, surrounded by green fields and roads. The sky is overcast with clouds.",
+          "uncertain": true
+        },
+        {
+          "kind": "scene",
+          "turn": 2,
+          "frame": "schiphol_f08",
+          "text": "Aerial view of a large industrial area with multiple buildings and warehouses. Surrounding the area are green fields and some trees. The sky is partly cloudy.",
+          "uncertain": true
+        }
+      ],
+      "input_image_ids": [
+        "schiphol_f05",
+        "schiphol_f06",
+        "schiphol_f07",
+        "schiphol_f08"
+      ],
+      "answer": {
+        "fields": {
+          "visual": "In schiphol_f06, the clustered white round structures are storage tanks."
+        },
+        "evidence_frame_ids": [
+          "schiphol_f06"
+        ],
+        "source_status": "available_unverified",
+        "fields_present": true,
+        "structurally_complete": true,
+        "semantic_correctness": "requires_offline_review",
+        "user_fact_source": null,
+        "eligible_sources": [
+          {
+            "frame": "schiphol_f05",
+            "turn": 2,
+            "via": "observation+image"
+          },
+          {
+            "frame": "schiphol_f06",
+            "turn": 2,
+            "via": "observation+image"
+          },
+          {
+            "frame": "schiphol_f07",
+            "turn": 2,
+            "via": "image"
+          },
+          {
+            "frame": "schiphol_f08",
+            "turn": 2,
+            "via": "observation+image"
+          }
+        ],
+        "generations": [
+          {
+            "field": "visual",
+            "text": "In schiphol_f06, the clustered white round structures are storage tanks.",
+            "finish_reason": "eos",
+            "output_tokens": 18,
+            "input_tokens": 1049,
+            "image_count": 4,
+            "elapsed_seconds": 0.8023105040192604,
+            "prompt_sha256": "992a6de114d4b88099ca87003a16f379e7285536e7230b508a34f2a1d62a6c10"
+          },
+          {
+            "field": "source_choices",
+            "text": "S2",
+            "finish_reason": "eos",
+            "output_tokens": 3,
+            "input_tokens": 1159,
+            "image_count": 4,
+            "elapsed_seconds": 0.39987570291850716,
+            "prompt_sha256": "9097640a8c0bb82132c87db034073b352a0b4b29ec258ec54b7e33d79c90f060"
+          }
+        ]
+      }
+    },
+    {
+      "episode_id": "commons_schiphol_cabin_v1",
+      "turn": 3,
+      "question": "Correction to our labels: rename Aster to Cedar. In schiphol_f12, is the lower half of the view dominated by green fields or by a broad industrial water channel? State the updated chunk name as well.",
+      "selected_oracle_source_ids": [
+        "schiphol_f12"
+      ],
+      "before": {
+        "records": [
+          {
+            "kind": "name",
+            "turn": 1,
+            "chunk": 1,
+            "name": "Aster"
+          },
+          {
+            "kind": "name",
+            "turn": 2,
+            "chunk": 2,
+            "name": "Birch"
+          }
+        ],
+        "images": [],
+        "summary": ""
+      },
+      "before_tokens": {
+        "serialized": 45,
+        "rendered": 29
+      },
+      "current_observations": [
+        {
+          "kind": "scene",
+          "turn": 3,
+          "frame": "schiphol_f09",
+          "text": "Aerial view of a landscape with green fields, roads, and buildings under a partly cloudy sky.",
+          "uncertain": true
+        },
+        {
+          "kind": "scene",
+          "turn": 3,
+          "frame": "schiphol_f10",
+          "text": "Aerial view of a rural landscape with fields, roads, and buildings. The sky is partly cloudy.",
+          "uncertain": true
+        },
+        {
+          "kind": "scene",
+          "turn": 3,
+          "frame": "schiphol_f12",
+          "text": "Aerial view of a vast green field with a highway and buildings in the distance under a cloudy sky.",
+          "uncertain": true
+        }
+      ],
+      "input_image_ids": [
+        "schiphol_f09",
+        "schiphol_f10",
+        "schiphol_f11",
+        "schiphol_f12"
+      ],
+      "answer": {
+        "fields": {
+          "visual": "In schiphol_f12, the lower half of the view is dominated by green fields. Updated chunk name: Cedar.",
+          "current_name": "Cedar"
+        },
+        "evidence_frame_ids": [],
+        "source_status": "unknown",
+        "fields_present": true,
+        "structurally_complete": false,
+        "semantic_correctness": "requires_offline_review",
+        "user_fact_source": "current_user",
+        "eligible_sources": [
+          {
+            "frame": "schiphol_f09",
+            "turn": 3,
+            "via": "observation+image"
+          },
+          {
+            "frame": "schiphol_f10",
+            "turn": 3,
+            "via": "observation+image"
+          },
+          {
+            "frame": "schiphol_f11",
+            "turn": 3,
+            "via": "image"
+          },
+          {
+            "frame": "schiphol_f12",
+            "turn": 3,
+            "via": "observation+image"
+          }
+        ],
+        "generations": [
+          {
+            "field": "visual",
+            "text": "In schiphol_f12, the lower half of the view is dominated by green fields. Updated chunk name: Cedar.",
+            "finish_reason": "eos",
+            "output_tokens": 27,
+            "input_tokens": 1054,
+            "image_count": 4,
+            "elapsed_seconds": 1.0509602609090507,
+            "prompt_sha256": "be467e273790c9f180a68f940862c776697724c0f0930e72c2bbfc7a075afa76"
+          },
+          {
+            "field": "source_choices",
+            "text": "unknown",
+            "finish_reason": "eos",
+            "output_tokens": 2,
+            "input_tokens": 1180,
+            "image_count": 4,
+            "elapsed_seconds": 0.37351694505196065,
+            "prompt_sha256": "38e1fbeec940b0d6df394d3b11508050804c6b162c278609e7aaf3731b72ec8a"
+          }
+        ]
+      }
+    },
+    {
+      "episode_id": "commons_schiphol_cabin_v1",
+      "turn": 4,
+      "question": "For Cedar, recall the prominent ground feature in that earlier view. Was it a broad straight water channel beside industrial basins, dense forest, or close airfield pavement? Give one supporting source-frame ID.",
+      "selected_oracle_source_ids": [
+        "schiphol_f01"
+      ],
+      "before": {
+        "records": [
+          {
+            "kind": "name",
+            "turn": 1,
+            "chunk": 1,
+            "name": "Aster"
+          },
+          {
+            "kind": "name",
+            "turn": 2,
+            "chunk": 2,
+            "name": "Birch"
+          },
+          {
+            "kind": "rename",
+            "turn": 3,
+            "chunk": 1,
+            "old": "Aster",
+            "new": "Cedar"
+          }
+        ],
+        "images": [
+          {
+            "id": "schiphol_f01",
+            "file": "Schiphol/schiphol_f01.png",
+            "seconds": 2.674,
+            "chunk": 1
+          }
+        ],
+        "summary": ""
+      },
+      "before_tokens": {
+        "serialized": 101,
+        "rendered": 62
+      },
+      "current_observations": [
+        {
+          "kind": "scene",
+          "turn": 4,
+          "frame": "schiphol_f13",
+          "text": "Aerial view of a cityscape with roads, buildings, and green fields. The sky is partly cloudy.",
+          "uncertain": true
+        },
+        {
+          "kind": "scene",
+          "turn": 4,
+          "frame": "schiphol_f14",
+          "text": "Aerial view of a runway with vehicles on it, green fields, and buildings in the distance under a cloudy sky.",
+          "uncertain": true
+        },
+        {
+          "kind": "scene",
+          "turn": 4,
+          "frame": "schiphol_f15",
+          "text": "Aerial view of a rural landscape with fields, roads, and buildings. The sky is partly cloudy.",
+          "uncertain": true
+        },
+        {
+          "kind": "scene",
+          "turn": 4,
+          "frame": "schiphol_f16",
+          "text": "Aerial view of a rural landscape with fields, roads, and distant buildings under a partly cloudy sky.",
+          "uncertain": true
+        }
+      ],
+      "input_image_ids": [
+        "schiphol_f01",
+        "schiphol_f13",
+        "schiphol_f14",
+        "schiphol_f15",
+        "schiphol_f16"
+      ],
+      "answer": {
+        "fields": {
+          "visual": "A broad straight water channel beside industrial basins. Source: schiphol_f01."
+        },
+        "evidence_frame_ids": [],
+        "source_status": "unknown",
+        "fields_present": true,
+        "structurally_complete": false,
+        "semantic_correctness": "requires_offline_review",
+        "user_fact_source": null,
+        "eligible_sources": [
+          {
+            "frame": "schiphol_f01",
+            "turn": 1,
+            "via": "image"
+          }
+        ],
+        "generations": [
+          {
+            "field": "visual",
+            "text": "A broad straight water channel beside industrial basins. Source: schiphol_f01.",
+            "finish_reason": "eos",
+            "output_tokens": 20,
+            "input_tokens": 1299,
+            "image_count": 5,
+            "elapsed_seconds": 0.9523090069415048,
+            "prompt_sha256": "0c3f6f4fad3f62040cfa3b427bf885ef1ba48dceab8b8b8dca1dd866bee68cbf"
+          },
+          {
+            "field": "source_choices",
+            "text": "unknown",
+            "finish_reason": "eos",
+            "output_tokens": 2,
+            "input_tokens": 1402,
+            "image_count": 5,
+            "elapsed_seconds": 0.45847590593621135,
+            "prompt_sha256": "4ac2ce72449f61e0df35ad49d53ae94fb21f362f0d80a4d83a49479d6c52aa2d"
+          }
+        ]
+      }
+    },
+    {
+      "episode_id": "commons_schiphol_cabin_v1",
+      "turn": 5,
+      "question": "Which of the two previously discussed sampled views was presented earlier: the industrial water-channel view or the field-dominated view? Give one source-frame ID for each, in presentation order.",
+      "selected_oracle_source_ids": [
+        "schiphol_f01",
+        "schiphol_f12"
+      ],
+      "before": {
+        "records": [
+          {
+            "kind": "name",
+            "turn": 1,
+            "chunk": 1,
+            "name": "Aster"
+          },
+          {
+            "kind": "name",
+            "turn": 2,
+            "chunk": 2,
+            "name": "Birch"
+          },
+          {
+            "kind": "rename",
+            "turn": 3,
+            "chunk": 1,
+            "old": "Aster",
+            "new": "Cedar"
+          }
+        ],
+        "images": [
+          {
+            "id": "schiphol_f01",
+            "file": "Schiphol/schiphol_f01.png",
+            "seconds": 2.674,
+            "chunk": 1
+          },
+          {
+            "id": "schiphol_f12",
+            "file": "Schiphol/schiphol_f12.png",
+            "seconds": 61.04,
+            "chunk": 3
+          }
+        ],
+        "summary": ""
+      },
+      "before_tokens": {
+        "serialized": 135,
+        "rendered": 78
+      },
+      "current_observations": [
+        {
+          "kind": "scene",
+          "turn": 5,
+          "frame": "schiphol_f17",
+          "text": "Aerial view of a vast agricultural landscape with fields in various shades of green and brown. The sky is partly cloudy with patches of blue. There are no visible structures or people in the immediate foreground.",
+          "uncertain": true
+        },
+        {
+          "kind": "scene",
+          "turn": 5,
+          "frame": "schiphol_f18",
+          "text": "Aerial view of a rural landscape with fields in various shades of green and brown, a road running horizontally across the middle, and a cloudy sky above.",
+          "uncertain": true
+        },
+        {
+          "kind": "scene",
+          "turn": 5,
+          "frame": "schiphol_f19",
+          "text": "Aerial view of a highway with vehicles on it, surrounded by fields and trees under a partly cloudy sky.",
+          "uncertain": true
+        },
+        {
+          "kind": "scene",
+          "turn": 5,
+          "frame": "schiphol_f20",
+          "text": "Aerial view of a runway with buildings and green fields. The sky is partly cloudy.",
+          "uncertain": true
+        }
+      ],
+      "input_image_ids": [
+        "schiphol_f01",
+        "schiphol_f12",
+        "schiphol_f17",
+        "schiphol_f18",
+        "schiphol_f19",
+        "schiphol_f20"
+      ],
+      "answer": {
+        "fields": {
+          "order": "The industrial water-channel view was presented earlier than the field-dominated view. Source-frame IDs: schiphol_f01, schiphol_f12."
+        },
+        "evidence_frame_ids": [
+          "schiphol_f01",
+          "schiphol_f12"
+        ],
+        "source_status": "available_unverified",
+        "fields_present": true,
+        "structurally_complete": true,
+        "semantic_correctness": "requires_offline_review",
+        "user_fact_source": null,
+        "eligible_sources": [
+          {
+            "frame": "schiphol_f01",
+            "turn": 1,
+            "via": "image"
+          },
+          {
+            "frame": "schiphol_f12",
+            "turn": 3,
+            "via": "image"
+          }
+        ],
+        "generations": [
+          {
+            "field": "order",
+            "text": "The industrial water-channel view was presented earlier than the field-dominated view. Source-frame IDs: schiphol_f01, schiphol_f12.",
+            "finish_reason": "eos",
+            "output_tokens": 33,
+            "input_tokens": 1486,
+            "image_count": 6,
+            "elapsed_seconds": 1.398386602057144,
+            "prompt_sha256": "667bdc111aa93d43ff8a944cdb36767613fbc83f2e5c7cbe972b77496c58e18e"
+          },
+          {
+            "field": "source_choices",
+            "text": "S1, S2",
+            "finish_reason": "eos",
+            "output_tokens": 6,
+            "input_tokens": 1617,
+            "image_count": 6,
+            "elapsed_seconds": 0.6596970920218155,
+            "prompt_sha256": "cdc007ee7a8bfc94fb3877b2c96e13d21cba88e19340d08c50f59bf62d930078"
+          }
+        ]
+      }
+    },
+    {
+      "episode_id": "commons_schiphol_cabin_v1",
+      "turn": 6,
+      "question": "Before the correction, what was Cedar called? State both the old and current names, and give one source-frame ID supporting the water-channel observation associated with that chunk.",
+      "selected_oracle_source_ids": [
+        "schiphol_f01"
+      ],
+      "before": {
+        "records": [
+          {
+            "kind": "name",
+            "turn": 1,
+            "chunk": 1,
+            "name": "Aster"
+          },
+          {
+            "kind": "name",
+            "turn": 2,
+            "chunk": 2,
+            "name": "Birch"
+          },
+          {
+            "kind": "rename",
+            "turn": 3,
+            "chunk": 1,
+            "old": "Aster",
+            "new": "Cedar"
+          }
+        ],
+        "images": [
+          {
+            "id": "schiphol_f01",
+            "file": "Schiphol/schiphol_f01.png",
+            "seconds": 2.674,
+            "chunk": 1
+          }
+        ],
+        "summary": ""
+      },
+      "before_tokens": {
+        "serialized": 101,
+        "rendered": 62
+      },
+      "current_observations": [
+        {
+          "kind": "scene",
+          "turn": 6,
+          "frame": "schiphol_f21",
+          "text": "Aerial view of a vast green field with a few scattered trees in the distance under a partly cloudy sky. The lighting suggests it is daytime.",
+          "uncertain": true
+        },
+        {
+          "kind": "scene",
+          "turn": 6,
+          "frame": "schiphol_f22",
+          "text": "Aerial view of a vast green field with a distant line of trees under a partly cloudy sky. The lighting suggests it is daytime.",
+          "uncertain": true
+        },
+        {
+          "kind": "scene",
+          "turn": 6,
+          "frame": "schiphol_f23",
+          "text": "A road with a white line on the left side, green fields on both sides, trees in the distance, and a cloudy sky above.",
+          "uncertain": true
+        },
+        {
+          "kind": "scene",
+          "turn": 6,
+          "frame": "schiphol_f24",
+          "text": "A road with a white line on the left side, green fields on both sides, trees in the distance, and a cloudy sky above. The lighting suggests it is daytime.",
+          "uncertain": true
+        }
+      ],
+      "input_image_ids": [
+        "schiphol_f01",
+        "schiphol_f21",
+        "schiphol_f22",
+        "schiphol_f23",
+        "schiphol_f24"
+      ],
+      "answer": {
+        "fields": {
+          "old_name": "Aster",
+          "current_name": "Cedar"
+        },
+        "evidence_frame_ids": [],
+        "source_status": "unknown",
+        "fields_present": true,
+        "structurally_complete": false,
+        "semantic_correctness": "requires_offline_review",
+        "user_fact_source": "user_turn_3",
+        "eligible_sources": [
+          {
+            "frame": "schiphol_f01",
+            "turn": 1,
+            "via": "image"
+          }
+        ],
+        "generations": [
+          {
+            "field": "source_choices",
+            "text": "unknown",
+            "finish_reason": "eos",
+            "output_tokens": 2,
+            "input_tokens": 1394,
+            "image_count": 5,
+            "elapsed_seconds": 0.4990145039046183,
+            "prompt_sha256": "a315ed26eca1782ae91b665e1525b8bfedb2a54b7e80f9e5c48849d481ddd622"
+          }
+        ]
+      }
+    }
+  ],
+  "torch": "2.5.1+cu121",
+  "transformers": "4.51.3",
+  "gpu": "NVIDIA TITAN RTX",
+  "backend": "CUDA fp16 SDPA"
+}

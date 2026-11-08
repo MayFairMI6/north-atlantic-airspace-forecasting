@@ -1,0 +1,40 @@
+{
+  "model": "gemini-3.8-flash",
+  "api_version": "v1beta",
+  "input_nanousd_per_token": 750,
+  "output_nanousd_per_token": 3750,
+  "max_input_tokens": 12000,
+  "max_output_tokens": 2048,
+  "thinking_level": "LOW",
+  "gross_allowance_usd": "5.00",
+  "max_generation_attempts": 60,
+  "pricing_valid_through": "2026-12-31",
+  "model_output_limit": 65536,
+  "model_input_limit": 1048576,
+  "rest_total_output_bound_verified": false,
+  "rest_total_output_bound_verification": "Conservative proposed reservation: full model output limit 65536 as thinking allowance PLUS visible maxOutputTokens 2048. Must verify a REST-wide thinking ceiling and countTokens pricing before enabling execution; current primary thinking hard-cutoff language refers to Interactions API.",
+  "frozen_config": "outputs/nov13/frozen_settings.json",
+  "frozen_config_sha256": "69d3a5b6b0b1cbca6d16ca19081898768198d167981768335b8427e073a7385d",
+  "input": "outputs/audit/cabin_probes_v1/inference_inputs.json",
+  "frames": "outputs/audit/cabin_probes_v1/frame_manifest.json",
+  "cache": "outputs/nov13/observation_cache.json",
+  "data": "data/private/cabin_probes_v1",
+  "tokenizer": "data/private/qwen_tokenizer/66285546d2b821cf421d4f5eb2576359d3770cd3/tokenizer.json",
+  "account_status": {
+    "verified_date": "2026-11-07",
+    "offers_present": true,
+    "credits_applied": false,
+    "billing_available": true,
+    "provider_cap_verified": false,
+    "execution_authorized": false
+  },
+  "sources": {
+    "model": "https://aistudio.google.com/docs/models/gemini-3.8-flash",
+    "pricing": "https://aistudio.google.com/docs/pricing#gemini-3.8-flash",
+    "thinking": "https://aistudio.google.com/docs/thinking#token-limits",
+    "rest_generate": "https://aistudio.google.com/api-reference/generate-content/generate-content",
+    "rest_count": "https://aistudio.google.com/api-reference/tokens/count-tokens"
+  },
+  "max_billed_output_tokens": 67584,
+  "count_tokens_pricing_verified": false
+}

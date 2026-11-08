@@ -6,6 +6,8 @@ GAIVI job 581676 completed successfully on November 7 in 189 seconds. It compare
 
 A separate Astra review found no demonstrated contamination or fairness defect requiring a rerun. It confirmed that structural field presence is not semantic correctness and that unvalidated citations embedded in answer prose cannot be counted. Both videos remain development sources. The MLP scorer, independently sourced train/validation/test groups and held-out evaluation remain unfinished.
 
+Qwen oracle diagnostic job 581869 also completed, with 3/12 fully supported answers and 1/6 delayed after supplying relevant prior frames and complete causal naming records. This points to an unresolved readout/source-selection bottleneck; it does not establish a memory-method gain. See nov13/oracle_diagnostic/RESULTS.md. The Gemini comparison dry run preserves all 24 baseline memory states and plans 40 generations plus 40 token-count requests. No API requests have been made. Its cumulative $5 ledger is tested, but execution is disabled pending REST billed-output/counting bounds, applied credits, and dedicated-project spending-cap verification. User billing is active; the benefits page has not yet recognized an eligible billing account.
+
 ## Finish the November 13 presentation
 
 1. Build the ten-minute presentation around the task, StreamChat connection, causal pipeline, matched comparison, negative result and next experiment. Show one successful immediate answer, one retained alias example and one delayed citation failure. Use no learned-method or unseen-source claims.
