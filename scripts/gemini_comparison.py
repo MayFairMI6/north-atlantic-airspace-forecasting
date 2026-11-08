@@ -120,7 +120,7 @@ def usage(response, cfg, counted):
     u = response.get('usageMetadata')
     if not isinstance(u, dict):
         raise BudgetError('Missing usageMetadata')
-    for field in ('promptTokenCount', 'candidatesTokenCount', 'thoughtsTokenCount', 'totalTokenCount'):
+    for field in ('promptTokenCount', 'candidatesTokenCount', 'totalTokenCount'):
         if type(u.get(field)) is not int or u[field] < 0:
             raise BudgetError('Missing or invalid usage counter: '+field)
     if u.get('toolUsePromptTokenCount', 0) != 0:
@@ -130,24 +130,36 @@ def usage(response, cfg, counted):
     if not 0 <= u.get('cachedContentTokenCount', 0) <= u['promptTokenCount']:
         raise BudgetError('Invalid cached input count')
     inp = u['promptTokenCount']
-    out = u['candidatesTokenCount']+u['thoughtsTokenCount']
+    thoughts = u.get('thoughtsTokenCount', 0)
+    if type(thoughts) is not int or thoughts < 0:
+        raise BudgetError('Invalid thinking counter')
+    out = u['candidatesTokenCount']+thoughts
     if u['totalTokenCount'] != inp+out or inp != counted:
         raise BudgetError('Token accounting inconsistent with exact countTokens input')
     if inp > cfg['max_input_tokens'] or out > cfg['max_billed_output_tokens']:
         raise BudgetError('Token usage exceeded reviewed input/output envelope')
-    return inp*cfg['input_nanousd_per_token']+out*cfg['output_nanousd_per_token']
+    # A zero thought counter may be omitted in JSON. Even when the total
+    # reconciles, retain the full output allowance rather than release an
+    # uncertain charge. Nonzero unexplained residuals still fail above.
+    billed_out = out if 'thoughtsTokenCount' in u else cfg['max_billed_output_tokens']
+    return inp*cfg['input_nanousd_per_token']+billed_out*cfg['output_nanousd_per_token']
 
 
 class Backend:
-    def __init__(self, cfg, data, manifest, execute=False, transport=None, budget=None, project=None):
+    def __init__(self, cfg, data, manifest, execute=False, transport=None, budget=None, project=None, attempt_id=0, max_new_generations=60):
         self.cfg, self.data, self.manifest = cfg, data, manifest
         self.execute, self.transport = execute, transport
         self.budget = budget
         self.project = project
         self.context = None
+        self.attempt_id = attempt_id
+        self.max_new_generations = max_new_generations
+        self.new_generations = 0
         self.planned = []
 
     def generate(self, system, prompt, frames, limit):
+        if self.execute and self.new_generations >= self.max_new_generations:
+            raise BudgetError("Manual generation checkpoint reached; resume uses cached responses")
         parts, ids = [], []
         for frame in frames:
             path = self.data/frame['file']
@@ -169,7 +181,10 @@ class Backend:
         # The Qwen field limit stays recorded. Gemini maxOutputTokens caps
         # thinking plus answer tokens, under the verified REST contract.
         request_hash = digest(dict(model=self.cfg['model'], payload=payload))
-        rid = digest(dict(context=self.context, request_hash=request_hash))
+        identity = dict(context=self.context, request_hash=request_hash)
+        if self.attempt_id:
+            identity["manual_attempt"] = self.attempt_id
+        rid = digest(identity)
         self.planned.append(dict(context=self.context, request_id=rid, request_sha256=request_hash,
                                  image_ids=ids, qwen_field_limit=limit,
                                  gemini_combined_output_parameter=self.cfg['max_output_tokens'],
@@ -203,7 +218,9 @@ class Backend:
         start = time.perf_counter()
         if result is None:
             try:
+                self.new_generations += 1
                 result = self.transport.post(self.cfg['model'], 'generateContent', payload)
+                self.budget.record_response(rid, result)
                 raw_usage = result.get('usageMetadata', {})
                 cost_fields = ('promptTokenCount', 'candidatesTokenCount', 'thoughtsTokenCount')
                 if all(type(raw_usage.get(k)) is int and raw_usage[k] >= 0 for k in cost_fields):
@@ -227,7 +244,8 @@ class Backend:
                 self.budget.settle(rid, actual, result)
             except Exception as error:
                 self.budget.ambiguous(rid, type(error).__name__)
-                raise BudgetError('Generation failed validation or transport; reservation retained') from None
+                reason = str(error) if isinstance(error, BudgetError) else type(error).__name__
+                raise BudgetError('Generation stopped; reservation retained: '+reason) from None
         candidate = result['candidates'][0]
         text = ''.join(part.get('text', '') for part in candidate.get('content', {}).get('parts', [])
                        if part.get('thought') is not True)
@@ -240,6 +258,8 @@ class Backend:
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--attempt-id', type=int, choices=range(0,3), default=0, help='Explicit manual recovery identity; preserves all prior reservations')
+    parser.add_argument('--max-new-generations', type=int, choices=range(1,61), default=60)
     parser.add_argument('--execute', action='store_true', help='Requires private verified account gate')
     parser.add_argument('--config', type=Path, default=CONFIG)
     parser.add_argument('--output', type=Path, default=CONFIG.parent/'dry_run')
@@ -280,7 +300,7 @@ def run(cfg, args, verification):
         key = load_api_key()
         transport, budget = Rest(key, verification['project_id']), Budget()
     backend = Backend(cfg, ROOT/cfg['data'], manifest, args.execute, transport, budget,
-                      verification['project_id'] if verification else None)
+                      verification['project_id'] if verification else None, args.attempt_id, args.max_new_generations)
     report = dict(completed=False, dry_run=not args.execute, config_sha256=digest(cfg),
                   canonical_memory_tokenizer='Qwen frozen tokenizer; cap 512 serialized and rendered',
                   gemini_tokens='Independent API counts; never used for canonical record selection',

@@ -111,12 +111,23 @@ class Budget:
                 metadata=metadata)
             return None
 
-    def settle(self, request_id, actual, response):
+    def record_response(self, request_id, response):
+        """Preserve a received body privately before accounting validation."""
+        with self.transaction() as state:
+            entry = state['entries'][request_id]
+            if entry['status'] != 'reserved':
+                raise BudgetError('Response does not belong to an outstanding dispatch')
+            entry.update(received_response=response, received_response_hash=digest(response))
+
+    def settle(self, request_id, actual, response, reconcile_received=False):
         error = None
         with self.transaction() as state:
             entry = state['entries'][request_id]
             if entry['status'] != 'reserved':
-                raise BudgetError('Only an outstanding reservation can be settled')
+                if not (reconcile_received and entry['status']=='ambiguous' and
+                        entry.get('received_response_hash')==digest(response) and
+                        digest(entry.get('received_response'))==digest(response)):
+                    raise BudgetError('Only an outstanding or verified received reservation can be settled')
             if type(actual) is not int or actual < 0 or actual > entry['reserved_nanousd']:
                 state['halted'] = 'Validated usage exceeded reservation; investigate provider billing'
                 entry['status'] = 'exceeded'

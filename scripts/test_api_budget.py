@@ -125,6 +125,25 @@ class BudgetTests(unittest.TestCase):
             with self.assertRaises(BudgetError):
                 load_api_key(link)
 
+    def test_missing_zero_thinking_keeps_full_output_allowance(self):
+        response=dict(modelVersion=self.cfg['model'],usageMetadata=dict(promptTokenCount=100,
+            candidatesTokenCount=20,totalTokenCount=120))
+        self.assertEqual(usage(response,self.cfg,100),100*750+2048*3750)
+        response['usageMetadata']['totalTokenCount']=121
+        with self.assertRaises(BudgetError):
+            usage(response,self.cfg,100)
+
+    def test_received_response_can_be_reconciled_without_redispatch(self):
+        self.reserve('received',100)
+        response={'answer':'test'}
+        self.budget.record_response('received',response)
+        self.budget.ambiguous('received','validation')
+        with self.assertRaises(BudgetError):
+            self.budget.settle('received',90,{'answer':'altered'},reconcile_received=True)
+        self.budget.settle('received',100,response,reconcile_received=True)
+        self.assertEqual(self.reserve('received',100),response)
+        self.assertEqual(self.budget.snapshot()['generation_attempts'],1)
+
     def test_rest_bound_unverified_is_a_hard_gate(self):
         with self.assertRaisesRegex(BudgetError,'billing bound is not verified'):
             execution_gate(dict(self.cfg,rest_total_output_bound_verified=False),Path(self.tmp.name)/'missing.json')
