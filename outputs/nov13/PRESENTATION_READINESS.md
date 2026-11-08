@@ -16,7 +16,7 @@ Checked against the local `CIS6930_Project_Guidelines.pdf`, physical pages 9–1
 | Reproducibility | Frozen settings, code, inputs, outputs and offline audits archived; code walkthrough/debugger fixture available | Be able to locate which run produced each displayed number. |
 | Slides | Not completed | Produce and submit PDF by November 12, 11:59 PM. |
 | Unscripted understanding | Walkthrough guide available; personal understanding has not been assessed | Rehearse the 10-minute talk and six-minute Q&A without notes. |
-| Heathrow extension | Specific source candidates and six-turn question templates prepared | Verify content/rights, annotate, adapt contract and run before claiming any Heathrow result. |
+| Heathrow extension | Original cockpit video visually inspected; six timestamped classroom questions/reference answers and linked handout prepared | Review labels personally. Dataset rights/acquisition, continuous chunking and a versioned contract remain prerequisites for model results. |
 
 The guideline allocates 30 points to live Q&A/fundamentals, 15 to technical exposition, 12 to results/evidence and 8 to delivery/discussion. Early-slot leniency does not relax understanding of code and fundamentals. A live demo is optional.
 
