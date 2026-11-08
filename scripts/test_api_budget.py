@@ -93,7 +93,7 @@ class BudgetTests(unittest.TestCase):
 
     def test_rest_bound_unverified_is_a_hard_gate(self):
         with self.assertRaisesRegex(BudgetError,'billing bound is not verified'):
-            execution_gate(self.cfg,Path(self.tmp.name)/'missing.json')
+            execution_gate(dict(self.cfg,rest_total_output_bound_verified=False),Path(self.tmp.name)/'missing.json')
 
     def test_usage_counts_thinking_and_full_uncached_input(self):
         response=dict(modelVersion=self.cfg['model'],usageMetadata=dict(promptTokenCount=100,
@@ -113,6 +113,32 @@ class BudgetTests(unittest.TestCase):
             result=backend.generate('system','prompt',[],128)
         self.assertEqual(result['finish_reason'],'dry_run')
         self.assertFalse(self.path.exists())
+
+    def test_full_plan_maximum_fits_cap_with_thinking_included(self):
+        per_call=(self.cfg['max_input_tokens']*self.cfg['input_nanousd_per_token']+
+                  self.cfg['max_billed_output_tokens']*self.cfg['output_nanousd_per_token'])
+        self.assertEqual(per_call,16_680_000)
+        self.assertEqual(40*per_call,667_200_000)
+        self.assertLessEqual(60*per_call,CAP_NANOUSD)
+        self.assertEqual(self.cfg['max_billed_output_tokens'],self.cfg['max_output_tokens'])
+
+    def test_count_free_and_success_resume_has_no_duplicate_http(self):
+        calls=[]
+        cfg=self.cfg
+        class Synthetic:
+            def post(self,model,method,payload):
+                calls.append(method)
+                if method=='countTokens':
+                    return {'totalTokens':100}
+                return dict(modelVersion=cfg['model'],usageMetadata=dict(promptTokenCount=100,
+                    candidatesTokenCount=20,thoughtsTokenCount=30,totalTokenCount=150),
+                    candidates=[dict(finishReason='STOP',content=dict(parts=[dict(text='answer')]))])
+        backend=Backend(cfg,Path(self.tmp.name),{},True,Synthetic(),self.budget,'test-project')
+        backend.context=['test',1,'fifo']
+        self.assertEqual(backend.generate('system','prompt',[],128)['text'],'answer')
+        self.assertEqual(backend.generate('system','prompt',[],128)['text'],'answer')
+        self.assertEqual(calls,['countTokens','generateContent'])
+        self.assertEqual(self.budget.snapshot()['gross_committed_nanousd'],100*750+50*3750)
 
     def test_backend_excess_usage_halts_even_with_unknown_model(self):
         cfg=self.cfg

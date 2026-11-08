@@ -28,7 +28,7 @@ def validate_config(cfg):
     pinned = dict(model='gemini-3.8-flash', api_version='v1beta',
                   input_nanousd_per_token=750, output_nanousd_per_token=3750,
                   max_input_tokens=12000, max_output_tokens=2048,
-                  max_billed_output_tokens=67584,
+                  max_billed_output_tokens=2048, count_tokens_cost_nanousd=0,
                   thinking_level='LOW', gross_allowance_usd='5.00', max_generation_attempts=60)
     if any(cfg.get(k) != v for k, v in pinned.items()):
         raise BudgetError('Configuration differs from reviewed model, rates or bounds')
@@ -145,13 +145,13 @@ class Backend:
                        generationConfig=dict(candidateCount=1,
                            maxOutputTokens=self.cfg['max_output_tokens'],
                            thinkingConfig=dict(thinkingLevel=self.cfg['thinking_level'])))
-        # The Qwen field limit stays recorded; Gemini needs its own combined
-        # thinking+answer envelope. Both backends use the same answer validator.
+        # The Qwen field limit stays recorded. Gemini maxOutputTokens caps
+        # thinking plus answer tokens, under the verified REST contract.
         request_hash = digest(dict(model=self.cfg['model'], payload=payload))
         rid = digest(dict(context=self.context, request_hash=request_hash))
         self.planned.append(dict(context=self.context, request_id=rid, request_sha256=request_hash,
                                  image_ids=ids, qwen_field_limit=limit,
-                                 gemini_visible_output_parameter=self.cfg['max_output_tokens'],
+                                 gemini_combined_output_parameter=self.cfg['max_output_tokens'],
                                  gemini_billed_output_reservation_tokens=self.cfg['max_billed_output_tokens']))
         if not self.execute:
             return dict(text='unknown', finish_reason='dry_run', output_tokens=0,
@@ -159,9 +159,9 @@ class Backend:
                         request_sha256=request_hash, gemini_usage=None)
         count_payload = dict(generateContentRequest=dict(model='models/'+self.cfg['model'], **payload))
         count_id = 'count:'+rid
-        # Reserve input-envelope cost even for countTokens. Documentation does
-        # not pin a countTokens price; retain this conservative reserve permanently.
-        reserve_count = self.cfg['max_input_tokens']*self.cfg['input_nanousd_per_token']
+        # CountTokens is documented as unbilled, including generateContentRequest.
+        # Keep a durable zero-cost entry for duplicate/crash protection.
+        reserve_count = self.cfg['count_tokens_cost_nanousd']
         counted_response = self.budget.reserve(count_id, digest(count_payload), reserve_count,
                                              'count', dict(project=self.project))
         if counted_response is None:
