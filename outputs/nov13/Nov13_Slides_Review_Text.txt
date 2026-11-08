@@ -1,0 +1,103 @@
+REVIEW DRAFT — 10 main slides + 3 backup slides
+
+SLIDE 1
+Context Compaction for Delayed Recall in Aircraft Video Question Answering
+Preliminary comparison of bounded visual and dialogue memory
+
+SLIDE 2: Can compact memory preserve earlier evidence?
+Question | When useful evidence leaves recent context, can compact memory preserve visual details and corrected names?
+Anchor: StreamChat | Training-free hierarchical video-feature memory for streaming, multi-round interaction.
+Our extension | Persistent observation and dialogue records; a learned retention scorer is planned. The current selector is untrained.
+StreamChat-inspired record adaptation; not a reproduction of its feature-memory implementation.
+Preparation notes: 60 seconds. Explain the memory need before naming models. StreamChat: Xiong et al., ICLR 2025, https://arxiv.org/abs/2501.13468. Its training-free method must not be described as training the proposed MLP. Approved proposal: outputs/Venkatesan_proposal.tex.
+
+SLIDE 3: Heathrow makes delayed recall concrete
+Original video time | Context available at that moment
+10:02 | Prominent aircraft at left; call it “Cedar.”
+16:44 | Intervening taxi view; user renames Cedar → Maple.
+23:25 | Ask: what colours were on the first aircraft’s tail?
+Linked classroom illustration only • no Heathrow model results • no claim about departure priority
+Preparation notes: 65 seconds. Open outputs/nov13/heathrow_queue/classroom_example.html if useful; do not depend on live playback. Reference answer: red, white and blue, supported by 10:02. Correction tests dialogue binding, not aircraft identity recognition. Source: Approach and Departure Videos / Stefan Buntenbach, “London (LHR) | long taxiing and departure from runway 27R | Airbus A320 pilots + cockpit views”, https://www.youtube.com/watch?v=eJGAgZc1w5A&t=602s ; intervening view t=1004s; recall t=1405s. Creator credit is not a reuse licence. Selected timestamps are illustrative, not a scored continuous-chunk experiment. The addition connects memory to visible aircraft in a busy airport setting without asserting measured traffic intensity or queue length.
+
+SLIDE 4: Only bounded state crosses a turn boundary
+Stage | What the implementation does
+Observe | Four current frames + shared cached, uncertain captions.
+Answer | Use prior bounded state, current input and one common readout.
+Update | Combine old records with current observations and user facts.
+Pack + reload | Select records; enforce both text budgets; save and restore.
+512 Qwen tokens for retained text • four retained images + four current images • no archive retrieval
+Preparation notes: 75 seconds. The full prompt is larger than 512 tokens: current observations, question, instructions and images are additional input. Both serialized state and rendered memory/source menu must fit. Answers are generated before ingesting that turn. The controlled replay uses neutral prior-report markers rather than retaining actual model answers. scripts/fair_memory.py and scripts/fair_comparison.py.
+
+SLIDE 5: The comparison changes text selection
+Control | FIFO | Structured
+Record encoder | Same observation + dialogue schema | Same observation + dialogue schema
+Text policy | Keep the most recent suffix | Fixed priorities + query/entity links
+Evidence images | Same four most recent past frames | Same four most recent past frames
+Solver and budget | Shared readout; 512 retained tokens | Shared readout; 512 retained tokens
+Structured selection can skip an oversized record; FIFO stops at the suffix boundary.
+Preparation notes: 65 seconds. The policy is a heuristic, not a trained neural network. Candidate encoding, cached perception and image IDs are matched. Structured priorities include conflict/correction/name and relevant scene records. The experiment tests the policy package, including packing behaviour. scripts/scene_memory.py: priority; scripts/fair_memory.py: bound. Training and a learned-scorer ablation remain pending.
+
+SLIDE 6: Two development videos; twelve questions
+Evaluation unit | Current evidence
+Sources | One Zurich episode + one Schiphol episode
+Questions per policy | Six immediate + six delayed questions
+A supported answer | Correct requested content AND valid supporting source(s)
+Ground truth status | Assistant-reviewed labels; independent human review pending
+Two source videos are not twelve independent samples. Neither clip is a held-out test set.
+Preparation notes: 50 seconds. The metric is stricter than correct wording or valid JSON. Alias subcomponents alone do not establish a visually supported answer. The delayed citation menu requires evidence at least two chunks old. Reference evidence and answer labels are used offline, not exposed to the solver. Both videos have been used during development; independence and future held-out groups remain unresolved.
+
+SLIDE 7: Current results: retention helps one solver
+Frozen solver / policy | All supported | Delayed supported
+Qwen 2.5-VL-3B · FIFO | 2 / 12 | 0 / 6
+Qwen 2.5-VL-3B · structured | 2 / 12 | 0 / 6
+Gemini 3.8 Flash · FIFO | 6 / 12 | 0 / 6
+Gemini 3.8 Flash · structured | 8 / 12 | 2 / 6
+Preliminary development results • matched memory/image inputs • different backbone/decoding settings
+Preparation notes: 85 seconds. Qwen job 581676 completed Nov 7: outputs/nov13/RESULTS.md. Gemini: outputs/nov13/gemini_comparison/RESULTS.md. Do not claim a general model ranking or statistical significance. Gemini is a solver-transfer diagnostic on the same bounded states, not an exact decoding-controlled ranking. Within each solver the selection policy is compared fairly. Qwen remained 0/6 delayed despite retaining required source groups on 4/6 delayed questions. Gemini conservative cumulative ledger: $0.57791475, under the $5 cap.
+
+SLIDE 8: Having a source is not the same as using it
+A recovered detail | Zurich, delayed turn 4: structured Gemini recalls broken white clouds and cites zurich_f01; FIFO abstains.
+A remaining failure | Correct old/current names without valid visual evidence still fail the fully supported-answer criterion.
+A diagnostic limit | Qwen with relevant old frames + complete naming history: 3/12 supported, including 1/6 delayed.
+The diagnostic changes available evidence; it is not a gain produced by the retention method.
+Preparation notes: 70 seconds. Gemini semantic_review.json in run_20261107_recovery contains the Zurich example. Its structured Zurich alias answer has the expected name pair but no valid source evidence; do not score that as fully supported. The Qwen oracle diagnostic also retains the same cached captions and is not a pure isolation of perception. outputs/nov13/oracle_diagnostic/RESULTS.md. Evidence suggests a readout/perception bottleneck remains, but this tiny diagnostic cannot establish its unique cause.
+
+SLIDE 9: Trace one question through the code
+Inspect in VS Code | Question to answer
+causal_turn → bind_caption | Which current inputs are allowed? Who attaches source IDs?
+FairMemory.bound | Why did this record fit, survive or get evicted?
+answer_question → parse_choices | Is a cited source eligible, and does eligibility prove truth?
+ingest → save/reload → offline review | What persists, and when are reference labels consulted?
+Local F5 fixture: synthetic data, no model/API calls, character budget. Real runs use tokenizer tokens.
+Preparation notes: 55 seconds. Use code as preparation; avoid spending the presentation stepping through every loop. CODE_WALKTHROUGH.md has exact entry points, breakpoint watches and exercises. The demo uses len(text) and an unknown-returning generator, so its trace is not an accuracy result. VS Code is suitable for inspecting changing before/after state. The production runner verifies matching image IDs and reloads only bounded state.
+
+SLIDE 10: What is established — and what comes next
+Established | A causal, persistent baseline; matched-input comparisons; a measurable gap between source retention and supported answers.
+Next experiment | Resolve independent source groups; review labels; train and test the proposed small retention scorer against FIFO and this heuristic.
+Heathrow’s added value | Aircraft-centred detail and correction examples. A scored extension requires usable source access, continuous clips and checked labels.
+The learned-compaction hypothesis is still open. Heathrow is an illustration, not new accuracy evidence.
+Preparation notes: 45 seconds. Close with the specific research contribution being pursued: reliable delayed recall under a fixed persistent memory budget. Do not describe this as airport slot allocation, ATC decision making or operational queue management. First-presentation baseline requirements are met by the current prototype/results; training and held-out evaluation remain future work.
+
+SLIDE 11: Backup · exact controls and remaining limits
+Item | Current setting / consequence
+Qwen | Pinned 3B revision; greedy; seed 17; 128-token visual fields + 32-token source selection.
+Gemini | 3.8 Flash; LOW thinking; 2,048 output/thinking limit; provider-default sampling.
+Perception | 45 shared accepted cached captions; three missing; some captions inaccurate.
+Memory | Actual generated answers excluded; free-running error propagation is untested.
+Multi-field readout is preliminary infrastructure; do not pool it with the planned single-answer protocol.
+Preparation notes: Qwen revision 66285546d2b821cf421d4f5eb2576359d3770cd3. Missing captions: Zurich f13, Schiphol f07 and f11. Inputs and before/after states matched across solver comparisons. 33 cluster tests passed; 58 local tests reported for the Gemini preparation. GAIVI Qwen comparison ran 189 seconds on TITAN RTX; oracle diagnostic 55 seconds. These run durations are not total project compute.
+
+SLIDE 12: Backup · the proposed learned retention scorer
+Inputs and output | Frozen text embeddings + record age, source type, entity links and query relevance → probability that a record should be retained.
+Training | Class-balanced binary cross-entropy; AdamW at 10⁻³; batch 32; up to 1,000 steps per seed; validation-selected settings.
+A falsifiable test | On independent held-out groups, compare supported delayed recall at the same memory/image budget against FIFO and the fixed heuristic.
+Planned, not implemented or trained • no retention labels or future questions available at test time
+Preparation notes: Training-only labels identify support for future checked questions. Seeds 17, 29, 41; validate every 100 steps. Approved proposal details are in outputs/Venkatesan_proposal.tex. Explain why BCE fits binary retention labels; class weighting addresses imbalance but cannot repair unreliable labels. Test data must remain unseen during selection/tuning. The secondary attempt-count sweep in the proposal has not been run. Lecture relevance and page references: outputs/nov13/LECTURE_RELEVANCE.md.
+
+SLIDE 13: Backup · sources and provenance
+Primary paper | Xiong et al. StreamChat: Streaming Video Understanding and Multi-round Interaction with Memory-enhanced Knowledge. ICLR 2025. arXiv:2501.13468.
+Experimental record | Frozen configurations, raw outputs and semantic reviews: outputs/nov13/RESULTS.md; oracle_diagnostic/; gemini_comparison/.
+Heathrow and assistance | Video: Approach and Departure Videos / Stefan Buntenbach. AI assistance supported code, analysis and presentation preparation; current labels are assistant-reviewed.
+Heathrow source: youtube.com/watch?v=eJGAgZc1w5A • no video/frames redistributed in this deck
+Preparation notes: Primary paper https://arxiv.org/abs/2501.13468. Heathrow https://www.youtube.com/watch?v=eJGAgZc1w5A. Existing dataset provenance and rights status: DATA_SOURCES.md and outputs/nov13/heathrow_queue/README.md. Qwen model https://huggingface.co/Qwen/Qwen2.5-VL-3B-Instruct. Repository https://github.com/MayFairMI6/aircraft-video-context-compaction. The presenter must understand and defend all AI-assisted material. This deck has 10 main slides and 3 backup slides.
+

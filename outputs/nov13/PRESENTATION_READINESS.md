@@ -2,7 +2,7 @@
 
 Checked against the local `CIS6930_Project_Guidelines.pdf`, physical pages 9–11, on November 7, 2026. User has confirmed proposal approval and the November 13 Slot A booking.
 
-**The preliminary experiment evidence is available. The presentation itself is not finished.** Slot A requires a working pipeline, a main result and one baseline; preliminary numbers are acceptable when labeled, and ablations may remain planned. This does not establish completion of the approved learned-compaction research objective.
+**The preliminary experiment evidence and a 13-slide review draft are available. Claude's requested full code/data audit, final revisions, personal rehearsal and submission remain pending.** Slot A requires a working pipeline, a main result and one baseline; preliminary numbers are acceptable when labeled, and ablations may remain planned. This does not establish completion of the approved learned-compaction research objective.
 
 | Requirement | Current evidence | Remaining work |
 |---|---|---|
@@ -14,7 +14,7 @@ Checked against the local `CIS6930_Project_Guidelines.pdf`, physical pages 9–1
 | Failure analysis | Missing/incorrect captions, unavailable or unselected citations, unresolved order/name-plus-evidence answers | Show one actual failure and distinguish retained evidence from supported answers. |
 | Lecture relevance | Eight unique locally available course decks reviewed, 619 pages | Explain relevant retrieval, token/context and MLP/loss concepts; do not claim unrelated generative mechanisms are implemented. |
 | Reproducibility | Frozen settings, code, inputs, outputs and offline audits archived; code walkthrough/debugger fixture available | Be able to locate which run produced each displayed number. |
-| Slides | Not completed | Produce and submit PDF by November 12, 11:59 PM. |
+| Slides | Ten main slides + three backups; rendered and visually reviewed; PDF and text companion saved | Complete Claude audit/review, revise as needed, and submit PDF by November 12, 11:59 PM. |
 | Unscripted understanding | Walkthrough guide available; personal understanding has not been assessed | Rehearse the 10-minute talk and six-minute Q&A without notes. |
 | Heathrow extension | Original cockpit video visually inspected; six timestamped classroom questions/reference answers and linked handout prepared | Review labels personally. Dataset rights/acquisition, continuous chunking and a versioned contract remain prerequisites for model results. |
 
@@ -35,7 +35,7 @@ The most defensible current finding is that preserving records alone did not imp
 
 Keep preparation in one three-hour evening session before the slide deadline. The preferred Saturday before November 13 is November 7; November 14 would be too late. This document does not create or change any reminder.
 
-- 60 minutes: assemble a concise deck around the question, StreamChat connection, causal pipeline, controlled comparison, results, failure and next experiment.
+- 60 minutes: review the draft against Claude's independent code/data audit and sharpen the task, StreamChat connection, matched comparison and negative result.
 - 60 minutes: use `CODE_WALKTHROUGH.md` and the existing synthetic debugger fixture to trace one turn, eviction, source selection and scoring. The fixture's character budget is not the experiment's tokenizer budget.
 - 40 minutes: deliver the 10-minute explanation and practice unscripted questions about data leakage, citations, token limits, the planned loss and why the result is preliminary.
 - 20 minutes: verify every number/source attribution, export the slides, inspect the PDF and submit before November 12 at 11:59 PM.
