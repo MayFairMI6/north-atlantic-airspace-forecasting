@@ -54,7 +54,7 @@ def execution_gate(cfg, path=VERIFICATION):
         raise BudgetError('Private verification must be owned by this user and mode 600')
     value = json.loads(path.read_text())
     required = ('credits_checked', 'credit_eligibility_verified', 'credits_applied',
-                'billing_available', 'dedicated_project', 'monthly_provider_cap_enforced',
+                'billing_available', 'api_billing_active', 'dedicated_project', 'monthly_provider_cap_enforced',
                 'project_has_no_other_clients', 'paid_execution_authorized')
     if any(value.get(k) is not True for k in required):
         raise BudgetError('Account verification incomplete; credits/provider cap are not confirmed')
@@ -299,7 +299,9 @@ def run(cfg, args, verification):
                   preparation_uses_placeholder_answers=not args.execute,
                   execution_ready=(cfg['rest_total_output_bound_verified'] and
                                    cfg['count_tokens_pricing_verified'] and
-                                   cfg['account_status']['provider_cap_verified']))
+                                   cfg['account_status']['provider_cap_verified'] and
+                                   cfg['account_status'].get('api_billing_active', False) and
+                                   cfg['account_status'].get('execution_authorized', False)))
     atomic_json(args.output/'request_manifest.json',backend.planned)
     atomic_json(args.output/'results.json',report)
     print(json.dumps(dict(completed=True,dry_run=not args.execute,

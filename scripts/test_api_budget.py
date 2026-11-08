@@ -91,6 +91,25 @@ class BudgetTests(unittest.TestCase):
         network.assert_not_called()
         keys.assert_not_called()
 
+    def test_applied_credit_and_cap_cannot_bypass_prepay_activation(self):
+        from api_budget import atomic_json, digest
+        import datetime as dt
+        path=Path(self.tmp.name)/'account.json'
+        value={key:True for key in ('credits_checked','credit_eligibility_verified',
+            'credits_applied','billing_available','dedicated_project',
+            'monthly_provider_cap_enforced','project_has_no_other_clients',
+            'paid_execution_authorized')}
+        value.update(api_billing_active=False,project_id='test-project',
+            verified_date=dt.datetime.now(dt.timezone.utc).date().isoformat(),
+            model=self.cfg['model'],config_sha256=digest(self.cfg),
+            monthly_provider_cap_nanousd=5_000_000_000)
+        atomic_json(path,value)
+        with self.assertRaisesRegex(BudgetError,'Account verification incomplete'):
+            execution_gate(self.cfg,path)
+        value['api_billing_active']=True
+        atomic_json(path,value)
+        self.assertEqual(execution_gate(self.cfg,path)['project_id'],'test-project')
+
     def test_rest_bound_unverified_is_a_hard_gate(self):
         with self.assertRaisesRegex(BudgetError,'billing bound is not verified'):
             execution_gate(dict(self.cfg,rest_total_output_bound_verified=False),Path(self.tmp.name)/'missing.json')
