@@ -1,0 +1,46 @@
+{
+  "question": "Does four-frame visual-feature retention help short image-plane forecasting beyond fixed latest-two annotated positions?",
+  "status": "Frozen before model results",
+  "anchor": "FlowATC methodological inspiration; not architecture reproduction",
+  "sources": [
+    "Taipei Taoyuan",
+    "Dubai",
+    "Toronto Pearson",
+    "Heathrow"
+  ],
+  "split": {
+    "train": [
+      "taoyuan",
+      "dubai"
+    ],
+    "validation": [
+      "toronto"
+    ],
+    "test": [
+      "heathrow"
+    ]
+  },
+  "history_frames": 8,
+  "retained_frames": 4,
+  "predict_frames": 3,
+  "sampling_seconds": 1,
+  "policies": [
+    "numeric_only",
+    "spaced",
+    "recent",
+    "visual_change"
+  ],
+  "encoder": "Frozen ResNet18 ImageNet1K V1, full224 resize",
+  "forecast": "Compact MLP CFM residual around latest-two-point CV;1000steps;seed17;20Euler;20samples",
+  "selection": "Observed feature changes only; all8features may be computed before retaining4; no acquisition savings claim",
+  "numeric_conditioning": "Latest two annotated observed cockpit positions shared by all policies; oracle-track-assisted, not autonomous detection",
+  "checkpoint": "Validation fixed-noise CFM loss every100steps",
+  "limits": [
+    "Only four short clips; image-plane camera-relative coordinates, not metres or synchronized ADS-B",
+    "Approximate LK-assisted, assistant-reviewed labels; eight-pixel annotation uncertainty assumption",
+    "Overlapping windows within source; only one validation and one test recording; airport/camera/source confounded",
+    "No significance, operational safety, long-term or dialogue claim",
+    "No paid APIs or training"
+  ],
+  "labels_sha256": "cfb5639befa919a9e707db9eea2305b734b7bb0c5d75089ccd3d4405066fd1f1"
+}

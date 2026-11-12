@@ -1,0 +1,72 @@
+{
+  "date": "2026-11-08",
+  "scope": "Additional real video data from major international airports",
+  "new_ready_to_train_datasets": 0,
+  "results": [
+    {
+      "name": "Airbus Aircraft Detection",
+      "repository": "Kaggle",
+      "url": "https://www.kaggle.com/airbusgeo/airbus-aircrafts-sample-dataset/activity",
+      "evidence": "Satellite still imagery; CC BY-NC-SA 4.0",
+      "decision": "Exclude from temporal-video dataset"
+    },
+    {
+      "name": "PlanesNet",
+      "repository": "Kaggle",
+      "url": "https://www.kaggle.com/rhammell/planesnet/data",
+      "evidence": "Satellite chips from California airports",
+      "decision": "Exclude from temporal-video dataset"
+    },
+    {
+      "name": "Hong Kong apron footage in Dual-Mode Collision Risk-Warning",
+      "repository": "Brunel / Roboflow",
+      "url": "https://bura.brunel.ac.uk/bitstream/2438/32923/1/FullText.pdf",
+      "evidence": "Paper identifies real Hong Kong International Airport fixed-camera multi-aircraft video; no GT. Also uses MSFS and diecast footage. Roboflow link inaccessible in web tool; cannot confirm real video included or license.",
+      "decision": "Best new domain-matched lead; access and rights unresolved"
+    },
+    {
+      "name": "AAD dataset in DT-YOLO",
+      "repository": "Paper",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11946845/",
+      "evidence": "Images sampled from 90 real surveillance videos at Shuangliu and Tianfu; availability statement says data within article, not verified raw-video release",
+      "decision": "Relevant literature / request lead, not ready-to-download footage"
+    },
+    {
+      "name": "Real Aircraft Landing Footage Dataset",
+      "repository": "Zenodo / GitHub",
+      "url": "https://github.com/Hayniel/Real-Aircraft-Landing-Footage-Dataset/",
+      "evidence": "270 annotated landing images; original Amsterdam and Istanbul video links listed alongside out-of-scope airports; repository claims CC0 but underlying third-party source rights not established here",
+      "decision": "Source discovery only; isolate qualifying major airports and verify original footage rights"
+    },
+    {
+      "name": "Amelia10-Bench / Amelia42",
+      "repository": "CMU / Hugging Face",
+      "url": "https://ameliacmu.github.io/amelia-dataset/",
+      "evidence": "Real surface trajectories and maps, including JFK April 2023 in benchmark; not camera video",
+      "decision": "Useful future nonvisual auxiliary experiment; cannot replace video or be assumed synchronized"
+    },
+    {
+      "name": "General Aviation Aircraft Labeled Image Dataset",
+      "repository": "Mendeley",
+      "url": "https://data.mendeley.com/datasets/wbnsf4ydc5/2",
+      "evidence": "CC BY4.0 real runway/taxiway imagery at non-towered airports",
+      "decision": "Excluded by major-international-airport-only scope"
+    },
+    {
+      "name": "Airport turnaround Nagano",
+      "repository": "Roboflow / paper",
+      "url": "https://www.mdpi.com/1424-8220/26/13/4231",
+      "evidence": "1446 images from eight Matsumoto turnaround videos",
+      "decision": "Excluded by major-hub scope"
+    },
+    {
+      "name": "aviation-airport-daylight",
+      "repository": "Hugging Face",
+      "url": "https://huggingface.co/datasets/sirlab-ai/aviation-airport-daylight__de7k6sbj",
+      "evidence": "Dataset card explicitly says no real-world sensor recordings",
+      "decision": "Excluded synthetic data"
+    }
+  ],
+  "conclusion": "No newly verified ready-to-use continuous-video dataset. Prioritize Hong Kong provenance/access, then licensed Sydney/Haneda sources; do not count still images or trajectories toward video training target.",
+  "cost_usd": 0
+}

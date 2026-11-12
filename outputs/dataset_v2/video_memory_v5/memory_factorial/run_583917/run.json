@@ -1,0 +1,33 @@
+{
+  "model": "/home/a/aravindav/generativeai_video_memory/model_cache/models--Qwen--Qwen2.5-VL-3B-Instruct/snapshots/66285546d2b821cf421d4f5eb2576359d3770cd3",
+  "gpu": "NVIDIA TITAN RTX",
+  "torch": "2.5.1+cu121",
+  "transformers": "4.51.3",
+  "conditions": [
+    "current_only",
+    "visual_only",
+    "dialogue_only",
+    "combined"
+  ],
+  "training": false,
+  "paid_calls": 0,
+  "text_budget": {
+    "visual": 256,
+    "dialogue": 256,
+    "total": 512
+  },
+  "image_budget": {
+    "current": 4,
+    "retained": 4
+  },
+  "retention": "FIFO chunk descriptions; deterministic hash reservoir images; explicit user instructions plus FIFO questions; identical component states across conditions",
+  "limits": [
+    "Component ablation, not trained proposal scorer",
+    "Dialogue contains previous user turns only, not generated answers",
+    "Visual and dialogue capacities reserved equally; unused capacity not reassigned",
+    "Different image counts across component ablations are intentional; compare visual_only versus combined for matched image input"
+  ],
+  "completed": true,
+  "validation_sha256": "02b4d2000f7e9b83fa91e2761034ea1d4e7449bb8223f403ff87d10935461426",
+  "test_sha256": "ba9732e3d887566ec97bdb447ee878d65d25d5362a8ec2810e416453e6055679"
+}

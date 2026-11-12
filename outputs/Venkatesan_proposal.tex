@@ -1,103 +1,95 @@
 \documentclass[10pt]{article}
 \usepackage[letterpaper,margin=0.62in]{geometry}
 \usepackage[T1]{fontenc}
-\usepackage{lmodern}
-\usepackage{microtype}
-\usepackage{enumitem}
-\usepackage{tabularx}
-\usepackage{booktabs}
-\usepackage{array}
-\usepackage{amsmath}
-\usepackage[hidelinks]{hyperref}
-\usepackage{titlesec}
-\usepackage{xcolor}
+\usepackage{lmodern,microtype,enumitem,tabularx,booktabs,array,amsmath,amssymb,hyperref,titlesec}
+\hypersetup{hidelinks}
 \setlength{\parindent}{0pt}
-\setlength{\parskip}{2.5pt}
+\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{1em}
 \setlist{nosep,leftmargin=1.2em}
 \titleformat{\section}{\bfseries\normalsize}{}{0pt}{}
-\titlespacing*{\section}{0pt}{4pt}{1.5pt}
-\newcommand{\tight}{\vspace{-1mm}}
+\titlespacing*{\section}{0pt}{5pt}{2pt}
 \begin{document}
 \pagestyle{plain}
-
 \begin{center}
-{\Large\bfseries Context Compaction for Delayed Recall\\in Aircraft Video Question Answering}\\[1mm]
+{\Large\bfseries Selective Observation History for\\Probabilistic Aircraft Trajectory Forecasting}\\[1mm]
 {\normalsize Aravinda Venkatesan \quad | \quad Undergraduate (CIS 4930)}
 \end{center}
 \vspace{-2mm}
 
 \section*{Question}
-Compact airport-video memory must preserve earlier movements, dialogue references, event order, uncertainty and evidence while bounding inference cost. \textbf{This project asks whether learned compaction of persistent event memory and conversation history improves delayed aircraft-movement and follow-up answer accuracy over recent-window and summary baselines under the same retained-context budget.}
+Airport forecasting needs past motion, while later video questions need evidence of earlier events. This revision retains forecasting as the core and adds a shared visual-memory budget test; instructor acceptance is pending. Existing numeric/visual pilots show no retention benefit. \textbf{This project asks whether selective history retention improves probabilistic aircraft forecasts over matched-budget baselines while preserving correct, frame-supported answers about earlier visible events.}
 
 \section*{Primary paper and background}
-\textbf{Primary paper: StreamChat}~\cite{streamchat} combines streaming-video memory with dialogue-history retrieval, directly anchoring the memory-focused question. \textbf{Supporting literature:} AVIS~\cite{avis} motivates a secondary comparison of reasoning attempts. Qwen2.5-VL~\cite{qwen} provides the frozen visual-language backbone. AirTrackSim'25~\cite{airtrack} supplies synthetic Heathrow sequences and aircraft annotations. Commons footage~\cite{commons} supplies international cabin-view probes. \textbf{Extension:} train bounded, provenance-aware event/dialogue retention; isolate conversation compaction from event retention. Implement a smaller StreamChat-inspired adaptation.
+\textbf{Primary: FlowATC}~\cite{flowatc} generates aircraft futures using conditional flow matching (CFM), anchoring forecasting and training. StreamChat~\cite{streamchat} supports streaming visual memory and delayed interaction. AVIS~\cite{avis} motivates distinguishing evidence retention from reasoning effort, held fixed here. Amelia~\cite{amelia} supplies airport trajectories and a forecasting benchmark. Wan et al.~\cite{futureguided} combine temporal selection with training-only flow guidance. \textbf{Extension:} evaluate the same retained video observations through future-position error and grounded event questions, with forecasting primary; history compression/downsampling alone is not novel. Our compact models do not reproduce FlowATC's Transformer.
 
 \section*{Method}
-\textbf{Pipeline.} (1) Reveal contiguous video chunks causally, sampling four frames per chunk; future frames/questions are unavailable. A frozen \texttt{Qwen2.5-VL-3B-Instruct} emits candidate observations with source-frame indices. (2) Build separate event records (subject, movement, time interval, evidence pointer, uncertainty) and dialogue records (speaker, aliases, resolved references, task constraints, prior answers). Mark assistant answers as reported, distinct from observations. (3) A trained MLP scores old/new records for retention using frozen text embeddings, age, source type, entity links, and current-query relevance. Deterministic packing enforces a combined \textbf{512-token memory cap plus four retained evidence images}; current input is four frames, each at most 448 pixels on its long edge. Merge duplicates/alias updates; preserve timestamps and uncertain conflicts. (4) Answer from current frames and compact memory, then update dialogue state. Save/reload across chunks/restarts; reset between episodes; keep inference weights frozen.
+\textbf{Completed numeric core.} From nonoverlapping 90-record, 1-Hz windows, sample 12 observed positions ($-55,\ldots,0$ s) and six future positions ($+5,\ldots,+30$ s). Centre metre coordinates on the latest position. Spaced, recent and displacement-change rules retain six $(x,y,\mathrm{time})$ states, including the same latest two for constant velocity (CV). Selection uses the observed prefix only. An original 22,156-parameter MLP has two 128-unit SiLU layers. For residual $r=(y-\hat y_{\rm CV})/100$, Gaussian $z$ and $t\sim U[0,1]$, minimize $\mathbb E\|v_\theta((1-t)z+tr,c,t)-(r-z)\|^2$. AdamW uses $10^{-3}$, batch 128 and 1,500 steps; fixed-noise validation selects every 100 steps. Sample 20 futures with 20 Euler steps; seed 17.
 
-\textbf{Training.} Train the scorer with class-balanced binary cross-entropy: $L=-\sum_i[w_+y_i\log p_i+w_-(1-y_i)\log(1-p_i)]$. Training-only labels identify records supporting later checked questions, alias resolution, or event-order evidence; unsupported observation records receive negative labels. Test selection sees the observed prefix and current question only. Use AdamW, learning rate $10^{-3}$, batch 32, up to 1,000 steps per seed, validation every 100 steps, seeds 17/29/41. Select quotas/thresholds on validation; main comparison: frozen backbone, one 128-token answer. A secondary $K=1$ versus 3 sweep uses independent sampling (temperature 0.7, top-$p$ 0.9) and majority vote; account for its additional compute separately.
+\textbf{Adopted shared-memory experiment.} At each cutoff, fix two current frames and the same two latest annotated positions. Retain $B\in\{0,2,4\}$ additional earlier frames using recent, spaced or past-feature-change selection; $B=0$ is one common current-only condition. One causal frame-ID/timestamp manifest feeds both a forecaster and a frozen Qwen2.5-VL answerer. Frozen ImageNet ResNet18 produces normalized 512-D features from clean $224\times224$ frames. A trained $512\to32$ projection and mask-aware MLP use four historical slots plus two current slots, keeping parameter count fixed across budgets. Train each arm with the same initialization, AdamW settings, 1,000 steps and validation rule; predict three future image points using CFM residuals scaled by 32 pixels. Include a track-only ablation that zeros images. This remains annotated-track-assisted, image-plane forecasting.
+
+The Qwen answerer receives exactly the selected/current RGB frames, timestamps and a delayed temporal/spatial question; it returns an answer and supporting frame IDs. Hold prompt, resolution and generation allowance fixed; supply no persistent dialogue summaries or hidden full history. Review event order and motion relative to fixed landmarks, plus unanswerable cases. This tests retained evidence, not a jointly trained forecasting/dialogue model. Feature selection may inspect all past candidates; storage reduction does not establish encoder savings. Learned semantic selection, dialogue adaptation and reasoning-rollout sweeps are optional.
 
 \section*{Data}
-\textbf{Required core; provisional target:} 60 six-turn episodes (360 question--answer cases), split 36 train / 12 validation / 12 test, from AirTrackSim'25's 12 sequences~\cite{airtrack}. Split verified simulation groups before generating conversations. The release has 23,534 raw frames; simulation-run mapping remains unresolved, so all sequences are development-only until independent groups are established. SEQ01 is excluded from unseen evaluation. Each episode uses contiguous chunks from one timeline, not unrelated flights spliced together. Use raw frames without answer overlays. Create scripted conversation annotations over existing sequences; no human-subject collection. Labels use track IDs, image-plane box displacement and visible-region entry indices offline only; avoid physical-motion claims without calibration. Audit answers/evidence; exclude occluded, boundary, identity-ambiguous, and near-tied events.
+\textbf{Numeric:} four pinned Amelia-10 JFK hourly files (April 2/9/16/23, 2023): 371 train, 277 validation, 667 evaluation windows; dataset-card BSD-2-Clause with stated research-use restriction. Aircraft-labelled records meet altitude $[-50,50]$ ft MSL, speed $\leq40$kt, $\geq90\%$ original reports and one-second jumps$\leq30$m. This is a surface proxy; full-window future filtering conditions eligibility. Use fresh days and prefix-only eligibility for confirmatory work; physical-aircraft independence is unverified.
 
-\textbf{Memory probes.} Balance delayed event recall, event order, and conversation-dependent follow-ups. Require relevant evidence to precede the query by at least two chunks or turns and leave the recent-frame buffer. Test alias retention, explicit dialogue corrections, intervening questions, and source-frame evidence tracing; separate observed-event recall from unseen-interval inference. Compare checked dialogue histories with free-running histories for error propagation. AirTrackSim permits non-commercial research with citation but prohibits redistribution of source/modified footage; release code, permitted abstract labels, and source manifests separately.
-
-\textbf{Alternate data:} TartanAviation's public 1.9-GB KAGC sample~\cite{tartan} remains subject to data-specific reuse/visibility checks; it is not yet acquired. \textbf{International development probes:} one six-turn episode each from checksum-verified Schiphol and Zurich Commons clips~\cite{commons}: 12 questions on visible landmarks, sampled event order, aliases/corrections and evidence tracing. Reference labels are frozen; adapter debugging makes these development sources. Reserve fresh footage for later held-out claims; report cabin-view results separately from aircraft tracking. Hong Kong footage is excluded at present visibility. Two files permit descriptive results, with airport/viewpoint/domain confounded; follow file-specific CC BY-SA terms.
+\textbf{Video:} existing 88 frames from Taipei/Dubai train (20 windows), Toronto validation (14), Heathrow evaluation (14). LK-assisted cockpit points were assistant-reviewed; independent review is pending. Camera-relative pixels mix camera/aircraft motion; assumed 8-pixel uncertainty is unmeasured. Windows overlap; Dubai's exact location is inferred and Heathrow's target is a C-17. Terms: Taipei/Dubai CC BY 3.0; Toronto CC BY 4.0; Heathrow CC BY-SA 2.0; credits follow references. These inspected sources are development evidence. \textbf{New probe target:} 24 reviewed event questions, 12 validation and 12 fresh evaluation, across at least six recording groups with forecast-training sources separate. Annotate event intervals, aircraft identity, answers, visible support and future image points on the \emph{same clips}; reject unsuitable footage rather than pad counts. Existing 108/24/36 QA examples are candidate sources, not aligned forecast labels. No synchronized ADS-B/video dataset is claimed.
 
 \section*{Evaluation plan}
-\textbf{Primary:} exact accuracy on delayed/follow-up questions under the same 512-token/four-memory-image cap and four current frames. Compare learned compaction with (a) recent-window FIFO, (b) recursive text-summary plus uniform evidence retention, and (c) an untrained structured-memory policy using recency/relevance. Full available history is a separately costed diagnostic reference. Share the frozen observation extractor across policies to isolate compaction. Ablations remove dialogue compaction (FIFO turns) or event/evidence links while preserving capacity. Report alias/correction, event-order and evidence-tracing accuracy, retention precision/recall, unsupported claims, memory size and end-to-end latency, with minimal job/runtime provenance for reproducibility. Bound live/KV stores; exclude archival logs from retrieval. Cluster uncertainty by verified source group; report descriptively if groups are too few. \textbf{The hypothesis is unsupported if learned compaction fails to outperform the strongest bounded baseline on delayed/follow-up accuracy.} Analyze retained facts and whether extra reasoning helps memory failures. Slot A reports a matched untrained retention baseline; learned training and three-seed ablations remain gated on eligible source splits.
+Primary: sample-mean ADE/FDE versus CV, track-only CFM and the strongest matched-budget retention policy. Secondary: delayed-answer accuracy, evidence correctness, joint grounded accuracy and justified abstention. Plot each outcome against $B$ separately; do not pool them. Keep common current input, model capacity, training steps and VLM allowance fixed. Record source groups, seed and selection/storage overhead; use validation only for decisions. Report best-of-20 as oracle coverage and the existing energy score as marginal 2D, not joint calibration. \textbf{Falsification:} a selective-retention benefit is unsupported if it fails against the strongest equal-budget baseline on fresh sources; assess forecasting and QA separately.
+
+\textbf{Completed results:} numeric ADE: CV 22.18 m; spaced/recent/change CFM 25.11/24.28/25.75 m. Earlier fixed-four-feature visual ADE: CV 6.99 px; track-only 6.08; spaced/recent/change 9.38/8.66/10.00 px. No retention advantage; visual differences are comparable to assumed label uncertainty. New budget sweep ADE: current-only 11.89 px; recent versus change at $B=2$: 7.73/12.99; at $B=4$: 7.28/7.65; track-only 5.61. No selective benefit; grounded event-QA remains pending. Analyze camera motion, drift, source shift and failures without presenting hypotheses as established causes. Single-seed pilot results are labelled; additional seeds/source groups strengthen later claims.
 
 \section*{Compute plan}
-\textbf{GAIVI access is established, usable, and tested}. Use the 48-GB MacBook Pro for preprocessing, label audits, cached embeddings, small-scorer training and bounded Qwen pilots (MPS/MLX; benchmark compatibility and memory). Keep formal comparisons on one pinned CUDA backend; local quantization/backend changes require separate validation. Provisional cluster timing: 12 s/generation including encoding. Observation extraction: $60\times6\times12/3600=1.2$ h. Training: $1{,}000\times0.8\times3/3600\approx0.7$ h. Validation/test: $24\times6\times5\times3\times2\times12/3600=14.4$ h (compaction plus answer). Two ablations: $12\times6\times2\times3\times2\times12/3600=2.88$ h; secondary extra attempts: $12\times6\times2\times3\times12/3600=1.44$ h. International testing: $12\times3\times3\times2\times12/3600=0.72$ h. Free-running tests: $12\times6\times5\times3\times2\times12/3600=7.2$ h. Optional real-video validation: $12\times3\times3\times2\times12/3600=0.72$ h plus 0.04 h extraction. Local extraction/training could save $1.2+0.7=1.9$ h (conditional 31.1-h allowance); retain the \textbf{33 allocated GPU-hour ceiling} pending benchmarks. One Saturday evening session, 6--9 PM: prepare (30 min), bounded experiments (90 min), analyze/checkpoint (60 min). Keep minimal job/status/runtime/environment records; no routine usage ledger. Queue overruns checkpoint asynchronously. \textbf{Single-GPU fallback (<2 h):} 8 four-turn episodes, three policies, at most two generations/turn: $8\times4\times3\times2\times12/60=38.4$ min plus $8\times4\times12/60=6.4$ min observations, 100 training steps/setup; use 224-pixel/64-token caps and verify elapsed time.
+GAIVI is usable/tested; the 48-GB MacBook Pro handles preparation/review. TITAN RTX jobs 584141/584634 completed in 16/22 s. Planning: eight visual arms $\times1{,}000\times0.05/3600=0.11$GPU-h; extraction $2{,}400\times0.5/3600=0.33$h; 24 QA probes $\times7$arms $\times30/3600=1.40$h. These assumed rates need benchmarking; reserve 8 GPU-h with debugging/optional seeds. \textbf{Under-two-hour fallback:} one-seed cached-input forecasting pilot plus a reviewed QA subset on one GPU; queue time is additional. Log configs, seeds, hashes, jobs. No paid tuning is required; optional API work retains the cumulative \$5 cap and verified-cost gate.
 
 \section*{Milestones}
 \small
-Complete milestone work in the preceding Saturday session; preserve stated delivery deadlines.
-
-\begin{tabularx}{\textwidth}{@{}p{0.16\textwidth}X@{}}
-\toprule
-\textbf{Date} & \textbf{Milestone} \\
-\midrule
-Oct 12 & Complete revised approval process; pin StreamChat; smoke test causal chunks and saved memory. \\
-Oct 19 & Resolve source groups/licenses; annotate causal memory/dialogue and two cabin-view probes. \\
-Oct 26 & Benchmark Mac/cluster runtime and memory; freeze eligible groups, backend and feasible protocol. \\
-Nov 2 & Develop readout and packing; train only after source-group verification; validate restart continuity. \\
-Nov 6--9 & Run matched untrained baselines; inspect answer fields, citations and retained evidence. \\
-Nov 12--13 & Slides due Nov 12, 11:59 PM; confirmed Slot A presentation Nov 13: pipeline, main result, baseline. \\
-Nov 16--30 & Finish ablations, three seeds, reasoning sweep, and eligible real/international probes; verify reproducibility. \\
-Dec 7--11 & Finalize report, code, provenance, and failure analysis; submit Dec 11, 11:59 PM. \\
-\bottomrule
+\begin{tabularx}{\textwidth}{@{}p{0.14\textwidth}X@{}}
+Oct 12 & Original plan: approval and pinning. Historical plan, not completion-date evidence. \\
+Oct 19 & Original plan: source groups and annotations. \\
+Oct 26 & Original plan: observation/memory adapters. \\
+Nov 2 & Original plan: controlled baseline development. \\
+Nov 9 & Freeze pilots and shared-budget protocol; request scope acceptance. \\
+Nov 10--13 & Resolve scope by Nov 10; Claude prepares slides Nov 11; review/rehearse Nov 12, 6--9 PM; submit by 11:59 PM; present Nov 13. \\
+Nov 16 & Review shared-clip event/track labels; freeze fresh groups and prefix eligibility. \\
+Nov 23 & Run matched-budget forecasting/QA; additional seeds if feasible. \\
+Nov 30 & Freeze supported results, source-level failures and ablations. \\
+Dec 7--11 & Verify reproducibility and finalize report/code; submit Dec 11. \\
 \end{tabularx}
 \normalsize
 
 \section*{Risk and fallback}
-\textbf{If training is unstable, simplify to dialogue-record scoring with fixed event retention. If eligible source splits remain unresolved, Slot A reports untrained baselines and failure analysis; learned claims wait for valid training/evaluation.} If event extraction fails audit by Oct 26, simplify visible events and separately evaluate compaction on identical checked observation inputs, labeled as an oracle-perception diagnostic. If independent timelines remain unverified, report a within-source development study and obtain independent sources before held-out claims; fewer episodes alone do not fix dependence. Omit footage failing suitability/terms checks. If runtime exceeds the plan, use four-turn episodes/reduced inputs for Slot A. Analyze identity drift, forgotten aliases, unsupported stored claims, and missing evidence; never supply ground truth to end-to-end inference.
+If scope is unaccepted by Nov 10, present the approved memory study. If reviewed shared-clip events/tracks are unavailable by Nov 16, keep numeric forecasting primary and report the visual/QA work as limited diagnostics; do not claim integration. If Qwen observation/citations fail by Nov 23, report separate answer/evidence failures with the reviewed subset, not tuned test answers. Training instability or overruns use a smaller model/cached fallback; preserve CV and negative results. No independent-label or calibration claim without supporting review.
 
 \section*{Contribution table}
 \small
-Base: \url{https://github.com/hmxiong/StreamChat}, MIT, HEAD \texttt{f8bcd22ef68cb69f59bcae29ed9fe93f75c077be}. Adapt for Qwen on one GPU (full runner: two 80-GB GPUs); retain notices and pin dependencies.\par
-\begin{tabularx}{\textwidth}{@{}p{0.20\textwidth}p{0.29\textwidth}X@{}}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.20\textwidth}>{\raggedright\arraybackslash}p{0.24\textwidth}>{\raggedright\arraybackslash}X@{}}
 \toprule
-\textbf{Component} & \textbf{Origin} & \textbf{Proposed change} \\
+\textbf{Component} & \textbf{Origin} & \textbf{Implemented change/status} \\
 \midrule
-Memory design & StreamChat-inspired & Bounded event/dialogue stores with evidence and source roles. \\
-Retention model & Original & Train record scoring; deterministic capacity-constrained compaction. \\
-Backbone/data & Qwen / AirTrackSim / optional footage & Frozen observations; scripted, checked multi-turn aviation probes. \\
-Evaluation & Original & Delayed recall, history ablations, error propagation, restart continuity. \\
+CFM / history & Project code; FlowATC-inspired & Residual MLP, sampler, three history rules and CV; no FlowATC code reused. \\
+Visual conditioning & Project code; torchvision & Four-feature pilot and mask-aware budget sweep complete. \\
+Labels / evaluation & Project code; licensed footage & LK-assisted points, causal tests and independent metric recomputation; weak labels disclosed. \\
+Shared memory / QA & Project code; StreamChat-inspired & Shared manifest/QA adapters implemented; reviewed event probes pending. \\
 \bottomrule
 \end{tabularx}
-\normalsize
+\normalsize\par\vspace{3pt}
+Source paths, runtime pins and SHA-256 records: \path{CONTRIBUTIONS.md}; base checkout \texttt{0ae692d91e4b}; new pilot files are not yet committed.
 
 \section*{AI tool declaration}
-ChatGPT/Codex assisted literature discovery, design, implementation, tests and editing. Structured movement-memory and raw-image scene-adapter development tests ran on GAIVI; learned retention and held-out evaluation remain pending.
+Codex assisted literature review, code, tests, analysis and writing; presenter verification remains required.
 
 \newpage
 \begin{thebibliography}{9}\small
-\bibitem{streamchat} H. Xiong et al. ``Streaming Video Understanding and Multi-round Interaction with Memory-enhanced Knowledge.'' \emph{ICLR}, 2025. \url{https://arxiv.org/abs/2501.13468}
+\bibitem{flowatc} M. Petit et al. ``FlowATC: Aircraft Trajectory Prediction via Flow Matching.'' arXiv:2609.16528, 2026. \url{https://arxiv.org/abs/2609.16528}
+\bibitem{streamchat} H. Xiong et al. ``Streaming Video Understanding and Multi-round Interaction with Memory-enhanced Knowledge.'' ICLR, 2025. \url{https://arxiv.org/abs/2501.13468}
 \bibitem{avis} A. Jeddi et al. ``AVIS: Adaptive Test-Time Scaling for Vision-Language Models.'' arXiv:2606.11576, 2026. \url{https://arxiv.org/abs/2606.11576}
-\bibitem{qwen} S. Bai et al. ``Qwen2.5-VL Technical Report.'' arXiv:2502.13923, 2025. \url{https://arxiv.org/abs/2502.13923}
-\bibitem{airtrack} A. Mansour et al. ``A Synthetic Multi-View Tracking and 3D Pose Dataset for Automated Airport Visual Surveillance.'' \emph{MATCOS}, 2025. Dataset: \url{https://doi.org/10.5281/zenodo.17287924}; terms: \url{https://github.com/cbelez/AirTrackSim25/blob/main/LICENSE}.
-\bibitem{tartan} J. Patrikar et al. ``TartanAviation: Image, Speech, and ADS-B Trajectory Datasets for Terminal Airspace Operations.'' arXiv:2403.03372, 2024. \url{https://arxiv.org/abs/2403.03372}; public vision sample: \url{https://github.com/castacks/TartanAviation/tree/main/vision}.
-\bibitem{commons} Wikimedia Commons contributors. International airport videos; metadata, checksums and sparse frames checked Oct 16, 2026. Quahadi, ``Landing Schiphol 121512'' (CC BY-SA 3.0): \url{https://commons.wikimedia.org/wiki/File:Landing_Schiphol_121512.webm}. Jo-Jo Eumerus, ``Airplane landing at Zurich Kloten Airport'' (CC BY-SA 4.0): \url{https://commons.wikimedia.org/wiki/File:Airplane_landing_at_Zurich_Kloten_Airport.webm}. IamCristYe, ``An Airplane landing at HKIA 202010311319'' (CC BY-SA 4.0): \url{https://commons.wikimedia.org/wiki/File:An_Airplane_landing_at_HKIA_202010311319.webm}.
+\bibitem{amelia} I. Navarro et al. ``Amelia: A Large Dataset and Benchmark for Airport Surface Movement Forecasting.'' arXiv:2407.21185. \url{https://arxiv.org/abs/2407.21185}. Data: \url{https://huggingface.co/datasets/AmeliaCMU/Amelia-10}.
+\bibitem{futureguided} W. Wan et al. ``Future guided encoding and interaction-aware conditional flow matching for multimodal trajectory prediction.'' \emph{Neurocomputing}, 698, 134250, 2026. \url{https://doi.org/10.1016/j.neucom.2026.134250}
 \end{thebibliography}
+
+\section*{Software and visual sources}
+\small
+\href{https://commons.wikimedia.org/wiki/File:Plane\_Spotting\_Nippon\_Cargo\_Boeing\_747-8\_Runway\_at\_RCTP\_with\_ATC\_\%E6\%A1\%83\%E5\%9C\%92\%E6\%A9\%9F\%E5\%A0\%B4\%E8\%B5\%B7\%E9\%99\%8D.webm}{Taoyuan footage}: small Jia; CC BY 3.0. \href{https://commons.wikimedia.org/wiki/File:Emirates\_A380\_in\_Dubai\_Airport.webm}{Dubai footage}: Klaus Hesse; CC BY 3.0. \href{https://commons.wikimedia.org/wiki/File:A380\_Taking\_off\_from\_YYZ.webm}{Toronto footage}: LeoTor; CC BY 4.0. \href{https://commons.wikimedia.org/wiki/File:RAF\_C-17\_being\_marshalled\_at\_Heathrow.ogv}{Heathrow footage}: Simon Boddy from Maidenhead, Uk; CC BY-SA 2.0. Software: \href{https://docs.pytorch.org/vision/0.20/models/generated/torchvision.models.resnet18.html}{torchvision ResNet18, IMAGENET1K\_V1}.
 \end{document}

@@ -1,0 +1,73 @@
+{
+  "version": "shared_visual_memory_v1",
+  "status": "Frozen before new forecasting run; development sources only",
+  "anchor": "FlowATC",
+  "adopted_by_user": "2026-11-08: do it",
+  "main_question": "How does visual history selection under fixed budgets affect aircraft forecasting?",
+  "secondary_question": "Does the same selected evidence preserve delayed event answers and support?",
+  "history_budgets": [
+    0,
+    2,
+    4
+  ],
+  "fixed_current_frames": 2,
+  "eligible_observations": 8,
+  "forecast_horizon_points": 3,
+  "policies": [
+    "recent",
+    "spaced",
+    "feature_change"
+  ],
+  "conditions": 7,
+  "track_only_ablation": "Eighth forecasting arm with all visual slots masked; same numeric inputs and parameter count",
+  "selection": "Query-independent; past-only feature change; no semantic event-detector claim",
+  "numeric": "Latest two assistant-reviewed annotated positions identical across forecasting arms; not supplied to QA",
+  "training": {
+    "design": "Separate model per arm, matched initialization, capacity, data and steps",
+    "steps": 1000,
+    "seeds": [
+      17
+    ],
+    "optimizer": "AdamW",
+    "learning_rate": 0.001,
+    "batch_size": 32,
+    "checkpoint": "Every100steps;minimum fixed-noise validation CFM loss;noise seed29",
+    "objective": "CV residual/32; straight CFM;uniform time;Gaussian noise",
+    "samples": 20,
+    "euler_steps": 20,
+    "sampling_seed": 41
+  },
+  "architecture": "Frozen ResNet18 IMAGENET1K_V1 features;512to32 projection;6 fixed masked feature/time/presence slots;215to128to128to6 MLP",
+  "qa": {
+    "backbone": "Frozen Qwen2.5-VL",
+    "max_answer_tokens": 128,
+    "max_citation_tokens": 24,
+    "generation": "Greedy",
+    "persistent_dialogue": false,
+    "review": "Independent event/answer/support approval required before inference",
+    "target_questions": 24,
+    "target_split": {
+      "validation": 12,
+      "fresh_evaluation": 12
+    },
+    "minimum_target_recording_groups": 6,
+    "current_queue": "48 existing development windows; not24 independently labelled questions; new groups required"
+  },
+  "limits": [
+    "Previously inspected four weak-label sources; not confirmatory",
+    "20/14/14 overlapping windows; only one validation and one eval recording",
+    "Approximate camera-relative image-plane coordinates; assumed8px uncertainty notmeasured",
+    "No operational,calibration,long-term-memory or integrated-dialogue claim",
+    "No visualbenefit established by old pilots",
+    "Feature selection may encode all observedframes;storage is not acquisitioncost"
+  ],
+  "script_sha256": {
+    "shared_visual_memory.py": "e58e9409a4fd1788b021b167377c0b6c5aa55a278f4d55163bac676bf627d6db",
+    "shared_budget_forecast.py": "9338a86fa8899233b50b433f2301672e905052ce5915082f3da27619226582aa",
+    "prepare_shared_budget_qa.py": "6867c5800ce9464760167c908de81993c73572c4bb1b50d8d1058d56f7bbb5c0",
+    "run_shared_budget_qa.py": "8a6d4480ab48d54e44b2d720a4007c471af96a09e0b26270665a96e1900641ce",
+    "test_shared_visual_memory.py": "554a89ad56126bdd7b7e7854521137da1b28c5fc21ee999c9f8ec3108d684ccd",
+    "gaivi_shared_budget.sbatch": "eab749c38412054e2ab5936a396558a35eb9fbbf6387a6ccc967affa0ae02227"
+  },
+  "paid_calls": 0
+}

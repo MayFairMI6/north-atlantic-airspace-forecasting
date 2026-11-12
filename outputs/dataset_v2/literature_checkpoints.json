@@ -1,0 +1,65 @@
+[
+  {
+    "id": "L1",
+    "name": "Method and primary paper",
+    "status": "passed_for_adaptation_claim",
+    "check": "StreamChat remains motivation for bounded temporal memory; our source-record pipeline is an adaptation, not reproduced StreamChat architecture. Review new text/visual separation against this claim before comparison.",
+    "sources": [
+      "https://arxiv.org/html/2501.13468v1#S3",
+      "https://arxiv.org/html/2501.13468v1#A6"
+    ],
+    "finding": "Primary method uses LongVA, visual feature memory and dialogue memory with separate scheduling stages. Our source-record pipeline is an adaptation, not reproduction. Heterogeneous model choice is an engineering ablation, not a reported StreamChat result."
+  },
+  {
+    "id": "L2",
+    "name": "Source rights and independence",
+    "status": "passed_recorded_source_group_checks",
+    "check": "CC BY 4.0 data attribution; source/date grouping; aircraft overlap and visibility. Existing development sources cannot become unseen test.",
+    "sources": [
+      "major_airport_v4/attribution.json",
+      "major_airport_v4/source_manifest.json"
+    ],
+    "finding": "14 real recordings with recorded Commons licenses; normalized creator groups disjoint; Kuala Lumpur excluded; source checksum or official-transcode provenance retained. Not airport-disjoint."
+  },
+  {
+    "id": "L3",
+    "name": "Question and evidence quality",
+    "status": "assistant_review_and_integrity_checks_complete",
+    "check": "No answer-bearing choices; reference grounded in reviewed visible evidence; delayed visual and text-recall tasks distinguished. Empty-memory, shuffled/removed-evidence and question-only controls.",
+    "sources": [
+      "outputs/nov13/audit_revision/AUDIT.md",
+      "https://arxiv.org/abs/2307.03172"
+    ],
+    "finding": "Video108/24/36; 336 continuity sampling views and168 adjacent evidence views inspected. Causal, duplicate, split and citation checks pass; human review pending.13 frame delays >60s are not automatically StreamBench long-term events."
+  },
+  {
+    "id": "L4",
+    "name": "Tuning model and modality",
+    "status": "pending",
+    "check": "Recheck exact supported base model, image schema, adapter behavior and reasoning settings before export. No claim full Gemini weight access.",
+    "sources": [
+      "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/tuning/supervised-tuning/prepare-data",
+      "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/tuning/image"
+    ]
+  },
+  {
+    "id": "L5",
+    "name": "Cost release",
+    "status": "blocked",
+    "check": "Exact token counting not verified; Cloud tuning API disabled at last check. Reconcile all spend, price and epochs, reserve evaluation/storage; gross total <= $5. Never treat cloud budgets as a hard spending limit.",
+    "sources": [
+      "https://cloud.google.com/model-garden/pricing"
+    ]
+  },
+  {
+    "id": "L6",
+    "name": "Optical flow method",
+    "status": "component_experiment_complete_no_accuracy_claim",
+    "sources": [
+      "https://docs.pytorch.org/vision/master/models/generated/torchvision.models.optical_flow.raft_large.html",
+      "https://docs.opencv.org/4.10.0/dc/d6b/group__video__track.html",
+      "video_memory_v5/selection_comparison.json"
+    ],
+    "finding": "RAFT-Large provides a frozen dense-flow comparison on GAIVI. LK remains sparse baseline; uniform retained as main baseline because no held-out evidence-admission improvement observed. Answer accuracy not measured."
+  }
+]

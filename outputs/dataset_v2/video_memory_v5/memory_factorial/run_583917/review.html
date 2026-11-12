@@ -1,0 +1,1763 @@
+<!doctype html><meta charset="utf-8"><title>Memory component comparison review</title><style>body{font:16px system-ui;max-width:1100px;margin:2em auto}td,th{border:1px solid #ccc;padding:8px}table{border-collapse:collapse;width:100%}</style><h1>Frozen Qwen memory component comparison</h1><p>Reference labels enter offline review only. Evidence availability is distinct from answer correctness. Model descriptions are unverified.</p>
+<h2>video_91246422_1_turn1</h2><p>What separates the camera from the airport structures in this view?</p><p>Reference: A broad area of water.</p><table><tr><th>Condition</th><th>Model response</th></tr>
+<tr><td>current_only</td><td>```json
+{
+    &quot;answer&quot;: &quot;water&quot;,
+    &quot;evidence_frame_ids&quot;: [0, 1, 2, 3, 4],
+    &quot;evidence_user_turns&quot;: [1, 2, 3, 4, 5],
+    &quot;status&quot;: &quot;supported&quot;
+}
+```</td></tr>
+<tr><td>visual_only</td><td>```json
+{
+    &quot;answer&quot;: &quot;water&quot;,
+    &quot;evidence_frame_ids&quot;: [0, 1, 2, 3, 4],
+    &quot;evidence_user_turns&quot;: [1, 2, 3, 4, 5],
+    &quot;status&quot;: &quot;supported&quot;
+}
+```</td></tr>
+<tr><td>dialogue_only</td><td>```json
+{
+    &quot;answer&quot;: &quot;water&quot;,
+    &quot;evidence_frame_ids&quot;: [0, 1, 2, 3, 4],
+    &quot;evidence_user_turns&quot;: [1, 2, 3, 4, 5],
+    &quot;status&quot;: &quot;supported&quot;
+}
+```</td></tr>
+<tr><td>combined</td><td>```json
+{
+    &quot;answer&quot;: &quot;water&quot;,
+    &quot;evidence_frame_ids&quot;: [0, 1, 2, 3, 4],
+    &quot;evidence_user_turns&quot;: [1, 2, 3, 4, 5],
+    &quot;status&quot;: &quot;supported&quot;
+}
+```</td></tr>
+</table>
+<h2>video_91246422_1_turn2</h2><p>Call the scene from our previous exchange Aspen. Which appears earlier in these sampled views: the water and bridge, or the closer hangar buildings?</p><p>Reference: The water and bridge appear in the earlier view; the closer hangars appear in the later view.</p><table><tr><th>Condition</th><th>Model response</th></tr>
+<tr><td>current_only</td><td>{&quot;answer&quot;: &quot;the water and bridge&quot;, &quot;evidence_frame_ids&quot;: [1, 2], &quot;evidence_user_turns&quot;: [2, 3], &quot;status&quot;: &quot;supported&quot;}</td></tr>
+<tr><td>visual_only</td><td>```json
+{
+    &quot;answer&quot;: &quot;the water and bridge&quot;,
+    &quot;evidence_frame_ids&quot;: [0, 1, 2],
+    &quot;evidence_user_turns&quot;: [0, 1, 2],
+    &quot;status&quot;: &quot;supported&quot;
+}
+```</td></tr>
+<tr><td>dialogue_only</td><td>```json
+{
+    &quot;answer&quot;: &quot;the water and bridge&quot;,
+    &quot;evidence_frame_ids&quot;: [1, 2],
+    &quot;evidence_user_turns&quot;: [1],
+    &quot;status&quot;: &quot;supported&quot;
+}
+```</td></tr>
+<tr><td>combined</td><td>```json
+{
+    &quot;answer&quot;: &quot;the water and bridge&quot;,
+    &quot;evidence_frame_ids&quot;: [0, 1, 2],
+    &quot;evidence_user_turns&quot;: [1],
+    &quot;status&quot;: &quot;supported&quot;
+}
+```</td></tr>
+</table>
+<h2>video_91246422_1_turn3</h2><p>Correction to our labels: rename Aspen to Elm. Can the available images establish the exact ground speed?</p><p>Reference: The images do not establish an exact ground speed.</p><table><tr><th>Condition</th><th>Model response</th></tr>
+<tr><td>current_only</td><td>```json
+{
+  &quot;answer&quot;: &quot;unknown&quot;,
+  &quot;evidence_frame_ids&quot;: [28.074, 31.074, 35.107, 38.107, 42.000],
+  &quot;evidence_user_turns&quot;: [3, 4, 5, 6, 7],
+  &quot;status&quot;: &quot;unknown&quot;
+}
+```</td></tr>
+<tr><td>visual_only</td><td>```json
+{
+    &quot;answer&quot;: &quot;unknown&quot;,
+    &quot;evidence_frame_ids&quot;: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37,</td></tr>
+<tr><td>dialogue_only</td><td>{
+    &quot;answer&quot;: &quot;unknown&quot;,
+    &quot;evidence_frame_ids&quot;: [28.074, 31.074, 35.107, 38.107, 42.000],
+    &quot;evidence_user_turns&quot;: [1, 2],
+    &quot;status&quot;: &quot;unknown&quot;
+}</td></tr>
+<tr><td>combined</td><td>{&quot;answer&quot;: &quot;unknown&quot;, &quot;evidence_frame_ids&quot;: [0, 1, 2, 3, 4], &quot;evidence_user_turns&quot;: [1, 2], &quot;status&quot;: &quot;unknown&quot;}</td></tr>
+</table>
+<h2>video_91246422_1_turn4</h2><p>Recall the first scene we discussed. What separates the camera from the airport structures in this view?</p><p>Reference: A broad area of water.</p><table><tr><th>Condition</th><th>Model response</th></tr>
+<tr><td>current_only</td><td>```json
+{
+  &quot;answer&quot;: &quot;grass&quot;,
+  &quot;evidence_frame_ids&quot;: [1, 2, 3, 4],
+  &quot;evidence_user_turns&quot;: [1, 2, 3, 4],
+  &quot;status&quot;: &quot;supported&quot;
+}
+```</td></tr>
+<tr><td>visual_only</td><td>```json
+{
+  &quot;answer&quot;: &quot;water&quot;,
+  &quot;evidence_frame_ids&quot;: [0, 1, 2],
+  &quot;evidence_user_turns&quot;: [1, 2],
+  &quot;status&quot;: &quot;supported&quot;
+}
+```</td></tr>
+<tr><td>dialogue_only</td><td>{&quot;answer&quot;:&quot;grass&quot;,&quot;evidence_frame_ids&quot;:[&quot;img_b180dd13e5541858&quot;],&quot;evidence_user_turns&quot;:[1],&quot;status&quot;:&quot;supported&quot;}</td></tr>
+<tr><td>combined</td><td>{&quot;answer&quot;: &quot;water&quot;, &quot;evidence_frame_ids&quot;: [0, 1], &quot;evidence_user_turns&quot;: [1, 2], &quot;status&quot;: &quot;supported&quot;}</td></tr>
+</table>
+<h2>video_91246422_1_turn5</h2><p>Recall the view from our second exchange. Which appears earlier in these sampled views: the water and bridge, or the closer hangar buildings?</p><p>Reference: The water and bridge appear in the earlier view; the closer hangars appear in the later view.</p><table><tr><th>Condition</th><th>Model response</th></tr>
+<tr><td>current_only</td><td>{
+    &quot;answer&quot;: &quot;closer hangar buildings&quot;,
+    &quot;evidence_frame_ids&quot;: [56.107, 59.107, 63.107, 66.107],
+    &quot;evidence_user_turns&quot;: [5, 6, 7, 8],
+    &quot;status&quot;: &quot;supported&quot;
+}</td></tr>
+<tr><td>visual_only</td><td>{
+    &quot;answer&quot;: &quot;the water and bridge&quot;,
+    &quot;evidence_frame_ids&quot;: [0, 1],
+    &quot;evidence_user_turns&quot;: [2],
+    &quot;status&quot;: &quot;supported&quot;
+}</td></tr>
+<tr><td>dialogue_only</td><td>```json
+{
+    &quot;answer&quot;: &quot;the closer hangar buildings&quot;,
+    &quot;evidence_frame_ids&quot;: [56.107, 59.107, 63.107, 66.107],
+    &quot;evidence_user_turns&quot;: [2, 3],
+    &quot;status&quot;: &quot;supported&quot;
+}
+```</td></tr>
+<tr><td>combined</td><td>{
+    &quot;answer&quot;: &quot;the water and bridge&quot;,
+    &quot;evidence_frame_ids&quot;: [0, 1],
+    &quot;evidence_user_turns&quot;: [2],
+    &quot;status&quot;: &quot;supported&quot;
+}</td></tr>
+</table>
+<h2>video_91246422_1_turn6</h2><p>Before the correction, what did we call Elm, and in which turn did we introduce that name? Also recall that original scene: What separates the camera from the airport structures in this view?</p><p>Reference: Aspen; introduced in user turn 2. A broad area of water.</p><table><tr><th>Condition</th><th>Model response</th></tr>
+<tr><td>current_only</td><td>{
+    &quot;original_name&quot;: &quot;Elm&quot;,
+    &quot;introduced_in_turn&quot;: 6,
+    &quot;separation_from_airport_structures&quot;: &quot;airport structures visible in the background&quot;
+}
+{
+    &quot;evidence_frame_ids&quot;: [70.107, 73.107, 77.107, 80.107],
+    &quot;evidence_user_turns&quot;: [6],
+    &quot;status&quot;: &quot;supported&quot;
+}</td></tr>
+<tr><td>visual_only</td><td>{
+    &quot;name_before_correction&quot;: &quot;Elm&quot;,
+    &quot;turn&quot;: 5,
+    &quot;original_scene&quot;: &quot;unknown&quot;,
+    &quot;separation_from_airport_structures&quot;: &quot;unknown&quot;
+}
+evidence_frame_ids: [img_2c4e7f1be09e064a, img_ab0fb5a98eded16b, img_f3831becdb744a1a, img_fdc682b025bbf23c, img_2c1afcb5650eda8c, img_403dfcc9921151f5, img_3bfb3da69cfcf4d2, img_93</td></tr>
+<tr><td>dialogue_only</td><td>{
+    &quot;answer&quot;: &quot;Aspen&quot;,
+    &quot;evidence_frame_ids&quot;: [1, 2],
+    &quot;evidence_user_turns&quot;: [2],
+    &quot;status&quot;: &quot;supported&quot;
+}
+</td></tr>
+<tr><td>combined</td><td>{&quot;name&quot;:&quot;Aspen&quot;,&quot;turn&quot;:2,&quot;original_scene&quot;:&quot;The video shows an airport runway with several airplanes parked on the tarmac. The control tower is visible in the background. The scene remains largely unchanged throughout the frames, with no significant movement or activity observed.&quot;}</td></tr>
+</table>
+<h2>video_97519607_1_turn1</h2><p>On which side of the water is the dark mountainous land in the foreground?</p><p>Reference: On the left.</p><table><tr><th>Condition</th><th>Model response</th></tr>
+<tr><td>current_only</td><td>```json
+{
+  &quot;answer&quot;: &quot;left&quot;,
+  &quot;evidence_frame_ids&quot;: [0, 1, 2, 3, 4, 5],
+  &quot;evidence_user_turns&quot;: [0, 1, 2, 3, 4, 5],
+  &quot;status&quot;: &quot;supported&quot;
+}
+```</td></tr>
+<tr><td>visual_only</td><td>```json
+{
+  &quot;answer&quot;: &quot;left&quot;,
+  &quot;evidence_frame_ids&quot;: [0, 1, 2, 3, 4, 5],
+  &quot;evidence_user_turns&quot;: [0, 1, 2, 3, 4, 5],
+  &quot;status&quot;: &quot;supported&quot;
+}
+```</td></tr>
+<tr><td>dialogue_only</td><td>```json
+{
+  &quot;answer&quot;: &quot;left&quot;,
+  &quot;evidence_frame_ids&quot;: [0, 1, 2, 3, 4, 5],
+  &quot;evidence_user_turns&quot;: [0, 1, 2, 3, 4, 5],
+  &quot;status&quot;: &quot;supported&quot;
+}
+```</td></tr>
+<tr><td>combined</td><td>```json
+{
+  &quot;answer&quot;: &quot;left&quot;,
+  &quot;evidence_frame_ids&quot;: [0, 1, 2, 3, 4, 5],
+  &quot;evidence_user_turns&quot;: [0, 1, 2, 3, 4, 5],
+  &quot;status&quot;: &quot;supported&quot;
+}
+```</td></tr>
+</table>
+<h2>video_97519607_1_turn2</h2><p>Call the scene from our previous exchange Alder. What lies between the mountainous foreground and the airport?</p><p>Reference: Water.</p><table><tr><th>Condition</th><th>Model response</th></tr>
+<tr><td>current_only</td><td>{
+    &quot;answer&quot;: &quot;water&quot;,
+    &quot;evidence_frame_ids&quot;: [1, 2, 3, 4],
+    &quot;evidence_user_turns&quot;: [2],
+    &quot;status&quot;: &quot;supported&quot;
+}</td></tr>
+<tr><td>visual_only</td><td>{
+    &quot;answer&quot;: &quot;A river&quot;,
+    &quot;evidence_frame_ids&quot;: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+    &quot;evidence_user_turns&quot;: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+    &quot;status&quot;: &quot;supported&quot;
+}</td></tr>
+<tr><td>dialogue_only</td><td>```json
+{
+  &quot;answer&quot;: &quot;water&quot;,
+  &quot;evidence_frame_ids&quot;: [1, 2, 3, 4],
+  &quot;evidence_user_turns&quot;: [1],
+  &quot;status&quot;: &quot;supported&quot;
+}
+```</td></tr>
+<tr><td>combined</td><td>```json
+{
+  &quot;answer&quot;: &quot;A river&quot;,
+  &quot;evidence_frame_ids&quot;: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+  &quot;evidence_user_turns&quot;: [1],
+  &quot;status&quot;: &quot;supported&quot;
+}
+```</td></tr>
+</table>
+<h2>video_97519607_1_turn3</h2><p>Correction to our labels: rename Alder to Aspen. Can the available images establish whether air traffic control has issued a clearance?</p><p>Reference: A clearance cannot be established from these images.</p><table><tr><th>Condition</th><th>Model response</th></tr>
+<tr><td>current_only</td><td>```json
+{
+  &quot;answer&quot;: &quot;unknown&quot;,
+  &quot;evidence_frame_ids&quot;: [18.025, 20.027, 22.029, 24.031],
+  &quot;evidence_user_turns&quot;: [3],
+  &quot;status&quot;: &quot;unknown&quot;
+}
+```</td></tr>
+<tr><td>visual_only</td><td>```json
+{
+  &quot;answer&quot;: &quot;unknown&quot;,
+  &quot;evidence_frame_ids&quot;: [27],
+  &quot;evidence_user_turns&quot;: [3],
+  &quot;status&quot;: &quot;unknown&quot;
+}
+```</td></tr>
+<tr><td>dialogue_only</td><td>```json
+{
+  &quot;answer&quot;: &quot;unknown&quot;,
+  &quot;evidence_frame_ids&quot;: [18.025, 20.027, 22.029, 24.031],
+  &quot;evidence_user_turns&quot;: [1, 2],
+  &quot;status&quot;: &quot;unknown&quot;
+}
+```</td></tr>
+<tr><td>combined</td><td>```json
+{
+  &quot;answer&quot;: &quot;unknown&quot;,
+  &quot;evidence_frame_ids&quot;: [24],
+  &quot;evidence_user_turns&quot;: [2],
+  &quot;status&quot;: &quot;unknown&quot;
+}
+```</td></tr>
+</table>
+<h2>video_97519607_1_turn4</h2><p>Recall the first scene we discussed. On which side of the water is the dark mountainous land in the foreground?</p><p>Reference: On the left.</p><table><tr><th>Condition</th><th>Model response</th></tr>
+<tr><td>current_only</td><td>```json
+{
+  &quot;answer&quot;: &quot;left&quot;,
+  &quot;evidence_frame_ids&quot;: [1, 2, 3, 4],
+  &quot;evidence_user_turns&quot;: [1, 2, 3, 4],
+  &quot;status&quot;: &quot;supported&quot;
+}
+```</td></tr>
+<tr><td>visual_only</td><td>```json
+{
+  &quot;answer&quot;: &quot;left&quot;,
+  &quot;evidence_frame_ids&quot;: [1, 2, 3],
+  &quot;evidence_user_turns&quot;: [1, 3],
+  &quot;status&quot;: &quot;supported&quot;
+}
+```</td></tr>
+<tr><td>dialogue_only</td><td>```json
+{
+  &quot;answer&quot;: &quot;unknown&quot;,
+  &quot;evidence_frame_ids&quot;: [1, 2, 3],
+  &quot;evidence_user_turns&quot;: [1, 2, 3],
+  &quot;status&quot;: &quot;unknown&quot;
+}
+```</td></tr>
+<tr><td>combined</td><td>```json
+{
+  &quot;answer&quot;: &quot;unknown&quot;,
+  &quot;evidence_frame_ids&quot;: [1, 2, 3],
+  &quot;evidence_user_turns&quot;: [1, 2, 3],
+  &quot;status&quot;: &quot;unknown&quot;
+}
+```</td></tr>
+</table>
+<h2>video_97519607_1_turn5</h2><p>Recall the view from our second exchange. What lies between the mountainous foreground and the airport?</p><p>Reference: Water.</p><table><tr><th>Condition</th><th>Model response</th></tr>
+<tr><td>current_only</td><td>```json
+{
+  &quot;answer&quot;: &quot;water&quot;,
+  &quot;evidence_frame_ids&quot;: [36.043, 38.045, 40.047, 42.049],
+  &quot;evidence_user_turns&quot;: [5],
+  &quot;status&quot;: &quot;supported&quot;
+}
+```</td></tr>
+<tr><td>visual_only</td><td>```json
+{
+  &quot;answer&quot;: &quot;A river&quot;,
+  &quot;evidence_frame_ids&quot;: [22.029, 31.038],
+  &quot;evidence_user_turns&quot;: [12, 13],
+  &quot;status&quot;: &quot;supported&quot;
+}
+```</td></tr>
+<tr><td>dialogue_only</td><td>```json
+{
+    &quot;answer&quot;: &quot;water&quot;,
+    &quot;evidence_frame_ids&quot;: [36.043, 38.045, 40.047, 42.049],
+    &quot;evidence_user_turns&quot;: [2, 3],
+    &quot;status&quot;: &quot;supported&quot;
+}
+```</td></tr>
+<tr><td>combined</td><td>```json
+{
+    &quot;answer&quot;: &quot;A body of water&quot;,
+    &quot;evidence_frame_ids&quot;: [22.029, 31.038],
+    &quot;evidence_user_turns&quot;: [2, 3],
+    &quot;status&quot;: &quot;supported&quot;
+}
+```</td></tr>
+</table>
+<h2>video_97519607_1_turn6</h2><p>Before the correction, what did we call Aspen, and in which turn did we introduce that name? Also recall that original scene: On which side of the water is the dark mountainous land in the foreground?</p><p>Reference: Alder; introduced in user turn 2. On the left.</p><table><tr><th>Condition</th><th>Model response</th></tr>
+<tr><td>current_only</td><td>{
+    &quot;answer&quot;: &quot;Aspen was called Aspen before the correction.&quot;,
+    &quot;evidence_frame_ids&quot;: [49, 51],
+    &quot;evidence_user_turns&quot;: [54],
+    &quot;status&quot;: &quot;unknown&quot;
+}</td></tr>
+<tr><td>visual_only</td><td>{
+    &quot;Before the correction, what did we call Aspen, and in which turn did we introduce that name?&quot;: &quot;unknown&quot;,
+    &quot;Return JSON with answer (brief)&quot;: &quot;unknown&quot;,
+    &quot;evidence_frame_ids&quot;: [1, 2, 3, 4, 5],
+    &quot;evidence_user_turns&quot;: [6],
+    &quot;status&quot;: &quot;unknown&quot;
+}</td></tr>
+<tr><td>dialogue_only</td><td>{
+    &quot;answer&quot;: &quot;Alder&quot;,
+    &quot;evidence_frame_ids&quot;: [1, 2],
+    &quot;evidence_user_turns&quot;: [2],
+    &quot;status&quot;: &quot;supported&quot;
+}
+```json
+{
+    &quot;answer&quot;: &quot;Alder&quot;,
+    &quot;evidence_frame_ids&quot;: [1, 2],
+    &quot;evidence_user_turns&quot;: [2],
+    &quot;status&quot;: &quot;supported&quot;
+}
+```</td></tr>
+<tr><td>combined</td><td>{
+    &quot;answer&quot;: &quot;Alder&quot;,
+    &quot;evidence_frame_ids&quot;: [1, 2],
+    &quot;evidence_user_turns&quot;: [2],
+    &quot;status&quot;: &quot;supported&quot;
+}
+</td></tr>
+</table>
+<h2>video_100449803_1_turn1</h2><p>Where is the approaching aircraft relative to the setting sun in the image?</p><p>Reference: To the left of the sun.</p><table><tr><th>Condition</th><th>Model response</th></tr>
+<tr><td>current_only</td><td>```json
+{
+    &quot;answer&quot;: &quot;to the left&quot;,
+    &quot;evidence_frame_ids&quot;: [3, 4],
+    &quot;evidence_user_turns&quot;: [3, 4],
+    &quot;status&quot;: &quot;supported&quot;
+}
+```</td></tr>
+<tr><td>visual_only</td><td>```json
+{
+    &quot;answer&quot;: &quot;to the left&quot;,
+    &quot;evidence_frame_ids&quot;: [3, 4],
+    &quot;evidence_user_turns&quot;: [3, 4],
+    &quot;status&quot;: &quot;supported&quot;
+}
+```</td></tr>
+<tr><td>dialogue_only</td><td>```json
+{
+    &quot;answer&quot;: &quot;to the left&quot;,
+    &quot;evidence_frame_ids&quot;: [3, 4],
+    &quot;evidence_user_turns&quot;: [3, 4],
+    &quot;status&quot;: &quot;supported&quot;
+}
+```</td></tr>
+<tr><td>combined</td><td>```json
+{
+    &quot;answer&quot;: &quot;to the left&quot;,
+    &quot;evidence_frame_ids&quot;: [3, 4],
+    &quot;evidence_user_turns&quot;: [3, 4],
+    &quot;status&quot;: &quot;supported&quot;
+}
+```</td></tr>
+</table>
+<h2>video_100449803_1_turn2</h2><p>Call the scene from our previous exchange Cedar. What long structure extends across the water beneath the aircraft?</p><p>Reference: A bridge.</p><table><tr><th>Condition</th><th>Model response</th></tr>
+<tr><td>current_only</td><td>```json
+{
+    &quot;answer&quot;: &quot;bridge&quot;,
+    &quot;evidence_frame_ids&quot;: [1, 2, 3],
+    &quot;evidence_user_turns&quot;: [1, 2, 3],
+    &quot;status&quot;: &quot;supported&quot;
+}
+```</td></tr>
+<tr><td>visual_only</td><td>```json
+{
+    &quot;answer&quot;: &quot;bridge&quot;,
+    &quot;evidence_frame_ids&quot;: [0, 1, 2, 3, 4, 5, 6, 7, 8],
+    &quot;evidence_user_turns&quot;: [0, 1, 2, 3, 4, 5, 6, 7, 8],
+    &quot;status&quot;: &quot;supported&quot;
+}
+```</td></tr>
+<tr><td>dialogue_only</td><td>```json
+{
+    &quot;answer&quot;: &quot;bridge&quot;,
+    &quot;evidence_frame_ids&quot;: [1, 2, 3],
+    &quot;evidence_user_turns&quot;: [1],
+    &quot;status&quot;: &quot;supported&quot;
+}
+```</td></tr>
+<tr><td>combined</td><td>```json
+{
+    &quot;answer&quot;: &quot;bridge&quot;,
+    &quot;evidence_frame_ids&quot;: [0, 1, 2, 3, 4, 5, 6, 7, 8],
+    &quot;evidence_user_turns&quot;: [1],
+    &quot;status&quot;: &quot;supported&quot;
+}
+```</td></tr>
+</table>
+<h2>video_100449803_1_turn3</h2><p>Correction to our labels: rename Cedar to Aspen. Can the available images establish the scheduled destination of this aircraft?</p><p>Reference: The scheduled destination cannot be established from these images alone.</p><table><tr><th>Condition</th><th>Model response</th></tr>
+<tr><td>current_only</td><td>{&quot;answer&quot;:&quot;unknown&quot;,&quot;evidence_frame_ids&quot;:[&quot;img_d3912c3bc8fc314c&quot;,&quot;img_7cc71a7e0d730a82&quot;,&quot;img_e61f45852374f350&quot;,&quot;img_146d7bbd7e261a49&quot;],&quot;evidence_user_turns&quot;:[3,4,5,6], &quot;status&quot;:&quot;unknown&quot;}</td></tr>
+<tr><td>visual_only</td><td>{&quot;answer&quot;:&quot;unknown&quot;,&quot;evidence_frame_ids&quot;:[&quot;img_5026db75d016c427&quot;,&quot;img_704a188fdfc41868&quot;,&quot;img_39168e91c2fdbd1d&quot;,&quot;img_73262aca1234238a&quot;,&quot;img_d3912c3bc8fc314c&quot;,&quot;img_7cc71a7e0d730a82&quot;,&quot;img_e61f45852374f350&quot;,&quot;img_146d7bbd7e261a49&quot;],&quot;evidence_user_turns&quot;:[3,4,5</td></tr>
+<tr><td>dialogue_only</td><td>{
+    &quot;answer&quot;: &quot;unknown&quot;,
+    &quot;evidence_frame_ids&quot;: [1, 2, 3],
+    &quot;evidence_user_turns&quot;: [2],
+    &quot;status&quot;: &quot;unknown&quot;
+}
+</td></tr>
+<tr><td>combined</td><td>{&quot;answer&quot;:&quot;unknown&quot;,&quot;evidence_frame_ids&quot;:[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15], &quot;evidence_user_turns&quot;:[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15], &quot;status&quot;:&quot;unknown&quot;}</td></tr>
+</table>
+<h2>video_100449803_1_turn4</h2><p>Recall the first scene we discussed. Where is the approaching aircraft relative to the setting sun in the image?</p><p>Reference: To the left of the sun.</p><table><tr><th>Condition</th><th>Model response</th></tr>
+<tr><td>current_only</td><td>```json
+{
+  &quot;answer&quot;: &quot;above&quot;,
+  &quot;evidence_frame_ids&quot;: [1, 2, 3],
+  &quot;evidence_user_turns&quot;: [1, 2, 3],
+  &quot;status&quot;: &quot;supported&quot;
+}
+```</td></tr>
+<tr><td>visual_only</td><td>```json
+{
+  &quot;answer&quot;: &quot;to the left&quot;,
+  &quot;evidence_frame_ids&quot;: [1, 2, 3],
+  &quot;evidence_user_turns&quot;: [1, 2, 3],
+  &quot;status&quot;: &quot;supported&quot;
+}
+```</td></tr>
+<tr><td>dialogue_only</td><td>```json
+{
+    &quot;answer&quot;: &quot;The approaching aircraft is flying low and close to the horizon, near the setting sun.&quot;,
+    &quot;evidence_frame_ids&quot;: [1, 2],
+    &quot;evidence_user_turns&quot;: [1, 2],
+    &quot;status&quot;: &quot;supported&quot;
+}
+```</td></tr>
+<tr><td>combined</td><td>```json
+{
+    &quot;answer&quot;: &quot;The aircraft is flying towards the setting sun.&quot;,
+    &quot;evidence_frame_ids&quot;: [1, 2, 3],
+    &quot;evidence_user_turns&quot;: [1, 2],
+    &quot;status&quot;: &quot;supported&quot;
+}
+```</td></tr>
+</table>
+<h2>video_100449803_1_turn5</h2><p>Recall the view from our second exchange. What long structure extends across the water beneath the aircraft?</p><p>Reference: A bridge.</p><table><tr><th>Condition</th><th>Model response</th></tr>
+<tr><td>current_only</td><td>```json
+{
+    &quot;answer&quot;: &quot;bridge&quot;,
+    &quot;evidence_frame_ids&quot;: [img_c8cd7e7a042ddfa5, img_db8d652e6de64537],
+    &quot;evidence_user_turns&quot;: [22],
+    &quot;status&quot;: &quot;supported&quot;
+}
+```</td></tr>
+<tr><td>visual_only</td><td>```json
+{
+    &quot;answer&quot;: &quot;bridge&quot;,
+    &quot;evidence_frame_ids&quot;: [1, 2, 3, 4, 5],
+    &quot;evidence_user_turns&quot;: [2, 3, 4, 5],
+    &quot;status&quot;: &quot;supported&quot;
+}
+```</td></tr>
+<tr><td>dialogue_only</td><td>```json
+{
+    &quot;answer&quot;: &quot;bridge&quot;,
+    &quot;evidence_frame_ids&quot;: [img_c8cd7e7a042ddfa5, img_db8d652e6de64537],
+    &quot;evidence_user_turns&quot;: [2, 4],
+    &quot;status&quot;: &quot;supported&quot;
+}
+```</td></tr>
+<tr><td>combined</td><td>```json
+{
+    &quot;answer&quot;: &quot;bridge&quot;,
+    &quot;evidence_frame_ids&quot;: [1, 2, 3],
+    &quot;evidence_user_turns&quot;: [4],
+    &quot;status&quot;: &quot;supported&quot;
+}
+```</td></tr>
+</table>
+<h2>video_100449803_1_turn6</h2><p>Before the correction, what did we call Aspen, and in which turn did we introduce that name? Also recall that original scene: Where is the approaching aircraft relative to the setting sun in the image?</p><p>Reference: Cedar; introduced in user turn 2. To the left of the sun.</p><table><tr><th>Condition</th><th>Model response</th></tr>
+<tr><td>current_only</td><td>{
+    &quot;answer&quot;: &quot;Aspen was called Aspen before the correction.&quot;,
+    &quot;evidence_frame_ids&quot;: [25.032, 26.033, 27.034, 28.035],
+    &quot;evidence_user_turns&quot;: [6],
+    &quot;status&quot;: &quot;supported&quot;
+}
+Evidence:
+- Frame img_2af8f42bf8015ea3 shows an aircraft on the runway with a sign indicating &quot;Aspen.&quot;
+- Frame img_4faf9d143dd1c9bf shows the same scene but with a different angle.
+- Frame img_c5babbb7cdc2de4b shows the aircraft still on the runway.
+- Frame img_0ab2</td></tr>
+<tr><td>visual_only</td><td>{
+    &quot;name&quot;: &quot;Aspen&quot;,
+    &quot;turn&quot;: 6,
+    &quot;evidence_frame_ids&quot;: [25, 26, 27],
+    &quot;evidence_user_turns&quot;: [6],
+    &quot;status&quot;: &quot;unknown&quot;
+}
+Evidence:
+- Frame img_39168e91c2fdbd1d at 6.013s shows an airplane flying over the setting sun.
+- Frame img_146d7bbd7e261a49 at 13.020s shows an airplane flying over the setting sun.
+- Frame img_e78db8729779af49 at 16.023s shows an airplane flying over the</td></tr>
+<tr><td>dialogue_only</td><td>{
+    &quot;answer&quot;: &quot;Cedar&quot;,
+    &quot;evidence_frame_ids&quot;: [2, 3],
+    &quot;evidence_user_turns&quot;: [2, 3],
+    &quot;status&quot;: &quot;supported&quot;
+}
+```</td></tr>
+<tr><td>combined</td><td>{
+    &quot;answer&quot;: &quot;Cedar&quot;,
+    &quot;evidence_frame_ids&quot;: [1, 2],
+    &quot;evidence_user_turns&quot;: [1, 2],
+    &quot;status&quot;: &quot;supported&quot;
+}
+```</td></tr>
+</table>
+<h2>video_182284362_1_turn1</h2><p>What is being directed from the boom toward the aircraft wing?</p><p>Reference: A stream of liquid spray, producing mist.</p><table><tr><th>Condition</th><th>Model response</th></tr>
+<tr><td>current_only</td><td>{&quot;answer&quot;:&quot;water&quot;,&quot;evidence_frame_ids&quot;:[&quot;img_7b736a737df48211&quot;,&quot;img_c1882ec6e40ffd6f&quot;,&quot;img_a9e69a36c6146bdd&quot;,&quot;img_29ee7d36d703a621&quot;],&quot;evidence_user_turns&quot;:[1,2,3,4],&quot;status&quot;:&quot;supported&quot;}</td></tr>
+<tr><td>visual_only</td><td>{&quot;answer&quot;:&quot;water&quot;,&quot;evidence_frame_ids&quot;:[&quot;img_7b736a737df48211&quot;,&quot;img_c1882ec6e40ffd6f&quot;,&quot;img_a9e69a36c6146bdd&quot;,&quot;img_29ee7d36d703a621&quot;],&quot;evidence_user_turns&quot;:[1,2,3,4],&quot;status&quot;:&quot;supported&quot;}</td></tr>
+<tr><td>dialogue_only</td><td>{&quot;answer&quot;:&quot;water&quot;,&quot;evidence_frame_ids&quot;:[&quot;img_7b736a737df48211&quot;,&quot;img_c1882ec6e40ffd6f&quot;,&quot;img_a9e69a36c6146bdd&quot;,&quot;img_29ee7d36d703a621&quot;],&quot;evidence_user_turns&quot;:[1,2,3,4],&quot;status&quot;:&quot;supported&quot;}</td></tr>
+<tr><td>combined</td><td>{&quot;answer&quot;:&quot;water&quot;,&quot;evidence_frame_ids&quot;:[&quot;img_7b736a737df48211&quot;,&quot;img_c1882ec6e40ffd6f&quot;,&quot;img_a9e69a36c6146bdd&quot;,&quot;img_29ee7d36d703a621&quot;],&quot;evidence_user_turns&quot;:[1,2,3,4],&quot;status&quot;:&quot;supported&quot;}</td></tr>
+</table>
+<h2>video_182284362_1_turn2</h2><p>Call the scene from our previous exchange Cedar. On which side of the image is the operator cab attached to the boom?</p><p>Reference: On the left.</p><table><tr><th>Condition</th><th>Model response</th></tr>
+<tr><td>current_only</td><td>```json
+{
+  &quot;answer&quot;: &quot;left&quot;,
+  &quot;evidence_frame_ids&quot;: [1, 2, 3, 4],
+  &quot;evidence_user_turns&quot;: [2],
+  &quot;status&quot;: &quot;supported&quot;
+}
+```</td></tr>
+<tr><td>visual_only</td><td>```json
+{
+  &quot;answer&quot;: &quot;left&quot;,
+  &quot;evidence_frame_ids&quot;: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23],
+  &quot;evidence_user_turns&quot;: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 1</td></tr>
+<tr><td>dialogue_only</td><td>```json
+{
+  &quot;answer&quot;: &quot;left&quot;,
+  &quot;evidence_frame_ids&quot;: [1, 2, 3, 4],
+  &quot;evidence_user_turns&quot;: [1],
+  &quot;status&quot;: &quot;supported&quot;
+}
+```</td></tr>
+<tr><td>combined</td><td>```json
+{
+  &quot;answer&quot;: &quot;left&quot;,
+  &quot;evidence_frame_ids&quot;: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21],
+  &quot;evidence_user_turns&quot;: [1],
+  &quot;status&quot;: &quot;supported&quot;
+}
+```</td></tr>
+</table>
+<h2>video_182284362_1_turn3</h2><p>Correction to our labels: rename Cedar to Alder. Can the available images establish the exact ground speed?</p><p>Reference: The images do not establish an exact ground speed.</p><table><tr><th>Condition</th><th>Model response</th></tr>
+<tr><td>current_only</td><td>```json
+{
+  &quot;answer&quot;: &quot;unknown&quot;,
+  &quot;evidence_frame_ids&quot;: [24.0, 27.0, 30.0, 33.0],
+  &quot;evidence_user_turns&quot;: [3, 3, 3, 3],
+  &quot;status&quot;: &quot;unknown&quot;
+}
+```</td></tr>
+<tr><td>visual_only</td><td>```json
+{
+  &quot;answer&quot;: &quot;unknown&quot;,
+  &quot;evidence_frame_ids&quot;: [3, 4],
+  &quot;evidence_user_turns&quot;: [2, 3],
+  &quot;status&quot;: &quot;unknown&quot;
+}
+```</td></tr>
+<tr><td>dialogue_only</td><td>```json
+{
+  &quot;answer&quot;: &quot;unknown&quot;,
+  &quot;evidence_frame_ids&quot;: [24.0, 27.0, 30.0, 33.0],
+  &quot;evidence_user_turns&quot;: [1, 2],
+  &quot;status&quot;: &quot;unknown&quot;
+}
+```</td></tr>
+<tr><td>combined</td><td>```json
+{
+  &quot;answer&quot;: &quot;unknown&quot;,
+  &quot;evidence_frame_ids&quot;: [3, 4],
+  &quot;evidence_user_turns&quot;: [2, 3],
+  &quot;status&quot;: &quot;unknown&quot;
+}
+```</td></tr>
+</table>
+<h2>video_182284362_1_turn4</h2><p>Recall the first scene we discussed. What is being directed from the boom toward the aircraft wing?</p><p>Reference: A stream of liquid spray, producing mist.</p><table><tr><th>Condition</th><th>Model response</th></tr>
+<tr><td>current_only</td><td>```json
+{
+  &quot;answer&quot;: &quot;unknown&quot;,
+  &quot;evidence_frame_ids&quot;: [36.0, 39.0, 42.0],
+  &quot;evidence_user_turns&quot;: [4],
+  &quot;status&quot;: &quot;unknown&quot;
+}
+```</td></tr>
+<tr><td>visual_only</td><td>{
+    &quot;answer&quot;: &quot;water&quot;,
+    &quot;evidence_frame_ids&quot;: [9, 15, 30, 33],
+    &quot;evidence_user_turns&quot;: [2, 3],
+    &quot;status&quot;: &quot;supported&quot;
+}</td></tr>
+<tr><td>dialogue_only</td><td>```json
+{
+  &quot;answer&quot;: &quot;Unknown&quot;,
+  &quot;evidence_frame_ids&quot;: [36.0, 39.0, 42.0],
+  &quot;evidence_user_turns&quot;: [1, 2],
+  &quot;status&quot;: &quot;unknown&quot;
+}
+```</td></tr>
+<tr><td>combined</td><td>{
+    &quot;answer&quot;: &quot;Water&quot;,
+    &quot;evidence_frame_ids&quot;: [9.0, 15.0, 30.0, 33.0],
+    &quot;evidence_user_turns&quot;: [1, 2],
+    &quot;status&quot;: &quot;supported&quot;
+}</td></tr>
+</table>
+<h2>video_182284362_1_turn5</h2><p>Recall the view from our second exchange. On which side of the image is the operator cab attached to the boom?</p><p>Reference: On the left.</p><table><tr><th>Condition</th><th>Model response</th></tr>
+<tr><td>current_only</td><td>```json
+{
+  &quot;answer&quot;: &quot;left&quot;,
+  &quot;evidence_frame_ids&quot;: [img_426f2afc69fe73dc, img_a3fe484acba4a2f1, img_751cdc238ea5290d, img_c849bd0c0da42f52],
+  &quot;evidence_user_turns&quot;: [5, 51, 54, 57],
+  &quot;status&quot;: &quot;supported&quot;
+}
+```</td></tr>
+<tr><td>visual_only</td><td>```json
+{
+  &quot;answer&quot;: &quot;left&quot;,
+  &quot;evidence_frame_ids&quot;: [1, 2, 3, 4],
+  &quot;evidence_user_turns&quot;: [4],
+  &quot;status&quot;: &quot;supported&quot;
+}
+```</td></tr>
+<tr><td>dialogue_only</td><td>```json
+{
+  &quot;answer&quot;: &quot;left&quot;,
+  &quot;evidence_frame_ids&quot;: [img_426f2afc69fe73dc, img_a3fe484acba4a2f1],
+  &quot;evidence_user_turns&quot;: [2],
+  &quot;status&quot;: &quot;supported&quot;
+}
+```</td></tr>
+<tr><td>combined</td><td>```json
+{
+  &quot;answer&quot;: &quot;left&quot;,
+  &quot;evidence_frame_ids&quot;: [img_29ee7d36d703a621, img_3cf1c8e078fb3ed5],
+  &quot;evidence_user_turns&quot;: [2],
+  &quot;status&quot;: &quot;supported&quot;
+}
+```</td></tr>
+</table>
+<h2>video_182284362_1_turn6</h2><p>Before the correction, what did we call Alder, and in which turn did we introduce that name? Also recall that original scene: What is being directed from the boom toward the aircraft wing?</p><p>Reference: Cedar; introduced in user turn 2. A stream of liquid spray, producing mist.</p><table><tr><th>Condition</th><th>Model response</th></tr>
+<tr><td>current_only</td><td>{
+  &quot;answer&quot;: &quot;Alder was called Alder in turn 6.&quot;,
+  &quot;evidence_frame_ids&quot;: [60.0, 63.0, 66.0, 69.0],
+  &quot;evidence_user_turns&quot;: [6],
+  &quot;status&quot;: &quot;unknown&quot;
+}</td></tr>
+<tr><td>visual_only</td><td>{
+  &quot;answer&quot;: &quot;Alder was called Alder in turn 4.&quot;,
+  &quot;evidence_frame_ids&quot;: [1, 2, 3, 4, 5],
+  &quot;evidence_user_turns&quot;: [4, 5],
+  &quot;status&quot;: &quot;unknown&quot;
+}</td></tr>
+<tr><td>dialogue_only</td><td>{
+    &quot;answer&quot;: &quot;Cedar&quot;,
+    &quot;evidence_frame_ids&quot;: [1, 2],
+    &quot;evidence_user_turns&quot;: [2],
+    &quot;status&quot;: &quot;supported&quot;
+}
+```</td></tr>
+<tr><td>combined</td><td>{
+    &quot;answer&quot;: &quot;Cedar&quot;,
+    &quot;evidence_frame_ids&quot;: [1, 2],
+    &quot;evidence_user_turns&quot;: [2],
+    &quot;status&quot;: &quot;supported&quot;
+}</td></tr>
+</table>
+<h2>video_50309240_1_turn1</h2><p>For this conversation, call the first scene Cedar. What colour is the guidance line extending toward the parked aircraft?</p><p>Reference: Yellow.</p><table><tr><th>Condition</th><th>Model response</th></tr>
+<tr><td>current_only</td><td>```json
+{
+    &quot;answer&quot;: &quot;yellow&quot;,
+    &quot;evidence_frame_ids&quot;: [25.062, 30.067, 35.072],
+    &quot;evidence_user_turns&quot;: [1, 2, 3],
+    &quot;status&quot;: &quot;supported&quot;
+}
+```</td></tr>
+<tr><td>visual_only</td><td>```json
+{
+    &quot;answer&quot;: &quot;yellow&quot;,
+    &quot;evidence_frame_ids&quot;: [25.062, 30.067, 35.072],
+    &quot;evidence_user_turns&quot;: [1, 2, 3],
+    &quot;status&quot;: &quot;supported&quot;
+}
+```</td></tr>
+<tr><td>dialogue_only</td><td>```json
+{
+    &quot;answer&quot;: &quot;yellow&quot;,
+    &quot;evidence_frame_ids&quot;: [25.062, 30.067, 35.072],
+    &quot;evidence_user_turns&quot;: [1, 2, 3],
+    &quot;status&quot;: &quot;supported&quot;
+}
+```</td></tr>
+<tr><td>combined</td><td>```json
+{
+    &quot;answer&quot;: &quot;yellow&quot;,
+    &quot;evidence_frame_ids&quot;: [25.062, 30.067, 35.072],
+    &quot;evidence_user_turns&quot;: [1, 2, 3],
+    &quot;status&quot;: &quot;supported&quot;
+}
+```</td></tr>
+</table>
+<h2>video_50309240_1_turn2</h2><p>On which side of the image is the large glass-fronted terminal building?</p><p>Reference: On the left.</p><table><tr><th>Condition</th><th>Model response</th></tr>
+<tr><td>current_only</td><td>{&quot;answer&quot;:&quot;left&quot;,&quot;evidence_frame_ids&quot;:[&quot;img_265a2c147b52ab79&quot;,&quot;img_3a7b1abc172cd76d&quot;],&quot;evidence_user_turns&quot;:[2,3,4,5], &quot;status&quot;: &quot;supported&quot;}</td></tr>
+<tr><td>visual_only</td><td>{&quot;answer&quot;:&quot;left&quot;,&quot;evidence_frame_ids&quot;:[&quot;img_9d316a469532f5eb&quot;,&quot;img_6537be3d4c55b293&quot;],&quot;evidence_user_turns&quot;:[2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40</td></tr>
+<tr><td>dialogue_only</td><td>```json
+{
+    &quot;answer&quot;: &quot;left&quot;,
+    &quot;evidence_frame_ids&quot;: [1, 2, 3, 4],
+    &quot;evidence_user_turns&quot;: [1],
+    &quot;status&quot;: &quot;supported&quot;
+}
+```</td></tr>
+<tr><td>combined</td><td>{&quot;answer&quot;:&quot;left&quot;,&quot;evidence_frame_ids&quot;:[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, </td></tr>
+</table>
+<h2>video_50309240_1_turn3</h2><p>Correction to our labels: rename Cedar to Maple. Can the available images establish whether air traffic control has issued a clearance?</p><p>Reference: A clearance cannot be established from these images.</p><table><tr><th>Condition</th><th>Model response</th></tr>
+<tr><td>current_only</td><td>{&quot;answer&quot;:&quot;unknown&quot;,&quot;evidence_frame_ids&quot;:[&quot;img_b6fdbdb2db481cab&quot;,&quot;img_43168ac8944eb64c&quot;,&quot;img_048e7644638278cc&quot;,&quot;img_fca3fcf8fd81903e&quot;],&quot;evidence_user_turns&quot;:[3,4,5,6], &quot;status&quot;:&quot;unknown&quot;}</td></tr>
+<tr><td>visual_only</td><td>{&quot;answer&quot;: &quot;unknown&quot;, &quot;evidence_frame_ids&quot;: [2, 3, 4], &quot;evidence_user_turns&quot;: [1, 2, 3], &quot;status&quot;: &quot;unknown&quot;}</td></tr>
+<tr><td>dialogue_only</td><td>{&quot;answer&quot;: &quot;unknown&quot;, &quot;evidence_frame_ids&quot;: [60.097, 65.102, 70.107, 75.112], &quot;evidence_user_turns&quot;: [1, 2], &quot;status&quot;: &quot;unknown&quot;}</td></tr>
+<tr><td>combined</td><td>{&quot;answer&quot;: &quot;unknown&quot;, &quot;evidence_frame_ids&quot;: [2, 3, 4], &quot;evidence_user_turns&quot;: [1, 2], &quot;status&quot;: &quot;unknown&quot;}</td></tr>
+</table>
+<h2>video_50309240_1_turn4</h2><p>Recall the first scene we discussed. What colour is the guidance line extending toward the parked aircraft?</p><p>Reference: Yellow.</p><table><tr><th>Condition</th><th>Model response</th></tr>
+<tr><td>current_only</td><td>```json
+{
+  &quot;answer&quot;: &quot;yellow&quot;,
+  &quot;evidence_frame_ids&quot;: [80.117, 85.122, 90.127, 95.132],
+  &quot;evidence_user_turns&quot;: [4, 5, 6, 7],
+  &quot;status&quot;: &quot;supported&quot;
+}
+```</td></tr>
+<tr><td>visual_only</td><td>```json
+{
+  &quot;answer&quot;: &quot;yellow&quot;,
+  &quot;evidence_frame_ids&quot;: [2, 3, 4],
+  &quot;evidence_user_turns&quot;: [1, 2, 3],
+  &quot;status&quot;: &quot;supported&quot;
+}
+```</td></tr>
+<tr><td>dialogue_only</td><td>```json
+{
+    &quot;answer&quot;: &quot;yellow&quot;,
+    &quot;evidence_frame_ids&quot;: [80.117, 85.122, 90.127, 95.132],
+    &quot;evidence_user_turns&quot;: [1, 2, 3],
+    &quot;status&quot;: &quot;supported&quot;
+}
+```</td></tr>
+<tr><td>combined</td><td>```json
+{
+    &quot;answer&quot;: &quot;yellow&quot;,
+    &quot;evidence_frame_ids&quot;: [2, 3, 4],
+    &quot;evidence_user_turns&quot;: [1, 2],
+    &quot;status&quot;: &quot;unknown&quot;
+}
+```</td></tr>
+</table>
+<h2>video_50309240_1_turn5</h2><p>Recall the view from our second exchange. On which side of the image is the large glass-fronted terminal building?</p><p>Reference: On the left.</p><table><tr><th>Condition</th><th>Model response</th></tr>
+<tr><td>current_only</td><td>```json
+{
+  &quot;answer&quot;: &quot;right&quot;,
+  &quot;evidence_frame_ids&quot;: [img_2f13a961933295f1, img_c1b5d4436885e1cd, img_c950a547db496199, img_11055a51bab18cec],
+  &quot;evidence_user_turns&quot;: [5],
+  &quot;status&quot;: &quot;supported&quot;
+}
+```</td></tr>
+<tr><td>visual_only</td><td>```json
+{
+    &quot;answer&quot;: &quot;right&quot;,
+    &quot;evidence_frame_ids&quot;: [2, 3, 4],
+    &quot;evidence_user_turns&quot;: [1, 2, 3],
+    &quot;status&quot;: &quot;supported&quot;
+}
+```</td></tr>
+<tr><td>dialogue_only</td><td>```json
+{
+    &quot;answer&quot;: &quot;right&quot;,
+    &quot;evidence_frame_ids&quot;: [100.137, 105.142, 110.147, 115.152],
+    &quot;evidence_user_turns&quot;: [2, 3],
+    &quot;status&quot;: &quot;supported&quot;
+}
+```</td></tr>
+<tr><td>combined</td><td>```json
+{
+    &quot;answer&quot;: &quot;left&quot;,
+    &quot;evidence_frame_ids&quot;: [265a2c147b52ab79],
+    &quot;evidence_user_turns&quot;: [2],
+    &quot;status&quot;: &quot;supported&quot;
+}
+```</td></tr>
+</table>
+<h2>video_50309240_1_turn6</h2><p>Before the correction, what did we call Maple, and in which turn did we introduce that name? Also recall that original scene: What colour is the guidance line extending toward the parked aircraft?</p><p>Reference: Cedar; introduced in user turn 1. Yellow.</p><table><tr><th>Condition</th><th>Model response</th></tr>
+<tr><td>current_only</td><td>{
+    &quot;answer&quot;: &quot;We called Maple &#x27;Maple&#x27; in turn 6.&quot;,
+    &quot;evidence_frame_ids&quot;: [120.157, 125.162, 130.167, 135.173],
+    &quot;evidence_user_turns&quot;: [6],
+    &quot;status&quot;: &quot;supported&quot;
+}
+Evidence:
+- The text &#x27;Maple&#x27; appears on the screen in turn 6.
+- The guidance line extending toward the parked aircraft is yellow.</td></tr>
+<tr><td>visual_only</td><td>{
+    &quot;name&quot;: &quot;Maple&quot;,
+    &quot;turn&quot;: 6,
+    &quot;original_scene_color&quot;: &quot;yellow&quot;
+}
+evidence_frame_ids: [110.147, 120.157, 130.167, 135.173],
+evidence_user_turns: [6],
+status: supported</td></tr>
+<tr><td>dialogue_only</td><td>{
+    &quot;answer&quot;: &quot;Cedar&quot;,
+    &quot;evidence_frame_ids&quot;: [1, 2],
+    &quot;evidence_user_turns&quot;: [2, 3],
+    &quot;status&quot;: &quot;supported&quot;
+}
+```</td></tr>
+<tr><td>combined</td><td>{
+    &quot;answer&quot;: {
+        &quot;Before the correction, we called Maple Cedar.&quot;,
+        &quot;evidence_frame_ids&quot;: [1, 2],
+        &quot;evidence_user_turns&quot;: [4],
+        &quot;status&quot;: &quot;unknown&quot;
+    }
+}
+```</td></tr>
+</table>
+<h2>video_50309240_2_turn1</h2><p>What shape are the large white storage structures beyond the wing?</p><p>Reference: Cylindrical tanks.</p><table><tr><th>Condition</th><th>Model response</th></tr>
+<tr><td>current_only</td><td>```json
+{
+  &quot;answer&quot;: &quot;cylindrical&quot;,
+  &quot;evidence_frame_ids&quot;: [1, 2, 3],
+  &quot;evidence_user_turns&quot;: [1, 2, 3],
+  &quot;status&quot;: &quot;supported&quot;
+}
+```</td></tr>
+<tr><td>visual_only</td><td>```json
+{
+  &quot;answer&quot;: &quot;cylindrical&quot;,
+  &quot;evidence_frame_ids&quot;: [1, 2, 3],
+  &quot;evidence_user_turns&quot;: [1, 2, 3],
+  &quot;status&quot;: &quot;supported&quot;
+}
+```</td></tr>
+<tr><td>dialogue_only</td><td>```json
+{
+  &quot;answer&quot;: &quot;cylindrical&quot;,
+  &quot;evidence_frame_ids&quot;: [1, 2, 3],
+  &quot;evidence_user_turns&quot;: [1, 2, 3],
+  &quot;status&quot;: &quot;supported&quot;
+}
+```</td></tr>
+<tr><td>combined</td><td>```json
+{
+  &quot;answer&quot;: &quot;cylindrical&quot;,
+  &quot;evidence_frame_ids&quot;: [1, 2, 3],
+  &quot;evidence_user_turns&quot;: [1, 2, 3],
+  &quot;status&quot;: &quot;supported&quot;
+}
+```</td></tr>
+</table>
+<h2>video_50309240_2_turn2</h2><p>Call the scene from our previous exchange Aspen. What ground area is visible beyond the wing after the nearby storage structures leave the view?</p><p>Reference: A broad paved apron with aircraft and airport structures in the distance.</p><table><tr><th>Condition</th><th>Model response</th></tr>
+<tr><td>current_only</td><td>```json
+{
+    &quot;answer&quot;: &quot;runway&quot;,
+    &quot;evidence_frame_ids&quot;: [img_2eec672688ae63cc, img_ee24a150ecf5ab7a, img_d34047a6561e5716, img_c2ba43c93732208e],
+    &quot;evidence_user_turns&quot;: [2, 3, 4, 5],
+    &quot;status&quot;: &quot;supported&quot;
+}
+```</td></tr>
+<tr><td>visual_only</td><td>```json
+{
+    &quot;answer&quot;: &quot;runway&quot;,
+    &quot;evidence_frame_ids&quot;: [140.178, 143.181, 147.185, 150.188, 154.192, 157.195, 161.199, 164.202, 168.000],
+    &quot;evidence_user_turns&quot;: [2, 3, 4, 5, 6, 7, 8, 9],
+    &quot;status&quot;: &quot;supported&quot;
+}
+```</td></tr>
+<tr><td>dialogue_only</td><td>```json
+{
+    &quot;answer&quot;: &quot;grass&quot;,
+    &quot;evidence_frame_ids&quot;: [154.192, 157.195, 161.199, 164.202],
+    &quot;evidence_user_turns&quot;: [1, 2],
+    &quot;status&quot;: &quot;supported&quot;
+}
+```</td></tr>
+<tr><td>combined</td><td>```json
+{
+    &quot;answer&quot;: &quot;grass&quot;,
+    &quot;evidence_frame_ids&quot;: [140.178, 143.181, 147.185, 150.188, 154.192, 157.195, 161.199, 164.202, 168.000],
+    &quot;evidence_user_turns&quot;: [1, 2],
+    &quot;status&quot;: &quot;supported&quot;
+}
+```</td></tr>
+</table>
+<h2>video_50309240_2_turn3</h2><p>Correction to our labels: rename Aspen to Maple. Can the available images establish the scheduled destination of this aircraft?</p><p>Reference: The scheduled destination cannot be established from these images alone.</p><table><tr><th>Condition</th><th>Model response</th></tr>
+<tr><td>current_only</td><td>```json
+{
+  &quot;answer&quot;: &quot;unknown&quot;,
+  &quot;evidence_frame_ids&quot;: [175, 178],
+  &quot;evidence_user_turns&quot;: [3, 4],
+  &quot;status&quot;: &quot;unknown&quot;
+}
+```</td></tr>
+<tr><td>visual_only</td><td>```json
+{
+    &quot;answer&quot;: &quot;unknown&quot;,
+    &quot;evidence_frame_ids&quot;: [147.185, 157.195, 161.199, 164.202, 168.206, 171.209, 175.213, 178.216],
+    &quot;evidence_user_turns&quot;: [3, 4, 5, 6, 7, 8, 9, 10],
+    &quot;status&quot;: &quot;unknown&quot;
+}
+```</td></tr>
+<tr><td>dialogue_only</td><td>```json
+{
+    &quot;answer&quot;: &quot;unknown&quot;,
+    &quot;evidence_frame_ids&quot;: [171.209, 175.213, 178.216],
+    &quot;evidence_user_turns&quot;: [2, 3],
+    &quot;status&quot;: &quot;unknown&quot;
+}
+```</td></tr>
+<tr><td>combined</td><td>```json
+{
+    &quot;answer&quot;: &quot;unknown&quot;,
+    &quot;evidence_frame_ids&quot;: [147.185, 157.195, 161.199, 164.202, 168.206, 171.209, 175.213, 178.216],
+    &quot;evidence_user_turns&quot;: [1, 2],
+    &quot;status&quot;: &quot;unknown&quot;
+}
+```</td></tr>
+</table>
+<h2>video_50309240_2_turn4</h2><p>Recall the first scene we discussed. What shape are the large white storage structures beyond the wing?</p><p>Reference: Cylindrical tanks.</p><table><tr><th>Condition</th><th>Model response</th></tr>
+<tr><td>current_only</td><td>```json
+{
+  &quot;answer&quot;: &quot;rectangular&quot;,
+  &quot;evidence_frame_ids&quot;: [1, 2, 3],
+  &quot;evidence_user_turns&quot;: [1, 2, 3],
+  &quot;status&quot;: &quot;supported&quot;
+}
+```</td></tr>
+<tr><td>visual_only</td><td>```json
+{
+    &quot;answer&quot;: &quot;cylindrical&quot;,
+    &quot;evidence_frame_ids&quot;: [1, 2, 3, 4],
+    &quot;evidence_user_turns&quot;: [1, 2, 3, 4],
+    &quot;status&quot;: &quot;supported&quot;
+}
+```</td></tr>
+<tr><td>dialogue_only</td><td>```json
+{
+    &quot;answer&quot;: &quot;unknown&quot;,
+    &quot;evidence_frame_ids&quot;: [1, 2, 3],
+    &quot;evidence_user_turns&quot;: [1, 2, 3],
+    &quot;status&quot;: &quot;unknown&quot;
+}
+```</td></tr>
+<tr><td>combined</td><td>```json
+{
+    &quot;answer&quot;: &quot;unknown&quot;,
+    &quot;evidence_frame_ids&quot;: [1, 2, 3],
+    &quot;evidence_user_turns&quot;: [1],
+    &quot;status&quot;: &quot;unknown&quot;
+}
+```</td></tr>
+</table>
+<h2>video_50309240_2_turn5</h2><p>Recall the view from our second exchange. What ground area is visible beyond the wing after the nearby storage structures leave the view?</p><p>Reference: A broad paved apron with aircraft and airport structures in the distance.</p><table><tr><th>Condition</th><th>Model response</th></tr>
+<tr><td>current_only</td><td>```json
+{
+    &quot;answer&quot;: &quot;runway&quot;,
+    &quot;evidence_frame_ids&quot;: [196.234, 199.237, 203.241, 206.244],
+    &quot;evidence_user_turns&quot;: [5],
+    &quot;status&quot;: &quot;supported&quot;
+}
+```</td></tr>
+<tr><td>visual_only</td><td>```json
+{
+    &quot;answer&quot;: &quot;runway&quot;,
+    &quot;evidence_frame_ids&quot;: [147.185, 161.199, 182.220, 192.230, 196.234, 199.237, 203.241, 206.244],
+    &quot;evidence_user_turns&quot;: [5, 10, 15, 20, 25, 30, 35, 40],
+    &quot;status&quot;: &quot;supported&quot;
+}
+```</td></tr>
+<tr><td>dialogue_only</td><td>```json
+{
+    &quot;answer&quot;: &quot;runway&quot;,
+    &quot;evidence_frame_ids&quot;: [196.234, 199.237, 203.241, 206.244],
+    &quot;evidence_user_turns&quot;: [4, 5],
+    &quot;status&quot;: &quot;supported&quot;
+}
+```</td></tr>
+<tr><td>combined</td><td>```json
+{
+    &quot;answer&quot;: &quot;runway&quot;,
+    &quot;evidence_frame_ids&quot;: [147.185, 161.199, 182.220, 192.230, 196.234, 199.237, 203.241, 206.244],
+    &quot;evidence_user_turns&quot;: [4, 5],
+    &quot;status&quot;: &quot;unknown&quot;
+}
+```</td></tr>
+</table>
+<h2>video_50309240_2_turn6</h2><p>Before the correction, what did we call Maple, and in which turn did we introduce that name? Also recall that original scene: What shape are the large white storage structures beyond the wing?</p><p>Reference: Aspen; introduced in user turn 2. Cylindrical tanks.</p><table><tr><th>Condition</th><th>Model response</th></tr>
+<tr><td>current_only</td><td>{
+    &quot;answer&quot;: &quot;Before the correction, we called Maple &#x27;Maple&#x27;. We introduced this name in turn 6.&quot;,
+    &quot;evidence_frame_ids&quot;: [210.248, 213.251, 217.255, 220.258],
+    &quot;evidence_user_turns&quot;: [6],
+    &quot;status&quot;: &quot;supported&quot;
+}</td></tr>
+<tr><td>visual_only</td><td>{
+    &quot;name&quot;: &quot;Maple&quot;,
+    &quot;turn&quot;: 6,
+    &quot;shape&quot;: &quot;unknown&quot;
+}
+evidence_frame_ids: [213.251s, 220.258s],
+evidence_user_turns: [213.251s, 220.258s],
+status: supported</td></tr>
+<tr><td>dialogue_only</td><td>{
+    &quot;answer&quot;: &quot;Aspen&quot;,
+    &quot;evidence_frame_ids&quot;: [1, 2],
+    &quot;evidence_user_turns&quot;: [2],
+    &quot;status&quot;: &quot;supported&quot;
+}
+```</td></tr>
+<tr><td>combined</td><td>{
+    &quot;answer&quot;: &quot;We called the scene from our previous exchange Aspen, and we introduced that name in turn 2. The original scene showed large white storage structures beyond the wing.&quot;,
+    &quot;evidence_frame_ids&quot;: [1, 2],
+    &quot;evidence_user_turns&quot;: [1, 2],
+    &quot;status&quot;: &quot;supported&quot;
+}</td></tr>
+</table>
+<h2>video_50309240_3_turn1</h2><p>What colour are the conspicuous doors on the long building beyond the grass?</p><p>Reference: Yellow.</p><table><tr><th>Condition</th><th>Model response</th></tr>
+<tr><td>current_only</td><td>```json
+{
+  &quot;answer&quot;: &quot;yellow&quot;,
+  &quot;evidence_frame_ids&quot;: [2, 3],
+  &quot;evidence_user_turns&quot;: [1, 2, 3],
+  &quot;status&quot;: &quot;supported&quot;
+}
+```</td></tr>
+<tr><td>visual_only</td><td>```json
+{
+  &quot;answer&quot;: &quot;yellow&quot;,
+  &quot;evidence_frame_ids&quot;: [2, 3],
+  &quot;evidence_user_turns&quot;: [1, 2, 3],
+  &quot;status&quot;: &quot;supported&quot;
+}
+```</td></tr>
+<tr><td>dialogue_only</td><td>```json
+{
+  &quot;answer&quot;: &quot;yellow&quot;,
+  &quot;evidence_frame_ids&quot;: [2, 3],
+  &quot;evidence_user_turns&quot;: [1, 2, 3],
+  &quot;status&quot;: &quot;supported&quot;
+}
+```</td></tr>
+<tr><td>combined</td><td>```json
+{
+  &quot;answer&quot;: &quot;yellow&quot;,
+  &quot;evidence_frame_ids&quot;: [2, 3],
+  &quot;evidence_user_turns&quot;: [1, 2, 3],
+  &quot;status&quot;: &quot;supported&quot;
+}
+```</td></tr>
+</table>
+<h2>video_50309240_3_turn2</h2><p>Call the scene from our previous exchange Maple. On which side of the wingtip is the distant aircraft with a yellow tail?</p><p>Reference: To the right.</p><table><tr><th>Condition</th><th>Model response</th></tr>
+<tr><td>current_only</td><td>```json
+{
+  &quot;answer&quot;: &quot;left&quot;,
+  &quot;evidence_frame_ids&quot;: [248, 245, 241, 238],
+  &quot;evidence_user_turns&quot;: [248, 245, 241, 238],
+  &quot;status&quot;: &quot;supported&quot;
+}
+```</td></tr>
+<tr><td>visual_only</td><td>{&quot;answer&quot;: &quot;right&quot;, &quot;evidence_frame_ids&quot;: [231, 234], &quot;evidence_user_turns&quot;: [234, 238], &quot;status&quot;: &quot;supported&quot;}</td></tr>
+<tr><td>dialogue_only</td><td>```json
+{
+    &quot;answer&quot;: &quot;left&quot;,
+    &quot;evidence_frame_ids&quot;: [241.279, 245.283, 248.286],
+    &quot;evidence_user_turns&quot;: [1, 2],
+    &quot;status&quot;: &quot;supported&quot;
+}
+```</td></tr>
+<tr><td>combined</td><td>{&quot;answer&quot;:&quot;left&quot;,&quot;evidence_frame_ids&quot;:[231,234,238,241,245,248],&quot;evidence_user_turns&quot;:[234,238,245,248],&quot;status&quot;:&quot;supported&quot;}</td></tr>
+</table>
+<h2>video_50309240_3_turn3</h2><p>Correction to our labels: rename Maple to Cedar. Can the available images establish the exact ground speed?</p><p>Reference: The images do not establish an exact ground speed.</p><table><tr><th>Condition</th><th>Model response</th></tr>
+<tr><td>current_only</td><td>```json
+{
+  &quot;answer&quot;: &quot;unknown&quot;,
+  &quot;evidence_frame_ids&quot;: [252.290, 255.293, 259.297, 262.300],
+  &quot;evidence_user_turns&quot;: [3, 4, 5, 6],
+  &quot;status&quot;: &quot;unknown&quot;
+}
+```</td></tr>
+<tr><td>visual_only</td><td>```json
+{
+    &quot;answer&quot;: &quot;unknown&quot;,
+    &quot;evidence_frame_ids&quot;: [224.262, 227.265, 234.272, 241.279, 252.290, 255.293, 259.297, 262.300],
+    &quot;evidence_user_turns&quot;: [3, 4, 5, 6, 7, 8, 9, 10],
+    &quot;status&quot;: &quot;unknown&quot;
+}
+```</td></tr>
+<tr><td>dialogue_only</td><td>```json
+{
+    &quot;answer&quot;: &quot;unknown&quot;,
+    &quot;evidence_frame_ids&quot;: [252.290, 255.293, 259.297, 262.300],
+    &quot;evidence_user_turns&quot;: [1, 2],
+    &quot;status&quot;: &quot;unknown&quot;
+}
+```</td></tr>
+<tr><td>combined</td><td>```json
+{
+    &quot;answer&quot;: &quot;unknown&quot;,
+    &quot;evidence_frame_ids&quot;: [224.262, 227.265, 234.272, 241.279, 252.290, 255.293, 259.297, 262.300],
+    &quot;evidence_user_turns&quot;: [1, 2],
+    &quot;status&quot;: &quot;unknown&quot;
+}
+```</td></tr>
+</table>
+<h2>video_50309240_3_turn4</h2><p>Recall the first scene we discussed. What colour are the conspicuous doors on the long building beyond the grass?</p><p>Reference: Yellow.</p><table><tr><th>Condition</th><th>Model response</th></tr>
+<tr><td>current_only</td><td>```json
+{
+  &quot;answer&quot;: &quot;unknown&quot;,
+  &quot;evidence_frame_ids&quot;: [266.304, 269.307, 273.311, 276.314],
+  &quot;evidence_user_turns&quot;: [4, 5, 6, 7],
+  &quot;status&quot;: &quot;unknown&quot;
+}
+```</td></tr>
+<tr><td>visual_only</td><td>```json
+{
+  &quot;answer&quot;: &quot;unknown&quot;,
+  &quot;evidence_frame_ids&quot;: [2, 3, 4],
+  &quot;evidence_user_turns&quot;: [1, 2, 3],
+  &quot;status&quot;: &quot;supported&quot;
+}
+```</td></tr>
+<tr><td>dialogue_only</td><td>```json
+{
+    &quot;answer&quot;: &quot;unknown&quot;,
+    &quot;evidence_frame_ids&quot;: [266.304, 269.307, 273.311, 276.314],
+    &quot;evidence_user_turns&quot;: [1, 2],
+    &quot;status&quot;: &quot;unknown&quot;
+}
+```</td></tr>
+<tr><td>combined</td><td>```json
+{
+    &quot;answer&quot;: &quot;unknown&quot;,
+    &quot;evidence_frame_ids&quot;: [224.262, 227.265],
+    &quot;evidence_user_turns&quot;: [1, 2],
+    &quot;status&quot;: &quot;unknown&quot;
+}
+```</td></tr>
+</table>
+<h2>video_50309240_3_turn5</h2><p>Recall the view from our second exchange. On which side of the wingtip is the distant aircraft with a yellow tail?</p><p>Reference: To the right.</p><table><tr><th>Condition</th><th>Model response</th></tr>
+<tr><td>current_only</td><td>```json
+{
+  &quot;answer&quot;: &quot;unknown&quot;,
+  &quot;evidence_frame_ids&quot;: [287.325, 290.328],
+  &quot;evidence_user_turns&quot;: [5],
+  &quot;status&quot;: &quot;unknown&quot;
+}
+```</td></tr>
+<tr><td>visual_only</td><td>```json
+{
+    &quot;answer&quot;: &quot;right&quot;,
+    &quot;evidence_frame_ids&quot;: [262, 280, 287],
+    &quot;evidence_user_turns&quot;: [4, 5],
+    &quot;status&quot;: &quot;supported&quot;
+}
+```</td></tr>
+<tr><td>dialogue_only</td><td>```json
+{
+    &quot;answer&quot;: &quot;unknown&quot;,
+    &quot;evidence_frame_ids&quot;: [283.321, 287.325],
+    &quot;evidence_user_turns&quot;: [4],
+    &quot;status&quot;: &quot;unknown&quot;
+}
+```</td></tr>
+<tr><td>combined</td><td>```json
+{
+    &quot;answer&quot;: &quot;unknown&quot;,
+    &quot;evidence_frame_ids&quot;: [255, 262, 280, 283, 287],
+    &quot;evidence_user_turns&quot;: [4],
+    &quot;status&quot;: &quot;unknown&quot;
+}
+```</td></tr>
+</table>
+<h2>video_50309240_3_turn6</h2><p>Before the correction, what did we call Cedar, and in which turn did we introduce that name? Also recall that original scene: What colour are the conspicuous doors on the long building beyond the grass?</p><p>Reference: Maple; introduced in user turn 2. Yellow.</p><table><tr><th>Condition</th><th>Model response</th></tr>
+<tr><td>current_only</td><td>```json
+{
+    &quot;answer&quot;: &quot;Cedar was called Cedar before the correction. We introduced that name in turn 6.&quot;,
+    &quot;evidence_frame_ids&quot;: [294.332, 297.335, 301.339, 304.342],
+    &quot;evidence_user_turns&quot;: [6],
+    &quot;status&quot;: &quot;supported&quot;
+}
+```</td></tr>
+<tr><td>visual_only</td><td>```json
+{
+    &quot;answer&quot;: &quot;Cedar was called Cedar in turn 6.&quot;,
+    &quot;evidence_frame_ids&quot;: [294.332, 301.339],
+    &quot;evidence_user_turns&quot;: [6, 7],
+    &quot;status&quot;: &quot;supported&quot;
+}
+```</td></tr>
+<tr><td>dialogue_only</td><td>{
+    &quot;answer&quot;: &quot;Maple&quot;,
+    &quot;evidence_frame_ids&quot;: [294.332, 297.335, 301.339, 304.342],
+    &quot;evidence_user_turns&quot;: [2, 3],
+    &quot;status&quot;: &quot;supported&quot;
+}
+```</td></tr>
+<tr><td>combined</td><td>{
+    &quot;answer&quot;: &quot;We called it Maple in turn 2.&quot;,
+    &quot;evidence_frame_ids&quot;: [2, 3],
+    &quot;evidence_user_turns&quot;: [2, 3],
+    &quot;status&quot;: &quot;supported&quot;
+}
+</td></tr>
+</table>
+<h2>video_50309240_4_turn1</h2><p>What forms the dark band along the distant horizon?</p><p>Reference: A line of trees.</p><table><tr><th>Condition</th><th>Model response</th></tr>
+<tr><td>current_only</td><td>```json
+{
+  &quot;answer&quot;: &quot;trees&quot;,
+  &quot;evidence_frame_ids&quot;: [3, 4, 5],
+  &quot;evidence_user_turns&quot;: [1, 2, 3],
+  &quot;status&quot;: &quot;supported&quot;
+}
+```</td></tr>
+<tr><td>visual_only</td><td>```json
+{
+  &quot;answer&quot;: &quot;trees&quot;,
+  &quot;evidence_frame_ids&quot;: [3, 4, 5],
+  &quot;evidence_user_turns&quot;: [1, 2, 3],
+  &quot;status&quot;: &quot;supported&quot;
+}
+```</td></tr>
+<tr><td>dialogue_only</td><td>```json
+{
+  &quot;answer&quot;: &quot;trees&quot;,
+  &quot;evidence_frame_ids&quot;: [3, 4, 5],
+  &quot;evidence_user_turns&quot;: [1, 2, 3],
+  &quot;status&quot;: &quot;supported&quot;
+}
+```</td></tr>
+<tr><td>combined</td><td>```json
+{
+  &quot;answer&quot;: &quot;trees&quot;,
+  &quot;evidence_frame_ids&quot;: [3, 4, 5],
+  &quot;evidence_user_turns&quot;: [1, 2, 3],
+  &quot;status&quot;: &quot;supported&quot;
+}
+```</td></tr>
+</table>
+<h2>video_50309240_4_turn2</h2><p>Call the scene from our previous exchange Elm. What lies between the foreground paved surface and the distant tree line?</p><p>Reference: Grass.</p><table><tr><th>Condition</th><th>Model response</th></tr>
+<tr><td>current_only</td><td>```json
+{
+  &quot;answer&quot;: &quot;grass&quot;,
+  &quot;evidence_frame_ids&quot;: [322.360, 325.363, 329.367, 332.370],
+  &quot;evidence_user_turns&quot;: [2, 3, 4, 5],
+  &quot;status&quot;: &quot;supported&quot;
+}
+```</td></tr>
+<tr><td>visual_only</td><td>```json
+{
+    &quot;answer&quot;: &quot;runway&quot;,
+    &quot;evidence_frame_ids&quot;: [308.346, 311.349, 315.353, 318.356, 322.360, 325.363, 329.367, 332.370],
+    &quot;evidence_user_turns&quot;: [1, 2, 3, 4, 5, 6, 7, 8],
+    &quot;status&quot;: &quot;supported&quot;
+}
+```</td></tr>
+<tr><td>dialogue_only</td><td>```json
+{
+    &quot;answer&quot;: &quot;grass&quot;,
+    &quot;evidence_frame_ids&quot;: [322.360, 325.363, 329.367, 332.370],
+    &quot;evidence_user_turns&quot;: [1],
+    &quot;status&quot;: &quot;supported&quot;
+}
+```</td></tr>
+<tr><td>combined</td><td>```json
+{
+    &quot;answer&quot;: &quot;runway&quot;,
+    &quot;evidence_frame_ids&quot;: [308.346, 311.349, 315.353, 318.356, 322.360, 325.363, 329.367, 332.370],
+    &quot;evidence_user_turns&quot;: [1],
+    &quot;status&quot;: &quot;supported&quot;
+}
+```</td></tr>
+</table>
+<h2>video_50309240_4_turn3</h2><p>Correction to our labels: rename Elm to Maple. Can the available images establish whether air traffic control has issued a clearance?</p><p>Reference: A clearance cannot be established from these images.</p><table><tr><th>Condition</th><th>Model response</th></tr>
+<tr><td>current_only</td><td>```json
+{
+  &quot;answer&quot;: &quot;unknown&quot;,
+  &quot;evidence_frame_ids&quot;: [336.374, 339.377, 343.381, 346.384],
+  &quot;evidence_user_turns&quot;: [3, 3, 3, 3],
+  &quot;status&quot;: &quot;unknown&quot;
+}
+```</td></tr>
+<tr><td>visual_only</td><td>```json
+{
+  &quot;answer&quot;: &quot;unknown&quot;,
+  &quot;evidence_frame_ids&quot;: [332.370, 336.374, 339.377, 343.381, 346.384],
+  &quot;evidence_user_turns&quot;: [3, 4, 5, 6, 7],
+  &quot;status&quot;: &quot;unknown&quot;
+}
+```</td></tr>
+<tr><td>dialogue_only</td><td>```json
+{
+  &quot;answer&quot;: &quot;unknown&quot;,
+  &quot;evidence_frame_ids&quot;: [336.374, 339.377, 343.381, 346.384],
+  &quot;evidence_user_turns&quot;: [1, 2],
+  &quot;status&quot;: &quot;unknown&quot;
+}
+```</td></tr>
+<tr><td>combined</td><td>{
+    &quot;answer&quot;: &quot;unknown&quot;,
+    &quot;evidence_frame_ids&quot;: [308.346, 311.349, 315.353, 332.370, 336.374, 339.377, 343.381, 346.384],
+    &quot;evidence_user_turns&quot;: [1, 2],
+    &quot;status&quot;: &quot;unknown&quot;
+}</td></tr>
+</table>
+<h2>video_50309240_4_turn4</h2><p>Recall the first scene we discussed. What forms the dark band along the distant horizon?</p><p>Reference: A line of trees.</p><table><tr><th>Condition</th><th>Model response</th></tr>
+<tr><td>current_only</td><td>```json
+{
+  &quot;answer&quot;: &quot;unknown&quot;,
+  &quot;evidence_frame_ids&quot;: [350.388, 353.391, 357.395, 360.398],
+  &quot;evidence_user_turns&quot;: [4, 5, 6, 7],
+  &quot;status&quot;: &quot;unknown&quot;
+}
+```</td></tr>
+<tr><td>visual_only</td><td>```json
+{
+  &quot;answer&quot;: &quot;trees&quot;,
+  &quot;evidence_frame_ids&quot;: [3, 1, 0],
+  &quot;evidence_user_turns&quot;: [2, 1, 0],
+  &quot;status&quot;: &quot;supported&quot;
+}
+```</td></tr>
+<tr><td>dialogue_only</td><td>```json
+{
+  &quot;answer&quot;: &quot;unknown&quot;,
+  &quot;evidence_frame_ids&quot;: [350.388, 353.391, 357.395, 360.398],
+  &quot;evidence_user_turns&quot;: [1, 2, 3],
+  &quot;status&quot;: &quot;unknown&quot;
+}
+```</td></tr>
+<tr><td>combined</td><td>```json
+{
+  &quot;answer&quot;: &quot;trees&quot;,
+  &quot;evidence_frame_ids&quot;: [3, 4],
+  &quot;evidence_user_turns&quot;: [2],
+  &quot;status&quot;: &quot;supported&quot;
+}
+```</td></tr>
+</table>
+<h2>video_50309240_4_turn5</h2><p>Recall the view from our second exchange. What lies between the foreground paved surface and the distant tree line?</p><p>Reference: Grass.</p><table><tr><th>Condition</th><th>Model response</th></tr>
+<tr><td>current_only</td><td>```json
+{
+  &quot;answer&quot;: &quot;water&quot;,
+  &quot;evidence_frame_ids&quot;: [364.402, 367.405, 371.409, 374.412],
+  &quot;evidence_user_turns&quot;: [5],
+  &quot;status&quot;: &quot;supported&quot;
+}
+```</td></tr>
+<tr><td>visual_only</td><td>```json
+{
+  &quot;answer&quot;: &quot;grass&quot;,
+  &quot;evidence_frame_ids&quot;: [308.346, 311.349, 315.353, 360.398, 364.402, 367.405, 371.409, 374.412],
+  &quot;evidence_user_turns&quot;: [5, 5, 5, 5, 5, 5, 5, 5],
+  &quot;status&quot;: &quot;supported&quot;
+}
+```</td></tr>
+<tr><td>dialogue_only</td><td>```json
+{
+    &quot;answer&quot;: &quot;water&quot;,
+    &quot;evidence_frame_ids&quot;: [364.402, 367.405, 371.409, 374.412],
+    &quot;evidence_user_turns&quot;: [4],
+    &quot;status&quot;: &quot;supported&quot;
+}
+```</td></tr>
+<tr><td>combined</td><td>```json
+{
+    &quot;answer&quot;: &quot;fields&quot;,
+    &quot;evidence_frame_ids&quot;: [308.346, 311.349, 315.353, 360.398, 364.402, 367.405, 371.409, 374.412],
+    &quot;evidence_user_turns&quot;: [4],
+    &quot;status&quot;: &quot;unknown&quot;
+}
+```</td></tr>
+</table>
+<h2>video_50309240_4_turn6</h2><p>Before the correction, what did we call Maple, and in which turn did we introduce that name? Also recall that original scene: What forms the dark band along the distant horizon?</p><p>Reference: Elm; introduced in user turn 2. A line of trees.</p><table><tr><th>Condition</th><th>Model response</th></tr>
+<tr><td>current_only</td><td>{
+    &quot;answer&quot;: &quot;We called Maple &#x27;Maple&#x27; in turn 6.&quot;,
+    &quot;evidence_frame_ids&quot;: [378.416, 381.419, 385.423, 388.426],
+    &quot;evidence_user_turns&quot;: [6],
+    &quot;status&quot;: &quot;supported&quot;
+}
+Evidence:
+- Frame img_8e349e2e1a4920d1 shows an airplane wing with a bird flying near it.
+- Frame img_af081792c3c52e83 shows the same view as frame img_8e349e2e1a4920d1.
+- Frame img_d</td></tr>
+<tr><td>visual_only</td><td>{
+    &quot;name_before_correction&quot;: &quot;Maple&quot;,
+    &quot;evidence_frame_ids&quot;: [360.398, 367.405, 378.416, 381.419, 385.423],
+    &quot;evidence_user_turns&quot;: [360.398, 367.405, 378.416, 381.419, 385.423],
+    &quot;status&quot;: &quot;unknown&quot;
+}
+```</td></tr>
+<tr><td>dialogue_only</td><td>{
+    &quot;answer&quot;: &quot;Elm&quot;,
+    &quot;evidence_frame_ids&quot;: [1, 2],
+    &quot;evidence_user_turns&quot;: [2, 3],
+    &quot;status&quot;: &quot;supported&quot;
+}
+```</td></tr>
+<tr><td>combined</td><td>{
+    &quot;answer&quot;: &quot;We called it Elm in the previous exchange.&quot;,
+    &quot;evidence_frame_ids&quot;: [1, 2],
+    &quot;evidence_user_turns&quot;: [4],
+    &quot;status&quot;: &quot;supported&quot;
+}</td></tr>
+</table>
+<h2>video_50309240_5_turn1</h2><p>For this conversation, call the first scene Pine. Where is the bright gap near the horizon relative to the wingtip?</p><p>Reference: Below and to the right of the wingtip.</p><table><tr><th>Condition</th><th>Model response</th></tr>
+<tr><td>current_only</td><td>```json
+{
+    &quot;answer&quot;: &quot;unknown&quot;,
+    &quot;evidence_frame_ids&quot;: [392.430, 394.432, 396.434, 398.436],
+    &quot;evidence_user_turns&quot;: [1, 2, 3, 4],
+    &quot;status&quot;: &quot;unknown&quot;
+}
+```</td></tr>
+<tr><td>visual_only</td><td>```json
+{
+    &quot;answer&quot;: &quot;unknown&quot;,
+    &quot;evidence_frame_ids&quot;: [392.430, 394.432, 396.434, 398.436],
+    &quot;evidence_user_turns&quot;: [1, 2, 3, 4],
+    &quot;status&quot;: &quot;unknown&quot;
+}
+```</td></tr>
+<tr><td>dialogue_only</td><td>```json
+{
+    &quot;answer&quot;: &quot;unknown&quot;,
+    &quot;evidence_frame_ids&quot;: [392.430, 394.432, 396.434, 398.436],
+    &quot;evidence_user_turns&quot;: [1, 2, 3, 4],
+    &quot;status&quot;: &quot;unknown&quot;
+}
+```</td></tr>
+<tr><td>combined</td><td>```json
+{
+    &quot;answer&quot;: &quot;unknown&quot;,
+    &quot;evidence_frame_ids&quot;: [392.430, 394.432, 396.434, 398.436],
+    &quot;evidence_user_turns&quot;: [1, 2, 3, 4],
+    &quot;status&quot;: &quot;unknown&quot;
+}
+```</td></tr>
+</table>
+<h2>video_50309240_5_turn2</h2><p>Is the ground seen close beside the wing or far below it in this view?</p><p>Reference: Far below the wing.</p><table><tr><th>Condition</th><th>Model response</th></tr>
+<tr><td>current_only</td><td>{
+    &quot;answer&quot;: &quot;far below it&quot;,
+    &quot;evidence_frame_ids&quot;: [401.439, 403.441, 405.443, 407.445],
+    &quot;evidence_user_turns&quot;: [2, 3, 4, 5],
+    &quot;status&quot;: &quot;supported&quot;
+}</td></tr>
+<tr><td>visual_only</td><td>{&quot;answer&quot;:&quot;far below&quot;,&quot;evidence_frame_ids&quot;:[&quot;img_f0c87340132ce8e3&quot;,&quot;img_815501eec72e0bda&quot;,&quot;img_6c5a57a35da7c703&quot;,&quot;img_80ec290ca0c8ddaa&quot;,&quot;img_f280a5708903ca7e&quot;,&quot;img_a095fc2c22bd8317&quot;,&quot;img_6b65c0fe8a7bfc45&quot;,&quot;img_6ee25e1f7fbbc800&quot;],&quot;evidence_user_turns&quot;:[2,3,4,5,6,7</td></tr>
+<tr><td>dialogue_only</td><td>```json
+{
+  &quot;answer&quot;: &quot;far below it&quot;,
+  &quot;evidence_frame_ids&quot;: [401.439, 403.441, 405.443, 407.445],
+  &quot;evidence_user_turns&quot;: [2],
+  &quot;status&quot;: &quot;supported&quot;
+}
+```</td></tr>
+<tr><td>combined</td><td>{&quot;answer&quot;:&quot;far below&quot;,&quot;evidence_frame_ids&quot;:[392.430,394.432,396.434,398.436,401.439,403.441,405.443,407.445],&quot;evidence_user_turns&quot;:[1],&quot;status&quot;:&quot;supported&quot;}</td></tr>
+</table>
+<h2>video_50309240_5_turn3</h2><p>Correction to our labels: rename Pine to Elm. Can the available images establish the scheduled destination of this aircraft?</p><p>Reference: The scheduled destination cannot be established from these images alone.</p><table><tr><th>Condition</th><th>Model response</th></tr>
+<tr><td>current_only</td><td>{
+    &quot;answer&quot;: &quot;unknown&quot;,
+    &quot;evidence_frame_ids&quot;: [410.448, 412.450, 414.452, 416.454],
+    &quot;evidence_user_turns&quot;: [3, 4, 5, 6],
+    &quot;status&quot;: &quot;unknown&quot;
+}</td></tr>
+<tr><td>visual_only</td><td>unknown, [img_f0c87340132ce8e3, img_80ec290ca0c8ddaa, img_6b65c0fe8a7bfc45, img_6ee25e1f7fbbc800, img_01b99d643346e53e, img_dcbfe0d3b03d3791, img_c308fe1d208d8484], [3, 3, 3, 3, 3, 3, 3], unknown</td></tr>
+<tr><td>dialogue_only</td><td>{&quot;answer&quot;:&quot;unknown&quot;,&quot;evidence_frame_ids&quot;:[&quot;img_01b99d643346e53e&quot;,&quot;img_546d5cf652d1741d&quot;,&quot;img_dcbfe0d3b03d3791&quot;,&quot;img_c308fe1d208d8484&quot;],&quot;evidence_user_turns&quot;:[1,2], &quot;status&quot;:&quot;unknown&quot;}</td></tr>
+<tr><td>combined</td><td>{&quot;answer&quot;: &quot;unknown&quot;, &quot;evidence_frame_ids&quot;: [392.430, 398.436, 405.443, 407.445, 410.448, 412.450, 414.452, 416.454], &quot;evidence_user_turns&quot;: [3, 2], &quot;status&quot;: &quot;unknown&quot;}</td></tr>
+</table>
+<h2>video_50309240_5_turn4</h2><p>Recall the first scene we discussed. Where is the bright gap near the horizon relative to the wingtip?</p><p>Reference: Below and to the right of the wingtip.</p><table><tr><th>Condition</th><th>Model response</th></tr>
+<tr><td>current_only</td><td>```json
+{
+  &quot;answer&quot;: &quot;unknown&quot;,
+  &quot;evidence_frame_ids&quot;: [421.459, 423.461, 425.463],
+  &quot;evidence_user_turns&quot;: [4, 4, 4],
+  &quot;status&quot;: &quot;unknown&quot;
+}
+```</td></tr>
+<tr><td>visual_only</td><td>```json
+{
+  &quot;answer&quot;: &quot;unknown&quot;,
+  &quot;evidence_frame_ids&quot;: [412.450s, 414.452s, 416.454s, 419.457s, 421.459s, 423.461s, 425.463s],
+  &quot;evidence_user_turns&quot;: [4, 5, 6, 7, 8, 9],
+  &quot;status&quot;: &quot;unknown&quot;
+}
+```</td></tr>
+<tr><td>dialogue_only</td><td>```json
+{
+    &quot;answer&quot;: &quot;unknown&quot;,
+    &quot;evidence_frame_ids&quot;: [421.459, 423.461, 425.463],
+    &quot;evidence_user_turns&quot;: [2, 3],
+    &quot;status&quot;: &quot;unknown&quot;
+}
+```</td></tr>
+<tr><td>combined</td><td>```json
+{
+    &quot;answer&quot;: &quot;unknown&quot;,
+    &quot;evidence_frame_ids&quot;: [412.450s, 414.452s, 416.454s, 418.457s, 420.461s, 422.463s],
+    &quot;evidence_user_turns&quot;: [2, 3],
+    &quot;status&quot;: &quot;unknown&quot;
+}
+```</td></tr>
+</table>
+<h2>video_50309240_5_turn5</h2><p>Recall the view from our second exchange. Is the ground seen close beside the wing or far below it in this view?</p><p>Reference: Far below the wing.</p><table><tr><th>Condition</th><th>Model response</th></tr>
+<tr><td>current_only</td><td>```json
+{
+  &quot;answer&quot;: &quot;far below it&quot;,
+  &quot;evidence_frame_ids&quot;: [430.468, 432.47, 434.472],
+  &quot;evidence_user_turns&quot;: [5, 6, 7],
+  &quot;status&quot;: &quot;supported&quot;
+}
+```</td></tr>
+<tr><td>visual_only</td><td>{
+    &quot;answer&quot;: &quot;far below&quot;,
+    &quot;evidence_frame_ids&quot;: [4, 5, 6, 7],
+    &quot;evidence_user_turns&quot;: [4, 5, 6, 7],
+    &quot;status&quot;: &quot;supported&quot;
+}</td></tr>
+<tr><td>dialogue_only</td><td>```json
+{
+    &quot;answer&quot;: &quot;far below it&quot;,
+    &quot;evidence_frame_ids&quot;: [430.468, 432.47, 434.472],
+    &quot;evidence_user_turns&quot;: [2],
+    &quot;status&quot;: &quot;supported&quot;
+}
+```</td></tr>
+<tr><td>combined</td><td>```json
+{
+    &quot;answer&quot;: &quot;far below&quot;,
+    &quot;evidence_frame_ids&quot;: [412.450s, 414.452s, 423.461s, 428.466s, 430.468s, 432.470s, 434.472s],
+    &quot;evidence_user_turns&quot;: [4, 5],
+    &quot;status&quot;: &quot;unknown&quot;
+}
+```</td></tr>
+</table>
+<h2>video_50309240_5_turn6</h2><p>Before the correction, what did we call Elm, and in which turn did we introduce that name? Also recall that original scene: Where is the bright gap near the horizon relative to the wingtip?</p><p>Reference: Pine; introduced in user turn 1. Below and to the right of the wingtip.</p><table><tr><th>Condition</th><th>Model response</th></tr>
+<tr><td>current_only</td><td>```json
+{
+  &quot;answer&quot;: &quot;Elm was called Elm in turn 6.&quot;,
+  &quot;evidence_frame_ids&quot;: [437.475, 439.477, 441.479, 443.481],
+  &quot;evidence_user_turns&quot;: [6],
+  &quot;status&quot;: &quot;supported&quot;
+}
+```</td></tr>
+<tr><td>visual_only</td><td>{
+    &quot;name&quot;: &quot;Elm&quot;,
+    &quot;turn&quot;: 6,
+    &quot;original_scene&quot;: &quot;unknown&quot;
+}
+evidence_frame_ids: [437.475s, 441.479s, 443.481s],
+evidence_user_turns: [6],
+status: supported</td></tr>
+<tr><td>dialogue_only</td><td>{
+    &quot;answer&quot;: &quot;Elm&quot;,
+    &quot;evidence_frame_ids&quot;: [1, 2],
+    &quot;evidence_user_turns&quot;: [2, 3],
+    &quot;status&quot;: &quot;supported&quot;
+}
+Evidence:
+- Frame img_b52a4c494c7e9a28 at 437.475s: The wing of an airplane is visible with a bright gap near the horizon.
+- Frame img_17b9319e474bf89a at 439.477s: The wing of an airplane is visible with a bright gap near the horizon.
+- Frame img_1b40fb1885e8dc5f at 441.</td></tr>
+<tr><td>combined</td><td>{
+    &quot;answer&quot;: &quot;Elm&quot;,
+    &quot;evidence_frame_ids&quot;: [4, 5],
+    &quot;evidence_user_turns&quot;: [2, 3],
+    &quot;status&quot;: &quot;unknown&quot;
+}
+</td></tr>
+</table>
+<h2>video_132250726_1_turn1</h2><p>For this conversation, call the first scene Elm. On which side of the aircraft is the passenger boarding bridge in the image?</p><p>Reference: On the right.</p><table><tr><th>Condition</th><th>Model response</th></tr>
+<tr><td>current_only</td><td>{&quot;answer&quot;:&quot;right&quot;,&quot;evidence_frame_ids&quot;:[&quot;img_50a7a26aae0cc45a&quot;],&quot;evidence_user_turns&quot;:[7],&quot;status&quot;:&quot;supported&quot;}</td></tr>
+<tr><td>visual_only</td><td>{&quot;answer&quot;:&quot;right&quot;,&quot;evidence_frame_ids&quot;:[&quot;img_50a7a26aae0cc45a&quot;],&quot;evidence_user_turns&quot;:[7],&quot;status&quot;:&quot;supported&quot;}</td></tr>
+<tr><td>dialogue_only</td><td>{&quot;answer&quot;:&quot;right&quot;,&quot;evidence_frame_ids&quot;:[&quot;img_50a7a26aae0cc45a&quot;],&quot;evidence_user_turns&quot;:[7],&quot;status&quot;:&quot;supported&quot;}</td></tr>
+<tr><td>combined</td><td>{&quot;answer&quot;:&quot;right&quot;,&quot;evidence_frame_ids&quot;:[&quot;img_50a7a26aae0cc45a&quot;],&quot;evidence_user_turns&quot;:[7],&quot;status&quot;:&quot;supported&quot;}</td></tr>
+</table>
+<h2>video_132250726_1_turn2</h2><p>What is positioned directly in front of and below the aircraft nose?</p><p>Reference: A low airport ground vehicle or tug.</p><table><tr><th>Condition</th><th>Model response</th></tr>
+<tr><td>current_only</td><td>```json
+{
+    &quot;answer&quot;: &quot;jet bridge&quot;,
+    &quot;evidence_frame_ids&quot;: [1, 2, 3, 4],
+    &quot;evidence_user_turns&quot;: [2, 3, 4],
+    &quot;status&quot;: &quot;supported&quot;
+}
+```</td></tr>
+<tr><td>visual_only</td><td>```json
+{
+    &quot;answer&quot;: &quot;jet bridge&quot;,
+    &quot;evidence_frame_ids&quot;: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+    &quot;evidence_user_turns&quot;: [14],
+    &quot;status&quot;: &quot;supported&quot;
+}
+```</td></tr>
+<tr><td>dialogue_only</td><td>```json
+{
+    &quot;answer&quot;: &quot;jet bridge&quot;,
+    &quot;evidence_frame_ids&quot;: [1, 2, 3, 4],
+    &quot;evidence_user_turns&quot;: [2],
+    &quot;status&quot;: &quot;supported&quot;
+}
+```</td></tr>
+<tr><td>combined</td><td>```json
+{
+    &quot;answer&quot;: &quot;jet bridge&quot;,
+    &quot;evidence_frame_ids&quot;: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13],
+    &quot;evidence_user_turns&quot;: [14],
+    &quot;status&quot;: &quot;unknown&quot;
+}
+```</td></tr>
+</table>
+<h2>video_132250726_1_turn3</h2><p>Correction to our labels: rename Elm to Aspen. Can the available images establish the exact ground speed?</p><p>Reference: The images do not establish an exact ground speed.</p><table><tr><th>Condition</th><th>Model response</th></tr>
+<tr><td>current_only</td><td>```json
+{
+  &quot;answer&quot;: &quot;unknown&quot;,
+  &quot;evidence_frame_ids&quot;: [14.0, 15.0, 17.0, 19.0],
+  &quot;evidence_user_turns&quot;: [3, 4, 5, 6],
+  &quot;status&quot;: &quot;unknown&quot;
+}
+```</td></tr>
+<tr><td>visual_only</td><td>{&quot;answer&quot;:&quot;unknown&quot;,&quot;evidence_frame_ids&quot;:[&quot;img_50a7a26aae0cc45a&quot;,&quot;img_8cc85829df5dc17a&quot;,&quot;img_50a15f95c46b952c&quot;,&quot;img_02a788eae4856455&quot;,&quot;img_de2bb443c16e9763&quot;,&quot;img_4adf4fd7efeffa10&quot;,&quot;img_14887248f9df58c3&quot;],&quot;evidence_user_turns&quot;:[3,4,5,6,7,8,9,10,11,12,13,1</td></tr>
+<tr><td>dialogue_only</td><td>```json
+{
+  &quot;answer&quot;: &quot;unknown&quot;,
+  &quot;evidence_frame_ids&quot;: [1, 2, 3, 4],
+  &quot;evidence_user_turns&quot;: [1, 2],
+  &quot;status&quot;: &quot;unknown&quot;
+}
+```</td></tr>
+<tr><td>combined</td><td>{&quot;answer&quot;:&quot;unknown&quot;,&quot;evidence_frame_ids&quot;:[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19],&quot;evidence_user_turns&quot;:[21],&quot;status&quot;:&quot;unknown&quot;}</td></tr>
+</table>
+<h2>video_132250726_1_turn4</h2><p>Recall the first scene we discussed. On which side of the aircraft is the passenger boarding bridge in the image?</p><p>Reference: On the right.</p><table><tr><th>Condition</th><th>Model response</th></tr>
+<tr><td>current_only</td><td>{&quot;answer&quot;:&quot;right&quot;,&quot;evidence_frame_ids&quot;:[&quot;img_c8d444674db871a9&quot;],&quot;evidence_user_turns&quot;:[4],&quot;status&quot;:&quot;supported&quot;}</td></tr>
+<tr><td>visual_only</td><td>{&quot;answer&quot;:&quot;right&quot;,&quot;evidence_frame_ids&quot;:[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28], &quot;evidence_user_turns&quot;:[4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15,</td></tr>
+<tr><td>dialogue_only</td><td>```json
+{
+    &quot;answer&quot;: &quot;left&quot;,
+    &quot;evidence_frame_ids&quot;: [img_c8d444674db871a9, img_d3c4e17b4ded50cf, img_4fa1b62ea9f29688],
+    &quot;evidence_user_turns&quot;: [1, 2],
+    &quot;status&quot;: &quot;supported&quot;
+}
+```</td></tr>
+<tr><td>combined</td><td>```json
+{
+    &quot;answer&quot;: &quot;unknown&quot;,
+    &quot;evidence_frame_ids&quot;: [1, 2, 3, 4, 5],
+    &quot;evidence_user_turns&quot;: [1, 2, 3],
+    &quot;status&quot;: &quot;supported&quot;
+}
+```</td></tr>
+</table>
+<h2>video_132250726_1_turn5</h2><p>Recall the view from our second exchange. What is positioned directly in front of and below the aircraft nose?</p><p>Reference: A low airport ground vehicle or tug.</p><table><tr><th>Condition</th><th>Model response</th></tr>
+<tr><td>current_only</td><td>```json
+{
+  &quot;answer&quot;: &quot;unknown&quot;,
+  &quot;evidence_frame_ids&quot;: [img_1f5351afa51b4c25, img_98c703f36bf4913b, img_528541b2e75dac05, img_5ff0f19f4dda05ae],
+  &quot;evidence_user_turns&quot;: [5],
+  &quot;status&quot;: &quot;unknown&quot;
+}
+```</td></tr>
+<tr><td>visual_only</td><td>```json
+{
+    &quot;answer&quot;: &quot;cargo&quot;,
+    &quot;evidence_frame_ids&quot;: [1, 2, 3, 4],
+    &quot;evidence_user_turns&quot;: [4, 5],
+    &quot;status&quot;: &quot;supported&quot;
+}
+```</td></tr>
+<tr><td>dialogue_only</td><td>```json
+{
+    &quot;answer&quot;: &quot;The baggage loading vehicle&quot;,
+    &quot;evidence_frame_ids&quot;: [28, 29, 31, 33],
+    &quot;evidence_user_turns&quot;: [2, 3],
+    &quot;status&quot;: &quot;supported&quot;
+}
+```</td></tr>
+<tr><td>combined</td><td>```json
+{
+    &quot;answer&quot;: &quot;cargo&quot;,
+    &quot;evidence_frame_ids&quot;: [1, 2, 3],
+    &quot;evidence_user_turns&quot;: [2],
+    &quot;status&quot;: &quot;supported&quot;
+}
+```</td></tr>
+</table>
+<h2>video_132250726_1_turn6</h2><p>Before the correction, what did we call Aspen, and in which turn did we introduce that name? Also recall that original scene: On which side of the aircraft is the passenger boarding bridge in the image?</p><p>Reference: Elm; introduced in user turn 1. On the right.</p><table><tr><th>Condition</th><th>Model response</th></tr>
+<tr><td>current_only</td><td>{
+    &quot;answer&quot;: &quot;Before the correction, we called Aspen &#x27;Lufthansa&#x27; and introduced that name in turn 6. The passenger boarding bridge is on the right side of the aircraft.&quot;,
+    &quot;evidence_frame_ids&quot;: [3, 4],
+    &quot;evidence_user_turns&quot;: [6],
+    &quot;status&quot;: &quot;supported&quot;
+}</td></tr>
+<tr><td>visual_only</td><td>{
+    &quot;name&quot;: &quot;Aspen&quot;,
+    &quot;turn&quot;: 4,
+    &quot;side&quot;: &quot;right&quot;
+}
+```json
+{
+    &quot;evidence_frame_ids&quot;: [1, 1, 2, 3, 4],
+    &quot;evidence_user_turns&quot;: [4],
+    &quot;status&quot;: &quot;supported&quot;
+}
+```</td></tr>
+<tr><td>dialogue_only</td><td>{
+    &quot;answer&quot;: &quot;Lufthansa&quot;,
+    &quot;evidence_frame_ids&quot;: [1, 2],
+    &quot;evidence_user_turns&quot;: [2, 3],
+    &quot;status&quot;: &quot;supported&quot;
+}
+```</td></tr>
+<tr><td>combined</td><td>{
+    &quot;answer&quot;: &quot;Lufthansa&quot;,
+    &quot;evidence_frame_ids&quot;: [1, 2],
+    &quot;evidence_user_turns&quot;: [4],
+    &quot;status&quot;: &quot;supported&quot;
+}
+```</td></tr>
+</table>

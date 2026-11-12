@@ -1,5 +1,26 @@
 # November 13 presentation readiness
 
+## November 11 FlowATC checkpoint
+
+The user confirmed the FlowATC scope approval. The working pipeline, the 22.18 m constant-velocity JFK baseline and the matched history comparison meet Slot A's evidence requirements. The saved Heathrow case replay passed on November 11. Slide copy and the 10-minute rehearsal plan are complete. Final visual deck and PDF export follow review of the generated design preview. Upload the checked PDF to Canvas by November 12 at 11:59 p.m. Eastern. [Slide content](FLOWATC_SLIDE_CONTENT.md) · [Rehearsal sheet](FLOWATC_REHEARSAL.md)
+
+## November 10 fallback check
+
+The local 13-page PDF matches the pre-audit review draft. The numerical claims reproduce and the memory study meets Slot A's minimum evidence bar with a working pipeline, FIFO baseline and preliminary Qwen comparison. Claude is unavailable for final edits. Apply the wording below before exporting a final PDF. If the instructor confirms the forecasting revision, use its separate handoff. [Review draft](Nov13_Context_Compaction_Slides.pdf) · [Audit](audit_revision/AUDIT.md) · [Approved memory proposal](../forecast_pilot/proposal_archive/approved_memory_proposal.pdf)
+
+| Slide | Suggested final wording |
+|---|---|
+| 4 and 9, persistence | “Each turn serializes the bounded memory to JSON and reloads it before the next turn in the same process.” |
+| 5, control | “Both policies receive the same four most recent past images. Delayed probes require sources at least two chunks old, so delayed evidence can only enter through retained caption text.” Explain that FIFO keeps the newest suffix while the structured rule prioritizes records such as a corrected aircraft alias and a scene caption linked to the query. |
+| 6, probes | “Twelve development questions across Zurich and Schiphol. The correct option was listed first on all nine forced-choice probes. The learned selector and the planned independent AirTrackSim evaluation are future work.” |
+| 7, main result | “Structured retention kept more old caption sources. Qwen accuracy stayed flat.” Show eligible delayed sources **0/6 FIFO, 4/6 structured**, Qwen fully supported **2/12 each**, and Qwen delayed fully supported **0/6 each**. The FIFO delay result includes a structural zero because it had no eligible old source. Move Gemini to backup as a descriptive frozen-solver diagnostic using the same caption and image inputs. |
+| 8, case | “The structured Gemini answer cited a retained caption of the Zurich clouds. The old Zurich image was absent from the delayed input.” |
+| 10, closing | “At this budget, the heuristic preserved old caption sources that FIFO evicted. Qwen supported accuracy stayed flat. A next evaluation should balance answer-option order and test independent recording groups.” |
+
+Rehearse one kept or evicted record, the citation-menu check, and the difference between an available source and a supported answer. Use the memory-study replay walkthrough for Q&A. Upload the checked PDF to Canvas by November 12 at 11:59 p.m. Eastern. The default format is a 10-minute presentation and six minutes of Q&A. [Replay walkthrough](audit_revision/VSCODE_WALKTHROUGH.md) · [Course rubric](../../docs/project_guidelines_reference.txt#L556)
+
+The November 7 readiness notes below preserve the earlier review context.
+
 Checked against the local `CIS6930_Project_Guidelines.pdf`, physical pages 9–11, on November 7, 2026. User has confirmed proposal approval and the November 13 Slot A booking.
 
 **The preliminary experiment evidence and a 13-slide review draft are available. Claude's requested full code/data audit, final revisions, personal rehearsal and submission remain pending.** Slot A requires a working pipeline, a main result and one baseline; preliminary numbers are acceptable when labeled, and ablations may remain planned. This does not establish completion of the approved learned-compaction research objective.

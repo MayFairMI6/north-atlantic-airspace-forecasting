@@ -1,0 +1,45 @@
+{
+  "question": "Does selective retention of aircraft movement history improve probabilistic airport-surface forecasting under a fixed history budget?",
+  "anchor": "FlowATC, arXiv:2609.16528",
+  "anchor_status": "Selected by user; methodological anchor, not full DiT reproduction. Instructor scope acceptance unconfirmed.",
+  "supporting": [
+    "Amelia arXiv:2407.21185",
+    "Flow Matching for Generative Modeling arXiv:2210.02747",
+    "T-CFM, arXiv:2403.10809 (supporting efficiency precedent only)",
+    "Figuet et al., DOI:10.59490/joas.2026.8468 (supporting aviation application)"
+  ],
+  "implementation": "Original compact MLP CFM residual predictor; all three history policies trained separately with same initialization, steps and capacity",
+  "baseline": "Constant velocity from last two retained observations",
+  "history_budget": 6,
+  "history_candidates": 12,
+  "selector_access": "Full observed 60-second prefix only; six retained states each include relative time",
+  "prediction_seconds": 30,
+  "seeds": [
+    17
+  ],
+  "sample_seed": 41,
+  "model_selection": "Fixed-noise validation CFM loss every100steps, best checkpoint per policy; test only after selection",
+  "metrics": [
+    "Mean-forecast ADE/FDE versus CV",
+    "minADE@20 and minFDE@20 labelled best-of20, not fair direct deterministic comparison",
+    "Energy score; does not establish calibration"
+  ],
+  "limitations": [
+    "Single-airport four-hour feasibility sample; one validation/test day each",
+    "No map-certified surface labels or calibration study",
+    "No source-code reuse from FlowATC; architecture and scale differ",
+    "Independent human code/data review pending"
+  ],
+  "job_id": 584141,
+  "paid_calls": 0,
+  "script_sha256": {
+    "forecast_flow_pilot.py": "0696a0378606a623dc49e96d324eb7c269b1413afd7f7e229df0fa71395fff3c",
+    "build_forecast_windows.py": "a7f38b4366338a1ca62ae1885dfe4681a554a6b7ac9baf18a1d4b28822868e4c"
+  },
+  "git_head": "0ae692d91e4b8febdf9e37b71c42be49e05dc25f",
+  "interpretation_notes": [
+    "Offline full-window cohort filtering includes future conditions; predictor inputs remain past-only.",
+    "energy_score is a time-average marginal 2D empirical V-statistic, not a joint trajectory score.",
+    "Uniform label denotes spaced selection with forced latest two states."
+  ]
+}

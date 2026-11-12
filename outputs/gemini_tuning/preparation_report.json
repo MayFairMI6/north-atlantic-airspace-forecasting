@@ -1,0 +1,33 @@
+{
+  "schema": "gemini_sft_preparation_v1",
+  "base_model": "gemini-2.5-pro",
+  "source_policy_cases": 24,
+  "candidate_rows": 16,
+  "unique_questions": 10,
+  "source_episodes": 2,
+  "excluded_rows": 8,
+  "independent_human_review": false,
+  "train_ready": false,
+  "held_out_ready": false,
+  "training_job_started": false,
+  "uploaded": false,
+  "image_checksums_verified": 48,
+  "source_hashes": {
+    "inputs": "1a4997607eff6785317f760cdc6c3851b189f952832cb3f7032c78d13b1fac27",
+    "labels": "dea887e98c2b0e11e6f153b6f07ad440685cd72127920b3b370fac82a7b6fe0b",
+    "frames": "511d30d1cae686b9670772f29305da956327faaf23f7674db9924d01faf81ede",
+    "cache": "8f5fab2517a1baa954b6245933e9ac6eddb917f2c14955366a46301361080d4d",
+    "run": "a5cded861a56b2796bd8c9b0a772b90dc1f62fa7b64af4f16892e440857a573c"
+  },
+  "protocol_change": "Draft single JSON answer, not archived multi-field/source-choice contract; requires a fresh untuned baseline.",
+  "gates": [
+    "Human visual and target review",
+    "New independent source groups for train/validation/test",
+    "Training-compatible media URIs and rights check",
+    "Cloud tuning access and credits check",
+    "Count actual tokens and reserve total cost before any job"
+  ],
+  "note": "Source eligibility is not semantic correctness. All rows are development-only; no tuning job submission code is provided.",
+  "quarantine_reason": "Old development questions include answer-bearing choices; insufficient delayed-image evidence; see audit_revision/AUDIT.md",
+  "superseded_by": "outputs/dataset_v2"
+}

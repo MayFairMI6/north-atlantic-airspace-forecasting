@@ -11,6 +11,28 @@
       "console": "integratedTerminal",
       "justMyCode": true,
       "stopOnEntry": false
+    },
+    {
+      "name": "Replay archived turn: Gemini · Zurich · structured · turn 4 (no model call)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/outputs/nov13/audit_revision/replay_recorded_turn.py",
+      "args": ["--run", "gemini", "--episode", "zurich", "--policy", "structured", "--turn", "4"],
+      "python": "${workspaceFolder}/.venv/bin/python",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "justMyCode": true
+    },
+    {
+      "name": "Replay archived turn: Qwen · Zurich · FIFO · turn 4 (no model call)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/outputs/nov13/audit_revision/replay_recorded_turn.py",
+      "args": ["--run", "qwen", "--episode", "zurich", "--policy", "fifo", "--turn", "4"],
+      "python": "${workspaceFolder}/.venv/bin/python",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "justMyCode": true
     }
   ]
 }

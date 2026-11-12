@@ -1,0 +1,48 @@
+{
+  "validation_job": 584009,
+  "status": "completed_validation_then_frozen_regression",
+  "changes": [
+    "Single-frame observations with caller-bound provenance",
+    "Template-scoped retained-user-fact resolver",
+    "Separate visual and citation generation; host JSON serialization"
+  ],
+  "unchanged": [
+    "Qwen checkpoint",
+    "Current frame selection",
+    "Reservoir image retention",
+    "FIFO memory quotas",
+    "Source split",
+    "Four condition definitions"
+  ],
+  "generation_caps": {
+    "visual_answer": 128,
+    "source_choice": 24,
+    "per_image_caption": 80
+  },
+  "cost": "No paid calls or training",
+  "limits": [
+    "Rule-based alias resolution is not learned dialogue understanding",
+    "Extra generation calls must be reported; not latency-matched to v1",
+    "Previously evaluated test is a regression set; fresh sources required for confirmatory claims",
+    "Learned retention scorer remains untrained"
+  ],
+  "script_sha256": {
+    "memory_factorial_v2.py": "c029202435efc739c34760c5f0b735b018eca5315a54e5ec42082554e1ee1bc1",
+    "memory_readout_v2.py": "82f0b13e129ffdc8663a5f1599cb7e60f0fbb6a99b0fad35cbda14b81f60855f"
+  },
+  "validation_gate": {
+    "schema_valid": 96,
+    "total": 96,
+    "caption_truncations": 0,
+    "semantic_warning": "Visual hallucinations remain; this is not a semantic-success gate"
+  },
+  "test_job": 584039,
+  "completion": {
+    "responses": 240,
+    "schema_failures": 0,
+    "caption_truncations": 0,
+    "source_syntax_failures": 0,
+    "training": false,
+    "paid_calls": 0
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "title": "Major-airport visual answer grounding",
+  "counts": {
+    "train": 108,
+    "validation": 24,
+    "test": 36
+  },
+  "source_photographs": 54,
+  "source_videos": 2,
+  "airports": {
+    "train": [
+      "Heathrow",
+      "Sydney",
+      "Haneda",
+      "Schiphol",
+      "Taoyuan (video)",
+      "Toronto (video)"
+    ],
+    "validation": [
+      "Changi",
+      "Hong Kong"
+    ],
+    "test": [
+      "JFK",
+      "Charles de Gaulle"
+    ]
+  },
+  "composition": "Three distinct questions per photograph; 102 still-image and six supplied-video-evidence training examples. Validation/test are image-only.",
+  "purpose": "Prepare visual grounding, evidence citation and abstention training. Does not replace the separate causal memory-policy evaluation motivated by StreamChat.",
+  "review": "Assistant visual annotation only; independent human review not performed",
+  "limits": [
+    "102 image and 6 supplied-video-evidence training rows; validation/test are image grounding only",
+    "No unseen temporal-video test or memory-retention results",
+    "Source photos may share sessions within a split; 168 questions are not 168 independent scenes",
+    "Some images are Commons 900px full-frame transcodes; actual bytes and source metadata recorded",
+    "local:// URIs are deliberately not provider-ready; exact supported tuning model, token count and cumulative cost remain release gates"
+  ],
+  "provenance": "Commons source pages and recorded licenses in attribution.json. Original checksums verified where original files acquired; official full-frame transcodes have their own SHA256. No generated images.",
+  "independence": "Airport-disjoint splits; source IDs, exact hashes and normalized creator strings disjoint. Photographs within splits can share sessions. No claim of 54 independent sessions or absence from backbone pretraining.",
+  "controls_required": [
+    "Question-only and removed-image baselines to measure prior/answer bias",
+    "Macro-average by source and airport, not only question count",
+    "Separate temporal supplied-evidence scores from still-image scores",
+    "Do not tune on test answers; human review before scientific release"
+  ],
+  "training_allowed": false,
+  "new_paid_calls": 0
+}

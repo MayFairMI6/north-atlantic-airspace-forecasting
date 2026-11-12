@@ -1,0 +1,22 @@
+{
+  "status": "Frozen before mitigation run, after original test inspection",
+  "purpose": "Diagnose whether image-conditioned point-forecast residuals should be attenuated",
+  "point_forecast_residual_scales": [
+    0,
+    0.25,
+    0.5,
+    0.75,
+    1.0
+  ],
+  "selection": "Minimize mean ADE on Toronto validation only;ties choose lowest scale",
+  "held_fixed": "Original checkpoints,features,inputs,20 samples,20 Eulersteps,seed41",
+  "evaluate": "Report chosen-scale point ADE/FDE on old Heathrow sample as exploratory only",
+  "limits": [
+    "Not a new untouched test set",
+    "Point-forecast postprocessing,not calibrated generative distributions",
+    "Scale0 equals CV and is not visual benefit",
+    "Compare identically mitigated track-only baseline;no claim from beating unmitigated weak model"
+  ],
+  "source_code_sha256": "57478078c635eae443e209ed40df83d0425122fe680bdbdf8367cfc8e991706e",
+  "paid_calls": 0
+}

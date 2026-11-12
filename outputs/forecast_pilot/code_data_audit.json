@@ -1,0 +1,161 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "check": "Completed result and frozen window hash",
+      "passed": true
+    },
+    {
+      "check": "Frozen script hash: forecast_flow_pilot.py",
+      "passed": true
+    },
+    {
+      "check": "Frozen script hash: build_forecast_windows.py",
+      "passed": true
+    },
+    {
+      "check": "Source checksum: KJFK_63_1680451200.csv",
+      "passed": true
+    },
+    {
+      "check": "Source checksum: KJFK_206_1681056000.csv",
+      "passed": true
+    },
+    {
+      "check": "Source checksum: KJFK_374_1681660800.csv",
+      "passed": true
+    },
+    {
+      "check": "Source checksum: KJFK_542_1682265600.csv",
+      "passed": true
+    },
+    {
+      "check": "Disjoint days: train/validation",
+      "passed": true
+    },
+    {
+      "check": "Disjoint days: test/train",
+      "passed": true
+    },
+    {
+      "check": "Disjoint days: test/validation",
+      "passed": true
+    },
+    {
+      "check": "Raw reconstruction of all windows",
+      "passed": true
+    },
+    {
+      "check": "Whole-window quality filters",
+      "passed": true
+    },
+    {
+      "check": "Window counts match manifest",
+      "passed": true
+    },
+    {
+      "check": "No overlapping windows within source/agent",
+      "passed": true
+    },
+    {
+      "check": "uniform: truth, history and baseline match frozen test",
+      "passed": true
+    },
+    {
+      "check": "uniform: finite samples and exact shape",
+      "passed": true
+    },
+    {
+      "check": "uniform: future perturbation cannot alter conditioning or CV",
+      "passed": true
+    },
+    {
+      "check": "uniform: six unique observed states, last two shared",
+      "passed": true
+    },
+    {
+      "check": "uniform: independent float64 recomputation of all seven metrics",
+      "passed": true
+    },
+    {
+      "check": "recent: truth, history and baseline match frozen test",
+      "passed": true
+    },
+    {
+      "check": "recent: finite samples and exact shape",
+      "passed": true
+    },
+    {
+      "check": "recent: future perturbation cannot alter conditioning or CV",
+      "passed": true
+    },
+    {
+      "check": "recent: six unique observed states, last two shared",
+      "passed": true
+    },
+    {
+      "check": "recent: independent float64 recomputation of all seven metrics",
+      "passed": true
+    },
+    {
+      "check": "event: truth, history and baseline match frozen test",
+      "passed": true
+    },
+    {
+      "check": "event: finite samples and exact shape",
+      "passed": true
+    },
+    {
+      "check": "event: future perturbation cannot alter conditioning or CV",
+      "passed": true
+    },
+    {
+      "check": "event: six unique observed states, last two shared",
+      "passed": true
+    },
+    {
+      "check": "event: independent float64 recomputation of all seven metrics",
+      "passed": true
+    }
+  ],
+  "scope": "Automated consistency checks plus same-agent source review; not an independent human audit",
+  "metrics": {
+    "uniform": {
+      "cv_ADE": 22.184206737032554,
+      "cv_FDE": 44.064532900258655,
+      "flow_mean_ADE": 25.106091896075284,
+      "flow_mean_FDE": 49.62622965368007,
+      "minADE20": 15.166649340571627,
+      "minFDE20": 20.878146994838126,
+      "energy_score": 19.30566900743657
+    },
+    "recent": {
+      "cv_ADE": 22.184206737032554,
+      "cv_FDE": 44.064532900258655,
+      "flow_mean_ADE": 24.28073466905818,
+      "flow_mean_FDE": 48.16228160440652,
+      "minADE20": 15.065259419215554,
+      "minFDE20": 21.109137405577595,
+      "energy_score": 18.943175557730385
+    },
+    "event": {
+      "cv_ADE": 22.184206737032554,
+      "cv_FDE": 44.064532900258655,
+      "flow_mean_ADE": 25.747855126535992,
+      "flow_mean_FDE": 51.26836051538729,
+      "minADE20": 15.562810722946736,
+      "minFDE20": 21.97219766233223,
+      "energy_score": 19.92011975055695
+    }
+  },
+  "source_windows": 1315,
+  "limitations": [
+    "Whole-window altitude/speed/interpolation/jump filters condition cohort inclusion on the future; forecast inputs remain causal, but evaluation is conditional on a clean low-speed future.",
+    "energy_score is a time-average of marginal 2D empirical energy scores (V-statistic), not a joint 12D trajectory score or calibration proof.",
+    "Change-focused policy ranks scores at candidate indices 0..9; changes use two following displacements within the observed prefix. It is retrospective, not a streaming instantaneous detector.",
+    "Uniform policy is a fixed spaced schedule with the final two states forced in; it is not perfectly equidistant.",
+    "Disjoint numeric IDs do not prove distinct physical aircraft across days; no aircraft-identity generalization claim.",
+    "Four hours at one airport, one seed and correlated within-aircraft windows limit inference. No significance claim.",
+    "No new run or paid call performed."
+  ]
+}

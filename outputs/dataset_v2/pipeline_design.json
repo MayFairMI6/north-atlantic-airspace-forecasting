@@ -1,0 +1,22 @@
+{
+  "status": "design_only_no_new_model_calls",
+  "stages": [
+    {
+      "stage": "visual",
+      "role": "Frozen observation extraction from current frames only",
+      "control": "Identical cached observations across memory policies; uncertainty and source IDs attached by host."
+    },
+    {
+      "stage": "text_memory",
+      "role": "Compact past observations, dialogue bindings and corrections",
+      "initial_implementation": "Deterministic source-bound records; optional separate text model evaluated later",
+      "control": "No target labels, future queries or archived retrieval. Every retained visual claim preserves source pointer."
+    },
+    {
+      "stage": "answer",
+      "role": "Use selected current/old images plus bounded text memory to answer and cite",
+      "control": "Same backbone and decoding within memory-policy comparison. Separate stronger-backbone experiment after data freeze."
+    }
+  ],
+  "evaluation": "Memory-policy effects, backbone effects and tuning effects are separate comparisons."
+}

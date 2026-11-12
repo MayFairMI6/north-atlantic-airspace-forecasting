@@ -1,0 +1,89 @@
+{
+  "status": "QA package and selector diagnostic complete; learned-memory and end-to-end QA experiments pending",
+  "target_question_counts": {
+    "train": 108,
+    "validation": 24,
+    "test": 36
+  },
+  "proposed_episode_counts": {
+    "train": 18,
+    "validation": 4,
+    "test": 6
+  },
+  "turns_per_episode": 6,
+  "scope": "Real major-international-airport videos only. Stills are not counted.",
+  "proposal_alignment": [
+    "Six-turn causal conversations from contiguous footage",
+    "Delayed event and source recall after at least two chunks and after evidence leaves the current-frame buffer",
+    "Explicit user alias/correction and conversation-dependent follow-ups, with answers grounded in observed history",
+    "512-token persistent memory, four retained evidence images and at most four current images",
+    "Frozen observation extractor shared across FIFO, structured and learned-retention policies; learned scorer not yet trained"
+  ],
+  "split_rules": [
+    "Freeze recording/filming-session groups before QA authoring; keep all windows of an upload together",
+    "Group same-creator potentially overlapping sessions conservatively; existing development sources remain training/development",
+    "Do not claim airport-disjoint generalization unless actually verified",
+    "Aim for at least two independent recording groups in each held-out partition; report uncertainty by source group",
+    "No threshold selection on test data"
+  ],
+  "temporal_rules": [
+    "Review shot boundaries and original playback speed; exclude timelapse and sped-up clips from elapsed-time claims",
+    "Use longer footage for events lasting >5 seconds and query delay >60 seconds when claiming StreamBench-like long-term recall",
+    "Short clips may support short-delay/alias tasks but cannot fill the long-term subset by padding or replaying footage",
+    "Keep cabin-view contextual recall separate from external-view aircraft/queue claims",
+    "No queue order or clearance labels without sufficient visible evidence"
+  ],
+  "frame_selection": {
+    "status": "Implemented standalone diagnostic; not switched into frozen reported runs",
+    "method": "Pyramidal Lucas-Kanade feature tracking, forward-backward consistency, maximum of global median motion and 90th percentile residual motion",
+    "units": "fraction of image diagonal per second",
+    "threshold_candidates": [
+      0.003,
+      0.01,
+      0.03,
+      0.1
+    ],
+    "default_provisional": 0.003,
+    "diagnostic_candidate_rate_hz": 1,
+    "diagnostic_chunk_seconds": 10,
+    "slots_per_chunk": 4,
+    "max_gap_trigger_seconds": 3,
+    "limitations": [
+      "Sparse features may miss small distant aircraft",
+      "Global camera motion can dominate",
+      "Unreliable flow triggers conservative admission subject to slot cap",
+      "Max-gap trigger is subject to budget and candidate availability, not an unconditional guarantee",
+      "No answer accuracy or retention improvement established"
+    ],
+    "controls": [
+      "Uniform selection with identical current-frame and memory budgets",
+      "Same selected observations across retention policies in each selector arm",
+      "Report event/evidence coverage, delayed QA accuracy, encoding counts and latency together"
+    ],
+    "matched_budget_comparison": "Four temporal slots per chunk; admit first threshold crossing, otherwise final available frame in that slot. Decisions use only completed slots. RAFT weights frozen, run on GAIVI."
+  },
+  "training_started": false,
+  "new_paid_calls": 0,
+  "cumulative_cost_cap_usd": 5,
+  "paid_training_release": "Blocked until exact supported model, data schema, token count, epochs and cumulative cost including reserve are verified",
+  "airport_preference_update": "Kuala Lumpur excluded. Search covered South Korea, Singapore, China, Australia and Europe; accepted available sources span Europe, Haneda, Hong Kong and JFK.",
+  "excluded_pageids": [
+    93989509
+  ],
+  "actual_airports_by_split": {
+    "train": [
+      "Heathrow",
+      "Schiphol",
+      "Charles de Gaulle"
+    ],
+    "validation": [
+      "Haneda",
+      "Hong Kong",
+      "Frankfurt"
+    ],
+    "test": [
+      "Frankfurt",
+      "JFK"
+    ]
+  }
+}
