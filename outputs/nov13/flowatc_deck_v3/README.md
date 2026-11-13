@@ -38,6 +38,8 @@ outputs/nov13/flowatc_deck_v3/build.sh                                      # pp
 - Applied the review's wording fixes: slide 7 labelled a preliminary pilot; cluster job names removed from footers; slide 9 and A4 now say "1.46 m lower ADE (paired 95% interval 1.06–1.83 m lower)" and "CV also leads on FDE"; A11 now says CV led Top-1 at +1 minute and RAG-Hybrid tied global Markov, and cites the published tables directly; the timing total is corrected to 9:55.
 - The five A11 chart values were checked against the published tables by the reviewer (relayed by the user); I could not open the paper site myself.
 
+- Number-load cut (Nov 12): fewer figures on slides 6, 8, 9, 11, 12, 13 and 14 so each carries one idea. Moved to the appendix or notes: the window-145 per-horizon errors (replay script prints them), the 20-sample dots on slide 8 (A2), FDE for the Heathrow video (A7), the Heathrow case table (A7 and the notes), and the weather and timing interval digits (A8, A9).
+
 ## Items to resolve with the project owner
 
 1. **Scope of "constant velocity remained the strongest point reference."** True at JFK, on the three-airport cohort and on Heathrow–Schiphol ADS-B. Not true in the Heathrow video: track-only flow scored 5.61/7.09 px against 6.99/10.06 px for CV. Slide 14's title says "strongest ADS-B reference" and its third card states the video exception. Confirm that wording.

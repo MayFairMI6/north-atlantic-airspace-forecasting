@@ -241,15 +241,12 @@ function obsStrip(s, x0, y, step, d, states, o = {}) {
   s.addImage({ path: img("fig_w145.png"), x: 0.6, y: 1.7, w: 6.15, h: 6.15 * N.aspect["fig_w145.png"], altText: "Window 145: observed and retained positions, constant-velocity path, 20 sampled forecasts with their mean, and the realized future." });
   const x = 7.1, wd = 5.63;
   head(s, "Error of the mean forecast (m)", x, 1.75, wd, NAVY);
-  const hz = ["+5", "+10", "+15", "+20", "+25", "+30", "ADE"];
-  const r1 = [{ text: "Constant velocity" }, ...w.err_cv.map((v) => fmt(v, 1)), { text: fmt(w.ADE_cv, 1), options: { bold: true } }];
-  const r2 = [{ text: "Mean of 20 samples" }, ...w.err_mean.map((v) => fmt(v, 1)), { text: fmt(w.ADE_mean, 1), options: { bold: true } }];
-  table(s, [["Forecast time (s)", ...hz], r1, r2], x, 2.15, wd, [1.78, 0.53, 0.53, 0.53, 0.53, 0.53, 0.53, 0.55].map((v) => v * wd / 5.51), { size: 11.5, rowH: 0.4 });
-  card(s, x, 3.85, wd, 1.2, { fill: WHITE, line: RULE });
-  bullets(s, [`FDE at +30 s: CV ${fmt(w.FDE_cv, 1)} m; mean forecast ${fmt(w.FDE_mean, 1)} m`, `Best-of-20 uses the realized future to pick a sample: ADE ${fmt(w.best_of_20_ADE, 1)} m, a coverage measure, not a forecast.`], x + 0.2, 3.97, wd - 0.4, 1.1, { size: 13, gap: 4 });
-  card(s, x, 5.25, wd, 1.5, { fill: "FBE9E5", line: "FBE9E5" });
-  head(s, "This window flatters the model", x + 0.25, 5.38, wd - 0.5, CORAL);
-  txt(s, `Here the flow mean beats CV (${fmt(w.ADE_mean, 1)} vs ${fmt(w.ADE_cv, 1)} m ADE). Across all 667 test windows CV leads (next slide).`, x + 0.25, 5.78, wd - 0.5, 0.95, { fontSize: 13.5 });
+  table(s, [["", "ADE", "FDE (+30 s)"], [{ text: "Constant velocity" }, { text: fmt(w.ADE_cv, 1), options: { bold: true } }, fmt(w.FDE_cv, 1)], [{ text: "Mean of 20 samples" }, { text: fmt(w.ADE_mean, 1), options: { bold: true } }, fmt(w.FDE_mean, 1)]], x, 2.15, wd, [2.6, 1.4, 1.63], { size: 14, rowH: 0.45 });
+  card(s, x, 3.75, wd, 1.2, { fill: WHITE, line: RULE });
+  txt(s, `Best-of-20 uses the realized future to pick a sample (ADE ${fmt(w.best_of_20_ADE, 1)} m): a coverage measure, not a forecast.`, x + 0.2, 3.9, wd - 0.4, 0.95, { fontSize: 14 });
+  card(s, x, 5.2, wd, 1.55, { fill: "FBE9E5", line: "FBE9E5" });
+  head(s, "This window flatters the model", x + 0.25, 5.33, wd - 0.5, CORAL);
+  txt(s, `Here the flow mean beats CV (${fmt(w.ADE_mean, 1)} vs ${fmt(w.ADE_cv, 1)} m ADE). Across all 667 test windows CV leads (next slide).`, x + 0.25, 5.73, wd - 0.5, 0.95, { fontSize: 14 });
 }
 
 // =====================================================================
@@ -283,7 +280,7 @@ function obsStrip(s, x0, y, step, d, states, o = {}) {
   const S = N.seeds;
   const s = content("Post-hoc seed and sample-count check · JFK, metres", "Recent came out best in all ten reruns; the order beneath it was less stable",
     "Source: post-hoc seed re-run (CPU, seeds 1–10, same splits and settings; the frozen primary result is unchanged). Each fit draws 200 samples; the first 20 reproduce the original protocol.");
-  s.addImage({ path: img("fig_seeds.png"), x: 0.6, y: 1.65, w: 8.55, h: 8.55 * N.aspect["fig_seeds.png"], altText: "Ten seeds: JFK test ADE for three methods at 20 and 200 samples, with constant velocity at 22.18 m, and the order of the three policies per seed." });
+  s.addImage({ path: img("fig_seeds.png"), x: 0.6, y: 1.65, w: 8.55, h: 8.55 * N.aspect["fig_seeds.png"], altText: "Ten reruns: JFK test ADE for three methods with 200 samples per fit, constant velocity at 22.18 m, and the order of the three methods per run at 20 and 200 samples." });
   stat(s, 9.5, 1.7, 3.2, "10 / 10", "reruns where recent was the best learned model, at both sample counts", TEAL, { bigSize: 34, h: 0.8 });
   stat(s, 9.5, 3.15, 3.2, "8 / 10", "seeds kept the full recent < spaced < change order with 200 samples (7 / 10 with 20)", VIOLET, { bigSize: 34, h: 0.9 });
   stat(s, 9.5, 4.65, 3.2, "0 / 30", "learned fits beat constant velocity (22.18 m), at either sample count", CORAL, { bigSize: 34, h: 0.8 });
@@ -300,9 +297,9 @@ function obsStrip(s, x0, y, step, d, states, o = {}) {
     "Source: three-airport history study. 4,840 windows, nine previously unused dates (DFW 2,524; Miami 1,269; Seattle–Tacoma 1,047); three seeds averaged; equal airport weights; same-capacity models (22,156 parameters). CV also leads on FDE.");
   head(s, "Budget: recent positions retained", 0.6, 1.75, 5.8, NAVY);
   s.addChart(pres.charts.LINE, [
-    { name: "Flow matching, equal-airport mean", labels: ["2 positions", "4 positions", "6 positions"], values: [A.equal.recent_2[0], A.equal.recent_4[0], A.equal.recent_6[0]] },
-    { name: "Two-point CV", labels: ["2 positions", "4 positions", "6 positions"], values: [A.equal.cv[0], A.equal.cv[0], A.equal.cv[0]] }],
-    chartBase({ x: 0.5, y: 2.1, w: 5.9, h: 3.55, chartColors: [TEAL, SLATE], lineSize: 3, lineDataSymbol: "circle", lineDataSymbolSize: 11, showValue: true, dataLabelPosition: "t", dataLabelFormatCode: "0.00", dataLabelFontSize: 13, dataLabelFontBold: true,
+    { name: "Flow matching, equal-airport mean", labels: [`2 positions: ${fmt(A.equal.recent_2[0])} m`, `4 positions: ${fmt(A.equal.recent_4[0])} m`, `6 positions: ${fmt(A.equal.recent_6[0])} m`], values: [A.equal.recent_2[0], A.equal.recent_4[0], A.equal.recent_6[0]] },
+    { name: `Two-point CV (${fmt(A.equal.cv[0])} m)`, labels: [`2 positions: ${fmt(A.equal.recent_2[0])} m`, `4 positions: ${fmt(A.equal.recent_4[0])} m`, `6 positions: ${fmt(A.equal.recent_6[0])} m`], values: [A.equal.cv[0], A.equal.cv[0], A.equal.cv[0]] }],
+    chartBase({ x: 0.5, y: 2.1, w: 5.9, h: 3.55, chartColors: [TEAL, SLATE], lineSize: 3, lineDataSymbol: "circle", lineDataSymbolSize: 11, showValue: false,
       valAxisMinVal: 28, valAxisMaxVal: 46, valAxisMajorUnit: 6, valAxisLabelFormatCode: "0", showLegend: true, legendPos: "b", showTitle: false, catAxisLabelFontSize: 13 }));
   card(s, 0.6, 5.8, 5.8, 1.0, { fill: "DDF1F1" });
   txt(s, "Six vs two recent positions: 1.46 m lower ADE (paired 95% interval 1.06–1.83 m lower). Six-recent still trails CV by 7.37 m.", 0.8, 5.9, 5.4, 0.85, { fontSize: 13.5 });
@@ -311,11 +308,11 @@ function obsStrip(s, x0, y, step, d, states, o = {}) {
   const cats = ["Dallas/Fort Worth", "Miami", "Seattle–Tacoma"]; const ks = ["KDFW", "KMIA", "KSEA"];
   const dl = (key) => ks.map((k) => Number((arms[k][key][0] - arms[k].recent_6[0]).toFixed(2)));
   s.addChart(pres.charts.BAR, [{ name: "Spaced − recent", labels: cats, values: dl("spaced_6") }, { name: "Change-selected − recent", labels: cats, values: dl("change_6") }],
-    chartBase({ x: 6.8, y: 2.1, w: 5.95, h: 3.55, barDir: "col", barGrouping: "clustered", chartColors: [VIOLET, AMBER], showValue: true, dataLabelFormatCode: "+0.00;−0.00", dataLabelPosition: "outEnd", dataLabelFontSize: 12, dataLabelFontBold: true,
+    chartBase({ x: 6.8, y: 2.1, w: 5.95, h: 3.55, barDir: "col", barGrouping: "clustered", chartColors: [VIOLET, AMBER], showValue: false,
       valAxisMinVal: -1, valAxisMaxVal: 1, valAxisMajorUnit: 0.5, valAxisLabelFormatCode: "0.0;−0.0", showLegend: true, legendPos: "b", showTitle: false, catAxisLabelFontSize: 13, catAxisLabelPos: "low", barGapWidthPct: 60 }));
   const gap = ks.map((k) => arms[k].recent_6[0] - arms[k].cv[0]);
   card(s, 6.9, 5.8, 5.83, 1.0, { fill: MIST });
-  txt(s, [{ text: "Below zero = lower error than recent. ", options: { bold: true } }, { text: `Best: spaced at Dallas/Fort Worth, change-selected at Miami, recent at Seattle. The gaps are under 1 m; CV error is ${fmt(Math.min(...gap), 1)}–${fmt(Math.max(...gap), 1)} m lower than recent at every airport.` }], 7.1, 5.88, 5.45, 0.9, { fontSize: 12.5 });
+  txt(s, [{ text: "Below zero = lower error than recent. ", options: { bold: true } }, { text: `Best: spaced at Dallas/Fort Worth, change-selected at Miami, recent at Seattle. The gaps between methods are small; CV error is far lower than recent at every airport.` }], 7.1, 5.88, 5.45, 0.9, { fontSize: 12.5 });
 }
 
 // =====================================================================
@@ -347,19 +344,20 @@ function obsStrip(s, x0, y, step, d, states, o = {}) {
 {
   const Hh = N.heathrow;
   const s = content("Heathrow video · camera-relative pixels", "With two annotated positions already shared, four retained frames did not help",
-    "Source: saved Heathrow results, replayed in the audit. Pixels in a 640×360 frame, horizon ≈3 s; not comparable with metres. Footage: Simon Boddy, “RAF C-17 being marshalled at Heathrow”, CC BY-SA 2.0.");
+    "Source: saved Heathrow results, replayed in the audit. Pixels in a 640×360 frame, horizon ≈3 s; not comparable with metres. Footage: Simon Boddy, “RAF C-17 being marshalled at Heathrow”, CC BY-SA 2.0. FDE is in the appendix (A7).");
   const order = [["Track-only flow", "track_only"], ["Constant velocity", "cv"], ["Recent, 4 frames", "recent_b4"], ["Feature change, 4 frames", "feature_change_b4"], ["Spaced, 4 frames", "spaced_b4"]];
   const labels = order.map((o) => o[0]);
-  s.addChart(pres.charts.BAR, [{ name: "ADE (px)", labels, values: order.map((o) => Hh[o[1]][0]) }, { name: "FDE (px)", labels, values: order.map((o) => Hh[o[1]][1]) }],
-    chartBase({ x: 0.5, y: 1.7, w: 7.6, h: 5.1, barDir: "col", barGrouping: "clustered", chartColors: [NAVY, SKY], showValue: true, dataLabelFormatCode: "0.00", dataLabelPosition: "outEnd", dataLabelFontSize: 11.5,
-      showLegend: true, legendPos: "t", showTitle: false, valAxisMinVal: 0, valAxisMaxVal: 14, valAxisMajorUnit: 2, valAxisLabelFormatCode: "0", catAxisLabelFontSize: 11.5, barGapWidthPct: 45 }));
+  head(s, "ADE (px), forecasts out to about 3 seconds", 0.6, 1.75, 7.4, NAVY);
+  s.addChart(pres.charts.BAR, [{ name: "ADE (px)", labels, values: order.map((o) => Hh[o[1]][0]) }],
+    chartBase({ x: 0.5, y: 2.1, w: 7.6, h: 4.7, barDir: "col", chartColors: [NAVY, SLATE, TEAL, AMBER, VIOLET], showValue: true, dataLabelFormatCode: "0.00", dataLabelPosition: "outEnd", dataLabelFontSize: 15, dataLabelFontBold: true,
+      showLegend: false, showTitle: false, valAxisMinVal: 0, valAxisMaxVal: 12, valAxisMajorUnit: 3, valAxisLabelFormatCode: "0", catAxisLabelFontSize: 12, barGapWidthPct: 45 }));
   const x = 8.4, w = 4.33;
   card(s, x, 1.8, w, 2.15, { fill: MIST });
   head(s, "What every model receives", x + 0.22, 1.9, w - 0.4, NAVY);
   bullets(s, ["Same two annotated past positions", "Visual models add 4 history frames and 2 current frames", "Track-only masks all image slots; each model is fitted separately"], x + 0.22, 2.3, w - 0.45, 1.6, { size: 13.5, gap: 4 });
   card(s, x, 4.1, w, 2.7, { fill: "FBF1DC", line: "FBF1DC" });
   head(s, "Read with care", x + 0.22, 4.2, w - 0.4, "9A6700");
-  bullets(s, ["One inspected C-17 clip, 14 overlapping windows, one seed", "Weak camera-relative labels", "Recent and feature change win 7 windows each; dropping one window flips the 0.37 px gap (−0.72 to +0.18 px)"], x + 0.22, 4.6, w - 0.45, 2.2, { size: 13.5, gap: 4 });
+  bullets(s, ["One inspected C-17 clip, 14 overlapping windows, one seed", "Weak camera-relative labels", "Recent and feature change win 7 windows each; dropping a single window can flip their ranking"], x + 0.22, 4.6, w - 0.45, 2.2, { size: 13.5, gap: 4 });
 }
 
 // =====================================================================
@@ -381,13 +379,12 @@ function obsStrip(s, x0, y, step, d, states, o = {}) {
   });
   txt(s, "Current frames (both models)", x0 + 6 * step - 0.35, 2.9, 2.2, 0.25, { fontSize: 10.5, color: NAVY, bold: true });
   s.addImage({ path: img("fig_heathrow006.png"), x: 0.6, y: 3.25, w: 8.3, h: 8.3 * N.aspect["fig_heathrow006.png"], altText: "heathrow_006: image-plane trajectories and error at each future step for the annotated reference, constant velocity, track-only flow, recent and feature-change forecasts." });
-  const x = 9.5, w = 3.23;
-  card(s, x, 1.75, w, 2.4, { fill: MIST });
-  head(s, "Case ADE (px)", x + 0.2, 1.85, w - 0.4, NAVY);
-  table(s, [["Model", "ADE", "FDE"], ["Track-only", fmt(c.track_only), fmt(c.final_err.track)], ["Constant velocity", fmt(c.cv), fmt(c.final_err.cv)], ["Recent", fmt(c.recent_b4), fmt(c.final_err.recent)], ["Feature change", fmt(c.feature_change_b4), fmt(c.final_err.change)]],
-    x + 0.1, 2.22, w - 0.2, [1.45, 0.7, 0.7].map((v) => v * (w - 0.2) / 2.85), { size: 11, rowH: 0.34, name: "Case errors" });
-  card(s, x, 4.3, w, 2.5, { fill: "FBF1DC", line: "FBF1DC" });
-  txt(s, `At +3 s the reference x is ${fmt(c.x_final.truth)} px; the recent and feature-change means are ${fmt(c.x_final.recent)} and ${fmt(c.x_final.change)} px: right, while the reference moves left.`, x + 0.2, 4.42, w - 0.4, 2.3, { fontSize: 12.5 });
+  const x = 9.45, w = 3.28;
+  card(s, x, 1.75, w, 4.95, { fill: MIST });
+  head(s, "What happened", x + 0.22, 1.9, w - 0.4, NAVY);
+  txt(s, "The two methods differ by one swapped history frame (11.011 s for 10.010 s).", x + 0.22, 2.35, w - 0.45, 1.2, { fontSize: 14.5 });
+  txt(s, "Both visual forecasts drift right while the annotated reference moves left.", x + 0.22, 3.6, w - 0.45, 1.2, { fontSize: 14.5 });
+  txt(s, "Track-only flow and constant velocity stay close to the reference.", x + 0.22, 4.85, w - 0.45, 1.2, { fontSize: 14.5 });
 }
 
 // =====================================================================
@@ -402,14 +399,14 @@ function obsStrip(s, x0, y, step, d, states, o = {}) {
     chartBase({ x: 0.5, y: 2.1, w: 4.3, h: 3.4, barDir: "col", chartColors: [AMBER, VIOLET, TEAL], showValue: true, dataLabelFormatCode: "0", dataLabelPosition: "outEnd", dataLabelFontSize: 16, dataLabelFontBold: true,
       showLegend: false, showTitle: false, valAxisMinVal: 0, valAxisMaxVal: 900, valAxisMajorUnit: 300, valAxisLabelFormatCode: "0", barGapWidthPct: 45, catAxisLabelFontSize: 12 }));
   head(s, "ADE, equal-airport mean (m)", 5.1, 1.75, 7.5, NAVY);
-  const L = [["Actual-time CV", "actual_time_cv", SLATE], ["Actual-time rule + CV fallback", "actual_routing_cv_fallback", TEAL], ["Actual-time rule", "actual_routing", TEAL], ["Nominal 5 s CV", "nominal_cv", PALE], ["Fixed-spacing rule", "fixed_routing", VIOLET], ["Always flow", "always_flow", AMBER]];
+  const L = [["Actual-time CV", "actual_time_cv", SLATE], ["Actual-time rule", "actual_routing", TEAL], ["Nominal 5 s CV", "nominal_cv", PALE], ["Fixed-spacing rule", "fixed_routing", VIOLET]];
   s.addChart(pres.charts.BAR, [{ name: "ADE (m)", labels: L.map((l) => l[0]), values: L.map((l) => T[l[1]].ade) }],
     chartBase({ x: 5.0, y: 2.1, w: 7.75, h: 3.4, barDir: "bar", chartColors: L.map((l) => l[2]), showValue: true, dataLabelFormatCode: "0.00", dataLabelPosition: "outEnd", dataLabelFontSize: 13, dataLabelFontBold: true,
       showLegend: false, showTitle: false, valAxisMinVal: 0, valAxisMaxVal: 60, valAxisMajorUnit: 15, valAxisLabelFormatCode: "0", catAxisOrientation: "maxMin", barGapWidthPct: 40, catAxisLabelFontSize: 12.5 }));
   const cw = 3.88;
   const cards = [
-    ["Rule: 453 → 117 dispatches", "ADE 46.94 → 43.98 m vs fixed spacing (−2.96 m; interval −4.23 to −1.79)."],
-    ["Actual-time CV leads: 32.22 m", "Routing with the same CV fallback: 32.70 m (+0.48 m; interval −0.57 to +1.53): a small gain or loss."],
+    ["Rule: 453 → 117 dispatches", "Error falls from 46.94 to 43.98 m ADE versus fixed spacing, a clear gain."],
+    ["Actual-time CV leads: 32.22 m", "Adding the same CV fallback to the router (32.70 m) is within noise of CV alone."],
     ["Why the timestamps matter", "Fixed spacing read timing offsets as acceleration; actual intervals remove that artefact."],
   ];
   cards.forEach((c, i) => {
@@ -443,7 +440,7 @@ function obsStrip(s, x0, y, step, d, states, o = {}) {
   const nx = [
     ["Timestamp-aware forecaster", "Give the learned model actual report intervals at a fixed budget; compare with actual-time CV on fresh tracks. Archive retrieval (Liu et al.) comes later."],
     ["Visual extension", "Independently reviewed tracks from unseen recordings, before any claim that retained frames help."],
-    ["Weather, then turbulence", "Wind and gusts moved ADE by +0.019 m (interval −0.158 to +0.150; 19 gust windows). Turbulence needs a measured airborne eddy dissipation rate (EDR) target."],
+    ["Weather, then turbulence", "Wind and gusts made no measurable difference (+0.019 m ADE; only 19 gust windows). Turbulence needs a measured airborne eddy dissipation rate (EDR) target."],
   ];
   nx.forEach((c, i) => {
     const x = 0.6 + i * (w + gx);

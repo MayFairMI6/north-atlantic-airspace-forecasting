@@ -122,15 +122,12 @@ fig = plt.figure(figsize=(9.4, 4.7)); gs = fig.add_gridspec(1, 2, width_ratios=[
 ax = fig.add_subplot(gs[0]); ay = fig.add_subplot(gs[1])
 for i, sd in enumerate(seeds):
     for p in cols:
-        ax.scatter(by[sd][p]["ADE20"], i, s=70, facecolor="white", edgecolor=cols[p], lw=1.8, zorder=2)
         ax.scatter(by[sd][p]["ADE200"], i, s=95, color=cols[p], zorder=3)
 ax.axvline(22.184, color=SLATE, ls="--", lw=2); ax.text(22.25, -0.9, "Constant velocity 22.18 m", color=SLATE, fontsize=12.5, va="center")
 ax.set_yticks(range(10)); ax.set_yticklabels([f"seed {s_}" for s_ in seeds], fontsize=12.5); ax.invert_yaxis()
-ax.set_xlim(21.6, 27.0); ax.set_ylim(9.6, -1.4); ax.set_xlabel("JFK test ADE of the mean forecast (m)", fontsize=13.5); ax.tick_params(axis="x", labelsize=12.5); ax.grid(axis="x", alpha=.25)
+ax.set_xlim(21.6, 27.0); ax.set_ylim(9.6, -1.4); ax.set_xlabel("JFK test ADE, 200 samples per fit (m)", fontsize=13.5); ax.tick_params(axis="x", labelsize=12.5); ax.grid(axis="x", alpha=.25)
 for c, l in [(TEAL, "Recent"), (VIOLET, "Spaced"), (AMBER, "Change-selected")]: ax.scatter([], [], s=95, color=c, label=l)
-ax.scatter([], [], s=70, facecolor="white", edgecolor=SLATE, lw=1.8, label="Hollow: 20 samples")
-ax.scatter([], [], s=95, color=SLATE, label="Filled: 200 samples")
-ax.legend(frameon=False, fontsize=12, ncol=3, loc="lower center", bbox_to_anchor=(0.5, -0.36), columnspacing=1.2, handletextpad=.3)
+ax.legend(frameon=False, fontsize=12, ncol=3, loc="lower center", bbox_to_anchor=(0.5, -0.30), columnspacing=1.2, handletextpad=.3)
 ay.set_xlim(0, 2); ay.set_ylim(9.6, -1.4); ay.axis("off")
 for j, (k, lab) in enumerate([("ADE20", "20 samples"), ("ADE200", "200 samples")]):
     ay.text(j + .5, -0.9, lab, ha="center", va="center", fontsize=13, weight="bold")
