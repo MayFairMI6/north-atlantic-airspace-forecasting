@@ -142,20 +142,20 @@ function obsStrip(s, x0, y, step, d, states, o = {}) {
 // 3. FlowATC anchor and contribution
 // =====================================================================
 {
-  const s = content("Building on prior work", "We build on FlowATC and ask which observations to keep when the budget is fixed",
-    "FlowATC, arXiv:2609.16528, §6.4 and Table 6 (timing: Flow Large, 20 samples, one RTX 4000 Ada). The timings are FlowATC’s; we have not measured per-forecast latency for our selectors. Its metrics are not comparable with ours.");
+  const s = content("Building on prior work", "We build on FlowATC and ask which observations to keep at a fixed budget",
+    "arXiv:2609.16528, §6.4 and Table 6 (Flow Large, 20 samples, one RTX 4000 Ada). Timings are the paper’s; we have not measured latency for our selectors. Its metrics are not comparable with ours.");
   const w = 5.95, y = 1.8, h = 2.5;
   card(s, 0.6, y, w, h); card(s, 0.6 + w + 0.2, y, w, h, { fill: "DDF1F1" });
-  head(s, "What the FlowATC paper does", 0.9, y + 0.2, w - 0.6, SLATE);
+  head(s, "What the paper does", 0.9, y + 0.2, w - 0.6, SLATE);
   bullets(s, ["Conditional flow matching, block-causal Transformer", "Irregular ADS-B reports, Bay Area airspace", "Tests coarser sampling and shorter prefixes"], 0.9, y + 0.68, w - 0.6, h - 0.8, { size: 16, gap: 6 });
   head(s, "What we do with it", 0.6 + w + 0.5, y + 0.2, w - 0.6, TEAL);
   bullets(s, ["Same flow-matching objective, small residual network", "30 seconds ahead: surface and terminal aircraft", "Which observations to keep at an equal budget?"], 0.6 + w + 0.5, y + 0.68, w - 0.6, h - 0.8, { size: 16, gap: 6 });
   const lw = 5.95, ly = 4.45, lh = 1.6;
   card(s, 0.6, ly, lw, lh, { fill: WHITE, line: RULE }); card(s, 0.6 + lw + 0.2, ly, lw, lh, { fill: WHITE, line: RULE });
-  head(s, "FlowATC: coarser sampling", 0.8, ly + 0.08, lw - 0.4, SLATE);
-  txt(s, "Retrained on every second point, so the model handles fewer observed and future positions. Inference fell from 157 to 84 ms per request, with 4.9% higher best-of-20 average error.", 0.8, ly + 0.45, lw - 0.4, lh - 0.5, { fontSize: 13 });
-  head(s, "FlowATC: shorter history", 0.8 + lw + 0.2, ly + 0.08, lw - 0.4, SLATE);
-  txt(s, "Same model, older slots filled with repeated values. Best-of-5 endpoint error stayed roughly flat down to 21 of 43 real observations. The input still had 43 slots, so there was no speedup.", 0.8 + lw + 0.2, ly + 0.45, lw - 0.4, lh - 0.5, { fontSize: 13 });
+  head(s, "Coarser sampling", 0.8, ly + 0.08, lw - 0.4, SLATE);
+  txt(s, "Retrained on every second point: fewer observed and future positions. Inference fell from 157 to 84 ms per request; best-of-20 average error rose 4.9%.", 0.8, ly + 0.45, lw - 0.4, lh - 0.5, { fontSize: 13 });
+  head(s, "Shorter history", 0.8 + lw + 0.2, ly + 0.08, lw - 0.4, SLATE);
+  txt(s, "Same model, older slots filled with repeated values. Best-of-5 endpoint error stayed roughly flat down to 21 of 43 real observations. Input still 43 slots, so no speedup.", 0.8 + lw + 0.2, ly + 0.45, lw - 0.4, lh - 0.5, { fontSize: 13 });
   card(s, 0.6, 6.15, 2 * lw + 0.2, 0.7, { fill: "DDF1F1", line: "DDF1F1" });
   txt(s, "We keep six inputs for every policy and test which six improve accuracy.", 0.8, 6.15, 2 * lw - 0.3, 0.7, { fontSize: 15, bold: true, color: NAVY, valign: "middle" });
 }
@@ -340,7 +340,7 @@ function recTable(s, x, y, w, items, o = {}) {
 // 11. The correction: one annotated equation
 // =====================================================================
 {
-  const s = content("The correction · this project’s postprocessing, not part of FlowATC", "Each smoothed draw gets a rank-scaled sine arch added",
+  const s = content("The correction · this project’s postprocessing", "Each smoothed draw gets a rank-scaled sine arch added",
     "Illustration: synthetic draws. Rank r (0–19) orders the raw draws by mean displacement, +5 to +25 s. Future labels only choose A, on validation dates.");
   const chip = (x, w, t, col) => { s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y: 1.74, w, h: 0.5, rectRadius: 0.06, fill: { color: col }, line: { color: col, width: 0.5 }, objectName: "Pipeline step" }); txt(s, t, x, 1.74, w, 0.5, { fontSize: 12.5, bold: true, color: WHITE, align: "center", valign: "middle" }); };
   chip(0.6, 4.0, "Project forecaster: 20 raw draws", NAVY); txt(s, "→", 4.6, 1.74, 0.4, 0.5, { fontSize: 20, bold: true, color: SLATE, align: "center", valign: "middle" });
@@ -565,7 +565,7 @@ pres.addSection({ title: "Appendix" });
   bullets(s, ["p_i(t): generated path i at the six forecast times, in 3D, metres.", "The two kernels give the same similarity at d = h. Beyond h the exponential gives distant paths more influence. No coefficient is fitted on test flights.",
     "Selected draw: the actual draw with the largest score. Weighted mean: one weight per draw at all six times.", "Geometric median: per time, minimizes summed straight-line distance (A8). Equal-weight mean stays the reference."], 7.2, 1.75, 5.53, 3.5, { size: 12.5, gap: 6 });
   card(s, 7.2, 5.3, 5.53, 1.5, { fill: "DDF1F1" });
-  txt(s, [{ text: "Not FlowATC’s figure. ", options: { bold: true, color: TEAL } }, { text: "FlowATC illustrates density at the endpoint and reports best-of-sample errors using the observed future. Ours uses all six times and is computed before the future is known." }], 7.4, 5.3, 5.13, 1.5, { fontSize: 12, valign: "middle" });
+  txt(s, [{ text: "Different from FlowATC’s figure. ", options: { bold: true, color: TEAL } }, { text: "It shows density at the endpoint and scores best-of-sample against the observed future; ours uses all six times, before the future is known." }], 7.4, 5.3, 5.13, 1.5, { fontSize: 12, valign: "middle" });
 }
 
 // A7 · density results
@@ -727,7 +727,7 @@ pres.addSection({ title: "Appendix" });
   const Hy = N.hybrid; const F = Hy.metrics;
   const s = content("A15 · JFK terminal 3D · summary", "In the terminal area, the best altitude forecast depended on flight phase",
     "Source: saved JFK terminal results. ADE = mean error over +5 to +30 s; the +30 s figure is the endpoint error.");
-  txt(s, "Same residual flow model, now forecasting east, north and altitude (FlowATC also works in 3D).", 0.6, 1.75, 4.1, 0.85, { fontSize: 13.5 });
+  txt(s, "Same residual flow model, now forecasting east, north and altitude.", 0.6, 1.75, 4.1, 0.85, { fontSize: 13.5 });
   const chip = (x, y, w, t, col, fc) => { s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y, w, h: 0.4, rectRadius: 0.06, fill: { color: col }, line: { color: col, width: 0.5 }, objectName: "Chip" }); txt(s, t, x, y, w, 0.4, { fontSize: 12, bold: true, color: fc || WHITE, align: "center", valign: "middle" }); };
   txt(s, "Full flow", 0.6, 2.75, 1.2, 0.3, { fontSize: 12.5, bold: true, color: NAVY });
   chip(1.75, 2.7, 0.9, "East", TEAL); chip(2.7, 2.7, 0.9, "North", TEAL); chip(3.65, 2.7, 1.0, "Altitude", TEAL);
