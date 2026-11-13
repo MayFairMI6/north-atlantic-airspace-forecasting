@@ -201,13 +201,13 @@ function obsStrip(s, x0, y, step, d, states, o = {}) {
 // =====================================================================
 {
   const s = content("How one forecast is made", "A flow-matching model learns the correction to a constant-velocity path",
-    "Metres. Network input: 12 noisy residual values + 18 history values + flow time = 31.");
+    "Network input: 12 noisy residual values + 18 history values + flow time = 31. ADE: mean of the six time-specific position errors; FDE: the +30 s error.");
   const steps = [
     ["1", "Reference", "CV path from the latest two positions", "eq1.png"],
-    ["2", "Target", "Scaled residual, in metres", "eq2.png"],
+    ["2", "Target", "Correction ÷ 100 m (dimensionless)", "eq2.png"],
     ["3", "Train", "Blend noise z and target; predict the velocity", "eq3.png"],
-    ["4", "Sample", "20 noise draws, 20 Euler steps", "eq4.png"],
-    ["5", "Forecast", "Rescale, add CV, average the 20 paths", "eq5.png"],
+    ["4", "Sample", "20 noise draws, 20 Euler steps each: one six-point path per draw", "eq4.png"],
+    ["5", "Forecast", "Rescale to metres, add CV, average the 20 positions at each time", "eq5.png"],
   ];
   const w = 2.3, gap = 0.15;
   steps.forEach((st, i) => {
@@ -230,7 +230,7 @@ function obsStrip(s, x0, y, step, d, states, o = {}) {
     head(s, b[0], x + 0.25, y + 0.18, w3 - 0.5, i === 2 ? TEAL : NAVY); txt(s, b[1], x + 0.25, y + 0.62, w3 - 0.5, h - 0.75, { fontSize: 14.5 });
   });
   card(s, 0.6, 6.25, 12.13, 0.6, { fill: "DDF1F1", line: "DDF1F1" });
-  txt(s, [{ text: "Order: ", options: { bold: true, color: TEAL } }, { text: "choose six past inputs (slides 4, 8) → the model turns those six positions and timestamps into 20 future paths (this slide) → combine the paths into one forecast (slide 12)." }], 0.8, 6.25, 11.8, 0.6, { fontSize: 12.5, valign: "middle" });
+  txt(s, [{ text: "Order: ", options: { bold: true, color: TEAL } }, { text: "choose six past inputs (slides 4, 8) → the model turns those six positions and timestamps into 20 future paths (this slide) → combine the paths into one forecast (slide 13)." }], 0.8, 6.25, 11.8, 0.6, { fontSize: 12.5, valign: "middle" });
 }
 
 // =====================================================================
@@ -296,7 +296,30 @@ const RH = JSON.parse(fs.readFileSync(path.join(DIR, "random_history_numbers_v3.
   s.addImage({ path: img("fig_selector_pair.png"), x: 6.6, y: 1.75, w: fw, h: fh, altText: "Window 145 motion scores for the ten older positions, and below them the four older positions kept by deterministic change selection and by one seeded random draw, which keeps a different subset." });
   txt(s, "Real window-145 scores. Blue: kept by at least one policy. The random draw keeps a different subset.", 6.6, 1.75 + fh + 0.02, fw, 0.4, { fontSize: 11, color: SLATE });
   card(s, 6.6, 1.75 + fh + 0.5, fw, 6.8 - (1.75 + fh + 0.5), { fill: "DDF1F1" });
-  txt(s, [{ text: "Result: ", options: { bold: true, color: TEAL } }, { text: `both randomized policies trailed recent history (surface ${fmt(P.random.ade)} vs ${fmt(P.recent.ade)} m; 3D terminal too). Order: the draw picks the six inputs, the model then generates 20 paths that share that history, and slide 12’s exponential weights combine them.` }], 6.8, 1.75 + fh + 0.5, fw - 0.4, 6.8 - (1.75 + fh + 0.5), { fontSize: 12.5, valign: "middle" });
+  txt(s, [{ text: "Result: ", options: { bold: true, color: TEAL } }, { text: `both randomized policies trailed recent history (surface ${fmt(P.random.ade)} vs ${fmt(P.recent.ade)} m; 3D terminal too). Order: the draw picks the six inputs, the model then generates 20 paths that share that history, and slide 13’s exponential weights combine them.` }], 6.8, 1.75 + fh + 0.5, fw - 0.4, 6.8 - (1.75 + fh + 0.5), { fontSize: 12.5, valign: "middle" });
+}
+
+// =====================================================================
+// 9. Matched architecture benchmark (terminal, later cohort)
+// =====================================================================
+const BQ = JSON.parse(fs.readFileSync(path.join(DIR, "benchmark_qwen_numbers_v3.json"), "utf8"));
+{
+  const c = BQ.bench.cells; const pd = BQ.bench.paired["later:dep"].transformer_residual_minus_compact_residual;
+  const s = content("Surface to terminal · matched architecture benchmark", "A compact residual flow model beat a FlowATC-style Transformer on terminal departures",
+    "Mean 3D displacement error over six forecast times, later JFK cohort; three seeds averaged. The Transformer is our independent implementation from the paper’s description. Full tables: A16, A17.");
+  const cats = ["Arrivals (77 flights)", "Departures (85 flights)"];
+  const ser = [["Two-point constant velocity", "constant_velocity"], ["Compact residual flow model", "compact_residual"], ["Block-causal Transformer, residual", "transformer_residual"]];
+  s.addChart(pres.charts.BAR, ser.map(([nm, a]) => ({ name: nm, labels: cats, values: [Number(c[`later:arr:${a}`][0].toFixed(2)), Number(c[`later:dep:${a}`][0].toFixed(2))] })),
+    chartBase({ x: 0.5, y: 1.8, w: 6.9, h: 4.3, barDir: "col", barGrouping: "clustered", chartColors: [SLATE, TEAL, "B0568A"], showValue: true, dataLabelFormatCode: "0.00", dataLabelPosition: "outEnd", dataLabelFontSize: 12, dataLabelFontBold: true,
+      showLegend: true, legendPos: "b", showTitle: false, valAxisMinVal: 0, valAxisMaxVal: 600, valAxisMajorUnit: 150, valAxisLabelFormatCode: "0", catAxisLabelFontSize: 13, barGapWidthPct: 50 }));
+  head(s, "Held fixed", 7.7, 1.75, 5.0, NAVY);
+  bullets(s, ["Six recent positions with timestamps; 30 s 3D targets", "Same flights: 211 training, 125 validation", "1,500 updates, three training seeds", "20 generated paths; equal-weight mean"], 7.7, 2.12, 5.03, 1.75, { size: 13, gap: 4 });
+  card(s, 7.7, 3.95, 5.03, 1.1, { fill: "DDF1F1" });
+  txt(s, [{ text: "Departures: ", options: { bold: true, color: TEAL } }, { text: `compact model ${fmt(pd[0])} m lower (95% interval ${fmt(pd[1][0])} to ${fmt(pd[1][1])} m). Arrivals: interval spans zero.` }], 7.9, 3.95, 4.65, 1.1, { fontSize: 13, valign: "middle" });
+  card(s, 7.7, 5.15, 5.03, 0.95, { fill: "FBF1DC", line: "FBF1DC" });
+  txt(s, "Different sizes (24,466 vs 34,275 parameters); previously inspected flights, one airport. Not the published FlowATC result.", 7.9, 5.15, 4.65, 0.95, { fontSize: 12, valign: "middle" });
+  card(s, 0.6, 6.2, 12.13, 0.65, { fill: MIST });
+  txt(s, [{ text: "Baseline: ", options: { bold: true, color: NAVY } }, { text: "on the surface constant velocity had lower error (slide 7); here both learned models beat it on arrivals and departures." }], 0.8, 6.2, 11.7, 0.65, { fontSize: 13, valign: "middle" });
 }
 
 // ---------- terminal-departure numbers (make_terminal_numbers_v3.py asserts them against the saved results) ----------
@@ -343,7 +366,7 @@ function recTable(s, x, y, w, items, o = {}) {
 // =====================================================================
 {
   const s = content("The correction · this project’s postprocessing", "Each smoothed draw gets a rank-scaled sine arch added",
-    "Illustration: synthetic draws. Rank r (0–19) orders the raw draws by mean displacement, +5 to +25 s. Future labels only choose A, on validation dates.");
+    "Illustration: synthetic draws. Average five times within each path, then rank the twenty paths. Future labels only choose A, on validation dates.");
   const chip = (x, w, t, col) => { s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y: 1.74, w, h: 0.5, rectRadius: 0.06, fill: { color: col }, line: { color: col, width: 0.5 }, objectName: "Pipeline step" }); txt(s, t, x, 1.74, w, 0.5, { fontSize: 12.5, bold: true, color: WHITE, align: "center", valign: "middle" }); };
   chip(0.6, 4.0, "Project forecaster: 20 raw draws", NAVY); txt(s, "→", 4.6, 1.74, 0.4, 0.5, { fontSize: 20, bold: true, color: SLATE, align: "center", valign: "middle" });
   chip(5.0, 3.6, "Smoother: keeps mean, +30 s", SLATE); txt(s, "→", 8.6, 1.74, 0.4, 0.5, { fontSize: 20, bold: true, color: SLATE, align: "center", valign: "middle" });
@@ -352,10 +375,10 @@ function recTable(s, x, y, w, items, o = {}) {
   s.addImage({ path: img("eqc_main.png"), x: 0.6, y: 2.5, w: ew, h: ew * TN.aspect["eqc_main.png"], altText: "x corrected for draw j and coordinate a at time t equals x smoothed plus A sub a times z sub j,a times sine of pi t over 30." });
   s.addImage({ path: img("eqc_z.png"), x: 9.1, y: 2.45, w: 2.5, h: 2.5 * TN.aspect["eqc_z.png"], altText: "z sub j,a equals the inverse normal cumulative distribution of (r sub j,a plus 0.5) over 20." });
   txt(s, "where", 8.55, 2.65, 0.55, 0.3, { fontSize: 13, color: SLATE });
-  txt(s, [{ text: "x smooth", options: { bold: true, color: TEAL } }, { text: ": smoothed draw    " }, { text: "A", options: { bold: true, color: TEAL } }, { text: ": amplitude (m), fitted on validation dates    " }, { text: "z", options: { bold: true, color: TEAL } }, { text: ": normal score of the raw draw’s rank among 20    " }, { text: "sin", options: { bold: true, color: TEAL } }, { text: ": 0 at cutoff and +30 s" }], 0.6, 3.5, 12.1, 0.6, { fontSize: 12.5 });
+  txt(s, [{ text: "x smooth", options: { bold: true, color: TEAL } }, { text: ": smoothed draw    " }, { text: "A", options: { bold: true, color: TEAL } }, { text: ": amplitude (m), fitted on validation dates    " }, { text: "z", options: { bold: true, color: TEAL } }, { text: ": normal score of the rank of the path’s five-time average (5–25 s) among 20 paths    " }, { text: "sin", options: { bold: true, color: TEAL } }, { text: ": 0 at cutoff and +30 s" }], 0.6, 3.5, 12.1, 0.6, { fontSize: 12.5 });
   const iw = 7.5;
   s.addImage({ path: img("fig_correction_schematic.png"), x: 0.6, y: 4.4, w: iw, h: iw * TN.aspect["fig_correction_schematic.png"], altText: "Illustration with synthetic draws: raw draws are jagged, smoothed draws collapse near the cutoff, and adding a sine-shaped displacement ranked by the raw draws restores a smooth spread that vanishes at the cutoff and at +30 seconds." });
-  const cards = [["Mean fixed", "The 20 scores sum to zero.", "DDF1F1"], ["Endpoints fixed", "The sine is zero at the cutoff and +30 s.", "DDF1F1"], ["Spread returns inside", "Even at +5 s. Held-out dates decide if it helps.", "FBF1DC"]];
+  const cards = [["Mean fixed", "Offsets sum to zero across paths at every time.", "DDF1F1"], ["Endpoints fixed", "Sine is 0 at cutoff and +30 s: each path keeps both.", "DDF1F1"], ["Spread returns inside", "Even at +5 s. Held-out dates decide if it helps.", "FBF1DC"]];
   cards.forEach((c, i) => { const y = 4.4 + i * 0.8; card(s, 8.3, y, 4.43, 0.74, { fill: c[2], line: c[2] }); txt(s, c[0], 8.45, y + 0.05, 4.1, 0.28, { fontSize: 14, bold: true, color: i === 2 ? "9A6700" : TEAL }); txt(s, c[1], 8.45, y + 0.36, 4.15, 0.36, { fontSize: 12.5 }); });
 }
 
@@ -399,7 +422,7 @@ const DN = JSON.parse(fs.readFileSync(path.join(DIR, "density_numbers_v3.json"),
   txt(s, "Horizontal projection of 3D paths: the two means differ horizontally; altitude error is the same.", 0.6, 1.85 + fh + 0.03, fw, 0.45, { fontSize: 11, color: SLATE });
   const x = 6.85, w = 5.88, ew = 5.2;
   s.addImage({ path: img("eqd_main.png"), x: x, y: 1.75, w: ew, h: ew * DN.aspect["eqd_main.png"], altText: "s i is the sum over the other paths of exp of minus d i j over 2 h; w i is s i over the sum of all s; the forecast at time t is the sum of w i times p i of t." });
-  txt(s, "d: root-mean-square 3D distance between two paths over the six forecast times. h: median distance in that flight’s ensemble, so no coefficient is fitted. Paths with more neighbour support get more influence.", x, 3.7, w, 1.0, { fontSize: 12.5 });
+  txt(s, "Applied after generation, with no observed future. d: RMS 3D distance between two paths over all six forecast times, including +30 s. h: median distance in the ensemble, so no fitted coefficient. Each path’s similarities to the other 19 are summed and normalized: one weight per path, reused at every forecast time.", x, 3.7, w, 1.0, { fontSize: 11.5 });
   const cw = 2.84;
   card(s, x, 4.75, cw, 1.3, { fill: "DDF1F1" });
   txt(s, `${fmt(c["fresh:arr:sample_mean"][0])} → ${fmt(c["fresh:arr:exponential_weighted_mean"][0])} m`, x + 0.15, 4.8, cw - 0.3, 0.45, { fontFace: HEAD, bold: true, fontSize: 19, color: TEAL, valign: "middle" });
@@ -454,9 +477,9 @@ pres.addSection({ title: "Appendix" });
 {
   const s = newSlide("DARK");
   txt(s, "Appendix", 0.9, 0.9, 8, 0.9, { fontFace: HEAD, fontSize: 44, bold: true, color: WHITE });
-  const items = ["A1  JFK full metrics and error by horizon", "A2  Seed and sample-count detail", "A3  Random history selection (follow-up)", "A4  Selector in full: score and pseudocode", "A5  Why the smallest keys work; terminal follow-up", "A6  Density from the draws: method", "A7  Density: later and original flights", "A8  Geometric median, all methods", "A9  Baseline checks", "A10  Kinematic checks", "A11  Three U.S. airports: summary", "A12  Three-airport history ablation (U.S. surface)", "A13  Direct regression", "A14  Transfer, adaptation and motion rule", "A15  JFK terminal 3D: summary", "A16  JFK terminal: six-of-twelve history", "A17  JFK terminal 3D: dates and horizons", "A18  JFK terminal 3D: rule and exploratory model", "A19  Altitude-history ablation", "A20  Smoothing: mean paths versus draws, hard cap", "A21  Smoothing: 104-departure calibration check", "A22  First blend correction at JFK (91 departures)", "A23  Blend correction: frozen JFK transfer to Europe", "A24  Blend correction: local fit at Heathrow and Schiphol", "A25  Smooth-spread correction in full", "A26  Amplitude selection and Frankfurt transfer", "A27  Smooth spread: Heathrow and Schiphol", "A28  Smooth spread: Frankfurt, two blocks", "A29  Metric definitions and robustness", "A30  Heathrow video pilot (summary)", "A31  Heathrow video, all models", "A32  Heathrow case: heathrow_006 in detail", "A33  Actual-time study (summary)", "A34  Actual-time study, all methods", "A35  Weather alignment", "A36  Turbulence coverage and literature", "A37  Related work: Grid-Coded RAG", "A38  Earlier untimed video-QA diagnostic (four clips)", "A39  Fresh Gemini comparison: three new recordings", "A40  Cited frames: Düsseldorf and Copenhagen", "A41  Cited frames: Berlin and the strict score", "A42  Scope and caveats", "A43  References and credits"];
+  const items = ["A1  JFK full metrics and error by horizon", "A2  Seed and sample-count detail", "A3  Random history selection (follow-up)", "A4  Selector in full: score and pseudocode", "A5  Why the smallest keys work; terminal follow-up", "A6  Density from the draws: method", "A7  Density: later and original flights", "A8  Geometric median, all methods", "A9  Baseline checks", "A10  Kinematic checks", "A11  Three U.S. airports: summary", "A12  Three-airport history ablation (U.S. surface)", "A13  Direct regression", "A14  Transfer, adaptation and motion rule", "A15  JFK terminal 3D: summary", "A16  Architecture benchmark: later and original flights", "A17  Architecture benchmark: altitude, seeds, best-of-20", "A18  JFK terminal: six-of-twelve history", "A19  JFK terminal 3D: dates and horizons", "A20  JFK terminal 3D: rule and exploratory model", "A21  Altitude-history ablation", "A22  Smoothing: mean paths versus draws, hard cap", "A23  Smoothing: 104-departure calibration check", "A24  First blend correction at JFK (91 departures)", "A25  Blend correction: frozen JFK transfer to Europe", "A26  Blend correction: local fit at Heathrow and Schiphol", "A27  Smooth-spread correction in full", "A28  Amplitude selection and Frankfurt transfer", "A29  Smooth spread: Heathrow and Schiphol", "A30  Smooth spread: Frankfurt, two blocks", "A31  Metric definitions and robustness", "A32  Heathrow video pilot (summary)", "A33  Heathrow video, all models", "A34  Heathrow case: heathrow_006 in detail", "A35  Actual-time study (summary)", "A36  Actual-time study, all methods", "A37  Weather alignment", "A38  Turbulence coverage and literature", "A39  Related work: Grid-Coded RAG", "A40  Earlier untimed video-QA diagnostic (four clips)", "A41  Fresh Gemini comparison: three new recordings", "A42  Cited frames: Düsseldorf and Copenhagen", "A43  Cited frames: Berlin and the strict score", "A44  Qwen frame retention: evidence, answers, citations", "A45  Scope and caveats", "A46  References and credits"];
   const col = (arr, x) => txt(s, arr.map((t, i) => ({ text: t, options: { breakLine: i < arr.length - 1, paraSpaceAfter: 2 } })), x, 1.9, 6.0, 5.4, { fontSize: 11.5, color: "D6E2EC" });
-  col(items.slice(0, 22), 0.9); col(items.slice(22), 6.9);
+  col(items.slice(0, 23), 0.9); col(items.slice(23), 6.9);
 }
 
 // A1
@@ -757,9 +780,42 @@ pres.addSection({ title: "Appendix" });
 
 
 // =====================================================================
-// A16 · matched six-of-twelve terminal history
+// A18 · matched six-of-twelve terminal history
+// A16 · architecture benchmark table
 {
-  const s = content("A16 · JFK terminal history selection", "Recent history led in three-dimensional average error",
+  const c = BQ.bench.cells; const p = BQ.bench.paired;
+  const s = content("A16 · Architecture benchmark · original and later flights", "Architecture and target: every learned model beat constant velocity; departures favoured the compact residual model",
+    "Mean 3D error over six forecast times / error at +30 s, metres; three seeds averaged; paired flight bootstrap. 24,466 vs 34,275 parameters; previously inspected flights; one airport.");
+  const cols = [["original:arr", "Original arrivals (58)"], ["original:dep", "Original departures (61)"], ["later:arr", "Later arrivals (77)"], ["later:dep", "Later departures (85)"]];
+  const rows = [["Forecast", ...cols.map((x) => x[1])]];
+  [["Two-point constant velocity", "constant_velocity"], ["Compact, residual", "compact_residual"], ["Compact, direct", "compact_direct"], ["Block-causal Transformer, residual", "transformer_residual"], ["Block-causal Transformer, direct", "transformer_direct"]]
+    .forEach(([nm, a]) => rows.push([nm, ...cols.map(([k]) => `${fk(c[`${k}:${a}`][0])} / ${fk(c[`${k}:${a}`][1])}`)]));
+  table(s, rows, 0.6, 1.8, 12.13, [3.7, 2.1, 2.2, 2.0, 2.13], { size: 12, rowH: 0.46, hl: [2, 4] });
+  const m = (k) => p[k].transformer_residual_minus_compact_residual;
+  bullets(s, [`Later departures: compact residual ${fmt(m("later:dep")[0])} m lower than the residual Transformer (95% interval ${fmt(m("later:dep")[1][0])} to ${fmt(m("later:dep")[1][1])}); original departures ${fmt(m("original:dep")[0])} m lower (${fmt(m("original:dep")[1][0])} to ${fmt(m("original:dep")[1][1])}).`,
+    `Later arrivals: residual Transformer ${fmt(-m("later:arr")[0])} m lower, interval ${fmt(-m("later:arr")[1][0])} lower to ${fmt(m("later:arr")[1][1])} higher, spans zero. Both direct-target contrasts on the later cohort also span zero.`,
+    "Every learned-minus-constant-velocity interval excludes zero."], 0.6, 4.7, 12.13, 2.0, { size: 13, gap: 7 });
+}
+
+// A17 · altitude, seeds, best-of-20
+{
+  const v = BQ.bench.vert; const e = BQ.bench.ens; const sd = BQ.bench.sd;
+  const s = content("A17 · Architecture benchmark · altitude, seeds and best-of-twenty", "The ranking depends on the metric: altitude, seed spread and best-of-twenty can favour other models",
+    "Later flights; metres. Vertical: mean absolute altitude error. Energy score compares all 20 draws with the observed path (lower is better). Best-of-twenty uses the observed future, so it is a diagnostic, not a forecast.");
+  const names = [["Compact, residual", "compact_residual"], ["Compact, direct", "compact_direct"], ["Transformer, residual", "transformer_residual"], ["Transformer, direct", "transformer_direct"]];
+  head(s, "Altitude error (m)", 0.6, 1.72, 4.6, NAVY);
+  table(s, [["Forecast", "Arrivals", "Departures"], ["Constant velocity", fmt(v["later:arr:constant_velocity"]), fmt(v["later:dep:constant_velocity"])], ...names.map(([nm, a]) => [nm, fmt(v[`later:arr:${a}`]), fmt(v[`later:dep:${a}`])])], 0.6, 2.08, 4.6, [2.2, 1.2, 1.2], { size: 11.5, rowH: 0.42 });
+  head(s, "Best-of-twenty mean / endpoint / energy score", 5.5, 1.72, 7.2, NAVY);
+  const f1 = (a) => a.map((x) => fmt(x)).join(" / ");
+  table(s, [["Learned model", "Later arrivals", "Later departures"], ...names.map(([nm, a]) => [nm, f1(e["later:arr"][a]), f1(e["later:dep"][a])])], 5.5, 2.08, 7.23, [2.1, 2.55, 2.58], { size: 11, rowH: 0.42 });
+  bullets(s, [`Seed spread, later departures (SD of 3D mean error across three seeds): compact residual ${fmt(sd["later:dep:compact_residual"])} m, Transformer residual ${fmt(sd["later:dep:transformer_residual"])} m.`,
+    "Best-of-twenty picks the draw closest to the observed future; the best mean-error path and the best endpoint can be different draws.",
+    "On later departures the compact residual model had the lowest mean error, best-of-twenty mean error and energy score."], 0.6, 4.7, 12.13, 2.0, { size: 12.5, gap: 6 });
+}
+
+
+{
+  const s = content("A18 · JFK terminal history selection", "Recent history led in three-dimensional average error",
     "Same terminal flights as A15. One training seed. All learned methods keep six of twelve positions. Mean errors cover +5 to +30 seconds. Metres.");
   const meths = [["Constant velocity", "cv"], ["Recent", "recent"], ["Spaced", "spaced"], ["Change-selected", "change_selected"], ["Uniform random", "random"], ["Motion-weighted", "motion_random"]];
   const grp = (lab) => [{ text: lab, options: { bold: true, fill: { color: "DDF1F1" } } }, ...Array(4).fill(0).map(() => ({ text: "", options: { fill: { color: "DDF1F1" } } }))];
@@ -782,7 +838,7 @@ pres.addSection({ title: "Appendix" });
 // A10 (JFK terminal 3D: per date and horizon)
 {
   const Hy = N.hybrid; const P = Hy.paired;
-  const s = content("A17 · JFK terminal 3D", "Fresh dates and horizons: where the hybrid helps and where it hurts",
+  const s = content("A19 · JFK terminal 3D", "Fresh dates and horizons: where the hybrid helps and where it hurts",
     "Source: saved JFK terminal results. Metres. Intervals: paired flight bootstrap, 95%.");
   const dates = Object.keys(Hy.by_date.arr);
   head(s, "3D ADE, hybrid minus full flow (m), by source date", 0.6, 1.75, 6.4, NAVY);
@@ -803,7 +859,7 @@ pres.addSection({ title: "Appendix" });
 // A12 (JFK terminal 3D: rule and exploratory dedicated model)
 {
   const Hy = N.hybrid; const V = Hy.validation; const F = Hy.metrics; const P = Hy.paired;
-  const s = content("A18 · JFK terminal 3D", "The validation-selected rule and the exploratory dedicated horizontal model",
+  const s = content("A20 · JFK terminal 3D", "The validation-selected rule and the exploratory dedicated horizontal model",
     "Source: saved JFK terminal results. Metres.");
   head(s, "Original validation, vertical ADE (m)", 0.6, 1.75, 6, NAVY);
   table(s, [["Phase", "Two-point CV", "Smoothed CV", "Full flow", "Selected"], ["Arrivals", fmt(V.arrival_proxy.cv), fmt(V.arrival_proxy.cv_z_fit), fmt(V.arrival_proxy.full_flow), "Smoothed CV"], ["Departures", fmt(V.departure_proxy.cv), fmt(V.departure_proxy.cv_z_fit), fmt(V.departure_proxy.full_flow), "Flow"]],
@@ -822,11 +878,11 @@ pres.addSection({ title: "Appendix" });
 
 
 // =====================================================================
-// A19 · altitude-history ablation (original 119 flights)
+// A21 · altitude-history ablation (original 119 flights)
 // =====================================================================
 {
   const A = TN.altitude; const ar = A.arrival_proxy; const dp = A.departure_proxy;
-  const s = content("A19 · JFK terminal 3D · altitude history", "Does the network need altitude history? An ablation on the original 119 flights",
+  const s = content("A21 · JFK terminal 3D · altitude history", "Does the network need altitude history? An ablation on the original 119 flights",
     "Metres; ADE over +5 to +30 s. Original test flights only (58 arrivals, 61 departures), one training seed. Intervals: paired flight bootstrap, 95%.");
   const rows = [["Forecast", `Arrivals (${ar.n}): vertical ADE`, "Arrivals: 3D ADE", `Departures (${dp.n}): vertical ADE`, "Departures: 3D ADE"]];
   [["Two-point CV", "cv"], ["CV with smoothed altitude rate", "cv_z_fit"], ["Flow, last altitude only", "last_altitude_only"], ["Flow, altitude rate via CV only", "cv_altitude_only"], ["Flow, full altitude history", "full"]]
@@ -840,12 +896,12 @@ pres.addSection({ title: "Appendix" });
 }
 
 // =====================================================================
-// A20 · mean paths versus draws: flag audit and the hard cutoff cap
+// A22 · mean paths versus draws: flag audit and the hard cutoff cap
 // =====================================================================
 {
   const Sg = TN.smooth;
-  const s = content("A20 · JFK terminal departures · smoothing", "Mean paths and individual draws answer different questions",
-    "Source: JFK cutoff-smoothness study. Metres; 3D ADE over +5 to +30 s. Flags: speed, vertical rate, acceleration or cutoff jump (definitions on A29).");
+  const s = content("A22 · JFK terminal departures · smoothing", "Mean paths and individual draws answer different questions",
+    "Source: JFK cutoff-smoothness study. Metres; 3D ADE over +5 to +30 s. Flags: speed, vertical rate, acceleration or cutoff jump (definitions on A31).");
   const mk = (c) => { const rows = [["Forecast", "Mean paths flagged, %", "Draws flagged, %", "Mean-path ADE", "Draw ADE"]];
     [["Raw flow", "raw"], ["Previous smoother", "prior"], ["Hard cutoff cap", "constrained"], ["Mean-preserving", "mean_preserving"]].forEach(([nm, k]) => { const m = Sg[c].m[k]; rows.push([nm, pc(m.point_flags, 1), pc(m.draw_flags, 1), fmt(m.ade), fmt(m.draw_ade)]); });
     return rows; };
@@ -859,11 +915,11 @@ pres.addSection({ title: "Appendix" });
 }
 
 // =====================================================================
-// A21 · the first calibration check (104 departures)
+// A23 · the first calibration check (104 departures)
 // =====================================================================
 {
   const C = TN.calib; const r = C.m.raw; const m = C.m.smoothed;
-  const s = content("A21 · JFK terminal departures · calibration check", "On 104 new departures, the smoother made the intervals worse",
+  const s = content("A23 · JFK terminal departures · calibration check", "On 104 new departures, the smoother made the intervals worse",
     "Source: JFK calibration audit. 104 scoreable departures from six unused June 2022 source dates, flight IDs disjoint from every earlier cohort.");
   const rows = [["Metric (+10 to +25 s unless stated)", "Raw flow", "Smoothing"],
     ["Primary coverage gap (pp)", pc(r.gap), pc(m.gap)], ["Coverage gap, all six horizons (pp)", pc(r.gap_all), pc(m.gap_all)], ["Widest interval coverage (target 90.48%)", pc(r.widest) + "%", pc(m.widest) + "%"],
@@ -878,11 +934,11 @@ pres.addSection({ title: "Appendix" });
 }
 
 // =====================================================================
-// A22 · first correction (blend family) at JFK, 91 departures
+// A24 · first correction (blend family) at JFK, 91 departures
 // =====================================================================
 {
   const R = TN.recal91; const m = R.m; const c = R.ci;
-  const s = content("A22 · JFK terminal departures · first correction", "The looser blend improved on raw flow; the stricter one kept flags but lost coverage",
+  const s = content("A24 · JFK terminal departures · first correction", "The looser blend improved on raw flow; the stricter one kept flags but lost coverage",
     "Fitted on 65 validation departures; tested on 91 departures from six unused dates. Intervals: paired source-date bootstrap.");
   recTable(s, 0.6, 1.8, 8.2, [["Raw flow", m.raw], ["Smoothing alone", m.smoothed], ["Stricter: half of the flag reduction", m.half_benefit], ["Looser: at least 5 points fewer flags", m.five_point_benefit]], { first: 3.4, size: 12, rowH: 0.5, hl: [4] });
   bullets(s, [
@@ -894,11 +950,11 @@ pres.addSection({ title: "Appendix" });
 }
 
 // =====================================================================
-// A23 · frozen JFK blend corrections on Heathrow and Schiphol
+// A25 · frozen JFK blend corrections on Heathrow and Schiphol
 // =====================================================================
 {
   const T_ = TN.transfer; const H = T_.EGLL; const S = T_.EHAM;
-  const s = content("A23 · Earlier European blend corrections · frozen JFK transfer", "Frozen JFK settings lowered flags at Heathrow and Schiphol but not coverage error",
+  const s = content("A25 · Earlier European blend corrections · frozen JFK transfer", "Frozen JFK settings lowered flags at Heathrow and Schiphol but not coverage error",
     "Source: JFK-to-Europe transfer study. 320 Heathrow and 130 Schiphol departures on the six June–July 2022 source dates used for the JFK correction test; no local fitting.");
   const items = (b) => [["Raw flow", b.m.raw], ["Smoothing alone", b.m.smoothed], ["Half-benefit setting", b.m.half_benefit], ["Five-point setting", b.m.five_point_benefit]];
   head(s, `Heathrow (${H.n})`, 0.6, 1.75, 6, NAVY); head(s, `Schiphol (${S.n})`, 6.85, 1.75, 6, NAVY);
@@ -910,12 +966,12 @@ pres.addSection({ title: "Appendix" });
 }
 
 // =====================================================================
-// A24 · local fit of the same blend family
+// A26 · local fit of the same blend family
 // =====================================================================
 {
   const L = TN.local; const H = L.EGLL; const S = L.EHAM;
-  const s = content("A24 · Earlier European blend corrections · local fit", "Fitting the blend locally still left larger coverage gaps than raw flow",
-    "Fitted on four July dates, tested on six later dates (265 and 92 departures). Frozen JFK rows are the A23 settings.");
+  const s = content("A26 · Earlier European blend corrections · local fit", "Fitting the blend locally still left larger coverage gaps than raw flow",
+    "Fitted on four July dates, tested on six later dates (265 and 92 departures). Frozen JFK rows are the A25 settings.");
   const items = (b) => [["Raw flow", b.m.raw], ["Smoothing alone", b.m.smoothed], ["Frozen JFK half-benefit", b.m.jfk_half_benefit], ["Frozen JFK five-point", b.m.jfk_five_point_benefit], ["Local half-benefit", b.m.half_benefit], ["Local five-point", b.m.five_point_benefit]];
   head(s, `Heathrow (${H.n})`, 0.6, 1.75, 6, NAVY); head(s, `Schiphol (${S.n})`, 6.85, 1.75, 6, NAVY);
   recTable(s, 0.6, 2.15, 5.95, items(H), { first: 2.1, size: 10.5, rowH: 0.36 }); recTable(s, 6.8, 2.15, 5.93, items(S), { first: 2.1, size: 10.5, rowH: 0.36 });
@@ -927,11 +983,11 @@ pres.addSection({ title: "Appendix" });
 }
 
 // =====================================================================
-// A25 · the correction in full
+// A27 · the correction in full
 // =====================================================================
 {
   const M = TN.math;
-  const s = content("A25 · Smooth-spread correction in full", "Rank transform, shape, and why the mean and endpoints stay fixed",
+  const s = content("A27 · Smooth-spread correction in full", "Rank transform, shape, and why the mean and endpoints stay fixed",
     "Source: rank_scores, mode_shape and add_mode in run_jfk_recalibration_modes.py; smooth_spread in run_jfk_cutoff_smoothness.py.");
   head(s, "1 · Rank each raw draw, separately for east, north and altitude", 0.6, 1.72, 12.1, TEAL);
   s.addImage({ path: img("eqc_rank.png"), x: 0.6, y: 2.08, w: 11.4, h: 11.4 * TN.aspect["eqc_rank.png"], altText: "s sub j,a is the mean of the raw displacement at t equals 5, 10, 15, 20, 25; r sub j,a is the rank of s among the 20 draws, 0 to 19." });
@@ -947,11 +1003,11 @@ pres.addSection({ title: "Appendix" });
 }
 
 // =====================================================================
-// A26 · choosing the amplitudes on validation, then freezing them
+// A28 · choosing the amplitudes on validation, then freezing them
 // =====================================================================
 {
   const F = TN.fit;
-  const s = content("A26 · Smooth-spread correction · selection and transfer", "Amplitudes were chosen on validation dates under a flag constraint, then frozen",
+  const s = content("A28 · Smooth-spread correction · selection and transfer", "Amplitudes were chosen on validation dates under a flag constraint, then frozen",
     "Source: Heathrow and Schiphol validation fits (jfk_recalibration_modes_v1) and the Frankfurt protocols. Validation uses four July 2022 source dates.");
   s.addImage({ path: img("eqc_sel.png"), x: 0.6, y: 1.75, w: 6.4, h: 6.4 * TN.aspect["eqc_sel.png"], altText: "A hat is the amplitude vector that minimizes the validation coverage gap subject to the validation flag rate being at most c." });
   bullets(s, [
@@ -975,11 +1031,11 @@ pres.addSection({ title: "Appendix" });
 }
 
 // =====================================================================
-// A27 · smooth-spread comparisons at Heathrow and Schiphol
+// A29 · smooth-spread comparisons at Heathrow and Schiphol
 // =====================================================================
 {
   const M = TN.modes; const H = M.EGLL; const S = M.EHAM;
-  const s = content("A27 · Smooth-spread correction · Heathrow and Schiphol", "Full comparison on six unused dates: raw, smoothing, earlier corrections and smooth spread",
+  const s = content("A29 · Smooth-spread correction · Heathrow and Schiphol", "Full comparison on six unused dates: raw, smoothing, earlier corrections and smooth spread",
     "Source: smooth-spread study at Heathrow (307 departures) and Schiphol (98), six dates Jul 26 to Aug 6, 2022.");
   const items = (b) => [["Raw flow", b.m.raw], ["Smoothing alone", b.m.smoothed], ["Frozen JFK half-benefit", b.m.jfk_half_benefit], ["Frozen JFK five-point", b.m.jfk_five_point_benefit], ["Previous local half-benefit", b.m.half_benefit], ["Previous local five-point", b.m.five_point_benefit], ["Smooth spread, half-benefit", b.m.mode_half_benefit], ["Smooth spread, five-point", b.m.mode_five_point]];
   head(s, `Heathrow (${H.n})`, 0.6, 1.72, 6, NAVY); head(s, `Schiphol (${S.n}); both rules chose one setting`, 6.85, 1.72, 6, NAVY);
@@ -993,11 +1049,11 @@ pres.addSection({ title: "Appendix" });
 }
 
 // =====================================================================
-// A28 · Frankfurt, both blocks
+// A30 · Frankfurt, both blocks
 // =====================================================================
 {
   const F1 = TN.fra1; const F2 = TN.fra2;
-  const s = content("A28 · Smooth-spread correction · Frankfurt", "Frankfurt, two blocks, both frozen settings, no Frankfurt fitting",
+  const s = content("A30 · Smooth-spread correction · Frankfurt", "Frankfurt, two blocks, both frozen settings, no Frankfurt fitting",
     "Source: Frankfurt and Frankfurt replication reports. Settings frozen from the Heathrow and Schiphol validation fits.");
   const items = (b) => [["Raw flow", b.m.raw], ["Smoothing alone", b.m.smoothed], ["Frozen Heathrow", b.m.heathrow_frozen], ["Frozen Schiphol", b.m.schiphol_frozen]];
   const o = { cols: ["gap", "gap_all", "widest", "flags", "energy"], hdr: { gap: "Gap, pp", gap_all: "All hor., pp", widest: "Widest, %", flags: "Flags, %", energy: "Energy, m" }, first: 1.6, size: 10.5, rowH: 0.4, hl: [4] };
@@ -1012,11 +1068,11 @@ pres.addSection({ title: "Appendix" });
 }
 
 // =====================================================================
-// A29 · metric definitions and robustness
+// A31 · metric definitions and robustness
 // =====================================================================
 {
   const F2 = TN.fra2; const L = TN.limits;
-  const s = content("A29 · Metric definitions and robustness", "What the gap, the flags and the intervals mean, and what they do not show",
+  const s = content("A31 · Metric definitions and robustness", "What the gap, the flags and the intervals mean, and what they do not show",
     "Source: calibration, trajectory-violation and Frankfurt reports. The thresholds are diagnostic choices for this study, not operational limits.");
   bullets(s, [
     "Primary coverage gap: mean absolute difference between observed and target coverage of three central rank intervals of the 20 draws (5th–16th, 2nd–19th, 1st–20th; targets 52.38%, 80.95%, 90.48%), over east, north, altitude and +10, +15, +20, +25 s. Marginal: one coordinate and time at a time.",
@@ -1037,7 +1093,7 @@ pres.addSection({ title: "Appendix" });
 // =====================================================================
 {
   const Hh = N.heathrow;
-  const s = content("A30 · Heathrow video · camera-relative pixels", "At Heathrow, four retained video frames did not help, and one swapped frame shows why it can go wrong",
+  const s = content("A32 · Heathrow video · camera-relative pixels", "At Heathrow, four retained video frames did not help, and one swapped frame shows why it can go wrong",
     "Source: saved Heathrow results and audit. Pixels in a 640×360 frame, horizon ≈3 s; not comparable with metres.", 26);
   head(s, "ADE (px), forecasts out to about 3 seconds", 0.6, 1.75, 5.8, NAVY);
   const order = [["Track-only", "track_only"], ["CV", "cv"], ["Recent", "recent_b4"], ["Feature change", "feature_change_b4"], ["Spaced", "spaced_b4"]];
@@ -1064,7 +1120,7 @@ pres.addSection({ title: "Appendix" });
 // A13
 {
   const Hh = N.heathrow;
-  const s = content("A31 · Heathrow video, all models", "Heathrow video: every model, in pixels",
+  const s = content("A33 · Heathrow video, all models", "Heathrow video: every model, in pixels",
     "Source: saved Heathrow results (run 584920); audit replay in FOUR_FRAME_AUDIT.md.");
   const rows = [["Condition", "History frames", "Current frames", "ADE (px)", "FDE (px)"]];
   [["Track-only flow", "track_only", 0, 0], ["Two-point constant velocity", "cv", 0, 0], ["Recent", "recent_b4", 4, 2], ["Feature change", "feature_change_b4", 4, 2], ["Spaced", "spaced_b4", 4, 2], ["Recent", "recent_b2", 2, 2], ["Spaced", "spaced_b2", 2, 2], ["Feature change", "feature_change_b2", 2, 2], ["Current-only flow", "current_only", 0, 2]]
@@ -1077,10 +1133,10 @@ pres.addSection({ title: "Appendix" });
 }
 
 
-// A16 (Heathrow case detail)
+// A18 (Heathrow case detail)
 {
   const c = N.heathrow_006;
-  const s = content("A32 · Heathrow case", "heathrow_006 in detail: errors at each future step",
+  const s = content("A34 · Heathrow case", "heathrow_006 in detail: errors at each future step",
     "Source: saved Heathrow results and audit. Pixels (640×360 frame).");
   s.addImage({ path: img("fig_heathrow006.png"), x: 0.6, y: 1.8, w: 8.5, h: 8.5 * N.aspect["fig_heathrow006.png"], altText: "heathrow_006 trajectories and error at each future step." });
   table(s, [["Model", "Case ADE", "Case FDE"], ["Track-only", fmt(c.track_only), fmt(c.final_err.track)], ["Constant velocity", fmt(c.cv), fmt(c.final_err.cv)], ["Recent", fmt(c.recent_b4), fmt(c.final_err.recent)], ["Feature change", fmt(c.feature_change_b4), fmt(c.final_err.change)]], 9.4, 1.9, 3.33, [1.55, 0.89, 0.89], { size: 11.5, rowH: 0.4 });
@@ -1093,7 +1149,7 @@ pres.addSection({ title: "Appendix" });
 // =====================================================================
 {
   const T = N.actual_time_table; const C = N.actual_time_calls;
-  const s = content("A33 · Heathrow and Schiphol surface ADS-B · summary", "Real report times cut flow dispatches by 74%, yet timestamp-aware CV stayed best",
+  const s = content("A35 · Heathrow and Schiphol surface ADS-B · summary", "Real report times cut flow dispatches by 74%, yet timestamp-aware CV stayed best",
     "Source: Heathrow–Schiphol timing study. 766 windows (Heathrow 204, Schiphol 562), eight dates, equal-airport means, frozen thresholds.");
   head(s, "Flow dispatches (of 766 windows)", 0.6, 1.75, 4.2, NAVY);
   s.addChart(pres.charts.BAR, [{ name: "Dispatches", labels: ["Always flow", "Fixed-spacing rule", "Actual-time rule"], values: [C.always_flow, C.fixed, C.actual] }],
@@ -1121,7 +1177,7 @@ pres.addSection({ title: "Appendix" });
 // A14
 {
   const T = N.actual_time_table; const P = N.actual_time_paired;
-  const s = content("A34 · Actual report times", "Heathrow and Schiphol surface ADS-B: all methods",
+  const s = content("A36 · Actual report times", "Heathrow and Schiphol surface ADS-B: all methods",
     "Source: international_actual_time_fresh_v1 (fresh_results.json).");
   const calls = { nominal_cv: "0", always_flow: "766", fixed_routing: "453", actual_routing: "117", actual_routing_cv_fallback: "117", actual_time_cv: "0" };
   const rows = [["Method", "Heathrow ADE", "Schiphol ADE", "Equal-airport ADE", "Equal-airport +30 s", "Flow calls"]];
@@ -1138,7 +1194,7 @@ pres.addSection({ title: "Appendix" });
 // A15
 {
   const M = N.metar; const P = M.paired;
-  const s = content("A35 · Weather alignment", "Station wind and gusts on the same 766 windows",
+  const s = content("A37 · Weather alignment", "Station wind and gusts on the same 766 windows",
     "Source: international_metar_v1 (results.json).");
   const rows = [["Method", "ADE (m)", "+30 s (m)"]];
   [["Actual-time CV", "actual_cv"], ["Track-only flow", "track_flow"], ["Flow with wind and gusts", "wind_gust"], ["Flow with wind only", "wind_only"]].forEach(([nm, k]) => rows.push([nm, fmt(M.equal[k][0]), fmt(M.equal[k][1])]));
@@ -1152,9 +1208,9 @@ pres.addSection({ title: "Appendix" });
 }
 
 
-// A16
+// A18
 {
-  const s = content("A36 · Turbulence coverage and literature", "A future turbulence study needs a measured airborne target",
+  const s = content("A38 · Turbulence coverage and literature", "A future turbulence study needs a measured airborne target",
     "Source: turbulence_feasibility_v1 (coverage.json). 72 hourly NOAA MADIS files, six UTC hours on each of 12 dates (Oct 18–Nov 10, 2026).");
   table(s, [["Region", "Altitude band", "EDR records", "Exceedance groups", "Dates with groups"], ["Heathrow–Schiphol", "≥ 6,000 m", "6,246", "5", "3"], ["Heathrow–Schiphol", "≤ 3,000 m", "442", "10", "5"], ["Western Europe", "≥ 6,000 m", "19,496", "7", "4"], ["Western Europe", "≤ 3,000 m", "817", "10", "5"], ["Contiguous U.S.", "≥ 6,000 m", "310,713", "71", "12"], ["Contiguous U.S.", "≤ 3,000 m", "40,813", "271", "12"]],
     0.6, 1.8, 7.2, [2.2, 1.4, 1.3, 1.4, 0.9], { size: 11.5, rowH: 0.4, align: "right" });
@@ -1167,9 +1223,9 @@ pres.addSection({ title: "Appendix" });
 }
 
 
-// A17 (related work: Grid-Coded RAG)
+// A19 (related work: Grid-Coded RAG)
 {
-  const s = content("A37 · Related work", "Selecting from the current track versus retrieving from a historical archive",
+  const s = content("A39 · Related work", "Selecting from the current track versus retrieving from a historical archive",
     "Source: Liu et al., Sensors 26(21):6821, Tables 3–5. 62 held-out flights, 0.25° grid, +1 to +5 min.");
   const w = 5.95;
   card(s, 0.6, 1.75, w, 1.75, { fill: "DDF1F1" });
@@ -1194,9 +1250,9 @@ pres.addSection({ title: "Appendix" });
 }
 
 
-// A17
+// A19
 {
-  const s = content("A38 · Earlier diagnostic, not forecasting", "Untimed video-QA diagnostic: substantive answers differ, strict citations do not",
+  const s = content("A40 · Earlier diagnostic, not forecasting", "Untimed video-QA diagnostic: substantive answers differ, strict citations do not",
     "Four recordings, four questions, two controls; assistant review blind to method. Small, previously inspected sample. Haneda footage not shown (licence under review).");
   table(s, [["Condition", "Correct in substance (of 4)", "Both frozen states available (of 4)", "Correct with strict two-state citations (of 4)", "Correct control abstentions (of 2)"], ["Recent history", "0", "0", "0", "2"], ["Feature-change history", "4", "1", "0", "2"]], 0.6, 1.9, 12.13, [2.8, 2.3, 2.5, 2.9, 1.63], { size: 12.5, rowH: 0.62, align: "center" });
   bullets(s, [
@@ -1207,12 +1263,12 @@ pres.addSection({ title: "Appendix" });
 
 
 // =====================================================================
-// A39 to A41 · fresh untimed Gemini comparison
+// A41 to A43 · fresh untimed Gemini comparison
 // =====================================================================
 const GN = JSON.parse(fs.readFileSync(path.join(DIR, "gemini_numbers_v3.json"), "utf8"));
 {
   const S = GN.summary;
-  const s = content("A39 · Visual frame selection and citation grounding · three new clips", "Strict grounding with four-frame history: recent 0/3, selected 2/3, reviewed 3/3",
+  const s = content("A41 · Visual frame selection and citation grounding · three new clips", "Strict grounding with four-frame history: recent 0/3, selected 2/3, reviewed 3/3",
     "Gemini 3.8 Flash, 18 calls. Three clips, assistant-reviewed, one cutoff per clip; no trajectory accuracy or streaming eviction measured. Motivated by StreamChat’s limited visual memory.");
   head(s, "Correct with citations to both states (of 3)", 0.6, 1.75, 4.6, NAVY);
   s.addChart(pres.charts.BAR, [{ name: "Strictly grounded (of 3)", labels: ["Recent", "Selected", "Reviewed"], values: [S.recent.strict_grounded, S.selected.strict_grounded, S.reviewed.strict_grounded] }],
@@ -1232,7 +1288,7 @@ const GN = JSON.parse(fs.readFileSync(path.join(DIR, "gemini_numbers_v3.json"), 
 }
 {
   const wd = 5.5;
-  const s = content("A40 · Cited frames · Düsseldorf and Copenhagen", "Where selected history cited both states: Düsseldorf and Copenhagen",
+  const s = content("A42 · Cited frames · Düsseldorf and Copenhagen", "Where selected history cited both states: Düsseldorf and Copenhagen",
     "Frames: Quahadi, “Düsseldorf take off 073519”, CC BY-SA 3.0; Rose Abrams, “Taking off from CPH”, CC BY 4.0 (Wikimedia Commons), resized.");
   head(s, "Düsseldorf · runway and ground through the window", 0.6, 1.72, 6, NAVY); head(s, "Copenhagen · view under the wing", 6.85, 1.72, 6, NAVY);
   s.addImage({ path: img("fig_gemini_dus.png"), x: 0.6, y: 2.08, w: wd, h: wd * GN.aspect["fig_gemini_dus.png"], altText: "Düsseldorf: for each of three histories, the two cited frames. Recent history cited two later aerial frames; selected and reviewed histories each cited one near-ground frame and one aerial frame." });
@@ -1241,7 +1297,7 @@ const GN = JSON.parse(fs.readFileSync(path.join(DIR, "gemini_numbers_v3.json"), 
 }
 {
   const wd = 5.5;
-  const s = content("A41 · Cited frames · Berlin", "Berlin: a correct description is not the same as a strict citation pass",
+  const s = content("A43 · Cited frames · Berlin", "Berlin: a correct description is not the same as a strict citation pass",
     "Frames: NutzerAusBerlin, “Flughafen BER 20260623 Abflug Embraer 190 Helvetic Airways”, CC0 1.0 (Wikimedia Commons), resized. Evidence groups were frozen before frames were selected.");
   head(s, "Berlin Brandenburg · red-tailed aircraft, runway to climb", 0.6, 1.72, 6, NAVY);
   s.addImage({ path: img("fig_gemini_ber.png"), x: 0.6, y: 2.08, w: wd, h: wd * GN.aspect["fig_gemini_ber.png"], altText: "Berlin: for each of three histories, the two cited frames. Selected history cited a 22 second frame outside the frozen early group, behind a window pillar, and a later climbing frame." });
@@ -1252,9 +1308,30 @@ const GN = JSON.parse(fs.readFileSync(path.join(DIR, "gemini_numbers_v3.json"), 
 }
 
 
-// A18
+// A20
+// A44 · Qwen frame-retention comparison (video appendix)
 {
-  const s = content("A42 · Scope and caveats", "What each result does and does not support",
+  const Q = BQ.qwen; const cv = Q.coverage;
+  const s = content("A44 · Video question answering · frame retention with Qwen", "Revised frame retention made evidence available far more often; answers barely moved and citations stayed at zero",
+    "Same 36 questions from two already inspected recordings; frames per question, dialogue, prompt and decoding fixed. Revised band chosen on training and validation. Post-hoc diagnostic; semantic scoring is assistant adjudication. Separate from the forecasting results.");
+  head(s, "Annotated evidence visible (test questions)", 0.6, 1.72, 5.0, NAVY);
+  s.addChart(pres.charts.BAR, [{ name: "Original selector", labels: ["Supported (30)", "Delayed or dialogue (18)"], values: [cv.supported.old[0], cv.delayed_or_dialogue.old[0]] }, { name: "Revised selector", labels: ["Supported (30)", "Delayed or dialogue (18)"], values: [cv.supported.new[0], cv.delayed_or_dialogue.new[0]] }],
+    chartBase({ x: 0.5, y: 2.05, w: 5.0, h: 3.5, barDir: "col", barGrouping: "clustered", chartColors: [PALE, TEAL], showValue: true, dataLabelFormatCode: "0", dataLabelPosition: "outEnd", dataLabelFontSize: 14, dataLabelFontBold: true,
+      showLegend: true, legendPos: "b", showTitle: false, valAxisMinVal: 0, valAxisMaxVal: 36, valAxisMajorUnit: 12, valAxisLabelFormatCode: "0", catAxisLabelFontSize: 11.5, barGapWidthPct: 50 }));
+  const f = Q.frozen, t = Q.tuned;
+  table(s, [["Metric", "Frozen, original", "Frozen, revised", "Tuned, original", "Tuned, revised"],
+    ["Complete answers, all 36", "12/36", `${f.complete_all_revised}/36`, "11/36", `${t.complete_all_revised}/36`],
+    ["Strictly correct citations, 30 supported", "0/30", `${f.citations_strict_revised}/30`, "0/30", `${t.citations_strict_revised}/30`],
+    ["Correct structured abstention, 6 unobservable", "0/6", `${f.abstain_revised}/6`, "6/6", `${t.abstain_revised}/6`]],
+    5.8, 2.05, 6.93, [2.45, 1.12, 1.12, 1.12, 1.12], { size: 11, rowH: 0.62, align: "center" });
+  card(s, 5.8, 4.7, 6.93, 1.0, { fill: "DDF1F1" });
+  txt(s, [{ text: "Evidence became available ", options: { bold: true, color: TEAL } }, { text: `(${cv.supported.old[0]}/30 to ${cv.supported.new[0]}/30; ${cv.delayed_or_dialogue.old[0]}/18 to ${cv.delayed_or_dialogue.new[0]}/18), but complete answers improved only slightly and strict citation accuracy stayed at zero.` }], 6.0, 4.7, 6.55, 1.0, { fontSize: 12.5, valign: "middle" });
+  txt(s, "Complete evidence availability does not show that the reader can interpret or cite it. The original-selector answer counts are from the experiment report.", 0.6, 5.85, 12.13, 0.9, { fontSize: 12, color: SLATE });
+}
+
+
+{
+  const s = content("A45 · Scope and caveats", "What each result does and does not support",
     "One page of caveats gathered from the reports behind the main talk.");
   const rows = [["Study", "Population", "Main caveat"],
     ["JFK primary run", "667 windows, 82 aircraft, one hour", "One seed (17); cohort filters saw the whole window"],
@@ -1274,13 +1351,13 @@ const GN = JSON.parse(fs.readFileSync(path.join(DIR, "gemini_numbers_v3.json"), 
 }
 
 
-// A19
+// A21
 {
-  const s = content("A43 · References and credits", "References and credits", "Data licences and attributions are as recorded in the source files. Private repository: github.com/MayFairMI6/aircraft-video-context-compaction.");
+  const s = content("A46 · References and credits", "References and credits", "Data licences and attributions are as recorded in the source files. Private repository: github.com/MayFairMI6/aircraft-video-context-compaction.");
   bullets(s, [
     "FlowATC: Aircraft Trajectory Prediction via Flow Matching. arXiv:2609.16528, §§2, 5, 6.4. https://arxiv.org/abs/2609.16528",
     "Supporting: Amelia-TF, airport-holdout design shown in A11 and A12 (https://arxiv.org/html/2407.21185v4); Amelia-10 and Amelia42-Mini data on Hugging Face (AmeliaCMU).",
-    "Supporting: StreamChat (Xiong et al., ICLR 2025), streaming video memory and multi-round interaction; motivates keeping a limited visual history (A30, A39). https://arxiv.org/abs/2501.13468",
+    "Supporting: StreamChat (Xiong et al., ICLR 2025), streaming video memory and multi-round interaction; motivates keeping a limited visual history (A32, A41). https://arxiv.org/abs/2501.13468",
     "Liu et al. (2026), Sensors 26(21), 6821: Grid-Coded RAG with deterministic lookup, FAISS retrieval and Markov fusion (Tables 3–5). https://doi.org/10.3390/s26216821",
     "EUROCONTROL data challenge trajectory archive: JFK flights May–June 2022; Heathrow, Schiphol and Frankfurt departures June–August 2022 (https://ansperformance.eu/study/data-challenge/dc2024/data.html).",
     "Airport reference points: NATS AIP (Heathrow), LVNL eAIP (Schiphol), Frankfurt aerodrome chart (EDDF); see the protocol files of each European study.",
