@@ -119,7 +119,7 @@ function obsStrip(s, x0, y, step, d, states, o = {}) {
 // =====================================================================
 {
   const s = content("The decision", "Which six of twelve observed positions should we keep to forecast the next 30 seconds?",
-    "ADS-B at JFK, low altitude and speed; observations 5 s apart, forecast +5 to +30 s. ADE and FDE: mean and final displacement error. The budget counts retained inputs, not acquisition cost.");
+    "ADS-B at JFK, low altitude and speed; observations 5 s apart, forecast +5 to +30 s. ADE and FDE: mean and final displacement error. The budget counts retained inputs, not acquisition cost. Actual report times or a wider fixed pair would be separate follow-ups.");
   s.addImage({ path: img("fig_question_track.png"), x: 0.6, y: 1.8, w: 5.7, h: 5.7 * N.aspect["fig_question_track.png"], altText: "A JFK airport-surface track: twelve observed positions, the latest two highlighted, and six realized future positions." });
   const x0 = 6.8, step = 0.325, y = 2.3, d = 0.22;
   txt(s, "Observed: 12 positions, one every 5 s", x0 - 0.1, 1.78, 3.9, 0.3, { fontSize: 13, bold: true, color: NAVY });
@@ -130,11 +130,12 @@ function obsStrip(s, x0, y, step, d, states, o = {}) {
   txt(s, "latest two", x0 + 8.9 * step, y + 0.2, 1.5, 0.25, { fontSize: 11, color: NAVY, bold: true });
   txt(s, "+5 … +30 s", x0 + 12.4 * step, y + 0.2, 1.8, 0.25, { fontSize: 11, color: CORAL, bold: true });
   const cx = 6.7, cw = 6.03;
-  card(s, cx, 3.1, cw, 1.9, { fill: "DDF1F1" });
+  card(s, cx, 3.1, cw, 1.7, { fill: "DDF1F1" });
   head(s, "The comparison we test", cx + 0.22, 3.22, cw - 0.4, TEAL);
-  txt(s, "At the same budget of six, does change-selected history beat recent history? Baseline: two-point constant velocity (CV).", cx + 0.22, 3.7, cw - 0.45, 1.2, { fontSize: 16 });
-  card(s, cx, 5.2, cw, 1.1);
-  txt(s, "The latest two positions are always kept: they define CV.", cx + 0.22, 5.2, cw - 0.45, 1.1, { fontSize: 15, valign: "middle" });
+  txt(s, "At the same budget of six, does change-selected history beat recent history? Baseline: two-point constant velocity (CV).", cx + 0.22, 3.65, cw - 0.45, 1.1, { fontSize: 15 });
+  card(s, cx, 4.95, cw, 1.55);
+  head(s, "Why six of twelve", cx + 0.22, 5.03, cw - 0.4, NAVY);
+  txt(s, "A fixed comparison budget, not an optimal number. The latest two define the shared constant-velocity reference; the other four test whether reaching farther back helps.", cx + 0.22, 5.4, cw - 0.45, 1.05, { fontSize: 13.5 });
 }
 
 // =====================================================================
@@ -290,9 +291,9 @@ const RH = JSON.parse(fs.readFileSync(path.join(DIR, "random_history_numbers_v3.
   const fw = 5.5, fh = fw * RH.aspect["fig_selector_w145.png"];
   s.addImage({ path: img("fig_selector_w145.png"), x: 6.9, y: 1.75, w: fw, h: fh, altText: "Window 145, one seeded draw: bars show the weight of each of the ten older positions, numbers below show each key, and the four smallest keys are filled." });
   txt(s, "Window 145, one seeded draw: weights w, keys k below. Filled bars have the four smallest keys.", 6.75, 1.75 + fh + 0.02, 5.95, 0.4, { fontSize: 11, color: SLATE });
-  bullets(s, ["Larger change → higher weight → tends to a smaller key", "Starting weight 1 keeps every candidate eligible; an average-change candidate gets twice a zero-change one’s weight", "All changes zero: equal weights, plain uniform sampling"], 6.75, 1.75 + fh + 0.45, 5.95, 1.3, { size: 12, gap: 3 });
+  bullets(s, ["Larger change → higher weight → better odds that position is kept", "Starting weight 1 keeps every candidate eligible; an average-change candidate gets twice a zero-change one’s weight", "All changes zero: equal weights, plain uniform sampling"], 6.75, 1.75 + fh + 0.45, 5.95, 1.3, { size: 12, gap: 3 });
   card(s, 0.6, 6.2, 12.13, 0.65, { fill: MIST });
-  txt(s, [{ text: "Surface follow-up, mean displacement error: ", options: { bold: true, color: NAVY } }, { text: `both randomized policies ${fmt(P.random.ade)} m · recent ${fmt(P.recent.ade)} m · constant velocity ${fmt(RH.cv[0])} m.  ` }, { text: "Seed check: ", options: { bold: true, color: NAVY } }, { text: "recent best in 10/10 reruns; 0/30 learned fits beat constant velocity." }], 0.8, 6.2, 11.7, 0.65, { fontSize: 12.5, valign: "middle" });
+  txt(s, [{ text: "Surface follow-up, mean displacement error: ", options: { bold: true, color: NAVY } }, { text: `both randomized policies ${fmt(P.random.ade)} m · recent ${fmt(P.recent.ade)} m · constant velocity ${fmt(RH.cv[0])} m.  ` }, { text: "Both trailed recent here and on the 3D terminal flights, so recent stays the reference policy.  " }, { text: "Seed check: ", options: { bold: true, color: NAVY } }, { text: "recent best in 10/10 reruns." }], 0.8, 6.2, 11.7, 0.65, { fontSize: 12.5, valign: "middle" });
 }
 
 

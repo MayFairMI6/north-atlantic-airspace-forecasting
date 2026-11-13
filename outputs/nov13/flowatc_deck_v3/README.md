@@ -57,6 +57,8 @@ outputs/nov13/flowatc_deck_v3/build.sh                                      # pp
 
 - Exponential-distance weighting (Nov 13): main slide 12 now shows the exponential-distance weighted mean (equation, illustrative flight, later-arrival 118.45 to 117.07 m and departure results); A6 and A7 gain the exponential row and the Gaussian comparator. `make_density_v3.py` asserts the table, intervals and exact replay of the weights.
 
+- Slide 2 and 8 wording (Nov 13): slide 2 says six is a fixed comparison budget (latest two = shared constant-velocity reference; four older slots test reaching back) and that actual report times or a wider pair are separate follow-ups; slide 8 says weights change the odds of keeping each older position and that both randomized policies trailed recent. Rehearsal notes are no longer maintained.
+
 ## Items to resolve with the project owner
 
 1. **Scope of "constant velocity remained the strongest point reference."** True at JFK, on the three-airport cohort and on Heathrow–Schiphol ADS-B. Not true in the Heathrow video: track-only flow scored 5.61/7.09 px against 6.99/10.06 px for CV. The closing slide’s title now says surface (not ADS-B) and the video card moved to A30; earlier wording said "strongest ADS-B reference" and its third card states the video exception. Confirm that wording.
