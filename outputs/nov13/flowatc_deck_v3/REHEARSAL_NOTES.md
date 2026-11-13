@@ -2,26 +2,27 @@
 
 Practice material only. The course rule is no notes, no script and no reading from the slides, and you present from the submitted PDF. Everything below is checked against the saved results and code; where something was **not tested**, the answer says so, because the Q&A rubric rewards reasoning and an honest "I did not run that".
 
-Deck: `FlowATC_Selective_History_Slot_A.pdf` (slides 1–13 main, 14 appendix divider, 15–31 appendix A1–A17).
+Deck: `FlowATC_Selective_History_Slot_A.pdf` (slides 1–14 main, 15 appendix divider, 16–35 appendix A1–A20).
 
 ## 1. Pacing (10 minutes, then 6 of Q&A)
 
 | Slide | Message to land | Time |
 |---|---|---|
 | 1 | Title only. Say the question in one sentence over it. | 0:00–0:15 |
-| 2 | Which six of twelve? What the comparison tests; budget = retained inputs. | 0:15–1:00 |
-| 3 | We build on FlowATC: same flow-matching objective, a much smaller residual network, and an equal-budget question about which observations to keep. | 1:00–1:40 |
-| 4 | Three ways to choose, what is kept the same, JFK split sizes, cohort caveat. | 1:40–2:30 |
-| 5 | CV residual, why the flow velocity is r − z, one Euler update, two clocks. | 2:30–3:45 |
-| 6 | Window 145 from retained positions to score. Say it is a favourable example for flow. | 3:45–4:30 |
-| 7–8 | Preliminary pilot: CV 22.18 m beats every learned model; recent 24.28 m and best in 10/10 post-hoc reruns (8/10 and 7/10 for the full order; 0/30 beat CV). | 4:30–5:25 |
-| 9 | Does the choice of point forecast explain the gap? Same samples, median instead of mean: +0.49 m worse (paired 95% +0.29 to +0.70). | 5:25–6:20 |
-| 10 | Budget helps (1.46 m lower ADE, six vs two); the best method at six varies; CV leads at all three airports. | 6:20–7:25 |
-| 11 | Heathrow video: track-only led; one compact failure case; pixels, one clip, 14 windows. | 7:25–8:20 |
-| 12 | Actual report times: 453 → 117 flow calls; actual-time CV still best (32.22 m). | 8:20–9:05 |
-| 13 | Answer the question; one next test (actual intervals at a fixed budget vs actual-time CV); archive retrieval later. | 9:05–9:40 |
+| 2 | Which six of twelve? What the comparison tests; budget = retained inputs. | 0:15–0:55 |
+| 3 | We build on FlowATC: same flow-matching objective, a much smaller residual network, an equal-budget question. | 0:55–1:30 |
+| 4 | Three ways to choose, what is kept the same, JFK split sizes, cohort caveat. | 1:30–2:20 |
+| 5 | CV residual, why the flow velocity is r − z, one Euler update, two clocks. | 2:20–3:25 |
+| 6 | Window 145 from retained positions to score. Say it is a favourable example for flow. | 3:25–4:10 |
+| 7–8 | Preliminary pilot: CV 22.18 m beats every learned model; recent 24.28 m and best in 10/10 post-hoc reruns (8/10 and 7/10 for the full order; 0/30 beat CV). | 4:10–5:05 |
+| 9 | Does the point-forecast choice explain the gap? Same samples, median instead of mean: +0.49 m worse (paired 95% +0.29 to +0.70). | 5:05–6:00 |
+| 10 | Budget helps (1.46 m lower ADE, six vs two); the best method at six varies; CV leads at all three airports. | 6:00–6:55 |
+| 11 | Surface to terminal area: same flow model in 3D. Hybrid (flow east–north, constant-rate altitude) helps arrivals (118.45 → 116.43 m, all four dates) and hurts departures (271.31 → 276.74 m, all four dates; +11.72 m at +30 s). Rule picked on validation; needs the phase. | 6:55–7:45 |
+| 12 | Heathrow video: track-only led; one compact failure case; pixels, one clip, 14 windows. | 7:45–8:30 |
+| 13 | Actual report times: 453 → 117 flow calls; actual-time CV still best (32.22 m). | 8:30–9:10 |
+| 14 | Answer the question; one next test (actual intervals at a fixed budget vs actual-time CV); archive retrieval later. | 9:10–9:45 |
 
-Total 9:40 by the row times. If you run long, shorten slides 11 and 12 first. The baseline checks (acceleration, jerk, direct regression), the Heathrow case detail, transfer and adaptation, weather, turbulence, retrieval and the video-QA diagnostic are in the appendix for Q&A (A3–A17). Never cut the caveat on slides 4, 7, 9, 11 or 12.
+Total 9:45 by the row times. If you run long, shorten slides 12 and 13 first. The baseline checks, JFK terminal 3D detail (A4–A6), the Heathrow case detail, transfer and adaptation, weather, turbulence, retrieval and the video-QA diagnostic are in the appendix for Q&A (A3–A20). Never cut the caveat on slides 4, 7, 9, 11 or 12.
 
 Open Q&A with: "The strongest objection is that CV wins, so I cannot yet claim retention matters above the baseline; I can show where the evidence stops." Then let them ask.
 
@@ -51,6 +52,13 @@ Expected: CV errors 6.9 / 15.5 / 25.8 / 37.4 / 50.2 / 64.8 m (ADE 33.43, FDE 64.
 .venv/bin/python scripts/score_jfk_geometric_median.py --out /tmp/jfk_median_replay.json
 cmp /tmp/jfk_median_replay.json outputs/forecast_pilot/jfk_geometric_median_v1/results.json
 ```
+
+**JFK terminal 3D scores from the saved arrays** (read-only; matches the report: fresh arrivals 20.84 → 12.45 m vertical and 118.45 → 116.43 m 3D, fresh departures 30.16 → 45.43 m and 271.31 → 276.74 m):
+
+```sh
+.venv/bin/python outputs/nov13/flowatc_deck_v3/replay_jfk_hybrid.py
+```
+The full rerun (`scripts/run_jfk_hybrid.py --out <fresh dir containing protocol.json>`) rebuilds the cohorts from the raw archive and retrains the dedicated horizontal model, so use the saved-array replay for rehearsal.
 
 **Unit tests and audit for the JFK pipeline** (from `outputs/forecast_pilot/CODE_REVIEW.md`):
 
@@ -97,6 +105,10 @@ Supporting files: `scripts/build_forecast_windows.py` lines 15–26 (tracks → 
 
 `scripts/score_jfk_geometric_median.py`: `geometric_median()` (line 19) runs modified Weiszfeld updates on each [sample, coordinate] cloud and certifies the optimum to 0.00001 m; `objective_gap()` (line 44) is that certificate; `compare()` (line 68) pairs the track-level bootstrap; `main()` (line 84) checks the frozen window hash, reproduces the published mean and CV metrics, then writes the results file. The median is computed independently at each of the six horizons from generated positions only; the observed future enters scoring only.
 
+### 3.4 JFK terminal 3D hybrid
+
+`scripts/run_jfk_hybrid.py`: `hybrid()` (line 20) copies the full-flow forecast and replaces only the altitude column, so the east–north forecasts are identical by construction; `validate_route()` (line 40) picks, per phase, the altitude method with the lowest vertical ADE on the original validation flights (smoothed CV for arrivals, flow for departures); `evaluate()` (line 51) scores aggregates, per source date and at +5, +15 and +30 s with paired flight bootstraps; `horizontal_model()` (line 82) trains the exploratory dedicated model; `main()` (line 141) checks the original test reproduces exactly from the frozen checkpoint, requires the fresh dates to follow all original dates and asserts the flight IDs are disjoint. `scripts/forecast_jfk_3d.py`: `cv_fit()` (line 206) is the six-observation least-squares altitude slope anchored at the last observed position.
+
 ## 4. Studies and sources, and the different questions they answer
 
 | Study | Data and unit | Question it answers | What it cannot say |
@@ -104,6 +116,7 @@ Supporting files: `scripts/build_forecast_windows.py` lines 15–26 (tracks → 
 | JFK tracks | ADS-B surface tracks, metres, 667 test windows, +5…+30 s | Equal-budget retention policy | Anything about all operational prefixes (cohort filters used the future) |
 | Three airports | Same kind of tracks, 4,840 windows, nine fresh dates | Does the retained count or the policy matter elsewhere? | A locked confirmatory test (dates were scored in follow-ups) |
 | JFK median check | Same 667 windows, 20 saved samples each | Does summarizing the samples by a geometric median instead of the mean close the gap to CV? | Calibration; why CV still wins; anything beyond one fitted seed and one test hour |
+| JFK terminal 3D | 77 arrivals and 85 departures on four fresh dates (original test 58 and 61); metres | Does the best altitude forecast depend on flight phase? | Other airports; a case where the phase is unknown; the exploratory dedicated model is not part of the replication |
 | Heathrow video | One C-17 clip, camera-relative pixels, 14 windows, ≈3 s | Do retained frames help when two annotated positions are shared? | Metres; generalisation; anything beyond weak labels |
 | Heathrow–Schiphol ADS-B | 766 windows, eight dates, metres | Do actual report times fix timing artefacts in a routing rule? | Visual-memory value; serving latency |
 | Airborne turbulence | MADIS EDR, coverage scan only | Is a measured target available? | Any forecast result |
@@ -119,6 +132,7 @@ Supporting files: `scripts/build_forecast_windows.py` lines 15–26 (tracks → 
 - Heathrow video, px ADE/FDE: track-only 5.61/7.09; CV 6.99/10.06; recent 7.28/9.15; feature change 7.65/10.31; spaced 9.33/10.67; current-only 11.89/17.93. 14 windows; 7 wins each; gap flips sign if one window is dropped (−0.72 to +0.18 px). `heathrow_006` ADE: track-only 3.04, CV 4.80, recent 12.38, feature change 13.45 px.
 - Actual times (766 windows): dispatches 453 → 117 (−74.2%); ADE 46.94 → 43.98 m; actual-time CV 32.22 m; routing with that fallback 32.70 m (+0.48, interval −0.57 to +1.53).
 - Geometric median (recent history, same 667 windows × 20 samples): ADE 22.18 m CV, 24.28 m sample mean, 24.77 m median; median − mean +0.49 m (paired 95% +0.29 to +0.70); spaced +0.49 (+0.31, +0.67), change-selected +0.54 (+0.35, +0.76); the median lowered distance to its own samples by 0.25–0.26 m; it had lower ADE in 270 of 667 windows (recent); the gap grows from +0.09 m at +5 s to +1.22 m at +30 s.
+- JFK terminal 3D, fresh test (77 arrivals, 85 departures; ADE over +5 to +30 s, metres): arrivals vertical 20.84 → 12.45, 3D 118.45 → 116.43 (−2.02; paired 95% −3.09 to −0.86; better on all four dates); departures vertical 30.16 → 45.43, 3D 271.31 → 276.74 (+5.42; +2.88 to +8.23; worse on all four dates; 3D error at +30 s 560.46 → 572.18, +11.72). Both phases beat all-axis CV in 3D ADE (arrivals 150.91 and 149.32; departures 501.34 and 504.24). Original test (58 and 61): arrivals 125.93 → 123.45, departures 238.64 → 239.03. Validation vertical ADE: arrivals CV 18.22, smoothed CV 8.82, flow 21.29; departures 30.54, 37.25, 27.14. Exploratory dedicated horizontal model: fresh arrivals 106.59 (−9.84 vs the hybrid, 95% −19.08 to −1.17, better on 3 of 4 dates), departures 299.25 (worse); 22,924 vs 24,466 parameters, one seed.
 - Weather: +0.019 m ADE (−0.158 to +0.150 m); 19 gust-matched windows.
 - Gemini QA backup: 4/4 vs 0/4 substantive answers; 0/4 strict two-state citations in both arms; four recordings.
 - Liu et al. (published grid hits, 62 flights, 0.25° grid): Top-1 at +1 min 70.97% hybrid and global Markov, 80.65% CV; Top-5 at +5 min 56.45% with deterministic lookup, 37.10% without. Not metres; I could not reopen the paper site, so these are from the project's verified claims.
@@ -144,6 +158,9 @@ Supporting files: `scripts/build_forecast_windows.py` lines 15–26 (tracks → 
 
 8. *Why not report the geometric median instead of the mean?* I did, post hoc, on the same samples: ADE rose 0.49 m (recent), so the mean stays the point forecast. The mean minimises squared distance to the samples; the median minimises Euclidean distance, which looked like the natural match for ADE. It fit its own samples better (0.25–0.26 m) and the observed track worse.
 
+9. *Why replace only the altitude?* To isolate it. The hybrid reuses the identical east–north forecasts, so horizontal error is the same and any change in 3D error comes from altitude alone.
+10. *Why did the validation set pick different methods by phase?* On the original validation flights a constant-rate fit gave 8.82 m vertical ADE for arrivals against 21.29 m for flow, while flow gave 27.14 m for departures against 37.25 m. A plausible reading is that descents are close to steady while climbs change rate, but I have not tested that explanation.
+
 ### Fundamentals
 1. *What does the loss penalise?* Squared error between the network's velocity and `r − z`, the time derivative of the straight path `x_t = (1−t)z + t·r`. Averaged over noise and flow time, the minimiser is the expected velocity given `(x_t, history, t)`.
 2. *What is the "noise schedule" here?* There is none beyond the straight interpolation with uniform `t`. The path is linear; `t` is sampled uniformly during training and the Euler grid is uniform at inference.
@@ -163,6 +180,8 @@ Supporting files: `scripts/build_forecast_windows.py` lines 15–26 (tracks → 
 
 8. *What would an archive experiment look like here?* Query a training-only archive at a fixed retrieval budget, then compare the archive-conditioned forecaster with the same track-only forecaster, a training-only transition prior and actual-time CV on identical held-out surface windows, scored in metres. It is a proposal; I have no result for it.
 9. *Did retrieval help in Liu et al.?* Their +1 min Top-1 grid accuracy was 70.97% for both the hybrid and global Markov and 80.65% for CV; removing deterministic lookup cut +5 min Top-5 from 56.45% to 37.10%. The authors did not establish an independent FAISS benefit or a gain over global Markov. Those are grid-hit percentages, so I do not compare them with my metre errors.
+
+10. *What if the phase is not known?* The rule cannot be applied. Applying the fixed hybrid to everything gives pooled fresh 3D ADE of 200.54 m against 198.66 m for full flow and 197.70 m for the phase rule, so the phase matters.
 
 ### Data
 1. *How many examples and where do they come from?* JFK: 371 / 277 / 667 windows, 65 / 68 / 82 aircraft, one contributing hour per split, training April 9. An extra April 2 file yielded no eligible windows.
@@ -192,6 +211,7 @@ Supporting files: `scripts/build_forecast_windows.py` lines 15–26 (tracks → 
 ## 7. Things not to say
 
 - Do not call extra flow samples "reasoning" or "rollouts" in the AI sense.
+- Do not say the hybrid improves departures: it made them worse on all four fresh dates. Do not present the dedicated horizontal model as a result: it is exploratory, one seed, evaluated after the replication triggered it.
 - Do not say the median is a better forecast, or that it explains the gap to CV: it made ADE worse, and the cause of the gap is open.
 - Do not say flow matching beat CV, or use best-of-20 as a win.
 - Do not describe the seed sweep as confirmatory; it is post-hoc.

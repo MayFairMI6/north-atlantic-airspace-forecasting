@@ -2,8 +2,8 @@
 
 Built from scratch for a mixed aviation and AI audience. v2 is untouched.
 
-- `FlowATC_Selective_History_Slot_A.pptx`: editable deck, 31 slides. Slides 1–13 main talk (slide 1 is title-only), 14 appendix divider, 15–31 appendix A1–A17. A14 is the Grid-Coded RAG related-work slide. Charts are native PowerPoint charts; dot strips and cards are native shapes; three matplotlib figures (window 145, seed check, heathrow_006) are PNGs.
-- `FlowATC_Selective_History_Slot_A.pdf`: Canvas PDF, 31 pages, 16:9, fonts embedded, no name on the title slide.
+- `FlowATC_Selective_History_Slot_A.pptx`: editable deck, 35 slides. Slides 1–14 main talk (slide 1 is title-only), 15 appendix divider, 16–35 appendix A1–A20. A17 is the Grid-Coded RAG related-work slide. Charts are native PowerPoint charts; dot strips and cards are native shapes; three matplotlib figures (window 145, seed check, heathrow_006) are PNGs.
+- `FlowATC_Selective_History_Slot_A.pdf`: Canvas PDF, 35 pages, 16:9, fonts embedded, no name on the title slide.
 - `REHEARSAL_NOTES.md`: pacing, replay commands, code map, number sheet and a Q&A bank for the seven rubric categories. `replay_jfk_window.py`: read-only replay of one saved JFK window. (An earlier instruction deferred the notes; the re-issued brief asked for them, so they are included.)
 
 ## Rebuild
@@ -40,7 +40,9 @@ outputs/nov13/flowatc_deck_v3/build.sh                                      # pp
 
 - Number-load cut (Nov 12): fewer figures on slides 6, 8, 9, 11, 12, 13 and 14 so each carries one idea. Moved to the appendix or notes: the window-145 per-horizon errors (replay script prints them), the 20-sample dots on slide 8 (A2), FDE for the Heathrow video (A7), the Heathrow case table (A7 and the notes), and the weather and timing interval digits (A8, A9).
 
-- Geometric-median revision (Nov 12): added main slide 9 (post-hoc median check after the seed check) and backup A3; merged the two Heathrow video slides into slide 11 (case detail now A10); moved the baseline-checks slide to A4. The deck is 31 slides (13 main, divider, A1–A17). Median figures come from `jfk_geometric_median_v1/results.json`; the figure script recomputes the recent-history median score from the saved samples and asserts it matches.
+- Geometric-median revision (Nov 12): added main slide 9 (post-hoc median check after the seed check) and backup A3; merged the two Heathrow video slides into slide 11 (case detail now A10); moved the baseline-checks slide to A4. The deck is 35 slides (13 main, divider, A1–A17). Median figures come from `jfk_geometric_median_v1/results.json`; the figure script recomputes the recent-history median score from the saved samples and asserts it matches.
+
+- JFK terminal 3D revision (Nov 12): added main slide 11 (fresh-date replication of the constant-rate altitude hybrid, arrivals versus departures) and backup A4–A6 (all methods; per date and horizon; validation rule and the exploratory dedicated horizontal model); appendix renumbered to A1–A20. Figures come from `jfk_hybrid_v1/results.json`; the figure script asserts the report's headline values and `replay_jfk_hybrid.py` recomputes them independently from the saved arrays.
 
 ## Items to resolve with the project owner
 

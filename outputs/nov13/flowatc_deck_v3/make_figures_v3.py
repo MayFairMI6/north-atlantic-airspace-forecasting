@@ -225,6 +225,37 @@ ax.invert_yaxis(); ax.set_xlabel("Image x (px)", fontsize=12.5); ax.set_ylabel("
 ax.legend(frameon=False, fontsize=10.5, loc="lower left", labelspacing=.3)
 save(fig, "fig_heathrow006_traj.png")
 
+
+# ---------- JFK terminal 3D hybrid (fresh-date replication and exploratory follow-up) ----------
+HY = json.loads((ROOT / "outputs/forecast_pilot/jfk_hybrid_v1/results.json").read_text())
+HC = HY["cohorts"]
+def _e(c, ph, m, ax, k="ade"): return HC[c]["aggregate"][ph]["errors_m"][m][ax][k]
+PH = {"arr": "arrival_proxy", "dep": "departure_proxy"}
+hyb = {"n": {c: {k: HC[c]["aggregate"][v]["n_windows"] for k, v in PH.items()} for c in HC}, "metrics": {}, "paired": {}, "by_date": {}, "by_horizon": {}, "validation": HY["validation_vertical_ade_m"], "route": HY["frozen_route"], "dedicated_parameters": HY["dedicated_horizontal"]["parameters"]}
+for c in HC:
+    for k, v in PH.items():
+        hyb["metrics"][f"{c}_{k}"] = {m: {ax: [_e(c, v, m, ax, "ade"), _e(c, v, m, ax, "fde")] for ax in ("horizontal", "vertical", "three_d")} for m in ("cv", "cv_z_fit", "full_flow", "hybrid", "dedicated_horizontal_hybrid")}
+for k, v in PH.items():
+    pr = HC["fresh"]["aggregate"][v]["paired_ade_delta_m"]
+    hyb["paired"][k] = {"hyb_vs_flow": {ax: [pr["hybrid_minus_full_flow"][ax]["mean"], pr["hybrid_minus_full_flow"][ax]["ci95"]] for ax in ("vertical", "three_d")},
+                        "ded_vs_hyb": {ax: [pr["dedicated_horizontal_hybrid_minus_hybrid"][ax]["mean"], pr["dedicated_horizontal_hybrid_minus_hybrid"][ax]["ci95"]] for ax in ("horizontal", "three_d")}}
+    hyb["by_date"][k] = {d: dict(n=x[v]["n_windows"], hyb_minus_flow=x[v]["errors_m"]["hybrid"]["three_d"]["ade"] - x[v]["errors_m"]["full_flow"]["three_d"]["ade"],
+                                  ded_minus_hyb=x[v]["errors_m"]["dedicated_horizontal_hybrid"]["three_d"]["ade"] - x[v]["errors_m"]["hybrid"]["three_d"]["ade"]) for d, x in HC["fresh"]["by_date"].items()}
+    hyb["by_horizon"][k] = {h: HC["fresh"]["by_horizon"][h][v]["errors_m"]["hybrid"]["three_d"]["ade"] - HC["fresh"]["by_horizon"][h][v]["errors_m"]["full_flow"]["three_d"]["ade"] for h in ("5", "15", "30")}
+allf = HC["fresh"]["aggregate"]["all"]["errors_m"]
+hyb["pooled_fresh_3d"] = {"full_flow": allf["full_flow"]["three_d"]["ade"], "hybrid": allf["hybrid"]["three_d"]["ade"], "route": allf["hybrid_validation_route"]["three_d"]["ade"]}
+N["hybrid"] = hyb
+# assertions against the report's headline values
+_f = hyb["metrics"]
+assert abs(_f["fresh_arr"]["full_flow"]["vertical"][0] - 20.84) < .005 and abs(_f["fresh_arr"]["hybrid"]["vertical"][0] - 12.45) < .005
+assert abs(_f["fresh_arr"]["full_flow"]["three_d"][0] - 118.45) < .005 and abs(_f["fresh_arr"]["hybrid"]["three_d"][0] - 116.43) < .005
+assert abs(_f["fresh_dep"]["full_flow"]["vertical"][0] - 30.16) < .005 and abs(_f["fresh_dep"]["hybrid"]["vertical"][0] - 45.43) < .005
+assert abs(_f["fresh_dep"]["full_flow"]["three_d"][0] - 271.31) < .005 and abs(_f["fresh_dep"]["hybrid"]["three_d"][0] - 276.74) < .005
+assert abs(hyb["by_horizon"]["dep"]["30"] - 11.72) < .005 and abs(_f["fresh_arr"]["dedicated_horizontal_hybrid"]["three_d"][0] - 106.59) < .005
+assert hyb["n"]["fresh"] == {"arr": 77, "dep": 85} and hyb["n"]["original"] == {"arr": 58, "dep": 61}
+assert all(v["hyb_minus_flow"] < 0 for v in hyb["by_date"]["arr"].values()) and all(v["hyb_minus_flow"] > 0 for v in hyb["by_date"]["dep"].values())
+assert abs(hyb["pooled_fresh_3d"]["full_flow"] - 198.66) < .005 and abs(hyb["pooled_fresh_3d"]["hybrid"] - 200.54) < .005 and abs(hyb["pooled_fresh_3d"]["route"] - 197.70) < .005
+
 # ---------- tables copied from audited result files ----------
 hist_res = json.loads((ROOT / "outputs/forecast_pilot/amelia_history_ablation_v1/evaluation/results.json").read_text())
 N["airports3"] = {"n": {a: v["n"] for a, v in hist_res["airports"].items()},
