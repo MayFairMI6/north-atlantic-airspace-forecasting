@@ -118,7 +118,7 @@ function obsStrip(s, x0, y, step, d, states, o = {}) {
 // =====================================================================
 {
   const s = content("The decision", "Which six of twelve observed positions should the forecaster keep to predict the next 30 seconds?",
-    "Source: JFK window 145, run_584141. Observations 5 s apart (−55 to 0 s); forecast +5 to +30 s. The selector can inspect the whole prefix, so the budget counts retained inputs, not acquisition or encoding cost.");
+    "Source: JFK window 145, run_584141. ADS-B at low altitude and speed; observations 5 s apart (−55 to 0 s); forecast +5 to +30 s. The selector can inspect the whole prefix, so the budget counts retained inputs, not acquisition or encoding cost.");
   s.addImage({ path: img("fig_question_track.png"), x: 0.6, y: 1.8, w: 5.7, h: 5.7 * N.aspect["fig_question_track.png"], altText: "A JFK airport-surface track: twelve observed positions, the latest two highlighted, and six realized future positions." });
   const x0 = 6.8, step = 0.325, y = 2.3, d = 0.22;
   txt(s, "Observed: 12 positions, one every 5 s", x0 - 0.1, 1.78, 3.9, 0.3, { fontSize: 13, bold: true, color: NAVY });
@@ -184,7 +184,7 @@ function obsStrip(s, x0, y, step, d, states, o = {}) {
   // held fixed
   card(s, 9.0, 3.05, 3.73, 2.55);
   head(s, "Held fixed", 9.2, 3.15, 3.3, NAVY);
-  bullets(s, ["Latest two always kept", "Same model: 22,156 parameters, 1,500 updates, seed 17", "Selector sees the observed prefix only"], 9.2, 3.55, 3.4, 2.0, { size: 13.5, gap: 5 });
+  bullets(s, ["Latest two always kept", "Separate model per policy: 22,156 parameters, 1,500 updates, seed 17", "Selector sees the observed prefix only"], 9.2, 3.55, 3.4, 2.0, { size: 13.5, gap: 5 });
   // cohort tiles
   const tiles = [["Train · April 9", "371 windows", "65 aircraft"], ["Validation", "277 windows", "68 aircraft"], ["Test", "667 windows", "82 aircraft"]];
   txt(s, "JFK cohort: one contributing hour per split", 0.6, 5.62, 6, 0.3, { fontSize: 13, bold: true, color: NAVY });
@@ -237,7 +237,7 @@ function obsStrip(s, x0, y, step, d, states, o = {}) {
 {
   const w = N.w145;
   const s = content("One saved forecast · JFK window 145", "Tracing one window from retained positions to its score",
-    "Source: run_584141 saved samples, recent policy, window 145. Metres. ADE = mean error over +5…+30 s; FDE = error at +30 s; both from the mean of 20 samples.");
+    "Source: run_584141 saved samples, recent policy, window 145. Metres. ADE = mean Euclidean error over +5…+30 s; FDE = error at +30 s; both from the mean of 20 samples.");
   s.addImage({ path: img("fig_w145.png"), x: 0.6, y: 1.7, w: 6.15, h: 6.15 * N.aspect["fig_w145.png"], altText: "Window 145: observed and retained positions, constant-velocity path, 20 sampled forecasts with their mean, and the realized future." });
   const x = 7.1, wd = 5.63;
   head(s, "Error of the mean forecast (m)", x, 1.75, wd, NAVY);
@@ -288,7 +288,7 @@ function obsStrip(s, x0, y, step, d, states, o = {}) {
   stat(s, 9.5, 3.15, 3.2, "8 / 10", "seeds kept the full recent < spaced < change order with 200 samples (7 / 10 with 20)", VIOLET, { bigSize: 34, h: 0.9 });
   stat(s, 9.5, 4.65, 3.2, "0 / 30", "learned fits beat constant velocity (22.18 m), at either sample count", CORAL, { bigSize: 34, h: 0.8 });
   card(s, 0.6, 6.2, 8.55, 0.65, { fill: MIST });
-  txt(s, `More samples refine the mean forecast; the weights are unchanged. Recent ADE: ${fmt(S.ADE20.recent[0])} m (20 samples), ${fmt(S.ADE200.recent[0])} m (200).`, 0.8, 6.27, 8.15, 0.55, { fontSize: 12.5 });
+  txt(s, `More samples refine the mean forecast; the weights are unchanged. Recent ADE (mean of 10 seeds): ${fmt(S.ADE20.recent[0])} m (20 samples), ${fmt(S.ADE200.recent[0])} m (200).`, 0.8, 6.27, 8.15, 0.55, { fontSize: 12.5 });
 }
 
 // =====================================================================
@@ -347,7 +347,7 @@ function obsStrip(s, x0, y, step, d, states, o = {}) {
 {
   const Hh = N.heathrow;
   const s = content("Heathrow video · camera-relative pixels", "With two annotated positions already shared, four retained frames did not help",
-    "Source: run_584920 saved samples, replayed in FOUR_FRAME_AUDIT.md. Pixels in a 640×360 frame, horizon ≈3 s; not comparable with metres. Footage: Simon Boddy, CC BY-SA 2.0.");
+    "Source: run_584920 saved samples, replayed in FOUR_FRAME_AUDIT.md. Pixels in a 640×360 frame, horizon ≈3 s; not comparable with metres. Footage: Simon Boddy, “RAF C-17 being marshalled at Heathrow”, CC BY-SA 2.0.");
   const order = [["Track-only flow", "track_only"], ["Constant velocity", "cv"], ["Recent, 4 frames", "recent_b4"], ["Feature change, 4 frames", "feature_change_b4"], ["Spaced, 4 frames", "spaced_b4"]];
   const labels = order.map((o) => o[0]);
   s.addChart(pres.charts.BAR, [{ name: "ADE (px)", labels, values: order.map((o) => Hh[o[1]][0]) }, { name: "FDE (px)", labels, values: order.map((o) => Hh[o[1]][1]) }],
@@ -356,7 +356,7 @@ function obsStrip(s, x0, y, step, d, states, o = {}) {
   const x = 8.4, w = 4.33;
   card(s, x, 1.8, w, 2.15, { fill: MIST });
   head(s, "What every arm receives", x + 0.22, 1.9, w - 0.4, NAVY);
-  bullets(s, ["Same two annotated past positions", "Visual arms add 4 history frames and 2 current frames", "Track-only masks all image slots"], x + 0.22, 2.3, w - 0.45, 1.6, { size: 13.5, gap: 4 });
+  bullets(s, ["Same two annotated past positions", "Visual arms add 4 history frames and 2 current frames", "Track-only masks all image slots; each arm is fitted separately"], x + 0.22, 2.3, w - 0.45, 1.6, { size: 13.5, gap: 4 });
   card(s, x, 4.1, w, 2.7, { fill: "FBF1DC", line: "FBF1DC" });
   head(s, "Read with care", x + 0.22, 4.2, w - 0.4, "9A6700");
   bullets(s, ["One inspected C-17 clip, 14 overlapping windows, one seed", "Weak camera-relative labels", "Recent and feature change win 7 windows each; dropping one window flips the 0.37 px gap (−0.72 to +0.18 px)"], x + 0.22, 4.6, w - 0.45, 2.2, { size: 13.5, gap: 4 });
@@ -396,7 +396,7 @@ function obsStrip(s, x0, y, step, d, states, o = {}) {
 {
   const T = N.actual_time_table; const C = N.actual_time_calls;
   const s = content("Heathrow and Schiphol surface ADS-B · metres", "Real report times cut flow dispatches by 74%, yet timestamp-aware CV stayed best",
-    "Source: international_actual_time_fresh_v1. 766 windows (Heathrow 204, Schiphol 562), eight dates, equal-airport means. Dispatches = how often flow would run (latency not measured). ADS-B metres, separate from the Heathrow video.");
+    "Source: international_actual_time_fresh_v1. 766 windows (Heathrow 204, Schiphol 562), eight dates, equal-airport means, frozen thresholds. Dispatches = how often flow would run (reconstructed; latency not measured). ADS-B metres, separate from the Heathrow video.");
   head(s, "Flow dispatches (of 766 windows)", 0.6, 1.75, 4.2, NAVY);
   s.addChart(pres.charts.BAR, [{ name: "Dispatches", labels: ["Always flow", "Fixed-spacing rule", "Actual-time rule"], values: [C.always_flow, C.fixed, C.actual] }],
     chartBase({ x: 0.5, y: 2.1, w: 4.3, h: 3.4, barDir: "col", chartColors: [AMBER, VIOLET, TEAL], showValue: true, dataLabelFormatCode: "0", dataLabelPosition: "outEnd", dataLabelFontSize: 16, dataLabelFontBold: true,
@@ -443,7 +443,7 @@ function obsStrip(s, x0, y, step, d, states, o = {}) {
   const nx = [
     ["Timestamp-aware forecaster", "Give the learned model actual report intervals at a fixed budget; compare with actual-time CV on fresh tracks. Archive retrieval (Liu et al.) comes later."],
     ["Visual extension", "Independently reviewed tracks from unseen recordings, before any claim that retained frames help."],
-    ["Weather, then turbulence", "Wind and gusts moved ADE by +0.019 m (interval −0.158 to +0.150; 19 gust windows). Turbulence needs a measured airborne EDR target."],
+    ["Weather, then turbulence", "Wind and gusts moved ADE by +0.019 m (interval −0.158 to +0.150; 19 gust windows). Turbulence needs a measured airborne eddy dissipation rate (EDR) target."],
   ];
   nx.forEach((c, i) => {
     const x = 0.6 + i * (w + gx);
@@ -595,7 +595,7 @@ pres.addSection({ title: "Appendix" });
 // A10
 {
   const s = content("A10 · Turbulence coverage and literature", "A future turbulence study needs a measured airborne target",
-    "Source: turbulence_feasibility_v1 (coverage.json). 72 hourly NOAA MADIS files, six UTC hours on each of 12 dates (Oct 18–Nov 10, 2026). Exceedance = peak EDR ≥ 0.20 m^(2/3)/s (screening level, not a severity class); groups split at ≥30-minute gaps. QC flag was zero for all records, so zero failures is not a positive check.");
+    "Source: turbulence_feasibility_v1 (coverage.json). 72 hourly NOAA MADIS files, six UTC hours on each of 12 dates (Oct 18–Nov 10, 2026). Exceedance = peak eddy dissipation rate (EDR) ≥ 0.20 m^(2/3)/s (screening level); groups split at ≥30-minute gaps. QC flag was zero for all records, so zero failures is not a positive check.");
   table(s, [["Region", "Altitude band", "EDR records", "Exceedance groups", "Dates with groups"], ["Heathrow–Schiphol", "≥ 6,000 m", "6,246", "5", "3"], ["Heathrow–Schiphol", "≤ 3,000 m", "442", "10", "5"], ["Western Europe", "≥ 6,000 m", "19,496", "7", "4"], ["Western Europe", "≤ 3,000 m", "817", "10", "5"], ["Contiguous U.S.", "≥ 6,000 m", "310,713", "71", "12"], ["Contiguous U.S.", "≤ 3,000 m", "40,813", "271", "12"]],
     0.6, 1.8, 7.2, [2.2, 1.4, 1.3, 1.4, 0.9], { size: 11.5, rowH: 0.4, align: "right" });
   txt(s, "Issued NOAA GFS pressure-level forecast fields are retrievable (four GRIB2 messages at 300 hPa validated). Joining them to held-out airborne EDR is open work. Airport gusts and airborne turbulence are different measurements.", 0.6, 5.15, 7.2, 1.4, { fontSize: 12.5 });
