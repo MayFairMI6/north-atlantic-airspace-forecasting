@@ -287,7 +287,7 @@ function obsStrip(s, x0, y, step, d, states, o = {}) {
 {
   const A = N.airports3; const arms = A.arms;
   const s = content("Surface · fresh dates at three U.S. airports · ADE, metres", "More recent positions helped; the best method at a budget of six depended on the airport",
-    "4,840 windows, nine unused dates (Dallas/Fort Worth, Miami, Seattle–Tacoma); three seeds; equal airport weights. CV also leads on FDE.");
+    "4,840 windows, nine unused dates (Dallas/Fort Worth, Miami, Seattle–Tacoma); three seeds; equal airport weights. Airport-holdout design after Amelia-TF. CV also leads on FDE.");
   head(s, "Budget: recent positions retained", 0.6, 1.75, 5.8, NAVY);
   s.addChart(pres.charts.LINE, [
     { name: "Flow matching, equal-airport mean", labels: [`2 positions: ${fmt(A.equal.recent_2[0])} m`, `4 positions: ${fmt(A.equal.recent_4[0])} m`, `6 positions: ${fmt(A.equal.recent_6[0])} m`], values: [A.equal.recent_2[0], A.equal.recent_4[0], A.equal.recent_6[0]] },
@@ -1071,7 +1071,7 @@ const GN = JSON.parse(fs.readFileSync(path.join(DIR, "gemini_numbers_v3.json"), 
 {
   const S = GN.summary;
   const s = content("A33 · Visual frame selection and citation grounding · three new clips", "Strict grounding with four-frame history: recent 0/3, selected 2/3, reviewed 3/3",
-    "Gemini 3.8 Flash, 18 calls. Three clips, assistant-reviewed, one cutoff per clip; no trajectory accuracy or streaming eviction measured.");
+    "Gemini 3.8 Flash, 18 calls. Three clips, assistant-reviewed, one cutoff per clip; no trajectory accuracy or streaming eviction measured. Motivated by StreamChat’s limited visual memory.");
   head(s, "Correct with citations to both states (of 3)", 0.6, 1.75, 4.6, NAVY);
   s.addChart(pres.charts.BAR, [{ name: "Strictly grounded (of 3)", labels: ["Recent", "Selected", "Reviewed"], values: [S.recent.strict_grounded, S.selected.strict_grounded, S.reviewed.strict_grounded] }],
     chartBase({ x: 0.5, y: 2.1, w: 4.6, h: 2.95, barDir: "col", chartColors: [TEAL, AMBER, NAVY], showValue: true, dataLabelFormatCode: "0", dataLabelPosition: "outEnd", dataLabelFontSize: 20, dataLabelFontBold: true,
@@ -1137,7 +1137,8 @@ const GN = JSON.parse(fs.readFileSync(path.join(DIR, "gemini_numbers_v3.json"), 
   const s = content("A37 · References and credits", "References and credits", "Data licences and attributions are as recorded in the source files. Private repository: github.com/MayFairMI6/aircraft-video-context-compaction.");
   bullets(s, [
     "FlowATC: Aircraft Trajectory Prediction via Flow Matching. arXiv:2609.16528, §§2, 5, 6.4. https://arxiv.org/abs/2609.16528",
-    "Amelia-TF: airport holdout design, https://arxiv.org/html/2407.21185v4; Amelia-10 and Amelia42-Mini data on Hugging Face (AmeliaCMU).",
+    "Supporting: Amelia-TF, airport-holdout design used for slide 9 and A6 (https://arxiv.org/html/2407.21185v4); Amelia-10 and Amelia42-Mini data on Hugging Face (AmeliaCMU).",
+    "Supporting: StreamChat (Xiong et al., ICLR 2025), streaming video memory and multi-round interaction; motivates keeping a limited visual history (A24, A33). https://arxiv.org/abs/2501.13468",
     "Liu et al. (2026), Sensors 26(21), 6821: Grid-Coded RAG with deterministic lookup, FAISS retrieval and Markov fusion (Tables 3–5). https://doi.org/10.3390/s26216821",
     "EUROCONTROL data challenge trajectory archive: JFK flights May–June 2022; Heathrow, Schiphol and Frankfurt departures June–August 2022 (https://ansperformance.eu/study/data-challenge/dc2024/data.html).",
     "Airport reference points: NATS AIP (Heathrow), LVNL eAIP (Schiphol), Frankfurt aerodrome chart (EDDF); see the protocol files of each European study.",

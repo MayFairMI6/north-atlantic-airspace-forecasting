@@ -16,7 +16,7 @@ Deck: `FlowATC_Selective_History_Slot_A.pdf` (slides 1–13 main, 14 appendix di
 | 6 | Window 145 from retained positions to score. Say it is a favourable example for flow. | 3:05–3:50 |
 | 7 | Preliminary pilot, JFK surface: CV 22.18 m beats recent flow 24.28 m and every learned model. | 3:50–4:30 |
 | 8 | Seed check: recent best in 10/10 reruns; 0/30 beat CV. Post-hoc. | 4:30–5:00 |
-| 9 | Three U.S. surface airports: more recent positions helped (1.46 m); CV led all three. **Flex slide: skip to 20 s if behind.** | 5:00–5:25 |
+| 9 | Three U.S. surface airports: more recent positions helped (1.46 m); CV led all three. Say the Amelia line (section 11). **Flex slide: skip to 20 s if behind.** | 5:00–5:25 |
 | 10 | **Move to a separate experiment: airborne terminal departures.** Smoothing: flags 98.6% → 51.5% (85 later departures), but coverage gap 9.33 → 27.01 pp (separate 104). Different cohorts. | 5:25–6:15 |
 | 11 | The correction, one equation: smoothed draw + A·z·sin(πt/30). z from the rank of the raw draw. Mean fixed (scores sum to zero); cutoff and +30 s fixed (sine is zero). FlowATC gives the draws; the correction is this project’s postprocessing. | 6:15–7:25 |
 | 12 | Results: gap and flags, raw → corrected, at Heathrow, Schiphol, Frankfurt 1 and 2. Dwell on later Frankfurt (18.12 → 8.61 pp; 98.33% → 73.30%; all six dates; 71.7% vs 72.3% retained). One sentence on frozen Heathrow. **Flex slide.** | 7:25–8:40 |
@@ -267,3 +267,13 @@ Evidence about visual frame selection and citation grounding, not about forecast
 ## 10. Slide text policy (Nov 13)
 
 Main slides were cut to a conference-template style: action title, one visual, two or three short call-outs, a one-line source. Detail removed from the main slides is in the appendix or here: FlowATC's own +4.9% minADE@20 and flat minFDE@5 (slide 3); "the budget counts retained inputs, not acquisition cost" is now in the slide 2 footer; the change-score definition (slide 4) is in section 3.1; the Frankfurt 2 date range and the flag/threshold definitions are on A20 and A23; the "best method varies by airport" detail (slide 9) is on A6.
+
+## 11. Supporting papers and where the visual results sit (added Nov 13)
+
+**Keep the visual results in the appendix.** The Heathrow video experiment asks whether adding frames improves a forecast measured in pixels. The Gemini experiment asks whether selected frames support correct answers with citations. The ten minutes go to the numerical forecasting method, the constant-velocity comparison and the Frankfurt replication; a vision slide would take that time. Both visual results stay on A24–A26 and A33–A35.
+
+**Say aloud on slide 9 (one supporting paper, one design choice):** "We drew on Amelia’s airport-holdout design to test whether the surface forecaster generalized to airports it hadn’t trained on." Amelia stays a supporting reference; FlowATC is the only research paper named on the main slides. The slide 9 footer carries the credit; the full reference is on A37.
+
+**If asked what motivated a limited visual history:** StreamChat (Xiong et al., ICLR 2025) supports a bounded streaming video memory with multi-round interaction; it is the design inspiration for keeping only a few frames, not evidence for our results. Our visual experiments are separate and small (A24–A26 in pixels; A33–A35 on citation grounding), and neither tests streaming eviction. StreamChat is credited on A33 and A37.
+
+**Do not say:** that StreamChat or Amelia is a second primary paper; that either validates our numbers; that Amelia's results are reproduced here (we use its holdout design and data, with our own model).
