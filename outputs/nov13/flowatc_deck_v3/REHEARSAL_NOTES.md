@@ -1,0 +1,188 @@
+# Rehearsal notes for the Slot A deck (v3)
+
+Practice material only. The course rule is no notes, no script and no reading from the slides, and you present from the submitted PDF. Everything below is checked against the saved results and code; where something was **not tested**, the answer says so, because the Q&A rubric rewards reasoning and an honest "I did not run that".
+
+Deck: `FlowATC_Selective_History_Slot_A.pdf` (slides 1–14 main, 15 appendix divider, 16–29 appendix A1–A14).
+
+## 1. Pacing (10 minutes, then 6 of Q&A)
+
+| Slide | Message to land | Target |
+|---|---|---|
+| 1 | Title only. Say the question in one sentence over it. | 0:15 |
+| 2 | Which six of twelve? Falsifiable comparison; budget = retained inputs. | 0:45 |
+| 3 | FlowATC is the anchor; we test equal-budget retention in a compact residual MLP. | 0:40 |
+| 4 | Three policies, what is held fixed, JFK split sizes, cohort caveat. | 0:50 |
+| 5 | CV residual, flow loss, Euler sampling, two clocks. | 0:55 |
+| 6 | Window 145: mechanism and scoring; flag that this window flatters the model. | 0:45 |
+| 7 | Label it a preliminary pilot. CV beats every learned policy at JFK (22.18 vs 24.28 / 25.11 / 25.75 m ADE). | 0:50 |
+| 8 | Seed check: 10/10, 8/10 (7/10), 0/30. Post-hoc. | 0:45 |
+| 9 | Budget helps (−1.46 m); best fixed-six policy varies; CV leads. | 0:55 |
+| 10 | Baseline fairness: acceleration fit and direct regression do not beat CV. | **0:30 (flex)** |
+| 11 | Heathrow video, pixels: no benefit from four frames. Caveats. | 0:45 |
+| 12 | `heathrow_006`: one swapped frame, both drift right. | **0:35 (flex)** |
+| 13 | Actual report times: 453→117 dispatches; actual-time CV still best. | 0:50 |
+| 14 | Answer, next test (one clause on archive retrieval, Liu et al., as a later test; detail is in A11). | 0:35 |
+
+Total 9:55 by the row times above (an earlier "≈10:15" was an arithmetic error). Aim for 9:30–9:45 in a spoken rehearsal and verify it in one timed run. If you run long, shorten slides 10 and 12 to one sentence each (both are also in the appendix: A3, A5, A7). Never cut the caveat on slides 4, 7, 11 or 13.
+
+Open Q&A with: "The strongest objection is that CV wins, so I cannot yet claim retention matters above the baseline; I can show where the evidence stops." Then let them ask.
+
+## 2. Exact replay commands (read-only, no GPU, no network)
+
+Run from `/Users/mayfairmi6/Downloads/generativeai_project`.
+
+**Heathrow, saved case `heathrow_006`** (verifies all eight arms and both CV metrics; checked again on Nov 12, `all_passed: true`):
+
+```sh
+.venv/bin/python scripts/report_shared_budget.py \
+  --data outputs/shared_memory_budget \
+  --run outputs/shared_memory_budget/run_584920 \
+  --verify-only --case heathrow_006
+```
+
+**JFK, saved window 145** (prints retained indices, the CV path, the mean of the 20 samples, the realized future, ADE/FDE and best-of-20):
+
+```sh
+.venv/bin/python outputs/nov13/flowatc_deck_v3/replay_jfk_window.py 145 recent
+```
+Expected: CV errors 6.9 / 15.5 / 25.8 / 37.4 / 50.2 / 64.8 m (ADE 33.43, FDE 64.81); mean forecast 9.8 / 19.7 / 28.5 / 34.9 / 46.7 / 55.9 m (ADE 32.55, FDE 55.90); best-of-20 ADE 19.94 m. Swap the last argument for `uniform` (spaced) or `event` (change-selected).
+
+**Unit tests and audit for the JFK pipeline** (from `outputs/forecast_pilot/CODE_REVIEW.md`):
+
+```sh
+.venv/bin/python -m unittest discover -s scripts -p test_forecast_pilot.py     # 2 tests, OK on Nov 12
+.venv/bin/python scripts/audit_forecast_pilot.py                               # 29 checks, passed Nov 12 (audits the frozen code_snapshot, see 3.1)
+```
+
+## 3. Code map
+
+### 3.1 JFK forecaster: archived runner for historical references, live script for current code
+
+Use `outputs/forecast_pilot/run_584141/code_snapshot/forecast_flow_pilot.py` (the byte-identical archived runner the audit loads) when citing the frozen run and `CODE_REVIEW.md`. Use `scripts/forecast_flow_pilot.py` when walking through the code as it is now; it adds the `prepare_history()` helper, so its lines shift.
+
+| Step | Archived runner | Live script | What to say |
+|---|---|---|---|
+| Input selection `indices()` | 6–11 | 6–11 | Recent = `arange(6,12)`. Spaced = `[0,2,4,6,10,11]`. Change-selected scores each earlier point by the norm of the change between the step into it and out of it (`np.diff` of the displacements), takes the top four, adds 10 and 11. Past-only. |
+| Conditioning and CV | 12–16 (`prepare`) | 12–19 (`prepare_history`) | Per kept position: x/100, y/100 and time/60 → 18 numbers. CV = (last − previous position) × k, k = 1…6. |
+| Residual target | 12–16 (`prepare`) | 22–26 (`prepare`) | `residual = (truth − CV)/100`, flattened to 12 values. The only place the future enters training. |
+| Network | 28 | 38 | 31 → 128 → 128 → 12 with SiLU; 22,156 parameters. 31 = 12 noisy residual + 18 history + 1 flow time. |
+| Flow loss | 32–33 | 42–43 | `z ~ N(0,I)`, `t ~ U(0,1)`, `x_t = (1−t)·z + t·target`, loss = MSE(model([x_t, cond, t]), target − z). Batch 128, AdamW 1e-3, clip 1. |
+| Checkpoint | 34–37 | 44–47 | Every 100 steps: fixed-noise validation flow loss; keep the best. A loss, not a validation ADE. |
+| Euler sampling | 38–44 | 48–54 | 20 draws per window, 20 steps: `x = x + model([x, cond, j/20])/20`; then ×100 and add CV. Sampling seed 41. |
+| Metrics | 45–50 | 55–60 | ADE/FDE of the sample mean, best-of-20 (`minADE20`), marginal energy score (includes self-pairs). |
+
+**Historical reproducibility.** The audit checks and loads the [original forecasting script](../../forecast_pilot/run_584141/code_snapshot/forecast_flow_pilot.py) using the original protocol hash. All 29 checks passed. The live helper and frozen runner produce identical preprocessing arrays across all 1,315 windows and all three policies. The table above uses live-script line numbers. [Archived code walkthrough](../../forecast_pilot/CODE_REVIEW.md)
+
+Supporting files: `scripts/build_forecast_windows.py` lines 15–26 (tracks → fixed non-overlapping chunks, whole-window filters, km→m, subtract last observed position); `outputs/forecast_pilot/code_data_audit.json` (29 grouped checks, same-agent review).
+
+### 3.2 Heathrow visual forecaster (pixels)
+
+| Step | Where |
+|---|---|
+| Frozen ResNet18 features | `scripts/visual_forecast_pilot.py:35` |
+| Selector `select_history` (recent / spaced / feature change) | `scripts/shared_visual_memory.py:31` |
+| Causality checks `validate_input` | `scripts/shared_visual_memory.py:104` |
+| Slot packing `forecast_features` | `scripts/shared_visual_memory.py:125` |
+| Network `make_network` | `outputs/shared_memory_budget/run_584920/code_snapshot/shared_budget_forecast.py:13` |
+| Tensor packing | same file, line 35 |
+| Euler loop | same file, line 119 (20 steps) |
+| Replay and audit | `scripts/report_shared_budget.py`; walkthrough in `CODE_WALKTHROUGH.md` |
+
+## 4. Studies and sources, and the different questions they answer
+
+| Study | Data and unit | Question it answers | What it cannot say |
+|---|---|---|---|
+| JFK tracks | ADS-B surface tracks, metres, 667 test windows, +5…+30 s | Equal-budget retention policy | Anything about all operational prefixes (cohort filters used the future) |
+| Three airports | Same kind of tracks, 4,840 windows, nine fresh dates | Does the retained count or the policy matter elsewhere? | A locked confirmatory test (dates were scored in follow-ups) |
+| Heathrow video | One C-17 clip, camera-relative pixels, 14 windows, ≈3 s | Do retained frames help when two annotated positions are shared? | Metres; generalisation; anything beyond weak labels |
+| Heathrow–Schiphol ADS-B | 766 windows, eight dates, metres | Do actual report times fix timing artefacts in a routing rule? | Visual-memory value; serving latency |
+| Airborne turbulence | MADIS EDR, coverage scan only | Is a measured target available? | Any forecast result |
+| Grid-Coded RAG (Liu et al., published) | Grid-hit % on 62 held-out flights, 0.25° grid, +1 to +5 min | How archive retrieval compares with global Markov and CV in grid hits | Anything in metres; not run here; no independent FAISS gain shown |
+
+## 5. Numbers to know cold
+
+- JFK, ADE/FDE m: CV 22.18/44.06; recent 24.28/48.16; spaced 25.11/49.63; change 25.75/51.27. 667 windows, 82 aircraft, seed 17, 22,156 parameters, 1,500 updates.
+- Splits: 371 / 277 / 667 windows from 65 / 68 / 82 aircraft; training day April 9; one contributing hour per split.
+- Seed sweep (seeds 1–10, same splits): recent best 10/10; order recent < spaced < change 8/10 at 200 samples, 7/10 at 20; 0/30 fits beat CV. Recent ADE 24.58 ± 0.23 (20 samples), 23.05 ± 0.31 (200). Gap to CV at 200 samples is 0.87 m, about 2.8 seed standard deviations.
+- Three airports (4,840 windows): recent two/four/six 42.02 / 41.16 / 40.56 m; six vs two −1.46 m (1.06 to 1.83); CV 33.19 m; six-recent trails CV by 7.37 m. Fixed six: spaced − recent +0.10 m (−0.22 to +0.43); change − recent +0.30 m (+0.05 to +0.55).
+- Baselines: JFK straight-line fit 26.47, constant acceleration 23.27, CV 22.18 m. Three airports: CV 33.19, direct regression 38.07, flow 40.56 m. Fresh JFK (2,115 windows): CV 29.83, jerk 31.11, acceleration 31.61, line 33.28 m.
+- Heathrow video, px ADE/FDE: track-only 5.61/7.09; CV 6.99/10.06; recent 7.28/9.15; feature change 7.65/10.31; spaced 9.33/10.67; current-only 11.89/17.93. 14 windows; 7 wins each; gap flips sign if one window is dropped (−0.72 to +0.18 px). `heathrow_006` ADE: track-only 3.04, CV 4.80, recent 12.38, feature change 13.45 px.
+- Actual times (766 windows): dispatches 453 → 117 (−74.2%); ADE 46.94 → 43.98 m; actual-time CV 32.22 m; routing with that fallback 32.70 m (+0.48, interval −0.57 to +1.53).
+- Weather: +0.019 m ADE (−0.158 to +0.150 m); 19 gust-matched windows.
+- Gemini QA backup: 4/4 vs 0/4 substantive answers; 0/4 strict two-state citations in both arms; four recordings.
+- Liu et al. (published grid hits, 62 flights, 0.25° grid): Top-1 at +1 min 70.97% hybrid and global Markov, 80.65% CV; Top-5 at +5 min 56.45% with deterministic lookup, 37.10% without. Not metres; I could not reopen the paper site, so these are from the project's verified claims.
+
+## 6. Q&A bank by rubric category
+
+### Code
+1. *Open the file where the sampling loop lives.* `forecast_flow_pilot.py` lines 48–54. Load the best-validation checkpoint; repeat each window's conditioning 20 times; start from `N(0,I)` in 12 dimensions; 20 Euler steps of size 1/20 with the network's velocity; reshape to six x/y points, ×100, add CV. The truth is not used until the metrics at line 55.
+2. *Where do the future positions enter?* Training uses them to construct the residual target, which supplies the flow loss. Sampling uses the observed conditioning and noise. The audit perturbed future labels and verified identical conditioning and constant-velocity predictions.
+3. *Where is the selection made and what does it see?* `indices()`, lines 6–11, on the 12 observed positions only. Change-selected scores point *i* by the norm of (step into *i*) − (step out of *i*).
+4. *Why are the latest two positions always kept?* They define the CV path, so the residual target is identical across policies and the comparison isolates the other four slots.
+5. *What does the energy score compute?* Mean sample-to-truth distance minus half the mean pairwise sample distance, per forecast time, averaged. Marginal, 2-D, with self-pairs. It does not establish calibration or temporal dependence.
+
+### Design choices
+1. *Why a CV residual?* It gives the network a simple motion reference so it learns the departure from straight-line motion. I did **not** test a model without it, so I cannot quantify its contribution. The direct-regression control uses the same residual.
+2. *Why a small MLP, not FlowATC's Transformer?* There are 371 training windows; FlowATC trains on about 1.15 million. A 22,156-parameter MLP fits the data scale, and every arm uses the same capacity. Our JFK observations are on a regular 5 s grid, so no time-delta embedding was needed. This is not a reproduction of FlowATC.
+3. *Why one model per policy?* Each policy changes which slots are filled, so each needs its own fit under matched capacity, seed, steps and checkpoint rule.
+4. *Why report the mean of 20 samples rather than best-of-20?* Best-of-20 uses the realized future to choose, so it is not a forecast. It is shown only as coverage.
+5. *Why 20 samples and 20 Euler steps?* Fixed before the run, following FlowATC's 20-step sampler. I tested the sample count (20 vs 200) but not the step count.
+6. *What did you try and abandon?* Within this talk: best-of-20 as the headline (rejected as unfair), and the visual four-frame comparison as evidence of benefit (it did not show one). Do not invent earlier variants that are not in the logs.
+
+7. *How does your work relate to retrieval-augmented forecasting?* Different step in the pipeline. I choose which observations from the current track to keep; Liu et al. retrieve transition records from a historical archive at inference (deterministic graph lookup plus FAISS retrieval, fused with a global Markov prior). Slide A11 shows both. They are complementary, not competing, and I did not run theirs.
+
+### Fundamentals
+1. *What does the loss penalise?* Squared error between the network's velocity and `r − z`, the time derivative of the straight path `x_t = (1−t)z + t·r`. Averaged over noise and flow time, the minimiser is the expected velocity given `(x_t, history, t)`.
+2. *What is the "noise schedule" here?* There is none beyond the straight interpolation with uniform `t`. The path is linear; `t` is sampled uniformly during training and the Euler grid is uniform at inference.
+3. *Flow time versus forecast time?* Flow time `t ∈ [0,1]` runs from noise to a residual inside the generator. Forecast time is physical, +5…+30 s, and is the index of the six output positions.
+4. *Why does the sample count change ADE when the weights are fixed?* The mean of N samples has expected squared error ‖μ − truth‖² + tr(Σ)/N. More samples remove Monte-Carlo variance but not the bias. Recent ADE fell from 24.58 to 23.05 m between 20 and 200 samples, still above CV.
+5. *Why generative at all if CV wins?* Because uncertain, branching futures motivate distributions. This project does not show that advantage: direct regression achieves lower point error, and sample quality was not evaluated beyond a marginal energy score.
+6. *ADE versus FDE?* ADE is the mean Euclidean error across the six times; FDE is the +30 s error. A method can lose ADE and win FDE (Heathrow recent: ADE 7.28 vs CV 6.99, FDE 9.15 vs 10.06 px).
+
+### Counterfactuals
+1. *Double the batch size?* Not tested. Batch 128 is already a third of 371 windows, so doubling approaches full-batch; I would expect less gradient noise and no change in the ranking, but I have no run to show it.
+2. *Remove the CV residual?* Not tested. Prediction: the network must also learn the straight-line component from 371 windows, so I would expect worse error, but that is reasoning, not a result.
+3. *Keep two or four positions instead of six?* Tested at three airports: 42.02 / 41.16 / 40.56 m for two / four / six recent positions, so more retained positions helped.
+4. *Train longer?* A partial 5,000-update CPU run (four seeds) did not improve recent (23.40 ± 0.44 m at 200 samples).
+5. *Different seed?* Ten seeds: recent best 10/10; the order below it flips in two or three seeds.
+6. *Add local labels?* One labelled day per airport improved flow from 43.72 to 39.39 m ADE (4,358 windows) but CV stayed at 36.30 m.
+7. *Give the model real timestamps?* That is the next test. The actual-time study changed only the routing rule and CV, not the learned model.
+
+8. *What would an archive experiment look like here?* Query a training-only archive at a fixed retrieval budget, then compare the archive-conditioned forecaster with the same track-only forecaster, a training-only transition prior and actual-time CV on identical held-out surface windows, scored in metres. It is a proposal; I have no result for it.
+9. *Did retrieval help in Liu et al.?* Their +1 min Top-1 grid accuracy was 70.97% for both the hybrid and global Markov and 80.65% for CV; removing deterministic lookup cut +5 min Top-5 from 56.45% to 37.10%. The authors did not establish an independent FAISS benefit or a gain over global Markov. Those are grid-hit percentages, so I do not compare them with my metre errors.
+
+### Data
+1. *How many examples and where do they come from?* JFK: 371 / 277 / 667 windows, 65 / 68 / 82 aircraft, one contributing hour per split, training April 9. An extra April 2 file yielded no eligible windows.
+2. *How do you know there is no leakage?* Splits are by day; numeric track IDs do not overlap across splits; windows are non-overlapping chunks. The 29-check audit reconstructed all 1,315 windows from raw files. Caveats: physical aircraft may recur across days, windows within a track are correlated, and the review was same-agent, not independent.
+3. *Is the test set clean?* Inputs are past-only, but the cohort filters examined future altitude, speed, interpolation and jumps. The result describes a retrospectively filtered, low-speed cohort.
+4. *Why does a day split matter?* Neighbouring windows from one track are nearly duplicates; a random window split would leak.
+5. *Three airports?* Nine training airports, Atlanta and Boston for validation; Dallas/Fort Worth, Miami and Seattle for test, nine previously unused dates, 4,840 windows.
+6. *Heathrow video?* Train Taipei and Dubai (20 windows), validate Toronto (14), test one inspected C-17 recording (14 overlapping windows). Labels are weak and camera-relative.
+7. *Heathrow–Schiphol ADS-B?* adsb.lol archive prefixes, eight dates, 204 + 562 windows.
+
+### Numbers
+1. *How many seeds, what is the spread?* Primary run: one seed. Post-hoc sweep: ten. Recent 23.05 ± 0.31 m at 200 samples versus CV 22.18 m, so the gap is about 2.8 standard deviations and no fit beat CV (0/30).
+2. *Is the recent–spaced gap larger than noise?* Spaced minus recent ranged 0.09 to 2.14 m across seeds; recent led 10/10, but the full order held 8/10, so the lower two are less stable.
+3. *Is six versus two real?* 1.46 m (interval 1.06 to 1.83 m) over three airports; intervals resample days and tracks with seeds held fixed.
+4. *Does the Heathrow ranking hold?* No. Recent and feature change each win seven windows and the 0.37 px gap changes sign if one window is omitted.
+5. *Is 46.94 → 43.98 m a real gain?* The interval for −2.96 m is −4.23 to −1.79 m. But actual-time routing versus nominal CV is −0.55 m (−1.31 to +0.20): uncertain.
+
+### Limits
+1. *Strongest objection?* CV beats every learned policy, so retention cannot be shown to matter above the baseline. The retained-count and airport results qualify, not overturn, that.
+2. *What would you run next?* Give the learned forecaster the actual report intervals, hold the budget at six, and compare with actual-time CV on fresh tracks. For video: independently reviewed tracks from unseen recordings.
+3. *Budget fairness?* The budget counts retained positions. The change selector reads the whole prefix, so acquisition and encoding cost are not compared.
+4. *Why might CV be so strong?* Low-speed surface tracks are close to straight over 30 s, and the learned residual adds variance with little data. This is an interpretation, not a tested result.
+5. *Does the video result say frames are useless?* No: one clip, 14 windows, weak labels. It says no benefit was demonstrated.
+6. *Is retrieval the next step?* It is a distinct later test; the nearer one gives the learned model actual report intervals at a fixed budget. Archive retrieval changes what information reaches the forecaster, not which current observations are kept.
+7. *Weather?* No measurable effect (+0.019 m) with 19 gust windows; this does not show weather is irrelevant. A turbulence study needs measured EDR and independent encounters.
+
+## 7. Things not to say
+
+- Do not call extra flow samples "reasoning" or "rollouts" in the AI sense.
+- Do not say flow matching beat CV, or use best-of-20 as a win.
+- Do not describe the seed sweep as confirmatory; it is post-hoc.
+- Do not mix pixels (Heathrow video) with metres (ADS-B).
+- Do not say FlowATC was reproduced; this is a compact residual MLP using its objective.
+- Do not present the Gemini QA result as forecasting evidence.
+- Do not say CV is the strongest reference in the video experiment: track-only flow beat it there.
+- Do not compare Liu et al.'s grid-hit percentages with metre errors, or say archive retrieval improves forecasts: that comparison is a proposal and the paper itself did not isolate a FAISS gain.

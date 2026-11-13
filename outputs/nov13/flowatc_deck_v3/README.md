@@ -1,0 +1,43 @@
+# Slot A deck v3 (November 12, 2026)
+
+Built from scratch for a mixed aviation and AI audience. v2 is untouched.
+
+- `FlowATC_Selective_History_Slot_A.pptx`: editable deck, 29 slides. Slides 1–14 main talk (slide 1 is title-only), 15 appendix divider, 16–29 appendix A1–A14. A11 is the Grid-Coded RAG related-work slide. Charts are native PowerPoint charts; dot strips and cards are native shapes; three matplotlib figures (window 145, seed check, heathrow_006) are PNGs.
+- `FlowATC_Selective_History_Slot_A.pdf`: Canvas PDF, 29 pages, 16:9, fonts embedded, no name on the title slide.
+- `REHEARSAL_NOTES.md`: pacing, replay commands, code map, number sheet and a Q&A bank for the seven rubric categories. `replay_jfk_window.py`: read-only replay of one saved JFK window. (An earlier instruction deferred the notes; the re-issued brief asked for them, so they are included.)
+
+## Rebuild
+
+```sh
+.venv/bin/python outputs/nov13/flowatc_deck_v3/make_figures_v3.py          # figures + deck_numbers_v3.json (re-reads saved results, asserts headline numbers)
+outputs/nov13/flowatc_deck_v3/build.sh                                      # pptx + validation + LibreOffice PDF render
+```
+`build.sh` needs `pptxgenjs` on NODE_PATH, the pptx skill folder (PPTX_SKILL) and a Python 3.10+ venv with lxml/defusedxml; its paths point at this session's scratch toolchain, so edit them on another machine.
+
+## Number sources
+
+| Slides | Numbers | Source (read by make_figures_v3.py unless noted) |
+|---|---|---|
+| 4, 6, 7, A1 | JFK cohort, ADE/FDE, best-of-20, energy, window 145 | `forecast_pilot/run_584141/*` (recomputed from saved samples; asserts in script) |
+| 8, A2 | Seed order counts, means ± sd | `nov13/posthoc_seed_sweep/seed_sweep_1500steps.jsonl` |
+| 9, 10, A4, A5 | Three-airport arms, direct regression | `amelia_history_ablation_v1/evaluation/results.json`, `amelia_direct_residual_v1/evaluation/results.json` |
+| 10 (left), A3 | Straight-line, acceleration, jerk | `variable_velocity_v1/REPORT.md`, `variable_acceleration_prefix_v1/REPORT.md`, `amelia10_relative_v1`, `dallas_miami_v1` reports (typed from reports) |
+| 11, 12, A7 | Heathrow ADE/FDE, leave-one-out, case values | `shared_memory_budget/run_584920/*_predictions.npz` (recomputed) |
+| 13, A8 | Actual-time study | `international_actual_time_fresh_v1/fresh_results.json` (asserts match the report table) |
+| 14, A9 | Weather ablation | `international_metar_v1/results.json` |
+| A6, A10, A12 | Transfer/adaptation/motion rule, MADIS counts, Gemini QA | Reports (typed from reports) |
+| A11 | Liu et al. grid-hit %: 70.97 / 70.97 / 80.65 (Top-1, +1 min), 56.45 / 37.10 (Top-5, +5 min) | `FLOWATC_VERIFIED_CLAIMS.md` and `LITERATURE_CHECKPOINT.md` (Nov 12 versions). The MDPI page returned HTTP 403 to my fetch, so the paper's Tables 3–5 were not rechecked directly. |
+| 3 | +4.9% minADE@20, flat minFDE@5 to 21/43 | FlowATC §6.4 (checked against the paper's HTML, Nov 12) |
+
+## Revision after benchmark and ChatGPT review (Nov 12)
+
+- Main slides trimmed to about 60–110 body words (method slide keeps its mechanism), footers cut to about two lines at 12 pt (11 pt in the appendix), equations typeset on slide 5, a contributions line added to slide 14. No main slide moved to the appendix: slide 12 is the preferred Heathrow case pairing and slide 10 supports the rubric's fair-baseline criterion.
+- Applied the review's wording fixes: slide 7 labelled a preliminary pilot; cluster job names removed from footers; slide 9 and A4 now say "1.46 m lower ADE (paired 95% interval 1.06–1.83 m lower)" and "CV also leads on FDE"; A11 now says CV led Top-1 at +1 minute and RAG-Hybrid tied global Markov, and cites the published tables directly; the timing total is corrected to 9:55.
+- The five A11 chart values were checked against the published tables by the reviewer (relayed by the user); I could not open the paper site myself.
+
+## Items to resolve with the project owner
+
+1. **Scope of "constant velocity remained the strongest point reference."** True at JFK, on the three-airport cohort and on Heathrow–Schiphol ADS-B. Not true in the Heathrow video: track-only flow scored 5.61/7.09 px against 6.99/10.06 px for CV. Slide 14's title says "strongest ADS-B reference" and its third card states the video exception. Confirm that wording.
+2. Heathrow frame times on slide 12 other than 11.011, 10.010, 15.015 and 16.016 s come from the same index-to-time mapping (index i at (i+3)×1.001 s) that reproduces those four audited times. Recent keeps 11.011–14.014 s and feature change swaps 11.011 s for 10.010 s, as in the audit.
+3. **Historical audit resolved.** The audit loads the run-specific [frozen runner](../../forecast_pilot/run_584141/code_snapshot/forecast_flow_pilot.py) after verifying the original protocol hash. The working script remains the version used by later studies. All 29 historical checks passed, and both versions produced identical preprocessing arrays for all 1,315 JFK windows across the three policies. The rehearsal notes use current line numbers. [Audit walkthrough](../../forecast_pilot/CODE_REVIEW.md)
+4. Window 145 is a case where the flow mean beats CV (32.5 vs 33.4 m ADE). Slide 6 says so explicitly.
