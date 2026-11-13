@@ -142,15 +142,21 @@ function obsStrip(s, x0, y, step, d, states, o = {}) {
 // =====================================================================
 {
   const s = content("Building on prior work", "We build on FlowATC and ask which observations to keep when the budget is fixed",
-    "FlowATC, arXiv:2609.16528, §§5 and 6.4. Its metrics are not comparable with ours.");
-  const w = 5.95, y = 1.8, h = 3.0;
+    "FlowATC, arXiv:2609.16528, §6.4 and Table 6 (timing: Flow Large, 20 samples, one RTX 4000 Ada). The timings are FlowATC’s; we have not measured per-forecast latency for our selectors. Its metrics are not comparable with ours.");
+  const w = 5.95, y = 1.8, h = 2.5;
   card(s, 0.6, y, w, h); card(s, 0.6 + w + 0.2, y, w, h, { fill: "DDF1F1" });
   head(s, "What the FlowATC paper does", 0.9, y + 0.2, w - 0.6, SLATE);
-  bullets(s, ["Conditional flow matching, block-causal Transformer", "Irregular ADS-B reports, Bay Area airspace", "Tests coarser sampling and shorter prefixes"], 0.9, y + 0.68, w - 0.6, h - 0.8, { size: 18, gap: 10 });
+  bullets(s, ["Conditional flow matching, block-causal Transformer", "Irregular ADS-B reports, Bay Area airspace", "Tests coarser sampling and shorter prefixes"], 0.9, y + 0.68, w - 0.6, h - 0.8, { size: 16, gap: 6 });
   head(s, "What we do with it", 0.6 + w + 0.5, y + 0.2, w - 0.6, TEAL);
-  bullets(s, ["Same flow-matching objective, small residual network", "30 seconds ahead: surface and terminal aircraft", "Which observations to keep at an equal budget?"], 0.6 + w + 0.5, y + 0.68, w - 0.6, h - 0.8, { size: 18, gap: 10 });
-  card(s, 0.6, 5.1, 2 * w + 0.2, 0.8, { fill: WHITE, line: RULE });
-  txt(s, "In FlowATC: stride-two sampling gave +4.9% minADE@20; minFDE@5 stayed roughly flat down to 21 of 43 prefix points.", 0.85, 5.1, 2 * w - 0.3, 0.8, { fontSize: 16, valign: "middle" });
+  bullets(s, ["Same flow-matching objective, small residual network", "30 seconds ahead: surface and terminal aircraft", "Which observations to keep at an equal budget?"], 0.6 + w + 0.5, y + 0.68, w - 0.6, h - 0.8, { size: 16, gap: 6 });
+  const lw = 5.95, ly = 4.45, lh = 1.6;
+  card(s, 0.6, ly, lw, lh, { fill: WHITE, line: RULE }); card(s, 0.6 + lw + 0.2, ly, lw, lh, { fill: WHITE, line: RULE });
+  head(s, "FlowATC: coarser sampling", 0.8, ly + 0.08, lw - 0.4, SLATE);
+  txt(s, "Retrained on every second point, so the model handles fewer observed and future positions. Inference fell from 157 to 84 ms per request, with 4.9% higher best-of-20 average error.", 0.8, ly + 0.45, lw - 0.4, lh - 0.5, { fontSize: 13 });
+  head(s, "FlowATC: shorter history", 0.8 + lw + 0.2, ly + 0.08, lw - 0.4, SLATE);
+  txt(s, "Same model, older slots filled with repeated values. Best-of-5 endpoint error stayed roughly flat down to 21 of 43 real observations. The input still had 43 slots, so there was no speedup.", 0.8 + lw + 0.2, ly + 0.45, lw - 0.4, lh - 0.5, { fontSize: 13 });
+  card(s, 0.6, 6.15, 2 * lw + 0.2, 0.7, { fill: "DDF1F1", line: "DDF1F1" });
+  txt(s, "We keep six inputs for every policy and test which six improve accuracy.", 0.8, 6.15, 2 * lw - 0.3, 0.7, { fontSize: 15, bold: true, color: NAVY, valign: "middle" });
 }
 
 // =====================================================================

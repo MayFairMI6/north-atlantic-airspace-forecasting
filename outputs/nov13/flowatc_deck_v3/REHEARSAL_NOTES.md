@@ -10,7 +10,7 @@ Deck: `FlowATC_Selective_History_Slot_A.pdf` (slides 1–13 main, 14 appendix di
 |---|---|---|
 | 1 | Title only. Say the question in one sentence over it. | 0:00–0:12 |
 | 2 | Which six of twelve? What the comparison tests; budget = retained inputs. | 0:12–0:47 |
-| 3 | We build on FlowATC: same flow-matching objective, a much smaller residual network, an equal-budget question. | 0:47–1:20 |
+| 3 | We build on FlowATC: same flow-matching objective, a much smaller residual network, an equal-budget question. Two FlowATC experiments (coarser sampling: 157 → 84 ms, +4.9% best-of-20 error; shorter history: flat to 21 of 43, no speedup), then the one-sentence link. Keep to about 35 s. | 0:47–1:20 |
 | 4 | Three ways to choose, what is kept the same, JFK split sizes, cohort caveat. | 1:20–2:05 |
 | 5 | CV residual, why the flow velocity is r − z, one Euler update, two clocks. | 2:05–3:05 |
 | 6 | Window 145 from retained positions to score. Say it is a favourable example for flow. | 3:05–3:50 |
@@ -341,3 +341,9 @@ The three-dimensional follow-up also tested uniform and motion-weighted selectio
 **Likely questions.** *Is the arrival gain real?* The interval excludes zero on later arrivals only, a post-hoc comparison on inspected flights; departures and the original arrival cohort do not show it. *Why not Gaussian?* Direct comparisons were inconclusive; the point is a scale-matched alternative. *Why median distance?* A per-flight scale without fitting. *Exact likelihood?* No: kernel support among 20 samples.
 
 **Do not say:** that exponential weighting improves forecasts in general; that it beats Gaussian weighting; that the plotted departure shows the arrival gain; that the half-life idea was tested.
+
+## 16. FlowATC experiments on slide 3 (added Nov 13; checked against the paper's section 6.4 and Table 6)
+
+**Coarser sampling.** FlowATC retrained a dedicated model at strides 2, 4 and 8. At stride 2 the model handles fewer observed and future positions: inference time per request fell from 157.07 to 83.57 ms (Table 6; Flow Large, 20 samples, one RTX 4000 Ada), at a cost of +4.9% in best-of-20 average position error (minADE@20). **Shorter history.** Same model, no retraining: the oldest tokens are repeated from the earliest retained observation. The input length is fixed at 43 slots. Best-of-5 endpoint error (minFDE@5) stays essentially flat down to about 21 real observations (under 5% cost) and rises sharply below about 15 (2.6x at 2). Because the input still has 43 slots, the speedup belongs to the coarser-sampling experiment, not the shorter-history one; the authors note repeated padding is mildly out of distribution, so the history numbers are a conservative bound.
+
+**Link to our experiment (say aloud):** "We keep six inputs for every policy and test which six improve accuracy." The timing figures are FlowATC's. We have not measured per-forecast latency for our selectors, so do not claim a speedup for them.
