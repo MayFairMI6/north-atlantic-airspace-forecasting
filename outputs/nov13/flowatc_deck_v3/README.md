@@ -2,8 +2,8 @@
 
 Built from scratch for a mixed aviation and AI audience. v2 is untouched.
 
-- `FlowATC_Selective_History_Slot_A.pptx`: editable deck, 35 slides. Slides 1–14 main talk (slide 1 is title-only), 15 appendix divider, 16–35 appendix A1–A20. A17 is the Grid-Coded RAG related-work slide. Charts are native PowerPoint charts; dot strips and cards are native shapes; three matplotlib figures (window 145, seed check, heathrow_006) are PNGs.
-- `FlowATC_Selective_History_Slot_A.pdf`: Canvas PDF, 35 pages, 16:9, fonts embedded, no name on the title slide.
+- `FlowATC_Selective_History_Slot_A.pptx`: editable deck, 48 slides. Slides 1–13 main talk (slide 1 is title-only), 14 appendix divider, 15–48 appendix A1–A34. A31 is the Grid-Coded RAG related-work slide. Charts are native PowerPoint charts; dot strips and cards are native shapes; three matplotlib figures (window 145, seed check, heathrow_006) are PNGs.
+- `FlowATC_Selective_History_Slot_A.pdf`: Canvas PDF, 48 pages, 16:9, fonts embedded, no name on the title slide.
 - `REHEARSAL_NOTES.md`: pacing, replay commands, code map, number sheet and a Q&A bank for the seven rubric categories. `replay_jfk_window.py`: read-only replay of one saved JFK window. (An earlier instruction deferred the notes; the re-issued brief asked for them, so they are included.)
 
 ## Rebuild
@@ -12,6 +12,7 @@ The nine PNG figures (`fig_*.png`, `eq*.png`) are committed with `git add -f` be
 
 
 ```sh
+.venv/bin/python outputs/nov13/flowatc_deck_v3/make_terminal_numbers_v3.py  # terminal-departure numbers, equation images, schematic
 .venv/bin/python outputs/nov13/flowatc_deck_v3/make_figures_v3.py          # figures + deck_numbers_v3.json (re-reads saved results, asserts headline numbers)
 outputs/nov13/flowatc_deck_v3/build.sh                                      # pptx + validation + LibreOffice PDF render
 ```
@@ -44,9 +45,11 @@ outputs/nov13/flowatc_deck_v3/build.sh                                      # pp
 
 - JFK terminal 3D revision (Nov 12): added main slide 11 (fresh-date replication of the constant-rate altitude hybrid, arrivals versus departures) and backup A4–A6 (all methods; per date and horizon; validation rule and the exploratory dedicated horizontal model); appendix renumbered to A1–A20. Figures come from `jfk_hybrid_v1/results.json`; the figure script asserts the report's headline values and `replay_jfk_hybrid.py` recomputes them independently from the saved arrays.
 
+- Terminal-departure revision (Nov 12): main talk now 13 slides. Added slide 10 (smoothing tradeoff, separate experiment), slide 11 (annotated correction equation, with a synthetic-draw illustration) and slide 12 (Heathrow, Schiphol, Frankfurt 1 and 2, raw versus corrected); closing rewritten. Moved to the appendix: geometric median (A3 only), JFK terminal 3D summary (A9), Heathrow video (A24) and actual-time summary (A27). New backup A13–A23: altitude ablation, smoothing audit, 104-departure check, 91-departure blend, European blends, full correction, amplitude selection, smooth-spread tables, Frankfurt, metric definitions. Appendix renumbered A1–A34. Numbers: `make_terminal_numbers_v3.py` reads the saved results, asserts the report values and runs the project’s own correction functions against the written equation; it writes `deck_numbers_terminal_v3.json`, `fig_correction_schematic.png` (synthetic illustration) and `eqc_*.png`.
+
 ## Items to resolve with the project owner
 
-1. **Scope of "constant velocity remained the strongest point reference."** True at JFK, on the three-airport cohort and on Heathrow–Schiphol ADS-B. Not true in the Heathrow video: track-only flow scored 5.61/7.09 px against 6.99/10.06 px for CV. Slide 14's title says "strongest ADS-B reference" and its third card states the video exception. Confirm that wording.
+1. **Scope of "constant velocity remained the strongest point reference."** True at JFK, on the three-airport cohort and on Heathrow–Schiphol ADS-B. Not true in the Heathrow video: track-only flow scored 5.61/7.09 px against 6.99/10.06 px for CV. The closing slide’s title now says surface (not ADS-B) and the video card moved to A24; earlier wording said "strongest ADS-B reference" and its third card states the video exception. Confirm that wording.
 2. Heathrow frame times on slide 12 other than 11.011, 10.010, 15.015 and 16.016 s come from the same index-to-time mapping (index i at (i+3)×1.001 s) that reproduces those four audited times. Recent keeps 11.011–14.014 s and feature change swaps 11.011 s for 10.010 s, as in the audit.
 3. **Historical audit resolved.** The audit loads the run-specific [frozen runner](../../forecast_pilot/run_584141/code_snapshot/forecast_flow_pilot.py) after verifying the original protocol hash. The working script remains the version used by later studies. All 29 historical checks passed, and both versions produced identical preprocessing arrays for all 1,315 JFK windows across the three policies. The rehearsal notes use current line numbers. [Audit walkthrough](../../forecast_pilot/CODE_REVIEW.md)
 4. Window 145 is a case where the flow mean beats CV (32.5 vs 33.4 m ADE). Slide 6 says so explicitly.

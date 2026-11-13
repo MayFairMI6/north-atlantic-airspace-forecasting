@@ -288,36 +288,13 @@ function obsStrip(s, x0, y, step, d, states, o = {}) {
   txt(s, `More samples refine the mean forecast; the weights are unchanged. Recent ADE (mean of 10 seeds): ${fmt(S.ADE20.recent[0])} m (20 samples), ${fmt(S.ADE200.recent[0])} m (200).`, 0.8, 6.27, 8.15, 0.55, { fontSize: 12.5 });
 }
 
-// =====================================================================
-// 9. Geometric median (post-hoc)
-// =====================================================================
-{
-  const M = N.median.recent; const W = N.median_w145;
-  const s = content("Post-hoc check · same samples, different point forecast · JFK, metres", "Summarizing the same samples with a median did not close the gap to CV",
-    "Source: saved JFK samples: 667 windows, 20 trajectories each, one test hour, one fitted seed. The median uses generated positions only; scoring uses the observed future. Interval: paired 95%, resampling the 82 tracks.");
-  head(s, "One window, +30 s", 0.6, 1.75, 5.7, NAVY);
-  s.addImage({ path: img("fig_median_window.png"), x: 0.6, y: 2.1, w: 5.7, h: 5.7 * N.aspect["fig_median_window.png"], altText: "Window 145 at +30 s: twenty generated positions with their mean, geometric median, the constant-velocity point and the observed position." });
-  txt(s, `Here the median lands closer (${fmt(W.err_median, 0)} vs ${fmt(W.err_mean, 0)} m), but not on average.`, 0.6, 6.4, 5.7, 0.45, { fontSize: 13.5, color: SLATE });
-  card(s, 6.7, 1.75, 6.03, 1.6, { fill: MIST });
-  head(s, "Two ways to summarize 20 samples", 6.9, 1.83, 5.6, NAVY);
-  [["eqmean.png", "least squared distance to the samples", 2.28], ["eqmedian.png", "least Euclidean distance, the distance ADE uses", 2.78]].forEach(([f, t, y]) => {
-    const ew = N.eq_w[f] * 0.62; s.addImage({ path: img(f), x: 6.9, y, w: ew, h: ew * N.aspect[f], altText: "Objective" });
-    txt(s, t, 9.2, y + 0.02, 3.45, 0.45, { fontSize: 12.5 });
-  });
-  head(s, "Recent-history ADE (m)", 6.7, 3.5, 6.0, NAVY);
-  s.addChart(pres.charts.BAR, [{ name: "ADE (m)", labels: ["Constant velocity", "Sample mean", "Geometric median"], values: [M.cv[0], M.mean[0], M.median[0]] }],
-    chartBase({ x: 6.6, y: 3.8, w: 6.2, h: 2.1, barDir: "bar", chartColors: [SLATE, TEAL, VIOLET], showValue: true, dataLabelFormatCode: "0.00", dataLabelPosition: "outEnd", dataLabelFontSize: 14, dataLabelFontBold: true,
-      showLegend: false, showTitle: false, valAxisMinVal: 0, valAxisMaxVal: 32, valAxisMajorUnit: 8, valAxisLabelFormatCode: "0", catAxisOrientation: "maxMin", barGapWidthPct: 40, catAxisLabelFontSize: 12.5 }));
-  card(s, 6.7, 5.95, 6.03, 0.88, { fill: "FBF1DC", line: "FBF1DC" });
-  txt(s, `Median minus mean: +${fmt(M.diff)} m ADE (paired 95% interval +${fmt(M.ci[0])} to +${fmt(M.ci[1])} m). It fit its own samples better but the observed track worse.`, 6.9, 6.02, 5.65, 0.75, { fontSize: 13 });
-}
 
 // =====================================================================
 // 9. Three airports
 // =====================================================================
 {
   const A = N.airports3; const arms = A.arms;
-  const s = content("Fresh dates at three airports · ADE, metres", "More recent positions helped; the best method at a budget of six depended on the airport",
+  const s = content("Surface · fresh dates at three U.S. airports · ADE, metres", "More recent positions helped; the best method at a budget of six depended on the airport",
     "Source: three-airport history study. 4,840 windows, nine previously unused dates (DFW 2,524; Miami 1,269; Seattle–Tacoma 1,047); three seeds averaged; equal airport weights; same-capacity models (22,156 parameters). CV also leads on FDE.");
   head(s, "Budget: recent positions retained", 0.6, 1.75, 5.8, NAVY);
   s.addChart(pres.charts.LINE, [
@@ -339,127 +316,129 @@ function obsStrip(s, x0, y, step, d, states, o = {}) {
   txt(s, [{ text: "Below zero = lower error than recent. ", options: { bold: true } }, { text: `Best: spaced at Dallas/Fort Worth, change-selected at Miami, recent at Seattle. The gaps between methods are small; CV error is far lower than recent at every airport.` }], 7.1, 5.88, 5.45, 0.9, { fontSize: 12.5 });
 }
 
-// =====================================================================
-// 11. JFK terminal 3D (fresh-date replication)
-// =====================================================================
-{
-  const Hy = N.hybrid; const F = Hy.metrics;
-  const s = content("From the surface to the terminal area · JFK, 3D, metres", "In the terminal area, the best altitude forecast depended on flight phase",
-    "Source: saved JFK terminal results. ADE = mean error over +5 to +30 s; the +30 s figure is the endpoint error. Phase comes from each flight’s origin or destination. One airport, one archive; both phases still beat all-axis CV in 3D ADE.");
-  txt(s, "Same residual flow model, now forecasting east, north and altitude (FlowATC also works in 3D).", 0.6, 1.75, 4.1, 0.85, { fontSize: 13.5 });
-  const chip = (x, y, w, t, col, fc) => { s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y, w, h: 0.4, rectRadius: 0.06, fill: { color: col }, line: { color: col, width: 0.5 }, objectName: "Chip" }); txt(s, t, x, y, w, 0.4, { fontSize: 12, bold: true, color: fc || WHITE, align: "center", valign: "middle" }); };
-  txt(s, "Full flow", 0.6, 2.75, 1.2, 0.3, { fontSize: 12.5, bold: true, color: NAVY });
-  chip(1.75, 2.7, 0.9, "East", TEAL); chip(2.7, 2.7, 0.9, "North", TEAL); chip(3.65, 2.7, 1.0, "Altitude", TEAL);
-  txt(s, "Hybrid", 0.6, 3.3, 1.2, 0.3, { fontSize: 12.5, bold: true, color: CORAL });
-  chip(1.75, 3.25, 0.9, "East", TEAL); chip(2.7, 3.25, 0.9, "North", TEAL); chip(3.65, 3.25, 1.0, "Altitude", SLATE);
-  txt(s, "Same east–north flow forecast; altitude from a six-observation constant-rate fit.", 1.75, 3.72, 2.95, 0.5, { fontSize: 10.5, color: SLATE });
-  card(s, 0.6, 4.3, 4.1, 1.2, { fill: "DDF1F1" });
-  txt(s, "Rule chosen on the original validation flights, before the fresh test: arrivals use the constant-rate altitude, departures keep flow altitude. It needs the flight phase to be known.", 0.78, 4.38, 3.75, 1.05, { fontSize: 12 });
-  card(s, 0.6, 5.6, 4.1, 1.2, { fill: MIST });
-  txt(s, `Fresh test: ${Hy.n.fresh.arr} arrivals, ${Hy.n.fresh.dep} departures, four unused JFK dates, flow checkpoint frozen, flight IDs disjoint. Exploratory extra: a dedicated horizontal model (backup).`, 0.78, 5.68, 3.75, 1.05, { fontSize: 12 });
-  head(s, "Vertical ADE (m)", 4.95, 1.75, 3.8, NAVY);
-  const cats = ["Arrivals", "Departures"];
-  s.addChart(pres.charts.BAR, [{ name: "Full flow", labels: cats, values: [F.fresh_arr.full_flow.vertical[0], F.fresh_dep.full_flow.vertical[0]] }, { name: "Hybrid", labels: cats, values: [F.fresh_arr.hybrid.vertical[0], F.fresh_dep.hybrid.vertical[0]] }],
-    chartBase({ x: 4.85, y: 2.05, w: 3.95, h: 3.25, barDir: "col", barGrouping: "clustered", chartColors: [NAVY, CORAL], showValue: true, dataLabelFormatCode: "0.00", dataLabelPosition: "outEnd", dataLabelFontSize: 13, dataLabelFontBold: true,
-      showLegend: true, legendPos: "b", showTitle: false, valAxisMinVal: 0, valAxisMaxVal: 50, valAxisMajorUnit: 10, valAxisLabelFormatCode: "0", catAxisLabelFontSize: 13, barGapWidthPct: 50 }));
-  head(s, "3D ADE change: hybrid − full flow (m)", 8.95, 1.75, 3.8, NAVY);
-  s.addChart(pres.charts.BAR, [{ name: "Hybrid minus full flow", labels: cats, values: [Hy.paired.arr.hyb_vs_flow.three_d[0], Hy.paired.dep.hyb_vs_flow.three_d[0]].map((v) => Number(v.toFixed(2))) }],
-    chartBase({ x: 8.85, y: 2.05, w: 3.9, h: 3.25, barDir: "col", chartColors: [TEAL, CORAL], showValue: true, dataLabelFormatCode: "+0.00;−0.00", dataLabelPosition: "outEnd", dataLabelFontSize: 14, dataLabelFontBold: true,
-      showLegend: false, showTitle: false, valAxisMinVal: -4, valAxisMaxVal: 8, valAxisMajorUnit: 4, valAxisLabelFormatCode: "0;−0", catAxisLabelFontSize: 13, catAxisLabelPos: "low", barGapWidthPct: 60 }));
-  card(s, 4.95, 5.45, 3.8, 1.35, { fill: "DDF1F1" });
-  txt(s, [{ text: "Arrivals: ", options: { bold: true, color: TEAL } }, { text: `3D ADE ${fmt(F.fresh_arr.full_flow.three_d[0])} → ${fmt(F.fresh_arr.hybrid.three_d[0])} m, better on all four dates.` }], 5.12, 5.55, 3.5, 1.2, { fontSize: 13 });
-  card(s, 8.95, 5.45, 3.78, 1.35, { fill: "FBE9E5", line: "FBE9E5" });
-  txt(s, [{ text: "Departures: ", options: { bold: true, color: CORAL } }, { text: `3D ADE ${fmt(F.fresh_dep.full_flow.three_d[0])} → ${fmt(F.fresh_dep.hybrid.three_d[0])} m, worse on all four dates; ${fmt(Hy.by_horizon.dep["30"])} m worse at +30 s.` }], 9.12, 5.55, 3.45, 1.2, { fontSize: 13 });
+
+// ---------- terminal-departure numbers (make_terminal_numbers_v3.py asserts them against the saved results) ----------
+const TN = JSON.parse(fs.readFileSync(path.join(DIR, "deck_numbers_terminal_v3.json"), "utf8"));
+const pc = (x, d = 2) => fmt(x * 100, d);                                   // fraction -> percent
+const sgp = (x, d = 2) => (x >= 0 ? "+" : "") + fmt(x * 100, d);           // fraction -> signed percentage points
+const sgm = (v, d = 2) => (v >= 0 ? "+" : "") + fmt(v, d);                  // metres, signed
+const cip = (c, d = 2) => `${sgp(c[0], d)} to ${sgp(c[1], d)}`;             // interval of a fraction difference, in points
+const fk = (v) => Number(v).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const HDR = { gap: "Coverage gap, pp", gap_all: "All-horizon gap, pp", widest: "Widest interval, %", flags: "Draws flagged, %", energy: "Joint energy, m" };
+const VAL = { gap: (b) => pc(b.gap), gap_all: (b) => pc(b.gap_all), widest: (b) => pc(b.widest), flags: (b) => pc(b.flags), energy: (b) => fmt(b.energy) };
+function recTable(s, x, y, w, items, o = {}) {
+  const cols = o.cols || ["gap", "widest", "flags", "energy"];
+  const hdr = Object.assign({}, HDR, o.hdr || {});
+  const rows = [["Forecast", ...cols.map((c) => hdr[c])]];
+  items.forEach(([lab, b]) => rows.push([lab, ...cols.map((c) => VAL[c](b))]));
+  const first = o.first || 2.1; const rest = (w - first) / cols.length;
+  table(s, rows, x, y, w, [first, ...cols.map(() => rest)], { size: o.size || 11, rowH: o.rowH || 0.36, hl: o.hl });
 }
 
 // =====================================================================
-// 11. Heathrow video (aggregate and one failure case)
+// 10. Terminal departures: why a correction (motivation)
 // =====================================================================
 {
-  const Hh = N.heathrow;
-  const s = content("Heathrow video · camera-relative pixels", "At Heathrow, four retained video frames did not help, and one swapped frame shows why it can go wrong",
-    "Source: saved Heathrow results and audit. Pixels in a 640×360 frame, horizon ≈3 s; not comparable with metres. Footage: Simon Boddy, “RAF C-17 being marshalled at Heathrow”, CC BY-SA 2.0. Camera motion and weak labels are plausible causes. FDE and case details: A12, A13.", 26);
-  head(s, "ADE (px), forecasts out to about 3 seconds", 0.6, 1.75, 5.8, NAVY);
-  const order = [["Track-only", "track_only"], ["CV", "cv"], ["Recent", "recent_b4"], ["Feature change", "feature_change_b4"], ["Spaced", "spaced_b4"]];
-  s.addChart(pres.charts.BAR, [{ name: "ADE (px)", labels: order.map((o) => o[0]), values: order.map((o) => Hh[o[1]][0]) }],
-    chartBase({ x: 0.5, y: 2.05, w: 5.9, h: 3.1, barDir: "col", chartColors: [NAVY, SLATE, TEAL, AMBER, VIOLET], showValue: true, dataLabelFormatCode: "0.00", dataLabelPosition: "outEnd", dataLabelFontSize: 14, dataLabelFontBold: true,
-      showLegend: false, showTitle: false, valAxisMinVal: 0, valAxisMaxVal: 12, valAxisMajorUnit: 3, valAxisLabelFormatCode: "0", catAxisLabelFontSize: 11.5, barGapWidthPct: 45 }));
-  txt(s, "Video models add 4 history frames and 2 current frames to the same two annotated positions.", 0.6, 5.2, 5.8, 0.5, { fontSize: 12, color: SLATE });
-  card(s, 0.6, 5.75, 5.8, 1.1, { fill: "FBF1DC", line: "FBF1DC" });
-  txt(s, "Read with care: one inspected C-17 clip, 14 overlapping windows, weak camera-relative labels. Dropping one window can flip recent versus feature change.", 0.8, 5.83, 5.4, 0.95, { fontSize: 12.5 });
-  head(s, "heathrow_006: both visual forecasts drift right while the reference moves left", 6.7, 1.75, 6.03, NAVY);
-  const times = ["9.009", "10.010", "11.011", "12.012", "13.013", "14.014", "15.015", "16.016"];
-  const recentKeep = [2, 3, 4, 5], changeKeep = [1, 3, 4, 5];
-  const x0 = 8.75, step = 0.5;
-  txt(s, "Frame (s)", 6.7, 2.45, 1.9, 0.22, { fontSize: 10.5, color: SLATE });
-  times.forEach((t, i) => txt(s, t, x0 + i * step - 0.25, 2.45, 0.5, 0.22, { fontSize: 9.5, color: SLATE, align: "center" }));
-  [["Recent", recentKeep, TEAL, 2.85], ["Feature change", changeKeep, AMBER, 3.22]].forEach(([nm, keep, col, y]) => {
-    txt(s, nm, 6.7, y - 0.12, 1.95, 0.26, { fontSize: 12, bold: true, color: col });
-    times.forEach((t, i) => { if (i >= 6) dot(s, x0 + i * step, y, 0.22, { fill: NAVY }); else if (keep.includes(i)) dot(s, x0 + i * step, y, 0.22, { fill: col }); else dot(s, x0 + i * step, y, 0.22, { fill: WHITE, line: PALE }); });
-  });
-  s.addImage({ path: img("fig_heathrow006_traj.png"), x: 6.9, y: 3.45, w: 5.6, h: 5.6 * N.aspect["fig_heathrow006_traj.png"], altText: "heathrow_006: image-plane forecasts for the annotated reference, track-only flow, recent four frames and feature-change four frames." });
+  const Sm = TN.smooth.fresh.m; const Ca = TN.calib.m;
+  const s = content("A separate experiment · airborne terminal departures · JFK", "Smoothing the draws removed flags but narrowed the uncertainty",
+    "Source: JFK terminal-departure studies. Two different cohorts: 85 later-date departures (flags) and a separate block of 104 (coverage). Flags: speed, vertical-rate, acceleration or cutoff-jump thresholds. Coverage: widest 20-draw interval, target 90.48%.");
+  txt(s, "The talk now changes data and question. Airborne departures in the terminal area (east, north, altitude), forecast by the same frozen flow model. The object of study is its 20 draws per flight, not the mean path.", 0.6, 1.74, 12.1, 0.55, { fontSize: 14, color: INK });
+  head(s, "Draws flagged by the screen (%) · 85 later departures", 0.6, 2.45, 6.0, TEAL);
+  s.addChart(pres.charts.BAR, [{ name: "Draws flagged (%)", labels: ["Raw flow", "Mean-preserving smoothing"], values: [Number(pc(Sm.raw.draw_flags, 1)), Number(pc(Sm.mean_preserving.draw_flags, 1))] }],
+    chartBase({ x: 0.5, y: 2.8, w: 6.0, h: 2.5, barDir: "col", chartColors: [SLATE, TEAL], showValue: true, dataLabelFormatCode: "0.0", dataLabelPosition: "outEnd", dataLabelFontSize: 16, dataLabelFontBold: true,
+      showLegend: false, showTitle: false, valAxisMinVal: 0, valAxisMaxVal: 125, valAxisMajorUnit: 25, valAxisLabelFormatCode: "0", catAxisLabelFontSize: 13, barGapWidthPct: 60 }));
+  head(s, "Coverage gap (pp) · 104 separate departures", 6.9, 2.45, 5.9, CORAL);
+  s.addChart(pres.charts.BAR, [{ name: "Coverage gap (pp)", labels: ["Raw flow", "Mean-preserving smoothing"], values: [Number(pc(Ca.raw.gap)), Number(pc(Ca.smoothed.gap))] }],
+    chartBase({ x: 6.8, y: 2.8, w: 5.95, h: 2.5, barDir: "col", chartColors: [SLATE, CORAL], showValue: true, dataLabelFormatCode: "0.00", dataLabelPosition: "outEnd", dataLabelFontSize: 16, dataLabelFontBold: true,
+      showLegend: false, showTitle: false, valAxisMinVal: 0, valAxisMaxVal: 40, valAxisMajorUnit: 10, valAxisLabelFormatCode: "0", catAxisLabelFontSize: 13, barGapWidthPct: 60 }));
+  card(s, 0.6, 5.5, 12.13, 1.2, { fill: "FBF1DC", line: "FBF1DC" });
+  txt(s, [{ text: "Different cohorts, different questions. ", options: { bold: true, color: "9A6700" } },
+    { text: "Smoothing makes draws look like trajectories, and takes uncertainty away: the mean path is unchanged, but the ensemble narrows and misses more observed positions. The next step adds spread back to the smoothed draws without moving the mean path or any +30 s endpoint, then tests it on departures it never saw." }], 0.85, 5.6, 11.65, 1.05, { fontSize: 14 });
 }
 
 // =====================================================================
-// 13. Actual timestamps
+// 11. The correction: one annotated equation
 // =====================================================================
 {
-  const T = N.actual_time_table; const C = N.actual_time_calls;
-  const s = content("Heathrow and Schiphol surface ADS-B · metres", "Real report times cut flow dispatches by 74%, yet timestamp-aware CV stayed best",
-    "Source: Heathrow–Schiphol timing study. 766 windows (Heathrow 204, Schiphol 562), eight dates, equal-airport means, frozen thresholds. Dispatches = how often flow would run (reconstructed; latency not measured). ADS-B metres, separate from the Heathrow video.");
-  head(s, "Flow dispatches (of 766 windows)", 0.6, 1.75, 4.2, NAVY);
-  s.addChart(pres.charts.BAR, [{ name: "Dispatches", labels: ["Always flow", "Fixed-spacing rule", "Actual-time rule"], values: [C.always_flow, C.fixed, C.actual] }],
-    chartBase({ x: 0.5, y: 2.1, w: 4.3, h: 3.4, barDir: "col", chartColors: [AMBER, VIOLET, TEAL], showValue: true, dataLabelFormatCode: "0", dataLabelPosition: "outEnd", dataLabelFontSize: 16, dataLabelFontBold: true,
-      showLegend: false, showTitle: false, valAxisMinVal: 0, valAxisMaxVal: 900, valAxisMajorUnit: 300, valAxisLabelFormatCode: "0", barGapWidthPct: 45, catAxisLabelFontSize: 12 }));
-  head(s, "ADE, equal-airport mean (m)", 5.1, 1.75, 7.5, NAVY);
-  const L = [["Actual-time CV", "actual_time_cv", SLATE], ["Actual-time rule", "actual_routing", TEAL], ["Nominal 5 s CV", "nominal_cv", PALE], ["Fixed-spacing rule", "fixed_routing", VIOLET]];
-  s.addChart(pres.charts.BAR, [{ name: "ADE (m)", labels: L.map((l) => l[0]), values: L.map((l) => T[l[1]].ade) }],
-    chartBase({ x: 5.0, y: 2.1, w: 7.75, h: 3.4, barDir: "bar", chartColors: L.map((l) => l[2]), showValue: true, dataLabelFormatCode: "0.00", dataLabelPosition: "outEnd", dataLabelFontSize: 13, dataLabelFontBold: true,
-      showLegend: false, showTitle: false, valAxisMinVal: 0, valAxisMaxVal: 60, valAxisMajorUnit: 15, valAxisLabelFormatCode: "0", catAxisOrientation: "maxMin", barGapWidthPct: 40, catAxisLabelFontSize: 12.5 }));
-  const cw = 3.88;
-  const cards = [
-    ["Rule: 453 → 117 dispatches", "Error falls from 46.94 to 43.98 m ADE versus fixed spacing, a clear gain."],
-    ["Actual-time CV leads: 32.22 m", "Adding the same CV fallback to the router (32.70 m) is within noise of CV alone."],
-    ["Why the timestamps matter", "Fixed spacing read timing offsets as acceleration; actual intervals remove that artefact."],
-  ];
-  cards.forEach((c, i) => {
-    const x = 0.6 + i * (cw + 0.23); card(s, x, 5.65, cw, 1.12, { fill: i === 1 ? "DDF1F1" : MIST });
-    txt(s, c[0], x + 0.18, 5.71, cw - 0.3, 0.28, { fontSize: 12.5, bold: true, color: i === 1 ? TEAL : NAVY });
-    txt(s, c[1], x + 0.18, 6.0, cw - 0.3, 0.75, { fontSize: 11.5 });
-  });
+  const s = content("The correction · this project’s postprocessing, not part of FlowATC", "Each smoothed draw gets a rank-scaled sine arch added",
+    "Source: the project’s postprocessing code, run against the written equation on test arrays. Illustration: synthetic draws, one coordinate. Ranks use the 20 raw draws only; future labels are used only to choose A on validation dates.");
+  const chip = (x, w, t, col) => { s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y: 1.74, w, h: 0.5, rectRadius: 0.06, fill: { color: col }, line: { color: col, width: 0.5 }, objectName: "Pipeline step" }); txt(s, t, x, 1.74, w, 0.5, { fontSize: 12.5, bold: true, color: WHITE, align: "center", valign: "middle" }); };
+  chip(0.6, 4.0, "FlowATC flow matching → 20 raw draws", NAVY); txt(s, "→", 4.6, 1.74, 0.4, 0.5, { fontSize: 20, bold: true, color: SLATE, align: "center", valign: "middle" });
+  chip(5.0, 3.6, "Smoother: keeps mean and +30 s", SLATE); txt(s, "→", 8.6, 1.74, 0.4, 0.5, { fontSize: 20, bold: true, color: SLATE, align: "center", valign: "middle" });
+  chip(9.0, 3.73, "This project: rank-based correction", TEAL);
+  const ew = 7.9;
+  s.addImage({ path: img("eqc_main.png"), x: 0.6, y: 2.5, w: ew, h: ew * TN.aspect["eqc_main.png"], altText: "x corrected for draw j and coordinate a at time t equals x smoothed plus A sub a times z sub j,a times sine of pi t over 30." });
+  s.addImage({ path: img("eqc_z.png"), x: 9.1, y: 2.45, w: 2.5, h: 2.5 * TN.aspect["eqc_z.png"], altText: "z sub j,a equals the inverse normal cumulative distribution of (r sub j,a plus 0.5) over 20." });
+  txt(s, "where", 8.55, 2.65, 0.55, 0.3, { fontSize: 13, color: SLATE });
+  const ann = [["x smooth", "the smoothed draw j, coordinate a (east, north, altitude), t seconds after the cutoff"], ["A", "amplitude in metres for each coordinate, fitted on local validation dates"],
+    ["r and z", "r: rank 0 to 19 of the raw draw by mean displacement, +5 to +25 s. z: its normal score"], ["sin(πt/30)", "0 at the cutoff and +30 s, 0.5 at +5 s, 1 at +15 s"]];
+  const aw = 2.92;
+  ann.forEach((a, i) => { const x = 0.6 + i * (aw + 0.15); card(s, x, 3.4, aw, 1.05); txt(s, a[0], x + 0.14, 3.45, aw - 0.25, 0.28, { fontSize: 12.5, bold: true, color: TEAL }); txt(s, a[1], x + 0.14, 3.74, aw - 0.25, 0.7, { fontSize: 11.5 }); });
+  const iw = 7.3;
+  s.addImage({ path: img("fig_correction_schematic.png"), x: 0.6, y: 4.6, w: iw, h: iw * TN.aspect["fig_correction_schematic.png"], altText: "Illustration with synthetic draws: raw draws are jagged, smoothed draws collapse near the cutoff, and adding a sine-shaped displacement ranked by the raw draws restores a smooth spread that vanishes at the cutoff and at +30 seconds." });
+  const cards = [["Mean fixed at every time", "The 20 rank scores sum to zero, so the average draw does not move.", "DDF1F1"], ["Cutoff and +30 s fixed", "sin(πt/30) is zero there, so every draw keeps its endpoint.", "DDF1F1"], ["Spread returns inside", "Even at +5 s, where the smoother collapsed the draws. Whether it helps is tested on held-out dates.", "FBF1DC"]];
+  cards.forEach((c, i) => { const y = 4.6 + i * 0.77; card(s, 8.15, y, 4.58, 0.71, { fill: c[2], line: c[2] }); txt(s, c[0], 8.3, y + 0.04, 4.3, 0.25, { fontSize: 12.5, bold: true, color: i === 2 ? "9A6700" : TEAL }); txt(s, c[1], 8.3, y + 0.28, 4.35, 0.43, { fontSize: 11 }); });
 }
 
 // =====================================================================
-// 14. Close
+// 12. Terminal departures: three European airports
 // =====================================================================
 {
+  const M = TN.modes;
+  const s = content("Terminal departures · three European airports", "The correction narrowed the coverage gap and cut flags at all three airports, with no Frankfurt fitting",
+    "Source: JFK recalibration modes and Frankfurt reports (EUROCONTROL archive, one frozen JFK checkpoint). Gap: primary marginal coverage gap, +10 to +25 s. Flags: share of draws over a diagnostic threshold. Six source dates per block.");
+  txt(s, "Heathrow and Schiphol: amplitudes chosen on four local dates (lowest coverage gap while keeping at least half of smoothing’s flag reduction), tested on six unused dates. Frankfurt: the frozen Schiphol amplitudes, no Frankfurt fitting. Frankfurt 2: six later dates, no shared flights.", 0.6, 1.72, 12.1, 0.7, { fontSize: 13, color: INK });
+  const cats = [`Heathrow (${M.EGLL.n})`, `Schiphol (${M.EHAM.n})`, `Frankfurt 1 (${TN.fra1.n})`, `Frankfurt 2 (${TN.fra2.n})`];
+  const rawB = [M.EGLL.m.raw, M.EHAM.m.raw, TN.fra1.m.raw, TN.fra2.m.raw];
+  const corB = [M.EGLL.m.mode_half_benefit, M.EHAM.m.mode_half_benefit, TN.fra1.m.schiphol_frozen, TN.fra2.m.schiphol_frozen];
+  const mk = (key) => [{ name: "Raw flow", labels: cats, values: rawB.map((b) => Number((b[key] * 100).toFixed(2))) }, { name: "Corrected", labels: cats, values: corB.map((b) => Number((b[key] * 100).toFixed(2))) }];
+  const common = { barDir: "col", barGrouping: "clustered", chartColors: [SLATE, TEAL], showValue: true, dataLabelFormatCode: "0.00", dataLabelPosition: "outEnd", dataLabelFontSize: 11, dataLabelFontBold: true,
+    showLegend: true, legendPos: "b", showTitle: false, valAxisLabelFormatCode: "0", catAxisLabelFontSize: 11.5, barGapWidthPct: 45 };
+  head(s, "Primary coverage gap (percentage points, lower is better)", 0.6, 2.5, 6.0, NAVY);
+  s.addChart(pres.charts.BAR, mk("gap"), chartBase(Object.assign({ x: 0.5, y: 2.8, w: 6.2, h: 2.5, valAxisMinVal: 0, valAxisMaxVal: 40, valAxisMajorUnit: 10 }, common)));
+  head(s, "Draws flagged by the diagnostic screen (%)", 6.9, 2.5, 5.8, NAVY);
+  s.addChart(pres.charts.BAR, mk("flags"), chartBase(Object.assign({ x: 6.8, y: 2.8, w: 6.0, h: 2.5, valAxisMinVal: 0, valAxisMaxVal: 125, valAxisMajorUnit: 25 }, common)));
+  const F2 = TN.fra2;
+  card(s, 0.6, 5.5, 7.55, 1.25, { fill: "DDF1F1" });
+  txt(s, [{ text: "Later Frankfurt block, 135 departures: ", options: { bold: true, color: TEAL } },
+    { text: `both gains held on all six dates and after dropping any one date. The correction kept ${pc(F2.retained.schiphol_frozen, 1)}% of smoothing’s flag reduction, close to ${pc(TN.fra1.retained.schiphol_frozen, 1)}% on the first block.` }], 0.8, 5.6, 7.2, 1.1, { fontSize: 13.5 });
+  card(s, 8.3, 5.5, 4.43, 1.25);
+  txt(s, [{ text: "Frozen Heathrow setting: ", options: { bold: true, color: NAVY } },
+    { text: "flags fell on both Frankfurt blocks, but its coverage effect was uncertain and its all-horizon gap worsened." }], 8.5, 5.6, 4.1, 1.1, { fontSize: 13 });
+}
+
+// =====================================================================
+// 12. Close
+// =====================================================================
+{
+  const F2 = TN.fra2.m;
   const s = newSlide("DARK"); kicker(s, "Answering the question", true);
-  title(s, "Recent history led the learned comparisons; constant velocity stayed the strongest ADS-B reference", true, 28);
+  title(s, "Constant velocity stayed strongest on the surface; smooth spread improved terminal-departure draws", true, 28);
   const w = 3.88, gx = 0.23;
   const a = [
-    ["At JFK", "Recent led every learned comparison (10/10 seeds). No learned fit beat CV (22.18 m ADE), and a median summary did not change that. In 3D, the best altitude method depended on flight phase."],
-    ["Across three airports", "More recent positions helped (1.46 m lower ADE, six vs two); the best method at a budget of six varied. CV led all three (33.19 m)."],
-    ["Beyond position tracks", "Heathrow video (pixels): track-only flow beat CV and every frame-selection method. Heathrow–Schiphol ADS-B: actual-time CV led (32.22 m)."],
+    ["On the airport surface", "Recent history led the learned comparisons (10/10 seeds), but no learned fit beat constant velocity at JFK (22.18 m ADE). Across three U.S. airports more recent positions helped, and constant velocity led all three."],
+    ["In the terminal area", "Smoothing cut draw flags but widened the coverage gap. Adding a smooth spread narrowed the gap and cut flags at Heathrow, Schiphol and, with no Frankfurt fitting, on two Frankfurt blocks."],
+    ["How far this goes", `Later Frankfurt block: the widest interval covered ${pc(F2.schiphol_frozen.widest)}% against a 90.48% target, and ${pc(F2.schiphol_frozen.flags)}% of draws still tripped a threshold.`],
   ];
   a.forEach((c, i) => {
     const x = 0.6 + i * (w + gx);
-    s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y: 1.9, w, h: 1.75, rectRadius: 0.08, fill: { color: "132F4A" }, line: { color: "1F4466", width: 0.75 }, objectName: "Finding" });
+    s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y: 1.9, w, h: 2.05, rectRadius: 0.08, fill: { color: "132F4A" }, line: { color: "1F4466", width: 0.75 }, objectName: "Finding" });
     txt(s, c[0], x + 0.25, 2.03, w - 0.5, 0.35, { fontSize: 15, bold: true, color: "5CC8C8" });
-    txt(s, c[1], x + 0.25, 2.47, w - 0.5, 1.15, { fontSize: 13, color: WHITE });
+    txt(s, c[1], x + 0.25, 2.47, w - 0.5, 1.45, { fontSize: 13, color: WHITE });
   });
-  s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 0.6, y: 3.82, w: 3 * w + 2 * gx, h: 0.72, rectRadius: 0.08, fill: { color: "132F4A" }, line: { color: "1F4466", width: 0.75 }, objectName: "Contributions" });
-  txt(s, [{ text: "What this adds: ", options: { bold: true, color: "F2B65C" } }, { text: "a test of which observations to keep at an equal budget, using FlowATC’s flow-matching objective in a compact residual MLP, with matched controls and a seed check, plus separate timing and video follow-ups.", options: { color: WHITE } }], 0.85, 3.9, 3 * w + 2 * gx - 0.5, 0.58, { fontSize: 13, valign: "middle" });
-  txt(s, "What I would test next", 0.6, 4.68, 6, 0.35, { fontSize: 16, bold: true, color: "F2B65C" });
+  s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 0.6, y: 4.12, w: 3 * w + 2 * gx, h: 0.95, rectRadius: 0.08, fill: { color: "132F4A" }, line: { color: "1F4466", width: 0.75 }, objectName: "Contributions" });
+  txt(s, [{ text: "What this adds: ", options: { bold: true, color: "F2B65C" } }, { text: "a test of which observations to keep at an equal budget, using FlowATC’s flow-matching objective in a compact residual MLP, and this project’s own rank-based correction that restores smooth spread to its draws. The mean path and every +30 s draw are unchanged by construction; the gain is in the distribution between the endpoints.", options: { color: WHITE } }], 0.85, 4.17, 3 * w + 2 * gx - 0.5, 0.85, { fontSize: 13, valign: "middle" });
+  txt(s, "What I would test next", 0.6, 5.2, 6, 0.35, { fontSize: 16, bold: true, color: "F2B65C" });
   const nx = [
-    ["Timestamp-aware forecaster", "Give the learned model actual report intervals at a fixed budget; compare with actual-time CV on fresh tracks. Archive retrieval (Liu et al.) comes later."],
-    ["Visual extension", "Independently reviewed tracks from unseen recordings, before any claim that retained frames help."],
-    ["Weather, then turbulence", "Wind and gusts made no measurable difference (+0.019 m ADE; only 19 gust windows). Turbulence needs a measured airborne eddy dissipation rate (EDR) target."],
+    ["Timestamp-aware forecaster", "Give the learned model actual report intervals at a fixed budget; compare with actual-time CV on fresh tracks."],
+    ["New archive, retrained model", "Both Frankfurt blocks share one archive and one frozen checkpoint, so they replicate within that setting only."],
+    ["Joint path calibration", "Coverage here is marginal, one coordinate and time at a time. Test whole paths, and flag rates against measured outcomes."],
   ];
   nx.forEach((c, i) => {
     const x = 0.6 + i * (w + gx);
-    s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y: 5.08, w, h: 1.65, rectRadius: 0.08, fill: { color: NAVY }, line: { color: "3A6285", width: 1 }, objectName: "Next test" });
-    txt(s, c[0], x + 0.25, 5.2, w - 0.5, 0.3, { fontSize: 14, bold: true, color: WHITE });
-    txt(s, c[1], x + 0.25, 5.55, w - 0.5, 1.15, { fontSize: 13, color: "D6E2EC" });
+    s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y: 5.6, w, h: 1.3, rectRadius: 0.08, fill: { color: NAVY }, line: { color: "3A6285", width: 1 }, objectName: "Next test" });
+    txt(s, c[0], x + 0.25, 5.68, w - 0.5, 0.3, { fontSize: 14, bold: true, color: WHITE });
+    txt(s, c[1], x + 0.25, 6.02, w - 0.5, 0.85, { fontSize: 12, color: "D6E2EC" });
   });
 }
 
@@ -470,11 +449,10 @@ section = "Appendix"; FOOT_SIZE = 11;
 pres.addSection({ title: "Appendix" });
 {
   const s = newSlide("DARK");
-  txt(s, "Appendix", 0.9, 1.6, 8, 0.9, { fontFace: HEAD, fontSize: 44, bold: true, color: WHITE });
-  const items = ["A1  JFK full metrics and error by horizon", "A2  Seed and sample-count detail", "A3  Geometric median, all methods", "A4  JFK terminal 3D: all methods", "A5  JFK terminal 3D: dates and horizons", "A6  JFK terminal 3D: rule and exploratory model", "A7  Baseline checks (moved from the main talk)", "A8  Kinematic checks", "A9  Three-airport history ablation", "A10  Direct regression",
-    "A11  Transfer, adaptation and motion rule", "A12  Heathrow video, all models", "A13  Heathrow case: heathrow_006 in detail", "A14  Actual-time study, all methods", "A15  Weather alignment", "A16  Turbulence coverage and literature", "A17  Related work: Grid-Coded RAG", "A18  Untimed video-QA diagnostic (separate from forecasting)", "A19  Scope and caveats", "A20  References and credits"];
-  const col = (arr, x) => txt(s, arr.map((t, i) => ({ text: t, options: { breakLine: i < arr.length - 1, paraSpaceAfter: 6 } })), x, 2.55, 5.9, 4.4, { fontSize: 14.5, color: "D6E2EC" });
-  col(items.slice(0, 10), 0.9); col(items.slice(10), 6.9);
+  txt(s, "Appendix", 0.9, 0.9, 8, 0.9, { fontFace: HEAD, fontSize: 44, bold: true, color: WHITE });
+  const items = ["A1  JFK full metrics and error by horizon", "A2  Seed and sample-count detail", "A3  Geometric median, all methods", "A4  Baseline checks", "A5  Kinematic checks", "A6  Three-airport history ablation (U.S. surface)", "A7  Direct regression", "A8  Transfer, adaptation and motion rule", "A9  JFK terminal 3D: summary", "A10  JFK terminal 3D: all methods", "A11  JFK terminal 3D: dates and horizons", "A12  JFK terminal 3D: rule and exploratory model", "A13  Altitude-history ablation", "A14  Smoothing: mean paths versus draws, hard cap", "A15  Smoothing: 104-departure calibration check", "A16  First blend correction at JFK (91 departures)", "A17  Blend correction: frozen JFK transfer to Europe", "A18  Blend correction: local fit at Heathrow and Schiphol", "A19  Smooth-spread correction in full", "A20  Amplitude selection and Frankfurt transfer", "A21  Smooth spread: Heathrow and Schiphol", "A22  Smooth spread: Frankfurt, two blocks", "A23  Metric definitions and robustness", "A24  Heathrow video pilot (summary)", "A25  Heathrow video, all models", "A26  Heathrow case: heathrow_006 in detail", "A27  Actual-time study (summary)", "A28  Actual-time study, all methods", "A29  Weather alignment", "A30  Turbulence coverage and literature", "A31  Related work: Grid-Coded RAG", "A32  Untimed video-QA diagnostic (not forecasting)", "A33  Scope and caveats", "A34  References and credits"];
+  const col = (arr, x) => txt(s, arr.map((t, i) => ({ text: t, options: { breakLine: i < arr.length - 1, paraSpaceAfter: 5 } })), x, 2.0, 6.0, 5.0, { fontSize: 13, color: "D6E2EC" });
+  col(items.slice(0, 17), 0.9); col(items.slice(17), 6.9);
 }
 
 // A1
@@ -521,11 +499,127 @@ pres.addSection({ title: "Appendix" });
     "A per-horizon median has no cross-horizon coherence constraint. Calibration and the cause of the remaining gap to CV are open questions."], 0.6, 4.75, 12.13, 2.1, { size: 12.5, gap: 4 });
 }
 
+
+// A4 (moved from the main talk) Baseline checks
+// =====================================================================
+{
+  const s = content("A4 · Baseline checks · ADE, metres", "Letting velocity vary, or skipping the sampling, still does not beat two-point CV",
+    "Left: JFK original 667 windows; deterministic fits use the same six retained positions, with the acceleration penalty chosen on the validation day. Right: direct-regression comparison on the same 4,840 windows, three seeds averaged. Point error only.");
+  const A = N.jfk;
+  head(s, "JFK · 667 windows · six retained positions", 0.6, 1.75, 6.0, NAVY);
+  const L = ["Two-point CV", "Constant-acceleration fit", "Flow matching, recent", "Straight-line fit"];
+  s.addChart(pres.charts.BAR, [{ name: "ADE (m)", labels: L, values: [22.184, 23.270, A.recent[0], 26.467] }],
+    chartBase({ x: 0.5, y: 2.1, w: 6.1, h: 3.2, barDir: "bar", chartColors: [SLATE, VIOLET, TEAL, PALE], showValue: true, dataLabelFormatCode: "0.00", dataLabelPosition: "outEnd", dataLabelFontSize: 14, dataLabelFontBold: true,
+      showLegend: false, showTitle: false, valAxisMinVal: 0, valAxisMaxVal: 32, valAxisMajorUnit: 8, valAxisLabelFormatCode: "0", catAxisOrientation: "maxMin", barGapWidthPct: 45, catAxisLabelFontSize: 13 }));
+  const D = N.direct.equal;
+  head(s, "Three airports · 4,840 windows · six recent positions", 6.9, 1.75, 6.0, NAVY);
+  s.addChart(pres.charts.BAR, [{ name: "ADE (m)", labels: ["Two-point CV", "Direct residual regression", "Flow matching"], values: [D.cv[0], D.direct[0], D.flow_matching[0]] }],
+    chartBase({ x: 6.8, y: 2.1, w: 5.95, h: 3.2, barDir: "bar", chartColors: [SLATE, VIOLET, TEAL], showValue: true, dataLabelFormatCode: "0.00", dataLabelPosition: "outEnd", dataLabelFontSize: 14, dataLabelFontBold: true,
+      showLegend: false, showTitle: false, valAxisMinVal: 0, valAxisMaxVal: 48, valAxisMajorUnit: 12, valAxisLabelFormatCode: "0", catAxisOrientation: "maxMin", barGapWidthPct: 45, catAxisLabelFontSize: 13 }));
+  card(s, 0.6, 5.5, 6.0, 1.3, { fill: MIST });
+  txt(s, "Constant acceleration lets velocity vary. A constant-jerk check on fresh JFK dates is on A5.", 0.8, 5.6, 5.6, 1.15, { fontSize: 13 });
+  card(s, 6.9, 5.5, 5.83, 1.3, { fill: MIST });
+  txt(s, "Direct regression: same network, inputs and CV reference, one pass instead of sampling. It beat flow matching by 2.49 m and trailed CV by 4.88 m.", 7.1, 5.6, 5.4, 1.15, { fontSize: 13 });
+}
+
+
+// A3
+{
+  const s = content("A5 · Kinematic baselines", "Straight-line, constant-acceleration and constant-jerk checks",
+    "Source: variable_velocity_v1 (JFK original 667 windows; ridge penalty chosen on validation) and variable_acceleration_prefix_v1 (fresh JFK: 2,115 windows, four scored days, one UTC hour per date; April 29 supplies 56% of windows). Metres.");
+  head(s, "Original 667 windows: ADE (m)", 0.6, 1.75, 6, NAVY);
+  table(s, [["Retained history", "Straight-line fit", "Constant acceleration"], ["Recent", "26.47", "23.27"], ["Spaced", "33.40", "30.47"], ["Change-selected", "30.61", "26.47"], ["Two-point CV (reference)", "22.18", "22.18"]], 0.6, 2.15, 5.9, [2.5, 1.7, 1.7], { size: 12.5, rowH: 0.44 });
+  txt(s, "Recent acceleration FDE 47.53 m versus 44.06 m for two-point CV.", 0.6, 4.45, 5.9, 0.5, { fontSize: 12.5, color: SLATE });
+  head(s, "Fresh JFK dates: pooled ADE / FDE (m)", 6.9, 1.75, 6, NAVY);
+  table(s, [["Forecast", "Past points", "ADE", "FDE"], ["Two-point CV", "2", "29.83", "60.63"], ["Straight-line fit", "6", "33.28", "65.81"], ["Constant acceleration", "6", "31.61", "65.23"], ["Constant jerk", "6", "31.11", "63.68"]], 6.9, 2.15, 5.83, [2.5, 1.2, 1.0, 1.1], { size: 12.5, rowH: 0.44 });
+  txt(s, "Constant jerk lowered ADE by 0.49 m versus constant acceleration and was 1.29 m above CV. In the 562 high-change windows it cut ADE by 1.04 m and FDE by 3.28 m versus acceleration, and still trailed CV.", 6.9, 4.45, 5.83, 1.1, { fontSize: 12.5 });
+  card(s, 0.6, 5.65, 12.13, 1.15, { fill: MIST });
+  txt(s, "Constant acceleration lets velocity vary; constant jerk lets acceleration vary. In the saved all-airport deterministic comparisons CV led both point metrics at every site: all ten Amelia airports (11,169 windows, 48 airport-days) and the saved 14-airport cohorts (21,016 windows, 67 airport-days).", 0.8, 5.75, 11.7, 1.0, { fontSize: 13 });
+}
+
+
+// A4
+{
+  const A = N.airports3; const n = A.n;
+  const s = content("A6 · History ablation, fresh dates", "Three U.S. airport history ablation: all arms, ADE / FDE in metres",
+    "Source: amelia_history_ablation_v1 (evaluation/results.json). Three-seed averages; equal-airport column weights airports equally. Test dates: DFW Feb 15–17, 2024; Miami Nov 24–26, 2023; Seattle–Tacoma Aug 18–20, 2023. Training 9,973 and validation 3,263 windows from other airports.");
+  const f = (k, key) => `${fmt(A.arms[k][key][0])} / ${fmt(A.arms[k][key][1])}`; const e = (key) => `${fmt(A.equal[key][0])} / ${fmt(A.equal[key][1])}`;
+  const rows = [["Forecast", `Dallas/Fort Worth (${n.KDFW.toLocaleString("en-US")})`, `Miami (${n.KMIA.toLocaleString("en-US")})`, `Seattle–Tacoma (${n.KSEA.toLocaleString("en-US")})`, "Equal-airport mean"]];
+  [["Two-point CV", "cv"], ["Recent, six positions", "recent_6"], ["Spaced, six positions", "spaced_6"], ["Change-selected, six positions", "change_6"], ["Recent, four positions", "recent_4"], ["Recent, two positions", "recent_2"]].forEach(([nm, key]) => rows.push([nm, f("KDFW", key), f("KMIA", key), f("KSEA", key), e(key)]));
+  table(s, rows, 0.6, 1.8, 12.13, [3.3, 2.3, 2.1, 2.3, 2.13], { size: 12.5, rowH: 0.46, hl: [1] });
+  bullets(s, ["Six vs two recent positions: 1.46 m lower ADE (paired 95% interval 1.06–1.83 m lower); each increase in budget helped at every airport on both metrics.",
+    "Fixed six: spaced minus recent ADE +0.10 m (−0.22 to +0.43 m); change-selected minus recent +0.30 m (+0.05 to +0.55 m). Spaced had 0.25 m lower equal-airport FDE; its interval spans zero.",
+    "Two- and four-position arms right-align observations in six slots with an absence marker; every model has 22,156 parameters. Intervals resample days and tracks with seeds fixed."], 0.6, 5.25, 12.13, 1.6, { size: 12.5, gap: 3 });
+}
+
+
+// A5
+{
+  const D = N.direct;
+  const s = content("A7 · Direct regression", "Matched direct residual regression versus flow matching",
+    "Source: amelia_direct_residual_v1. Same 4,840 windows, network layout (31→128→128→12), initialization, minibatches, 1,500 AdamW updates and CV reference. Direct regression zeroes the 12 flow-state channels and flow time. Point error only; sample quality is not evaluated.");
+  const rows = [["Airport", "Windows", "Two-point CV", "Direct regression", "Flow matching, six recent"]];
+  [["Dallas/Fort Worth", "KDFW"], ["Miami", "KMIA"], ["Seattle–Tacoma", "KSEA"]].forEach(([nm, k]) => rows.push([nm, N.airports3.n[k].toLocaleString("en-US"), ...["cv", "direct", "flow_matching"].map((a) => `${fmt(D.airports[k][a][0])} / ${fmt(D.airports[k][a][1])}`)]));
+  rows.push(["Equal-airport mean", "4,840", ...["cv", "direct", "flow_matching"].map((a) => `${fmt(D.equal[a][0])} / ${fmt(D.equal[a][1])}`)]);
+  table(s, rows, 0.6, 1.8, 12.13, [3.0, 1.4, 2.5, 2.6, 2.63], { size: 13, rowH: 0.5, hl: [4] });
+  bullets(s, ["Direct regression lowered ADE by 2.49 m versus flow matching (interval 1.37 to 3.47 m) and exceeded CV by 4.88 m.", "At the same checkpoint steps as flow matching, direct regression scored 38.57 / 81.97 m.",
+    "Checkpoints: direct models used validation residual MSE; flow models used validation flow loss; both checked every 100 steps."], 0.6, 4.6, 12.13, 2.2, { size: 13.5 });
+}
+
+
+// A6
+{
+  const s = content("A8 · Transfer, adaptation and motion rule", "Whole-airport transfer, local adaptation and a motion-based routing rule",
+    "Sources: amelia_zero_shot_v1, amelia_target_adaptation_v1, amelia_target_only_v1, amelia_motion_gate_v1 and _replication_v1. ADE / FDE in metres; 4,358 windows at DFW, Miami and Seattle–Tacoma, equal-airport means. Prior test dates had been scored before the adaptation and rule studies, so these are follow-ups, not locked tests.");
+  head(s, "Transfer and adaptation (4,358 windows)", 0.6, 1.75, 6, NAVY);
+  table(s, [["Forecast", "ADE / FDE (m)"], ["Two-point CV", "36.30 / 77.11"], ["Zero-shot flow matching", "43.72 / 95.35"], ["Adapted, 8 labelled windows", "44.11 / 94.69"], ["Adapted, 32 windows", "40.18 / 85.64"], ["Adapted, 64 windows", "40.20 / 85.40"],
+    ["Adapted, one labelled day", "39.39 / 84.15"], ["Target-only from scratch, one day", "50.00 / 86.72"]], 0.6, 2.15, 6.0, [3.7, 2.3], { size: 12, rowH: 0.4, hl: [1] });
+  head(s, "Motion rule (flow only when manoeuvring)", 6.95, 1.75, 5.8, NAVY);
+  table(s, [["ADE (m)", "Original 4,358", "Replication 9,257"], ["Two-point CV", "36.30", "33.491"], ["Always adapted flow", "39.39", "36.436"], ["Motion rule", "36.09", "33.266"]], 6.95, 2.15, 5.78, [2.5, 1.6, 1.68], { size: 12, rowH: 0.4 });
+  bullets(s, ["Rule: flow if observed acceleration ≥ 0.40 m/s² or heading change ≥ 20° (both speeds ≥ 2 m/s); thresholds chosen on validation only.", "Replication: 22 new days, same airports; paired ADE interval vs CV −0.525 to −0.005 m; Miami worsened. Original: 696 of 4,358 windows routed to flow; interval includes zero."], 6.95, 3.95, 5.78, 2.8, { size: 12, gap: 4 });
+  txt(s, "Pretraining lowered ADE at every label budget; CV led at every airport and horizon.", 0.6, 5.5, 6.0, 0.6, { fontSize: 12.5, color: SLATE });
+}
+
+
+// =====================================================================
+// 11. JFK terminal 3D (fresh-date replication)
+// =====================================================================
+{
+  const Hy = N.hybrid; const F = Hy.metrics;
+  const s = content("A9 · JFK terminal 3D · summary", "In the terminal area, the best altitude forecast depended on flight phase",
+    "Source: saved JFK terminal results. ADE = mean error over +5 to +30 s; the +30 s figure is the endpoint error. Phase comes from each flight’s origin or destination. One airport, one archive; both phases still beat all-axis CV in 3D ADE.");
+  txt(s, "Same residual flow model, now forecasting east, north and altitude (FlowATC also works in 3D).", 0.6, 1.75, 4.1, 0.85, { fontSize: 13.5 });
+  const chip = (x, y, w, t, col, fc) => { s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y, w, h: 0.4, rectRadius: 0.06, fill: { color: col }, line: { color: col, width: 0.5 }, objectName: "Chip" }); txt(s, t, x, y, w, 0.4, { fontSize: 12, bold: true, color: fc || WHITE, align: "center", valign: "middle" }); };
+  txt(s, "Full flow", 0.6, 2.75, 1.2, 0.3, { fontSize: 12.5, bold: true, color: NAVY });
+  chip(1.75, 2.7, 0.9, "East", TEAL); chip(2.7, 2.7, 0.9, "North", TEAL); chip(3.65, 2.7, 1.0, "Altitude", TEAL);
+  txt(s, "Hybrid", 0.6, 3.3, 1.2, 0.3, { fontSize: 12.5, bold: true, color: CORAL });
+  chip(1.75, 3.25, 0.9, "East", TEAL); chip(2.7, 3.25, 0.9, "North", TEAL); chip(3.65, 3.25, 1.0, "Altitude", SLATE);
+  txt(s, "Same east–north flow forecast; altitude from a six-observation constant-rate fit.", 1.75, 3.72, 2.95, 0.5, { fontSize: 10.5, color: SLATE });
+  card(s, 0.6, 4.3, 4.1, 1.2, { fill: "DDF1F1" });
+  txt(s, "Rule chosen on the original validation flights, before the fresh test: arrivals use the constant-rate altitude, departures keep flow altitude. It needs the flight phase to be known.", 0.78, 4.38, 3.75, 1.05, { fontSize: 12 });
+  card(s, 0.6, 5.6, 4.1, 1.2, { fill: MIST });
+  txt(s, `Fresh test: ${Hy.n.fresh.arr} arrivals, ${Hy.n.fresh.dep} departures, four unused JFK dates, flow checkpoint frozen, flight IDs disjoint. Exploratory extra: a dedicated horizontal model (backup).`, 0.78, 5.68, 3.75, 1.05, { fontSize: 12 });
+  head(s, "Vertical ADE (m)", 4.95, 1.75, 3.8, NAVY);
+  const cats = ["Arrivals", "Departures"];
+  s.addChart(pres.charts.BAR, [{ name: "Full flow", labels: cats, values: [F.fresh_arr.full_flow.vertical[0], F.fresh_dep.full_flow.vertical[0]] }, { name: "Hybrid", labels: cats, values: [F.fresh_arr.hybrid.vertical[0], F.fresh_dep.hybrid.vertical[0]] }],
+    chartBase({ x: 4.85, y: 2.05, w: 3.95, h: 3.25, barDir: "col", barGrouping: "clustered", chartColors: [NAVY, CORAL], showValue: true, dataLabelFormatCode: "0.00", dataLabelPosition: "outEnd", dataLabelFontSize: 13, dataLabelFontBold: true,
+      showLegend: true, legendPos: "b", showTitle: false, valAxisMinVal: 0, valAxisMaxVal: 50, valAxisMajorUnit: 10, valAxisLabelFormatCode: "0", catAxisLabelFontSize: 13, barGapWidthPct: 50 }));
+  head(s, "3D ADE change: hybrid − full flow (m)", 8.95, 1.75, 3.8, NAVY);
+  s.addChart(pres.charts.BAR, [{ name: "Hybrid minus full flow", labels: cats, values: [Hy.paired.arr.hyb_vs_flow.three_d[0], Hy.paired.dep.hyb_vs_flow.three_d[0]].map((v) => Number(v.toFixed(2))) }],
+    chartBase({ x: 8.85, y: 2.05, w: 3.9, h: 3.25, barDir: "col", chartColors: [TEAL, CORAL], showValue: true, dataLabelFormatCode: "+0.00;−0.00", dataLabelPosition: "outEnd", dataLabelFontSize: 14, dataLabelFontBold: true,
+      showLegend: false, showTitle: false, valAxisMinVal: -4, valAxisMaxVal: 8, valAxisMajorUnit: 4, valAxisLabelFormatCode: "0;−0", catAxisLabelFontSize: 13, catAxisLabelPos: "low", barGapWidthPct: 60 }));
+  card(s, 4.95, 5.45, 3.8, 1.35, { fill: "DDF1F1" });
+  txt(s, [{ text: "Arrivals: ", options: { bold: true, color: TEAL } }, { text: `3D ADE ${fmt(F.fresh_arr.full_flow.three_d[0])} → ${fmt(F.fresh_arr.hybrid.three_d[0])} m, better on all four dates.` }], 5.12, 5.55, 3.5, 1.2, { fontSize: 13 });
+  card(s, 8.95, 5.45, 3.78, 1.35, { fill: "FBE9E5", line: "FBE9E5" });
+  txt(s, [{ text: "Departures: ", options: { bold: true, color: CORAL } }, { text: `3D ADE ${fmt(F.fresh_dep.full_flow.three_d[0])} → ${fmt(F.fresh_dep.hybrid.three_d[0])} m, worse on all four dates; ${fmt(Hy.by_horizon.dep["30"])} m worse at +30 s.` }], 9.12, 5.55, 3.45, 1.2, { fontSize: 13 });
+}
+
+
 // =====================================================================
 // A4 (JFK terminal 3D: all metrics)
 {
   const Hy = N.hybrid; const F = Hy.metrics;
-  const s = content("A4 · JFK terminal 3D", "JFK terminal 3D: all methods, original and fresh test",
+  const s = content("A10 · JFK terminal 3D", "JFK terminal 3D: all methods, original and fresh test",
     "Source: saved JFK terminal results (jfk_hybrid_v1). Metres. ADE = mean error over +5 to +30 s; FDE = error at +30 s. Horizontal error is identical for full flow and the hybrid. The fresh test has four previously unused source dates, the original flow checkpoint and disjoint flight IDs.");
   const meths = [["Two-point CV", "cv"], ["Smoothed-altitude CV", "cv_z_fit"], ["Full flow", "full_flow"], ["Fixed hybrid", "hybrid"]];
   const grp = (lab) => [{ text: lab, options: { bold: true, fill: { color: "DDF1F1" } } }, ...Array(4).fill(0).map(() => ({ text: "", options: { fill: { color: "DDF1F1" } } }))];
@@ -543,10 +637,11 @@ pres.addSection({ title: "Appendix" });
   txt(s, "The fixed hybrid beats both CV controls in 3D ADE for both phases and cohorts; against full flow it helps arrivals and hurts departures on the fresh dates.", 0.6, 6.5, 12.13, 0.4, { fontSize: 12 });
 }
 
+
 // A5 (JFK terminal 3D: per date and horizon)
 {
   const Hy = N.hybrid; const P = Hy.paired;
-  const s = content("A5 · JFK terminal 3D", "Fresh dates and horizons: where the hybrid helps and where it hurts",
+  const s = content("A11 · JFK terminal 3D", "Fresh dates and horizons: where the hybrid helps and where it hurts",
     "Source: saved JFK terminal results. Metres. Intervals: paired flight bootstrap, 95%. Per-date results group by archive source date because some cutoff timestamps fall on the next UTC day. 3D ADE per horizon is the 3D error at that horizon.");
   const dates = Object.keys(Hy.by_date.arr);
   head(s, "3D ADE, hybrid minus full flow (m), by source date", 0.6, 1.75, 6.4, NAVY);
@@ -563,10 +658,11 @@ pres.addSection({ title: "Appendix" });
   txt(s, "The departure penalty is effectively zero at +5 s and grows with horizon; the arrival gain holds at all three horizons shown.", 7.3, 5.2, 5.43, 0.9, { fontSize: 12.5 });
 }
 
+
 // A6 (JFK terminal 3D: rule and exploratory dedicated model)
 {
   const Hy = N.hybrid; const V = Hy.validation; const F = Hy.metrics; const P = Hy.paired;
-  const s = content("A6 · JFK terminal 3D", "The validation-selected rule and the exploratory dedicated horizontal model",
+  const s = content("A12 · JFK terminal 3D", "The validation-selected rule and the exploratory dedicated horizontal model",
     "Source: saved JFK terminal results. Metres. The dedicated model was trained after the replication triggered it, uses one seed and a two-axis objective, and has 22,924 parameters against 24,466 in the joint model. One airport and one archive.");
   head(s, "Original validation, vertical ADE (m)", 0.6, 1.75, 6, NAVY);
   table(s, [["Phase", "Two-point CV", "Smoothed CV", "Full flow", "Selected"], ["Arrivals", fmt(V.arrival_proxy.cv), fmt(V.arrival_proxy.cv_z_fit), fmt(V.arrival_proxy.full_flow), "Smoothed CV"], ["Departures", fmt(V.departure_proxy.cv), fmt(V.departure_proxy.cv_z_fit), fmt(V.departure_proxy.full_flow), "Flow"]],
@@ -582,87 +678,266 @@ pres.addSection({ title: "Appendix" });
     "One seed and a slightly smaller model: a lead for the next test, not a result."], 7.2, 2.35, 5.3, 4.3, { size: 13, gap: 7 });
 }
 
-// A4 (moved from the main talk) Baseline checks
+
+// =====================================================================
+// A13 · altitude-history ablation (original 119 flights)
 // =====================================================================
 {
-  const s = content("A7 · Baseline checks · ADE, metres", "Letting velocity vary, or skipping the sampling, still does not beat two-point CV",
-    "Left: JFK original 667 windows; deterministic fits use the same six retained positions, with the acceleration penalty chosen on the validation day. Right: direct-regression comparison on the same 4,840 windows, three seeds averaged. Point error only.");
-  const A = N.jfk;
-  head(s, "JFK · 667 windows · six retained positions", 0.6, 1.75, 6.0, NAVY);
-  const L = ["Two-point CV", "Constant-acceleration fit", "Flow matching, recent", "Straight-line fit"];
-  s.addChart(pres.charts.BAR, [{ name: "ADE (m)", labels: L, values: [22.184, 23.270, A.recent[0], 26.467] }],
-    chartBase({ x: 0.5, y: 2.1, w: 6.1, h: 3.2, barDir: "bar", chartColors: [SLATE, VIOLET, TEAL, PALE], showValue: true, dataLabelFormatCode: "0.00", dataLabelPosition: "outEnd", dataLabelFontSize: 14, dataLabelFontBold: true,
-      showLegend: false, showTitle: false, valAxisMinVal: 0, valAxisMaxVal: 32, valAxisMajorUnit: 8, valAxisLabelFormatCode: "0", catAxisOrientation: "maxMin", barGapWidthPct: 45, catAxisLabelFontSize: 13 }));
-  const D = N.direct.equal;
-  head(s, "Three airports · 4,840 windows · six recent positions", 6.9, 1.75, 6.0, NAVY);
-  s.addChart(pres.charts.BAR, [{ name: "ADE (m)", labels: ["Two-point CV", "Direct residual regression", "Flow matching"], values: [D.cv[0], D.direct[0], D.flow_matching[0]] }],
-    chartBase({ x: 6.8, y: 2.1, w: 5.95, h: 3.2, barDir: "bar", chartColors: [SLATE, VIOLET, TEAL], showValue: true, dataLabelFormatCode: "0.00", dataLabelPosition: "outEnd", dataLabelFontSize: 14, dataLabelFontBold: true,
-      showLegend: false, showTitle: false, valAxisMinVal: 0, valAxisMaxVal: 48, valAxisMajorUnit: 12, valAxisLabelFormatCode: "0", catAxisOrientation: "maxMin", barGapWidthPct: 45, catAxisLabelFontSize: 13 }));
-  card(s, 0.6, 5.5, 6.0, 1.3, { fill: MIST });
-  txt(s, "Constant acceleration lets velocity vary. A constant-jerk check on fresh JFK dates is on A8.", 0.8, 5.6, 5.6, 1.15, { fontSize: 13 });
-  card(s, 6.9, 5.5, 5.83, 1.3, { fill: MIST });
-  txt(s, "Direct regression: same network, inputs and CV reference, one pass instead of sampling. It beat flow matching by 2.49 m and trailed CV by 4.88 m.", 7.1, 5.6, 5.4, 1.15, { fontSize: 13 });
+  const A = TN.altitude; const ar = A.arrival_proxy; const dp = A.departure_proxy;
+  const s = content("A13 · JFK terminal 3D · altitude history", "Does the network need altitude history? An ablation on the original 119 flights",
+    "Source: JFK altitude-history ablation. Metres; ADE over +5 to +30 s. Original test flights only (58 arrivals, 61 departures), one training seed, 24,466 parameters in every flow arm. Intervals: paired flight bootstrap, 95%.");
+  const rows = [["Forecast", `Arrivals (${ar.n}): vertical ADE`, "Arrivals: 3D ADE", `Departures (${dp.n}): vertical ADE`, "Departures: 3D ADE"]];
+  [["Two-point CV", "cv"], ["CV with smoothed altitude rate", "cv_z_fit"], ["Flow, last altitude only", "last_altitude_only"], ["Flow, altitude rate via CV only", "cv_altitude_only"], ["Flow, full altitude history", "full"]]
+    .forEach(([nm, k]) => rows.push([nm, fmt(ar[k].vertical[0]), fmt(ar[k].three_d[0]), fmt(dp[k].vertical[0]), fmt(dp[k].three_d[0])]));
+  table(s, rows, 0.6, 1.8, 12.13, [3.9, 2.0, 2.0, 2.2, 2.03], { size: 12, rowH: 0.46, hl: [5] });
+  const gain = (v) => `${fmt(-v[0])} m (${fmt(-v[1][1])} to ${fmt(-v[1][0])} m)`;
+  bullets(s, [
+    `Arrivals: full altitude history lowers 3D ADE by ${gain(ar.full_vs_last.three_d)} versus last altitude only, and by ${gain(ar.full_vs_cvalt.three_d)} versus altitude rate via CV only. That second gap comes from the horizontal forecast: vertical ADE changes by ${sgm(ar.full_vs_cvalt.vertical[0])} m (${fmt(ar.full_vs_cvalt.vertical[1][0])} to ${sgm(ar.full_vs_cvalt.vertical[1][1])} m).`,
+    `Departures: full history lowers 3D ADE by ${gain(dp.full_vs_last.three_d)} versus last altitude only. Once CV supplies the altitude rate the gain is ${gain(dp.full_vs_cvalt.three_d)}, which spans zero.`,
+    `Smoothed-altitude CV has the lowest arrival vertical ADE (${fmt(ar.cv_z_fit.vertical[0])} m); two-point CV has the lowest departure vertical ADE (${fmt(dp.cv.vertical[0])} m). One airport, one inspected test cohort.`,
+  ], 0.6, 4.75, 12.13, 2.1, { size: 12.5, gap: 5 });
 }
 
-// A3
+// =====================================================================
+// A14 · mean paths versus draws: flag audit and the hard cutoff cap
+// =====================================================================
 {
-  const s = content("A8 · Kinematic baselines", "Straight-line, constant-acceleration and constant-jerk checks",
-    "Source: variable_velocity_v1 (JFK original 667 windows; ridge penalty chosen on validation) and variable_acceleration_prefix_v1 (fresh JFK: 2,115 windows, four scored days, one UTC hour per date; April 29 supplies 56% of windows). Metres.");
-  head(s, "Original 667 windows: ADE (m)", 0.6, 1.75, 6, NAVY);
-  table(s, [["Retained history", "Straight-line fit", "Constant acceleration"], ["Recent", "26.47", "23.27"], ["Spaced", "33.40", "30.47"], ["Change-selected", "30.61", "26.47"], ["Two-point CV (reference)", "22.18", "22.18"]], 0.6, 2.15, 5.9, [2.5, 1.7, 1.7], { size: 12.5, rowH: 0.44 });
-  txt(s, "Recent acceleration FDE 47.53 m versus 44.06 m for two-point CV.", 0.6, 4.45, 5.9, 0.5, { fontSize: 12.5, color: SLATE });
-  head(s, "Fresh JFK dates: pooled ADE / FDE (m)", 6.9, 1.75, 6, NAVY);
-  table(s, [["Forecast", "Past points", "ADE", "FDE"], ["Two-point CV", "2", "29.83", "60.63"], ["Straight-line fit", "6", "33.28", "65.81"], ["Constant acceleration", "6", "31.61", "65.23"], ["Constant jerk", "6", "31.11", "63.68"]], 6.9, 2.15, 5.83, [2.5, 1.2, 1.0, 1.1], { size: 12.5, rowH: 0.44 });
-  txt(s, "Constant jerk lowered ADE by 0.49 m versus constant acceleration and was 1.29 m above CV. In the 562 high-change windows it cut ADE by 1.04 m and FDE by 3.28 m versus acceleration, and still trailed CV.", 6.9, 4.45, 5.83, 1.1, { fontSize: 12.5 });
-  card(s, 0.6, 5.65, 12.13, 1.15, { fill: MIST });
-  txt(s, "Constant acceleration lets velocity vary; constant jerk lets acceleration vary. In the saved all-airport deterministic comparisons CV led both point metrics at every site: all ten Amelia airports (11,169 windows, 48 airport-days) and the saved 14-airport cohorts (21,016 windows, 67 airport-days).", 0.8, 5.75, 11.7, 1.0, { fontSize: 13 });
+  const Sg = TN.smooth;
+  const s = content("A14 · JFK terminal departures · smoothing", "Mean paths and individual draws answer different questions",
+    "Source: JFK cutoff-smoothness study. Metres; 3D ADE over +5 to +30 s. Flags: speed, vertical rate, acceleration or cutoff jump (definitions on A23). Mean-path columns use the average of the 20 draws; draw columns score each draw. Intervals: paired flight bootstrap.");
+  const mk = (c) => { const rows = [["Forecast", "Mean paths flagged, %", "Draws flagged, %", "Mean-path ADE", "Draw ADE"]];
+    [["Raw flow", "raw"], ["Previous smoother", "prior"], ["Hard cutoff cap", "constrained"], ["Mean-preserving", "mean_preserving"]].forEach(([nm, k]) => { const m = Sg[c].m[k]; rows.push([nm, pc(m.point_flags, 1), pc(m.draw_flags, 1), fmt(m.ade), fmt(m.draw_ade)]); });
+    return rows; };
+  head(s, `Later departures (${Sg.fresh.n}, four June dates)`, 0.6, 1.75, 6.0, NAVY); head(s, `Original departures (${Sg.original.n})`, 6.85, 1.75, 6.0, NAVY);
+  table(s, mk("fresh"), 0.6, 2.15, 5.95, [1.75, 1.1, 1.0, 1.05, 1.05], { size: 11, rowH: 0.42, hl: [4] }); table(s, mk("original"), 6.8, 2.15, 5.93, [1.75, 1.1, 1.0, 1.05, 1.03], { size: 11, rowH: 0.42, hl: [4] });
+  const cf = Sg.fresh.cap_vs_raw_ade; const co = Sg.original.cap_vs_raw_ade; const mp = Sg.fresh.mp_vs_raw_draw_ade;
+  bullets(s, [
+    `Hard cutoff cap (validation chose strength ${fmt(Sg.selected.strength, 0)} and a ${fmt(Sg.selected.cap, 1)} m/s cap): mean-path ADE rose ${fmt(cf[0])} m on later departures (${sgm(cf[1][0])} to ${sgm(cf[1][1])} m) and ${fmt(co[0])} m on the original ones (${sgm(co[1][0])} to ${sgm(co[1][1])} m). It removes cutoff flags but fails the held-out ADE criterion.`,
+    `Mean-preserving smoothing (strength ${fmt(Sg.selected.spread_strength, 0)}): mean paths, their flags and every +30 s position are unchanged. Later draw flags fell ${pc(Sg.fresh.m.raw.draw_flags, 1)}% → ${pc(Sg.fresh.m.mean_preserving.draw_flags, 1)}% and individual-draw ADE fell ${fmt(-mp[0])} m (${fmt(-mp[1][1])} to ${fmt(-mp[1][0])} m).`,
+    "The mean forecast is not what the flags measure: draws are what a sampler hands to a user. This study does not show calibration or safety; the next two slides test calibration.",
+  ], 0.6, 4.55, 12.13, 2.3, { size: 12.5, gap: 5 });
 }
 
-// A4
+// =====================================================================
+// A15 · the first calibration check (104 departures)
+// =====================================================================
 {
-  const A = N.airports3; const n = A.n;
-  const s = content("A9 · History ablation, fresh dates", "Three-airport history ablation: all arms, ADE / FDE in metres",
-    "Source: amelia_history_ablation_v1 (evaluation/results.json). Three-seed averages; equal-airport column weights airports equally. Test dates: DFW Feb 15–17, 2024; Miami Nov 24–26, 2023; Seattle–Tacoma Aug 18–20, 2023. Training 9,973 and validation 3,263 windows from other airports.");
-  const f = (k, key) => `${fmt(A.arms[k][key][0])} / ${fmt(A.arms[k][key][1])}`; const e = (key) => `${fmt(A.equal[key][0])} / ${fmt(A.equal[key][1])}`;
-  const rows = [["Forecast", `Dallas/Fort Worth (${n.KDFW.toLocaleString("en-US")})`, `Miami (${n.KMIA.toLocaleString("en-US")})`, `Seattle–Tacoma (${n.KSEA.toLocaleString("en-US")})`, "Equal-airport mean"]];
-  [["Two-point CV", "cv"], ["Recent, six positions", "recent_6"], ["Spaced, six positions", "spaced_6"], ["Change-selected, six positions", "change_6"], ["Recent, four positions", "recent_4"], ["Recent, two positions", "recent_2"]].forEach(([nm, key]) => rows.push([nm, f("KDFW", key), f("KMIA", key), f("KSEA", key), e(key)]));
-  table(s, rows, 0.6, 1.8, 12.13, [3.3, 2.3, 2.1, 2.3, 2.13], { size: 12.5, rowH: 0.46, hl: [1] });
-  bullets(s, ["Six vs two recent positions: 1.46 m lower ADE (paired 95% interval 1.06–1.83 m lower); each increase in budget helped at every airport on both metrics.",
-    "Fixed six: spaced minus recent ADE +0.10 m (−0.22 to +0.43 m); change-selected minus recent +0.30 m (+0.05 to +0.55 m). Spaced had 0.25 m lower equal-airport FDE; its interval spans zero.",
-    "Two- and four-position arms right-align observations in six slots with an absence marker; every model has 22,156 parameters. Intervals resample days and tracks with seeds fixed."], 0.6, 5.25, 12.13, 1.6, { size: 12.5, gap: 3 });
+  const C = TN.calib; const r = C.m.raw; const m = C.m.smoothed;
+  const s = content("A15 · JFK terminal departures · calibration check", "On 104 new departures, the smoother made the intervals worse",
+    "Source: JFK calibration audit. 104 scoreable departures from six unused June 2022 source dates, flight IDs disjoint from every earlier cohort. Rank intervals use the 5th–16th, 2nd–19th and 1st–20th of 20 sorted draws (targets 52.38, 80.95, 90.48%).");
+  const rows = [["Metric (+10 to +25 s unless stated)", "Raw flow", "Smoothing"],
+    ["Primary coverage gap (pp)", pc(r.gap), pc(m.gap)], ["Coverage gap, all six horizons (pp)", pc(r.gap_all), pc(m.gap_all)], ["Widest interval coverage (target 90.48%)", pc(r.widest) + "%", pc(m.widest) + "%"],
+    ["Mean width of that interval (m)", fmt(r.width), fmt(m.width)], ["Mean coordinate CRPS (m)", fmt(r.crps), fmt(m.crps)], ["Mean 3D energy score (m)", fmt(r.energy3d), fmt(m.energy3d)], ["Joint path energy ÷ √6 (m)", fmt(r.energy), fmt(m.energy)]];
+  table(s, rows, 0.6, 1.8, 7.3, [4.1, 1.6, 1.6], { size: 12, rowH: 0.42 });
+  card(s, 8.2, 1.8, 4.53, 2.6, { fill: "FBE9E5", line: "FBE9E5" });
+  stat(s, 8.45, 1.9, 4.1, `${sgp(m.gap - r.gap)} pp`, `primary gap, smoothed minus raw. Source-date interval ${cip(C.date_ci)}; flight interval ${cip(C.flight_ci)}.`, CORAL, { bigSize: 36, size: 12.5, h: 1.6 });
+  bullets(s, [
+    `The gap worsened on all ${C.by_date_worse} new source dates. Only six dates were available, so the date interval is descriptive.`,
+    "At +5 s every smoothed draw sits at one point, so smoothed interval widths are zero. All +30 s results are identical, and the mean path is preserved.",
+    `The tradeoff: fewer flagged draws and lower individual-draw error, at a cost in interval coverage. Raw flow also under-covers the widest interval (${pc(r.widest)}% against 90.48%), so it has room to improve.`,
+  ], 0.6, 5.6, 12.13, 1.3, { size: 12, gap: 3 });
 }
 
-// A5
+// =====================================================================
+// A16 · first correction (blend family) at JFK, 91 departures
+// =====================================================================
 {
-  const D = N.direct;
-  const s = content("A10 · Direct regression", "Matched direct residual regression versus flow matching",
-    "Source: amelia_direct_residual_v1. Same 4,840 windows, network layout (31→128→128→12), initialization, minibatches, 1,500 AdamW updates and CV reference. Direct regression zeroes the 12 flow-state channels and flow time. Point error only; sample quality is not evaluated.");
-  const rows = [["Airport", "Windows", "Two-point CV", "Direct regression", "Flow matching, six recent"]];
-  [["Dallas/Fort Worth", "KDFW"], ["Miami", "KMIA"], ["Seattle–Tacoma", "KSEA"]].forEach(([nm, k]) => rows.push([nm, N.airports3.n[k].toLocaleString("en-US"), ...["cv", "direct", "flow_matching"].map((a) => `${fmt(D.airports[k][a][0])} / ${fmt(D.airports[k][a][1])}`)]));
-  rows.push(["Equal-airport mean", "4,840", ...["cv", "direct", "flow_matching"].map((a) => `${fmt(D.equal[a][0])} / ${fmt(D.equal[a][1])}`)]);
-  table(s, rows, 0.6, 1.8, 12.13, [3.0, 1.4, 2.5, 2.6, 2.63], { size: 13, rowH: 0.5, hl: [4] });
-  bullets(s, ["Direct regression lowered ADE by 2.49 m versus flow matching (interval 1.37 to 3.47 m) and exceeded CV by 4.88 m.", "At the same checkpoint steps as flow matching, direct regression scored 38.57 / 81.97 m.",
-    "Checkpoints: direct models used validation residual MSE; flow models used validation flow loss; both checked every 100 steps."], 0.6, 4.6, 12.13, 2.2, { size: 13.5 });
+  const R = TN.recal91; const m = R.m; const c = R.ci;
+  const s = content("A16 · JFK terminal departures · first correction", "The looser blend improved on raw flow; the stricter one kept flags but lost coverage",
+    "Source: JFK recalibration study. Settings fitted on the original 65 validation departures (225 candidates); test on 91 departures from six unused dates (Jun 24 to Jul 4, 2022). Gap: primary marginal coverage gap. Intervals: paired source-date bootstrap.");
+  recTable(s, 0.6, 1.8, 8.2, [["Raw flow", m.raw], ["Smoothing alone", m.smoothed], ["Stricter: half of the flag reduction", m.half_benefit], ["Looser: at least 5 points fewer flags", m.five_point_benefit]], { first: 3.4, size: 12, rowH: 0.5, hl: [4] });
+  bullets(s, [
+    `Stricter setting: kept ${pc(R.retained.half_benefit, 1)}% of smoothing’s flag reduction, but its coverage gap stayed ${sgp(m.half_benefit.gap - m.raw.gap)} points above raw (interval ${cip(c.half_benefit.raw.coverage_gap_primary)}).`,
+    `Looser setting: coverage gap ${sgp(m.five_point_benefit.gap - m.raw.gap)} points versus raw (${cip(c.five_point_benefit.raw.coverage_gap_primary)}) and flags ${sgp(m.five_point_benefit.flags - m.raw.flags)} points (${cip(c.five_point_benefit.raw.combined_draw_flag_rate)}); it kept ${pc(R.retained.five_point_benefit, 1)}% of smoothing’s flag reduction.`,
+    `Its joint path energy was ${fmt(m.five_point_benefit.energy - m.raw.energy)} m higher than raw, with an interval spanning zero (${fmt(c.five_point_benefit.raw.joint_path_energy_m[0])} to ${sgm(c.five_point_benefit.raw.joint_path_energy_m[1])} m).`,
+    "Neither setting both restored raw coverage and kept at least half of the flag reduction. That motivated the smooth-displacement correction.",
+  ], 0.6, 4.6, 12.13, 2.3, { size: 12.5, gap: 5 });
+  card(s, 9.05, 1.8, 3.68, 2.2, { fill: MIST });
+  txt(s, "A blend of raw and smoothed draw deviations, with separate horizontal and vertical spread scales, full strength through +20 s, half at +25 s, and every +30 s position kept.", 9.25, 1.9, 3.3, 2.05, { fontSize: 12 });
 }
 
-// A6
+// =====================================================================
+// A17 · frozen JFK blend corrections on Heathrow and Schiphol
+// =====================================================================
 {
-  const s = content("A11 · Transfer, adaptation and motion rule", "Whole-airport transfer, local adaptation and a motion-based routing rule",
-    "Sources: amelia_zero_shot_v1, amelia_target_adaptation_v1, amelia_target_only_v1, amelia_motion_gate_v1 and _replication_v1. ADE / FDE in metres; 4,358 windows at DFW, Miami and Seattle–Tacoma, equal-airport means. Prior test dates had been scored before the adaptation and rule studies, so these are follow-ups, not locked tests.");
-  head(s, "Transfer and adaptation (4,358 windows)", 0.6, 1.75, 6, NAVY);
-  table(s, [["Forecast", "ADE / FDE (m)"], ["Two-point CV", "36.30 / 77.11"], ["Zero-shot flow matching", "43.72 / 95.35"], ["Adapted, 8 labelled windows", "44.11 / 94.69"], ["Adapted, 32 windows", "40.18 / 85.64"], ["Adapted, 64 windows", "40.20 / 85.40"],
-    ["Adapted, one labelled day", "39.39 / 84.15"], ["Target-only from scratch, one day", "50.00 / 86.72"]], 0.6, 2.15, 6.0, [3.7, 2.3], { size: 12, rowH: 0.4, hl: [1] });
-  head(s, "Motion rule (flow only when manoeuvring)", 6.95, 1.75, 5.8, NAVY);
-  table(s, [["ADE (m)", "Original 4,358", "Replication 9,257"], ["Two-point CV", "36.30", "33.491"], ["Always adapted flow", "39.39", "36.436"], ["Motion rule", "36.09", "33.266"]], 6.95, 2.15, 5.78, [2.5, 1.6, 1.68], { size: 12, rowH: 0.4 });
-  bullets(s, ["Rule: flow if observed acceleration ≥ 0.40 m/s² or heading change ≥ 20° (both speeds ≥ 2 m/s); thresholds chosen on validation only.", "Replication: 22 new days, same airports; paired ADE interval vs CV −0.525 to −0.005 m; Miami worsened. Original: 696 of 4,358 windows routed to flow; interval includes zero."], 6.95, 3.95, 5.78, 2.8, { size: 12, gap: 4 });
-  txt(s, "Pretraining lowered ADE at every label budget; CV led at every airport and horizon.", 0.6, 5.5, 6.0, 0.6, { fontSize: 12.5, color: SLATE });
+  const T_ = TN.transfer; const H = T_.EGLL; const S = T_.EHAM;
+  const s = content("A17 · Earlier European blend corrections · frozen JFK transfer", "Frozen JFK settings lowered flags at Heathrow and Schiphol but not coverage error",
+    "Source: JFK-to-Europe transfer study. 320 Heathrow and 130 Schiphol departures on the six June–July 2022 source dates used for the JFK correction test; no local fitting. Half-benefit and five-point name the JFK validation targets.");
+  const items = (b) => [["Raw flow", b.m.raw], ["Smoothing alone", b.m.smoothed], ["Half-benefit setting", b.m.half_benefit], ["Five-point setting", b.m.five_point_benefit]];
+  head(s, `Heathrow (${H.n})`, 0.6, 1.75, 6, NAVY); head(s, `Schiphol (${S.n})`, 6.85, 1.75, 6, NAVY);
+  recTable(s, 0.6, 2.15, 5.95, items(H), { first: 2.1, size: 11, rowH: 0.42 }); recTable(s, 6.8, 2.15, 5.93, items(S), { first: 2.1, size: 11, rowH: 0.42 });
+  bullets(s, [
+    "Both settings improved coverage relative to smoothing alone, but neither matched raw marginal coverage at either airport.",
+    `Both lowered flags relative to raw on all six source dates at each airport. The half-benefit setting kept ${pc(H.retained.half_benefit, 1)}% (Heathrow) and ${pc(S.retained.half_benefit, 1)}% (Schiphol) of smoothing’s flag reduction.`,
+    "The raw coverage gap was largest on the north coordinate at both airports, and horizontal acceleration was the most frequent raw flag. This test does not separate local track geometry, archive sampling and other cohort differences.",
+    `Mean-path 3D ADE and +30 s error are identical across methods (Heathrow ${fk(H.m.raw.ade3d)} and ${fk(H.m.raw.fde3d)} m; Schiphol ${fk(S.m.raw.ade3d)} and ${fk(S.m.raw.fde3d)} m).`,
+  ], 0.6, 4.65, 12.13, 2.2, { size: 12.5, gap: 4 });
 }
+
+// =====================================================================
+// A18 · local fit of the same blend family
+// =====================================================================
+{
+  const L = TN.local; const H = L.EGLL; const S = L.EHAM;
+  const s = content("A18 · Earlier European blend corrections · local fit", "Fitting the blend locally still left larger coverage gaps than raw flow",
+    "Source: local recalibration study. Settings fitted on four July dates (177 Heathrow, 64 Schiphol departures) and tested on six later dates (265 and 92 departures). Frozen JFK rows are the A17 settings on these same flights.");
+  const items = (b) => [["Raw flow", b.m.raw], ["Smoothing alone", b.m.smoothed], ["Frozen JFK half-benefit", b.m.jfk_half_benefit], ["Frozen JFK five-point", b.m.jfk_five_point_benefit], ["Local half-benefit", b.m.half_benefit], ["Local five-point", b.m.five_point_benefit]];
+  head(s, `Heathrow (${H.n})`, 0.6, 1.75, 6, NAVY); head(s, `Schiphol (${S.n})`, 6.85, 1.75, 6, NAVY);
+  recTable(s, 0.6, 2.15, 5.95, items(H), { first: 2.1, size: 10.5, rowH: 0.36 }); recTable(s, 6.8, 2.15, 5.93, items(S), { first: 2.1, size: 10.5, rowH: 0.36 });
+  const dg = (b, k) => b.m[k].gap - b.m.raw.gap; const df = (b, k) => b.m[k].flags - b.m.raw.flags;
+  bullets(s, [
+    `Local half-benefit at Heathrow: flags ${sgp(df(H, "half_benefit"))} points (${pc(H.retained.half_benefit, 1)}% of smoothing’s reduction), coverage gap ${sgp(dg(H, "half_benefit"))} points (${cip(H.ci.half_benefit.raw.coverage_gap_primary)}). Local five-point at Schiphol: flags ${sgp(df(S, "five_point_benefit"))} points, short of the five-point target; gap ${sgp(dg(S, "five_point_benefit"))} points (${cip(S.ci.five_point_benefit.raw.coverage_gap_primary)}).`,
+    "Both local corrections had a larger coverage gap than raw on each of the six dates at both airports.",
+    `The frozen JFK five-point setting had the lowest aggregate gap at Heathrow, ${fmt(-dg(H, "jfk_five_point_benefit") * 100)} points below raw with an interval spanning zero (${cip(H.ci.jfk_five_point_benefit.raw.coverage_gap_primary)}); at Schiphol it was ${sgp(dg(S, "jfk_five_point_benefit"))} points above raw.`,
+    "These comparisons are why a different kind of correction, one that adds smooth spread instead of blending raw deviations, was tested next (A19 to A22).",
+  ], 0.6, 4.95, 12.13, 1.95, { size: 12, gap: 3 });
+}
+
+// =====================================================================
+// A19 · the correction in full
+// =====================================================================
+{
+  const M = TN.math;
+  const s = content("A19 · Smooth-spread correction in full", "Rank transform, shape, and why the mean and endpoints stay fixed",
+    "Source: rank_scores, mode_shape and add_mode in run_jfk_recalibration_modes.py; smooth_spread in run_jfk_cutoff_smoothness.py. The equations were run against these functions on test arrays (agreement to 1e-9). Index j is the draw, a the coordinate, t the seconds after cutoff.");
+  head(s, "1 · Rank each raw draw, separately for east, north and altitude", 0.6, 1.72, 12.1, TEAL);
+  s.addImage({ path: img("eqc_rank.png"), x: 0.6, y: 2.08, w: 11.4, h: 11.4 * TN.aspect["eqc_rank.png"], altText: "s sub j,a is the mean of the raw displacement at t equals 5, 10, 15, 20, 25; r sub j,a is the rank of s among the 20 draws, 0 to 19." });
+  head(s, "2 · Turn the rank into a centred normal score", 0.6, 2.95, 6.5, TEAL);
+  s.addImage({ path: img("eqc_z.png"), x: 0.6, y: 3.3, w: 2.2, h: 2.2 * TN.aspect["eqc_z.png"], altText: "z sub j,a equals the inverse normal distribution function of (r plus 0.5) over 20." });
+  txt(s, `Ranks 0 to 19 map to scores from ${fmt(M.z_min)} to ${sgm(M.z_max)}, symmetric about zero, with root-mean-square ${fmt(M.z_rms, 3)}. A stable sort breaks ties, so each coordinate’s ranks form a permutation of 0 to 19.`, 3.3, 3.3, 9.4, 0.6, { fontSize: 12.5 });
+  head(s, "3 · Add the shape (the sine arch selected in every reported experiment)", 0.6, 3.95, 12.1, TEAL);
+  s.addImage({ path: img("eqc_main.png"), x: 0.6, y: 4.3, w: 6.2, h: 6.2 * TN.aspect["eqc_main.png"], altText: "x corrected equals x smoothed plus A sub a z sub j,a sine of pi t over 30." });
+  txt(s, `A is a length in metres per coordinate. Shape at +5 to +30 s: ${M.shape.map((v) => fmt(v)).join(", ")}. An early-weighted shape was searched and never selected. No future label is needed at forecast time.`, 7.1, 4.25, 5.6, 0.85, { fontSize: 12 });
+  head(s, "4 · Why the mean and every endpoint stay fixed", 0.6, 5.2, 12.1, TEAL);
+  s.addImage({ path: img("eqc_sum.png"), x: 0.6, y: 5.55, w: 5.6, h: 5.6 * TN.aspect["eqc_sum.png"], altText: "The rank scores sum to zero, so the average corrected draw equals the average smoothed draw at every time." });
+  txt(s, "The smoother already returns the raw mean path and the raw +30 s draws (checked in code to 1e-10). The score sum is zero, and sin(π·30/30) = 0, so the correction moves neither the mean nor any endpoint. Spread is added at +5 s, where the smoother collapses the draws.", 6.6, 5.5, 6.1, 1.3, { fontSize: 12 });
+}
+
+// =====================================================================
+// A20 · choosing the amplitudes on validation, then freezing them
+// =====================================================================
+{
+  const F = TN.fit;
+  const s = content("A20 · Smooth-spread correction · selection and transfer", "Amplitudes were chosen on validation dates under a flag constraint, then frozen",
+    "Source: Heathrow and Schiphol validation fits (jfk_recalibration_modes_v1) and the Frankfurt protocols. Validation uses four July 2022 source dates. Gap: primary marginal coverage gap. Flags: share of draws over a threshold. Both measured on validation flights.");
+  s.addImage({ path: img("eqc_sel.png"), x: 0.6, y: 1.75, w: 6.4, h: 6.4 * TN.aspect["eqc_sel.png"], altText: "A hat is the amplitude vector that minimizes the validation coverage gap subject to the validation flag rate being at most c." });
+  bullets(s, [
+    `Search: nine amplitudes (${F.amplitude_grid_m.join(", ")} m) for each of east, north and altitude, with a sine or an early-weighted shape: ${F.EGLL.settings.toLocaleString("en-US")} settings.`,
+    "Constraint c: half of smoothing’s flag reduction (the midpoint of raw and smoothed validation flags), or raw minus five points. Ties go to lower joint path energy, then fewer flags.",
+    "Validation labels are used only here. Test dates are never used to choose A.",
+  ], 0.6, 2.55, 6.3, 2.5, { size: 12, gap: 5 });
+  const e = F.EGLL; const h = F.EHAM; const fp = (v) => pc(v);
+  table(s, [["Validation fit", "Heathrow (177)", "Schiphol (64)"],
+    ["Raw: gap pp / flags %", `${fp(e.raw.coverage_gap_primary)} / ${fp(e.raw.combined_draw_flag_rate)}`, `${fp(h.raw.coverage_gap_primary)} / ${fp(h.raw.combined_draw_flag_rate)}`],
+    ["Smoothing: gap / flags", `${fp(e.smoothed.coverage_gap_primary)} / ${fp(e.smoothed.combined_draw_flag_rate)}`, `${fp(h.smoothed.coverage_gap_primary)} / ${fp(h.smoothed.combined_draw_flag_rate)}`],
+    ["Flag ceiling, half-benefit (%)", fp(e.ceilings.half_benefit), fp(h.ceilings.half_benefit)],
+    ["Half-benefit A (E/N/Alt, m)", e.selected.half_benefit.amplitude_m.join(" / "), h.selected.half_benefit.amplitude_m.join(" / ")],
+    ["Its gap / flags", `${fp(e.selected.half_benefit.coverage_gap_primary)} / ${fp(e.selected.half_benefit.combined_draw_flag_rate)}`, `${fp(h.selected.half_benefit.coverage_gap_primary)} / ${fp(h.selected.half_benefit.combined_draw_flag_rate)}`],
+    ["Five-point A (E/N/Alt, m)", e.selected.five_point.amplitude_m.join(" / "), h.selected.five_point.amplitude_m.join(" / ") + " (same)"],
+    ["Its gap / flags", `${fp(e.selected.five_point.coverage_gap_primary)} / ${fp(e.selected.five_point.combined_draw_flag_rate)}`, "same"]],
+    7.2, 1.8, 5.53, [2.3, 1.62, 1.61], { size: 11, rowH: 0.42 });
+  card(s, 0.6, 5.5, 12.13, 1.3, { fill: "DDF1F1" });
+  txt(s, [{ text: "Frankfurt without retuning. ", options: { bold: true, color: TEAL } },
+    { text: "Both half-benefit settings (Heathrow 25/300/25 m, Schiphol 150/150/25 m) were frozen from these fits and declared before scoring. The first Frankfurt block (122 departures) uses the same six source dates as the Heathrow and Schiphol tests but different flights. The later block (135 departures) uses six later dates, Aug 8 to 18, 2022, and shares no flight IDs with the first. Nothing at Frankfurt was fitted." }], 0.85, 5.58, 11.65, 1.2, { fontSize: 13 });
+}
+
+// =====================================================================
+// A21 · smooth-spread comparisons at Heathrow and Schiphol
+// =====================================================================
+{
+  const M = TN.modes; const H = M.EGLL; const S = M.EHAM;
+  const s = content("A21 · Smooth-spread correction · Heathrow and Schiphol", "Full comparison on six unused dates: raw, smoothing, earlier corrections and smooth spread",
+    "Source: smooth-spread study at Heathrow (307 departures) and Schiphol (98), six dates Jul 26 to Aug 6, 2022. Frozen JFK and previous local rows are the A17 and A18 settings on the same flights. Gap: primary marginal coverage gap. Intervals: paired source-date bootstrap.");
+  const items = (b) => [["Raw flow", b.m.raw], ["Smoothing alone", b.m.smoothed], ["Frozen JFK half-benefit", b.m.jfk_half_benefit], ["Frozen JFK five-point", b.m.jfk_five_point_benefit], ["Previous local half-benefit", b.m.half_benefit], ["Previous local five-point", b.m.five_point_benefit], ["Smooth spread, half-benefit", b.m.mode_half_benefit], ["Smooth spread, five-point", b.m.mode_five_point]];
+  head(s, `Heathrow (${H.n})`, 0.6, 1.72, 6, NAVY); head(s, `Schiphol (${S.n}); both rules chose one setting`, 6.85, 1.72, 6, NAVY);
+  recTable(s, 0.6, 2.08, 5.95, items(H), { first: 2.35, size: 10, rowH: 0.34, hl: [7] }); recTable(s, 6.8, 2.08, 5.93, items(S), { first: 2.35, size: 10, rowH: 0.34, hl: [7] });
+  const ch = M.ci_vs_raw.EGLL; const cs = M.ci_vs_raw.EHAM;
+  const dg = (b) => b.m.mode_half_benefit.gap - b.m.raw.gap; const df = (b) => b.m.mode_half_benefit.flags - b.m.raw.flags;
+  bullets(s, [
+    `Heathrow: gap ${sgp(dg(H))} points (${cip(ch.coverage_gap_primary)}), flags ${sgp(df(H))} points (${cip(ch.combined_draw_flag_rate)}); ${pc(H.retained.mode_half_benefit, 1)}% of smoothing’s flag reduction. Coverage improved on ${H.dates_gap_better} of 6 dates, flags on ${H.dates_flags_better} of 6.`,
+    `Schiphol: gap ${sgp(dg(S))} points (${cip(cs.coverage_gap_primary)}), flags ${sgp(df(S))} points (${cip(cs.combined_draw_flag_rate)}), short of five points; ${pc(S.retained.mode_half_benefit, 1)}% of the reduction. Coverage improved on ${S.dates_gap_better} of 6 dates, flags on ${S.dates_flags_better} of 6.`,
+    `Fitted amplitudes (east/north/altitude): Heathrow half-benefit 25/300/25 m, five-point 0/0/25 m; Schiphol 150/150/25 m. The sine shape was selected at both. Joint path energy improved at both airports; the widest intervals still under-cover.`,
+  ], 0.6, 5.4, 12.13, 1.5, { size: 11, gap: 3 });
+}
+
+// =====================================================================
+// A22 · Frankfurt, both blocks
+// =====================================================================
+{
+  const F1 = TN.fra1; const F2 = TN.fra2;
+  const s = content("A22 · Smooth-spread correction · Frankfurt", "Frankfurt, two blocks, both frozen settings, no Frankfurt fitting",
+    "Source: Frankfurt and Frankfurt replication reports. Settings frozen from the Heathrow and Schiphol validation fits. One archive and one frozen checkpoint, so the blocks replicate within that setting. Intervals: paired source-date bootstrap, descriptive.");
+  const items = (b) => [["Raw flow", b.m.raw], ["Smoothing alone", b.m.smoothed], ["Frozen Heathrow", b.m.heathrow_frozen], ["Frozen Schiphol", b.m.schiphol_frozen]];
+  const o = { cols: ["gap", "gap_all", "widest", "flags", "energy"], hdr: { gap: "Gap, pp", gap_all: "All hor., pp", widest: "Widest, %", flags: "Flags, %", energy: "Energy, m" }, first: 1.6, size: 10.5, rowH: 0.4, hl: [4] };
+  head(s, `First block · ${F1.n} departures · Jul 26 to Aug 6`, 0.6, 1.72, 6, NAVY); head(s, `Later block · ${F2.n} departures · Aug 8 to 18`, 6.85, 1.72, 6, NAVY);
+  recTable(s, 0.6, 2.08, 5.95, items(F1), o); recTable(s, 6.8, 2.08, 5.93, items(F2), o);
+  const d = (F, k, key) => F.m[k][key] - F.m.raw[key];
+  const lr = F2.loo_range.schiphol_frozen;
+  bullets(s, [
+    `Later block, frozen Schiphol: gap ${sgp(d(F2, "schiphol_frozen", "gap"))} points (${cip(F2.ci.schiphol_frozen.raw.coverage_gap_primary)}), flags ${sgp(d(F2, "schiphol_frozen", "flags"))} points (${cip(F2.ci.schiphol_frozen.raw.combined_draw_flag_rate)}); better on all six dates. Dropping any one date, the gap fell ${fmt(-lr.gap[1] * 100)} to ${fmt(-lr.gap[0] * 100)} points and flags ${fmt(-lr.flags[1] * 100)} to ${fmt(-lr.flags[0] * 100)} points. It kept ${pc(F2.retained.schiphol_frozen, 1)}% of smoothing’s flag reduction.`,
+    `Later block, frozen Heathrow: flags ${sgp(d(F2, "heathrow_frozen", "flags"))} points, but the primary gap changed ${sgp(d(F2, "heathrow_frozen", "gap"))} points (${cip(F2.ci.heathrow_frozen.raw.coverage_gap_primary)}), the all-horizon gap rose ${fmt(d(F2, "heathrow_frozen", "gap_all") * 100)} points, and the primary result changes sign when one date is dropped.`,
+    `First block, frozen Schiphol: gap ${sgp(d(F1, "schiphol_frozen", "gap"))} (${cip(F1.ci.schiphol_frozen.raw.coverage_gap_primary)}), flags ${sgp(d(F1, "schiphol_frozen", "flags"))} (${cip(F1.ci.schiphol_frozen.raw.combined_draw_flag_rate)}); coverage better on ${F1.dates_better.schiphol_frozen[0]} of 6 dates, flags on ${F1.dates_better.schiphol_frozen[1]} of 6; ${pc(F1.retained.schiphol_frozen, 1)}% retained. Frozen Heathrow: flags ${sgp(d(F1, "heathrow_frozen", "flags"))} points; gap ${sgp(d(F1, "heathrow_frozen", "gap"))} points (${cip(F1.ci.heathrow_frozen.raw.coverage_gap_primary)}); all-horizon +${fmt(d(F1, "heathrow_frozen", "gap_all") * 100)}.`,
+    `Mean-path 3D ADE and +30 s error are identical across methods: ${fk(F1.m.raw.ade3d)} and ${fk(F1.m.raw.fde3d)} m (first block), ${fk(F2.m.raw.ade3d)} and ${fk(F2.m.raw.fde3d)} m (later block).`,
+  ], 0.6, 4.75, 12.13, 2.15, { size: 11, gap: 3 });
+}
+
+// =====================================================================
+// A23 · metric definitions and robustness
+// =====================================================================
+{
+  const F2 = TN.fra2; const L = TN.limits;
+  const s = content("A23 · Metric definitions and robustness", "What the gap, the flags and the intervals mean, and what they do not show",
+    "Source: calibration, trajectory-violation and Frankfurt reports. The thresholds are diagnostic choices for this study, not operational limits. Observed tracks can also trigger the screen. Six source dates per block, one archive, one checkpoint.");
+  bullets(s, [
+    "Primary coverage gap: mean absolute difference between observed and target coverage of three central rank intervals of the 20 draws (5th–16th, 2nd–19th, 1st–20th; targets 52.38%, 80.95%, 90.48%), over east, north, altitude and +10, +15, +20, +25 s. Marginal: one coordinate and time at a time.",
+    "+5 s and +30 s are reported separately because the postprocessors treat them differently: smoothing collapses +5 s, and every method keeps all +30 s draws. The all-horizon gap includes both.",
+    "Combined flag rate: share of draws that break at least one threshold (speed, vertical rate, acceleration, cutoff velocity jump), averaged over flights.",
+    "Joint path energy keeps each six-step path as one vector, divided by √6. It is separate from marginal coverage and can move the other way.",
+    "Date-level intervals resample six source dates and are descriptive. Leave-one-date-out checks drop each date in turn. The two Frankfurt blocks replicate within one archive and one frozen checkpoint.",
+  ], 0.6, 1.75, 7.0, 5.1, { size: 12, gap: 6 });
+  head(s, "Diagnostic thresholds", 7.9, 1.75, 4.8, NAVY);
+  table(s, [["Check", "Limit"], ["Horizontal speed", `${fmt(L.horizontal_speed_mps, 0)} m/s`], ["Vertical rate", `${fmt(L.vertical_rate_mps, 0)} m/s`], ["Horizontal acceleration", `${fmt(L.horizontal_acceleration_mps2, 0)} m/s²`], ["Vertical acceleration", `${fmt(L.vertical_acceleration_mps2, 0)} m/s²`], ["Cutoff velocity jump", "25 m/s per axis group"]],
+    7.9, 2.1, 4.83, [2.8, 2.03], { size: 11, rowH: 0.34 });
+  head(s, "Later Frankfurt block: gap by date (pp)", 7.9, 4.3, 4.8, NAVY);
+  const ds = Object.keys(F2.m.raw.by_date); const lab = ds.map((d) => d.slice(5).replace("-", "/"));
+  s.addChart(pres.charts.BAR, [{ name: "Raw flow", labels: lab, values: ds.map((d) => Number((F2.m.raw.by_date[d].gap * 100).toFixed(2))) }, { name: "Frozen Schiphol", labels: lab, values: ds.map((d) => Number((F2.m.schiphol_frozen.by_date[d].gap * 100).toFixed(2))) }],
+    chartBase({ x: 7.8, y: 4.6, w: 4.95, h: 2.25, barDir: "col", barGrouping: "clustered", chartColors: [SLATE, TEAL], showValue: false, showLegend: true, legendPos: "b", showTitle: false, valAxisMinVal: 0, valAxisMaxVal: 40, valAxisMajorUnit: 10, valAxisLabelFormatCode: "0", catAxisLabelFontSize: 10.5, legendFontSize: 10.5, barGapWidthPct: 40 }));
+}
+
+// =====================================================================
+// 11. Heathrow video (aggregate and one failure case)
+// =====================================================================
+{
+  const Hh = N.heathrow;
+  const s = content("A24 · Heathrow video · camera-relative pixels", "At Heathrow, four retained video frames did not help, and one swapped frame shows why it can go wrong",
+    "Source: saved Heathrow results and audit. Pixels in a 640×360 frame, horizon ≈3 s; not comparable with metres. Footage: Simon Boddy, “RAF C-17 being marshalled at Heathrow”, CC BY-SA 2.0. Camera motion and weak labels are plausible causes. FDE and case details: A25, A26.", 26);
+  head(s, "ADE (px), forecasts out to about 3 seconds", 0.6, 1.75, 5.8, NAVY);
+  const order = [["Track-only", "track_only"], ["CV", "cv"], ["Recent", "recent_b4"], ["Feature change", "feature_change_b4"], ["Spaced", "spaced_b4"]];
+  s.addChart(pres.charts.BAR, [{ name: "ADE (px)", labels: order.map((o) => o[0]), values: order.map((o) => Hh[o[1]][0]) }],
+    chartBase({ x: 0.5, y: 2.05, w: 5.9, h: 3.1, barDir: "col", chartColors: [NAVY, SLATE, TEAL, AMBER, VIOLET], showValue: true, dataLabelFormatCode: "0.00", dataLabelPosition: "outEnd", dataLabelFontSize: 14, dataLabelFontBold: true,
+      showLegend: false, showTitle: false, valAxisMinVal: 0, valAxisMaxVal: 12, valAxisMajorUnit: 3, valAxisLabelFormatCode: "0", catAxisLabelFontSize: 11.5, barGapWidthPct: 45 }));
+  txt(s, "Video models add 4 history frames and 2 current frames to the same two annotated positions.", 0.6, 5.2, 5.8, 0.5, { fontSize: 12, color: SLATE });
+  card(s, 0.6, 5.75, 5.8, 1.1, { fill: "FBF1DC", line: "FBF1DC" });
+  txt(s, "Read with care: one inspected C-17 clip, 14 overlapping windows, weak camera-relative labels. Dropping one window can flip recent versus feature change.", 0.8, 5.83, 5.4, 0.95, { fontSize: 12.5 });
+  head(s, "heathrow_006: both visual forecasts drift right while the reference moves left", 6.7, 1.75, 6.03, NAVY);
+  const times = ["9.009", "10.010", "11.011", "12.012", "13.013", "14.014", "15.015", "16.016"];
+  const recentKeep = [2, 3, 4, 5], changeKeep = [1, 3, 4, 5];
+  const x0 = 8.75, step = 0.5;
+  txt(s, "Frame (s)", 6.7, 2.45, 1.9, 0.22, { fontSize: 10.5, color: SLATE });
+  times.forEach((t, i) => txt(s, t, x0 + i * step - 0.25, 2.45, 0.5, 0.22, { fontSize: 9.5, color: SLATE, align: "center" }));
+  [["Recent", recentKeep, TEAL, 2.85], ["Feature change", changeKeep, AMBER, 3.22]].forEach(([nm, keep, col, y]) => {
+    txt(s, nm, 6.7, y - 0.12, 1.95, 0.26, { fontSize: 12, bold: true, color: col });
+    times.forEach((t, i) => { if (i >= 6) dot(s, x0 + i * step, y, 0.22, { fill: NAVY }); else if (keep.includes(i)) dot(s, x0 + i * step, y, 0.22, { fill: col }); else dot(s, x0 + i * step, y, 0.22, { fill: WHITE, line: PALE }); });
+  });
+  s.addImage({ path: img("fig_heathrow006_traj.png"), x: 6.9, y: 3.45, w: 5.6, h: 5.6 * N.aspect["fig_heathrow006_traj.png"], altText: "heathrow_006: image-plane forecasts for the annotated reference, track-only flow, recent four frames and feature-change four frames." });
+}
+
 
 // A7
 {
   const Hh = N.heathrow;
-  const s = content("A12 · Heathrow video, all models", "Heathrow video: every model, in pixels",
-    "Source: saved Heathrow results (run 584920); audit replay in FOUR_FRAME_AUDIT.md. Training: Taipei and Dubai (20 windows); validation: Toronto (14); test: one Heathrow C-17 recording (14 overlapping windows). 61,350 parameters per model, 1,000 updates, one seed. Sources credited on A20.");
+  const s = content("A25 · Heathrow video, all models", "Heathrow video: every model, in pixels",
+    "Source: saved Heathrow results (run 584920); audit replay in FOUR_FRAME_AUDIT.md. Training: Taipei and Dubai (20 windows); validation: Toronto (14); test: one Heathrow C-17 recording (14 overlapping windows). 61,350 parameters per model, 1,000 updates, one seed. Sources credited on A34.");
   const rows = [["Condition", "History frames", "Current frames", "ADE (px)", "FDE (px)"]];
   [["Track-only flow", "track_only", 0, 0], ["Two-point constant velocity", "cv", 0, 0], ["Recent", "recent_b4", 4, 2], ["Feature change", "feature_change_b4", 4, 2], ["Spaced", "spaced_b4", 4, 2], ["Recent", "recent_b2", 2, 2], ["Spaced", "spaced_b2", 2, 2], ["Feature change", "feature_change_b2", 2, 2], ["Current-only flow", "current_only", 0, 2]]
     .forEach(([nm, k, h, c]) => rows.push([nm, String(h), String(c), fmt(Hh[k][0]), fmt(Hh[k][1])]));
@@ -671,20 +946,52 @@ pres.addSection({ title: "Appendix" });
     "Frames are frozen ResNet18 features; selection is past-only. Labels come from reviewed Lucas–Kanade candidates with an assumed 8 px scale and no agreement study.", "Retained-frame count measures what reaches the forecaster, not video encoding cost."], 8.3, 1.8, 4.43, 5.0, { size: 12.5, gap: 5 });
 }
 
+
 // A10 (Heathrow case detail)
 {
   const c = N.heathrow_006;
-  const s = content("A13 · Heathrow case", "heathrow_006 in detail: errors at each future step",
+  const s = content("A26 · Heathrow case", "heathrow_006 in detail: errors at each future step",
     "Source: saved Heathrow results and audit. Pixels (640×360 frame). Footage: Simon Boddy, “RAF C-17 being marshalled at Heathrow”, CC BY-SA 2.0; the figure shows model outputs, not frames. One case cannot attribute the failure.");
   s.addImage({ path: img("fig_heathrow006.png"), x: 0.6, y: 1.8, w: 8.5, h: 8.5 * N.aspect["fig_heathrow006.png"], altText: "heathrow_006 trajectories and error at each future step." });
   table(s, [["Model", "Case ADE", "Case FDE"], ["Track-only", fmt(c.track_only), fmt(c.final_err.track)], ["Constant velocity", fmt(c.cv), fmt(c.final_err.cv)], ["Recent", fmt(c.recent_b4), fmt(c.final_err.recent)], ["Feature change", fmt(c.feature_change_b4), fmt(c.final_err.change)]], 9.4, 1.9, 3.33, [1.55, 0.89, 0.89], { size: 11.5, rowH: 0.4 });
   txt(s, `At +3 s the reference x is ${fmt(c.x_final.truth)} px; the recent and feature-change means are ${fmt(c.x_final.recent)} and ${fmt(c.x_final.change)} px: right, while the reference moves left.`, 9.4, 4.2, 3.33, 1.6, { fontSize: 12.5 });
 }
 
+
+// =====================================================================
+// 13. Actual timestamps
+// =====================================================================
+{
+  const T = N.actual_time_table; const C = N.actual_time_calls;
+  const s = content("A27 · Heathrow and Schiphol surface ADS-B · summary", "Real report times cut flow dispatches by 74%, yet timestamp-aware CV stayed best",
+    "Source: Heathrow–Schiphol timing study. 766 windows (Heathrow 204, Schiphol 562), eight dates, equal-airport means, frozen thresholds. Dispatches = how often flow would run (reconstructed; latency not measured). ADS-B metres, separate from the Heathrow video.");
+  head(s, "Flow dispatches (of 766 windows)", 0.6, 1.75, 4.2, NAVY);
+  s.addChart(pres.charts.BAR, [{ name: "Dispatches", labels: ["Always flow", "Fixed-spacing rule", "Actual-time rule"], values: [C.always_flow, C.fixed, C.actual] }],
+    chartBase({ x: 0.5, y: 2.1, w: 4.3, h: 3.4, barDir: "col", chartColors: [AMBER, VIOLET, TEAL], showValue: true, dataLabelFormatCode: "0", dataLabelPosition: "outEnd", dataLabelFontSize: 16, dataLabelFontBold: true,
+      showLegend: false, showTitle: false, valAxisMinVal: 0, valAxisMaxVal: 900, valAxisMajorUnit: 300, valAxisLabelFormatCode: "0", barGapWidthPct: 45, catAxisLabelFontSize: 12 }));
+  head(s, "ADE, equal-airport mean (m)", 5.1, 1.75, 7.5, NAVY);
+  const L = [["Actual-time CV", "actual_time_cv", SLATE], ["Actual-time rule", "actual_routing", TEAL], ["Nominal 5 s CV", "nominal_cv", PALE], ["Fixed-spacing rule", "fixed_routing", VIOLET]];
+  s.addChart(pres.charts.BAR, [{ name: "ADE (m)", labels: L.map((l) => l[0]), values: L.map((l) => T[l[1]].ade) }],
+    chartBase({ x: 5.0, y: 2.1, w: 7.75, h: 3.4, barDir: "bar", chartColors: L.map((l) => l[2]), showValue: true, dataLabelFormatCode: "0.00", dataLabelPosition: "outEnd", dataLabelFontSize: 13, dataLabelFontBold: true,
+      showLegend: false, showTitle: false, valAxisMinVal: 0, valAxisMaxVal: 60, valAxisMajorUnit: 15, valAxisLabelFormatCode: "0", catAxisOrientation: "maxMin", barGapWidthPct: 40, catAxisLabelFontSize: 12.5 }));
+  const cw = 3.88;
+  const cards = [
+    ["Rule: 453 → 117 dispatches", "Error falls from 46.94 to 43.98 m ADE versus fixed spacing, a clear gain."],
+    ["Actual-time CV leads: 32.22 m", "Adding the same CV fallback to the router (32.70 m) is within noise of CV alone."],
+    ["Why the timestamps matter", "Fixed spacing read timing offsets as acceleration; actual intervals remove that artefact."],
+  ];
+  cards.forEach((c, i) => {
+    const x = 0.6 + i * (cw + 0.23); card(s, x, 5.65, cw, 1.12, { fill: i === 1 ? "DDF1F1" : MIST });
+    txt(s, c[0], x + 0.18, 5.71, cw - 0.3, 0.28, { fontSize: 12.5, bold: true, color: i === 1 ? TEAL : NAVY });
+    txt(s, c[1], x + 0.18, 6.0, cw - 0.3, 0.75, { fontSize: 11.5 });
+  });
+}
+
+
 // A8
 {
   const T = N.actual_time_table; const P = N.actual_time_paired;
-  const s = content("A14 · Actual report times", "Heathrow and Schiphol surface ADS-B: all methods",
+  const s = content("A28 · Actual report times", "Heathrow and Schiphol surface ADS-B: all methods",
     "Source: international_actual_time_fresh_v1 (fresh_results.json). Eight dates Oct 24–Nov 10, 2026; first 1 GiB of each adsb.lol archive per date; Heathrow 204 and Schiphol 562 windows; flow errors average three seeds; intervals resample dates, then aircraft (10,000 draws).");
   const calls = { nominal_cv: "0", always_flow: "766", fixed_routing: "453", actual_routing: "117", actual_routing_cv_fallback: "117", actual_time_cv: "0" };
   const rows = [["Method", "Heathrow ADE", "Schiphol ADE", "Equal-airport ADE", "Equal-airport +30 s", "Flow calls"]];
@@ -697,10 +1004,11 @@ pres.addSection({ title: "Appendix" });
     "Archive prefixes limit coverage to sampled aircraft and dates; serving latency and calibration were not measured."], 0.6, 5.3, 12.13, 1.6, { size: 12, gap: 3 });
 }
 
+
 // A9
 {
   const M = N.metar; const P = M.paired;
-  const s = content("A15 · Weather alignment", "Station wind and gusts on the same 766 windows",
+  const s = content("A29 · Weather alignment", "Station wind and gusts on the same 766 windows",
     "Source: international_metar_v1 (results.json). IEM archive of METAR airport weather reports: 1,104 Heathrow and 1,098 Schiphol reports, Oct 19–Nov 10, 2026. Primary join: report observed ≥10 and ≤90 minutes before cutoff. Exploratory feature ablation, three seeds, 200 local updates, 20 samples.");
   const rows = [["Method", "ADE (m)", "+30 s (m)"]];
   [["Actual-time CV", "actual_cv"], ["Track-only flow", "track_flow"], ["Flow with wind and gusts", "wind_gust"], ["Flow with wind only", "wind_only"]].forEach(([nm, k]) => rows.push([nm, fmt(M.equal[k][0]), fmt(M.equal[k][1])]));
@@ -712,9 +1020,10 @@ pres.addSection({ title: "Appendix" });
     "Hodgkin et al. motivate meteorological conditioning (airborne trajectories, different setup)."], 0.6, 4.55, 12.13, 2.3, { size: 12.5, gap: 4 });
 }
 
+
 // A10
 {
-  const s = content("A16 · Turbulence coverage and literature", "A future turbulence study needs a measured airborne target",
+  const s = content("A30 · Turbulence coverage and literature", "A future turbulence study needs a measured airborne target",
     "Source: turbulence_feasibility_v1 (coverage.json). 72 hourly NOAA MADIS files, six UTC hours on each of 12 dates (Oct 18–Nov 10, 2026). Exceedance = peak eddy dissipation rate (EDR) ≥ 0.20 m^(2/3)/s (screening level); groups split at ≥30-minute gaps. QC flag was zero for all records, so zero failures is not a positive check.");
   table(s, [["Region", "Altitude band", "EDR records", "Exceedance groups", "Dates with groups"], ["Heathrow–Schiphol", "≥ 6,000 m", "6,246", "5", "3"], ["Heathrow–Schiphol", "≤ 3,000 m", "442", "10", "5"], ["Western Europe", "≥ 6,000 m", "19,496", "7", "4"], ["Western Europe", "≤ 3,000 m", "817", "10", "5"], ["Contiguous U.S.", "≥ 6,000 m", "310,713", "71", "12"], ["Contiguous U.S.", "≤ 3,000 m", "40,813", "271", "12"]],
     0.6, 1.8, 7.2, [2.2, 1.4, 1.3, 1.4, 0.9], { size: 11.5, rowH: 0.4, align: "right" });
@@ -726,9 +1035,10 @@ pres.addSection({ title: "Appendix" });
   });
 }
 
+
 // A11 (related work: Grid-Coded RAG)
 {
-  const s = content("A17 · Related work", "Selecting from the current track versus retrieving from a historical archive",
+  const s = content("A31 · Related work", "Selecting from the current track versus retrieving from a historical archive",
     "Source: Liu et al., Sensors 26(21):6821, Tables 3–5. 62 held-out flights, 0.25° grid, +1 to +5 min. Grid-hit percentages, not metres; not comparable with our errors.");
   const w = 5.95;
   card(s, 0.6, 1.75, w, 1.75, { fill: "DDF1F1" });
@@ -749,51 +1059,59 @@ pres.addSection({ title: "Appendix" });
   bullets(s, ["Query a training-only archive at a fixed retrieval budget", "Compare archive-conditioned forecasting with the same track-only forecaster, a training-only transition prior and actual-time CV", "Same held-out surface windows; 30-second displacement error in metres", "In the paper, CV led Top-1 at +1 min and RAG-Hybrid tied global Markov; the authors did not establish an independent FAISS gain or a gain over global Markov"], 7.35, 4.2, 5.15, 2.6, { size: 12, gap: 3 });
 }
 
+
 // A11
 {
-  const s = content("A18 · Separate diagnostic, not forecasting", "Untimed video-QA diagnostic: substantive answers differ, strict citations do not",
+  const s = content("A32 · Separate diagnostic, not forecasting", "Untimed video-QA diagnostic: substantive answers differ, strict citations do not",
     "Source: gemini_six_recordings/untimed_v1. Gemini 3.8 Flash; four recordings (Haneda, Frankfurt de-icing, JFK gate, Toronto takeoff), four answerable questions, two controls; assistant review blind to which method produced each answer. Haneda’s external licence is awaiting independent review: no footage is shown here.");
   table(s, [["Condition", "Correct in substance (of 4)", "Both frozen states available (of 4)", "Correct with strict two-state citations (of 4)", "Correct control abstentions (of 2)"], ["Recent history", "0", "0", "0", "2"], ["Feature-change history", "4", "1", "0", "2"]], 0.6, 1.9, 12.13, [2.8, 2.3, 2.5, 2.9, 1.63], { size: 12.5, rowH: 0.62, align: "center" });
   bullets(s, ["Feature-change history: 4/4 substantive answers versus 0/4 for recent history; strict two-state citations were 0/4 for both.", "Four historical frames plus the same two current frames for both; identical input token counts; selection happens before the question is seen.", "Small, previously inspected sample with assistant review; strict grounding was zero for both.", "Omitting Haneda leaves three substantive answers for selected history and zero for recent.", "Kept apart from the forecasting results: it concerns what a video model can answer from retained frames."], 0.6, 4.1, 12.13, 2.7, { size: 13.5 });
 }
 
+
 // A12
 {
-  const s = content("A19 · Scope and caveats", "What each result does and does not support",
+  const s = content("A33 · Scope and caveats", "What each result does and does not support",
     "One page of caveats gathered from the reports behind the main talk.");
   const rows = [["Study", "Population", "Main caveat"],
     ["JFK primary run", "667 windows, 82 aircraft, one hour", "One seed (17); one validation and test hour; cohort filters inspected the full window; windows within tracks are correlated"],
     ["Seed check", "Same JFK splits, 10 reruns", "Post-hoc CPU rerun; the frozen primary result stays primary"],
-    ["Three airports", "4,840 windows, nine dates", "Previously inspected dates reused for follow-ups; three seeds; equal airport weights; point error only"],
+    ["Three U.S. surface airports", "4,840 windows, nine dates", "Previously inspected dates reused for follow-ups; three seeds; equal airport weights; point error only"],
     ["Heathrow video", "14 overlapping windows, one clip", "Weak camera-relative labels (assumed 8 px scale); pixels; one seed; ≈3 s horizon"],
     ["Actual-time study", "766 windows, eight dates", "Archive prefixes; call counts reconstructed; no latency or calibration measure"],
     ["Weather ablation", "Same 766 windows", "19 gust-matched windows; archive times may reflect corrections; exploratory"],
     ["JFK terminal 3D", "77 arrivals, 85 departures on four fresh dates", "One airport, one archive; phase assumed known; one seed per learned model; dedicated model exploratory"],
     ["Geometric median", "Same 667 JFK windows, 20 samples each", "Post-hoc; one fitted seed and one test hour; intervals resample the 82 tracks"],
+    ["Smoothing and calibration (JFK)", "85 / 104 / 91 departures", "Three different cohorts; six source dates for the two calibration blocks; flags are diagnostic thresholds that also flag observed tracks"],
+    ["Smooth-spread correction", "307 Heathrow, 98 Schiphol, 122 and 135 Frankfurt departures", "One checkpoint and archive; six dates per block; amplitudes fitted on validation labels; marginal coverage and flags, not safety; Frankfurt blocks replicate within one archive"],
     ["Turbulence scan", "72 MADIS files", "Coverage evidence only; no forecast target tested"],
     ["Grid-Coded RAG (Liu et al.)", "62 held-out flights, 0.25° grid, +1 to +5 min", "Published grid-hit results, not run here and not comparable with metres; the archive experiment is a proposal"]];
-  table(s, rows, 0.6, 1.7, 12.13, [2.6, 3.6, 5.93], { size: 10.5, rowH: 0.4, align: "left" });
+  table(s, rows, 0.6, 1.7, 12.13, [2.6, 3.6, 5.93], { size: 10, rowH: 0.35, align: "left" });
 }
+
 
 // A13
 {
-  const s = content("A20 · References and credits", "References and credits", "Data licences and attributions are as recorded in the source files. Private repository: github.com/MayFairMI6/aircraft-video-context-compaction.");
+  const s = content("A34 · References and credits", "References and credits", "Data licences and attributions are as recorded in the source files. Private repository: github.com/MayFairMI6/aircraft-video-context-compaction.");
   bullets(s, [
     "FlowATC: Aircraft Trajectory Prediction via Flow Matching. arXiv:2609.16528, §§2, 5, 6.4. https://arxiv.org/abs/2609.16528",
     "Amelia-TF: airport holdout design, https://arxiv.org/html/2407.21185v4; Amelia-10 and Amelia42-Mini data on Hugging Face (AmeliaCMU).",
     "Liu et al. (2026), Sensors 26(21), 6821: Grid-Coded RAG with deterministic lookup, FAISS retrieval and Markov fusion (Tables 3–5). https://doi.org/10.3390/s26216821",
-    "EUROCONTROL data challenge trajectory archive, JFK flights, May–June 2022 (https://ansperformance.eu/study/data-challenge/dc2024/data.html).",
+    "EUROCONTROL data challenge trajectory archive: JFK flights May–June 2022; Heathrow, Schiphol and Frankfurt departures June–August 2022 (https://ansperformance.eu/study/data-challenge/dc2024/data.html).",
+    "Airport reference points: NATS AIP (Heathrow), LVNL eAIP (Schiphol), Frankfurt aerodrome chart (EDDF); see the protocol files of each European study.",
     "Hodgkin, Pepper and Thomas (2026). Meteorological context for trajectory prediction. https://arxiv.org/abs/2601.03152",
     "Lee and Chun (2025). Low-altitude turbulence prediction. https://www.nature.com/articles/s41612-025-01260-0",
     "Zhu et al. (2026). Clear-air-turbulence forecasts and cruise routing. https://doi.org/10.1016/j.trc.2026.105791",
     "adsb.lol archive (Heathrow and Schiphol ADS-B); Iowa Environmental Mesonet METAR archive; NOAA MADIS aircraft reports; NOAA GFS.",
     "Heathrow footage: Simon Boddy, “RAF C-17 being marshalled at Heathrow”, CC BY-SA 2.0, Wikimedia Commons. Training and validation clips: small Jia (Taoyuan, CC BY 3.0), Klaus Hesse (Dubai, CC BY 3.0), LeoTor (Toronto, CC BY 4.0).",
     "Untimed video-QA recordings credited to Tokyo Big Bird, Olga Ernst, Benoît Prieur and LeoTor; see the QA report for licences.",
-  ], 0.6, 1.8, 12.13, 5.0, { size: 13, gap: 7 });
+  ], 0.6, 1.8, 12.13, 5.0, { size: 12.5, gap: 5 });
 }
+
 
 (async () => {
   await pres.writeFile({ fileName: OUTFILE });
   await applyTheme(OUTFILE, THEME);
   console.log("wrote", OUTFILE);
 })();
+

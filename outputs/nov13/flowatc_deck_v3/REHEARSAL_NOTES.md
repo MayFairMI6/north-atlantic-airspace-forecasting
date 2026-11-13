@@ -2,27 +2,27 @@
 
 Practice material only. The course rule is no notes, no script and no reading from the slides, and you present from the submitted PDF. Everything below is checked against the saved results and code; where something was **not tested**, the answer says so, because the Q&A rubric rewards reasoning and an honest "I did not run that".
 
-Deck: `FlowATC_Selective_History_Slot_A.pdf` (slides 1–14 main, 15 appendix divider, 16–35 appendix A1–A20).
+Deck: `FlowATC_Selective_History_Slot_A.pdf` (slides 1–13 main, 14 appendix divider, 15–48 appendix A1–A34).
 
 ## 1. Pacing (10 minutes, then 6 of Q&A)
 
 | Slide | Message to land | Time |
 |---|---|---|
-| 1 | Title only. Say the question in one sentence over it. | 0:00–0:15 |
-| 2 | Which six of twelve? What the comparison tests; budget = retained inputs. | 0:15–0:55 |
-| 3 | We build on FlowATC: same flow-matching objective, a much smaller residual network, an equal-budget question. | 0:55–1:30 |
-| 4 | Three ways to choose, what is kept the same, JFK split sizes, cohort caveat. | 1:30–2:20 |
-| 5 | CV residual, why the flow velocity is r − z, one Euler update, two clocks. | 2:20–3:25 |
-| 6 | Window 145 from retained positions to score. Say it is a favourable example for flow. | 3:25–4:10 |
-| 7–8 | Preliminary pilot: CV 22.18 m beats every learned model; recent 24.28 m and best in 10/10 post-hoc reruns (8/10 and 7/10 for the full order; 0/30 beat CV). | 4:10–5:05 |
-| 9 | Does the point-forecast choice explain the gap? Same samples, median instead of mean: +0.49 m worse (paired 95% +0.29 to +0.70). | 5:05–6:00 |
-| 10 | Budget helps (1.46 m lower ADE, six vs two); the best method at six varies; CV leads at all three airports. | 6:00–6:55 |
-| 11 | Surface to terminal area: same flow model in 3D. Hybrid (flow east–north, constant-rate altitude) helps arrivals (118.45 → 116.43 m, all four dates) and hurts departures (271.31 → 276.74 m, all four dates; +11.72 m at +30 s). Rule picked on validation; needs the phase. | 6:55–7:45 |
-| 12 | Heathrow video: track-only led; one compact failure case; pixels, one clip, 14 windows. | 7:45–8:30 |
-| 13 | Actual report times: 453 → 117 flow calls; actual-time CV still best (32.22 m). | 8:30–9:10 |
-| 14 | Answer the question; one next test (actual intervals at a fixed budget vs actual-time CV); archive retrieval later. | 9:10–9:45 |
+| 1 | Title only. Say the question in one sentence over it. | 0:00–0:12 |
+| 2 | Which six of twelve? What the comparison tests; budget = retained inputs. | 0:12–0:47 |
+| 3 | We build on FlowATC: same flow-matching objective, a much smaller residual network, an equal-budget question. | 0:47–1:20 |
+| 4 | Three ways to choose, what is kept the same, JFK split sizes, cohort caveat. | 1:20–2:05 |
+| 5 | CV residual, why the flow velocity is r − z, one Euler update, two clocks. | 2:05–3:05 |
+| 6 | Window 145 from retained positions to score. Say it is a favourable example for flow. | 3:05–3:50 |
+| 7 | Preliminary pilot, JFK surface: CV 22.18 m beats recent flow 24.28 m and every learned model. | 3:50–4:30 |
+| 8 | Seed check: recent best in 10/10 reruns; 0/30 beat CV. Post-hoc. | 4:30–5:00 |
+| 9 | Three U.S. surface airports: more recent positions helped (1.46 m); CV led all three. **Flex slide: skip to 20 s if behind.** | 5:00–5:25 |
+| 10 | **Move to a separate experiment: airborne terminal departures.** Smoothing: flags 98.6% → 51.5% (85 later departures), but coverage gap 9.33 → 27.01 pp (separate 104). Different cohorts. | 5:25–6:15 |
+| 11 | The correction, one equation: smoothed draw + A·z·sin(πt/30). z from the rank of the raw draw. Mean fixed (scores sum to zero); cutoff and +30 s fixed (sine is zero). FlowATC gives the draws; the correction is this project’s postprocessing. | 6:15–7:25 |
+| 12 | Results: gap and flags, raw → corrected, at Heathrow, Schiphol, Frankfurt 1 and 2. Dwell on later Frankfurt (18.12 → 8.61 pp; 98.33% → 73.30%; all six dates; 71.7% vs 72.3% retained). One sentence on frozen Heathrow. **Flex slide.** | 7:25–8:40 |
+| 13 | Scope: widest interval 83.77% vs 90.48% target; 73.30% still flagged; mean and +30 s preserved by construction; gain is between the endpoints. | 8:40–9:40 |
 
-Total 9:45 by the row times. If you run long, shorten slides 12 and 13 first. The baseline checks, JFK terminal 3D detail (A4–A6), the Heathrow case detail, transfer and adaptation, weather, turbulence, retrieval and the video-QA diagnostic are in the appendix for Q&A (A3–A20). Never cut the caveat on slides 4, 7, 9, 11 or 12.
+Total 9:40. If you run long, shorten slides 9 and 12. Never cut the caveats on slides 4, 7, 10 or 13. Backup for Q&A: A1–A8 surface; A9–A13 terminal point forecasts; A14–A18 smoothing and blend corrections; **A19 full correction (rank transform, shape, preservation); A20 amplitude selection and Frankfurt transfer**; A21–A22 smooth-spread tables; A23 metric definitions; A24–A28 Heathrow video and timing; A29–A34 weather, turbulence, RAG, QA diagnostic, caveats, references.
 
 Open Q&A with: "The strongest objection is that CV wins, so I cannot yet claim retention matters above the baseline; I can show where the evidence stops." Then let them ask.
 
@@ -154,7 +154,7 @@ Supporting files: `scripts/build_forecast_windows.py` lines 15–26 (tracks → 
 5. *Why 20 samples and 20 Euler steps?* Fixed before the run, following FlowATC's 20-step sampler. I tested the sample count (20 vs 200) but not the step count.
 6. *What did you try and abandon?* Within this talk: best-of-20 as the headline (rejected as unfair), and the visual four-frame comparison as evidence of benefit (it did not show one). Do not invent earlier variants that are not in the logs.
 
-7. *How does your work relate to retrieval-augmented forecasting?* Different step in the pipeline. I choose which observations from the current track to keep; Liu et al. retrieve transition records from a historical archive at inference (deterministic graph lookup plus FAISS retrieval, fused with a global Markov prior). Slide A11 shows both. They are complementary, not competing, and I did not run theirs.
+7. *How does your work relate to retrieval-augmented forecasting?* Different step in the pipeline. I choose which observations from the current track to keep; Liu et al. retrieve transition records from a historical archive at inference (deterministic graph lookup plus FAISS retrieval, fused with a global Markov prior). Slide A31 shows both. They are complementary, not competing, and I did not run theirs.
 
 8. *Why not report the geometric median instead of the mean?* I did, post hoc, on the same samples: ADE rose 0.49 m (recent), so the mean stays the point forecast. The mean minimises squared distance to the samples; the median minimises Euclidean distance, which looked like the natural match for ADE. It fit its own samples better (0.25–0.26 m) and the observed track worse.
 
@@ -220,3 +220,26 @@ Supporting files: `scripts/build_forecast_windows.py` lines 15–26 (tracks → 
 - Do not present the Gemini QA result as forecasting evidence.
 - Do not say CV is the strongest reference in the video experiment: track-only flow beat it there.
 - Do not compare Liu et al.'s grid-hit percentages with metre errors, or say archive retrieval improves forecasts: that comparison is a proposal and the paper itself did not isolate a FAISS gain.
+
+## 8. Terminal departures: correction and results (added Nov 12, from the project owner’s brief)
+
+**The equation.** For coordinate a (east, north, altitude), rank each of the 20 raw draws by its average predicted displacement over +5 to +25 s; zero-based rank r gives z = Φ⁻¹((r + 0.5)/20). Corrected draw = smoothed draw + A_a · z · sin(πt/30), t in seconds after cutoff, A_a an axis-specific amplitude in metres fitted on local validation.
+
+**Two invariants.** Scores sum to zero across draws, so the mean is preserved at every horizon. The sine is zero at the cutoff and +30 s, so the cutoff position and every endpoint are preserved. It adds spread at intermediate times, including +5 s where the smoother collapses the ensemble. Whether that helps is answered only by the held-out results.
+
+**Two contributions.** FlowATC motivates the conditional flow-matching forecast. The rank-based smooth-spread correction is this project’s postprocessing experiment.
+
+**Selection and transfer.** Amplitudes were chosen on local validation dates (lowest coverage gap subject to a flag-reduction constraint). Heathrow half-benefit 25/300/25 m; Schiphol 150/150/25 m. Frankfurt used those frozen settings, no retuning; the second block shares no flight IDs with the first.
+
+| Cohort | Gap, raw → corrected (pp) | Flagged draws, raw → corrected |
+|---|---:|---:|
+| Heathrow, 307, local setting | 22.52 → 13.04 | 99.48% → 92.74% |
+| Schiphol, 98, local setting | 30.67 → 19.31 | 99.64% → 95.97% |
+| Frankfurt first, 122, frozen Schiphol | 23.17 → 11.94 | 98.89% → 81.56% |
+| Frankfurt later, 135, frozen Schiphol | 18.12 → 8.61 | 98.33% → 73.30% |
+
+Later Frankfurt: both gains on all six dates and every leave-one-date-out check; 71.7% of smoothing’s flag reduction retained (72.3% on the first block); widest interval covered 83.77% against 90.48%. Frozen Heathrow reduced flags on both blocks; its primary coverage effect was uncertain and its all-horizon gap worsened. Earlier JFK cohorts: smoothing 98.6% → 51.5% flags on 85 later departures; 9.33 → 27.01 pp gap on a separate 104. Blend corrections on 91 JFK departures: 7.36 → 4.68 pp and 95.38% → 82.31% (looser); 9.49 pp and 59.40%, 60.7% retained (stricter).
+
+**Likely questions.** *Why do the mean and endpoint stay fixed?* Scores sum to zero; sin(π·30/30) = 0 (A19). *Where do future labels enter?* Only to choose A on validation dates; the correction itself uses the 20 raw draws (A20). *Is this calibration?* Marginal coverage and diagnostic flags only; joint path energy is separate (A23). *Independent evidence?* Two Frankfurt blocks, one archive, one frozen checkpoint: replication within that setting. *Is it safe?* The flags are diagnostic thresholds that also flag observed tracks; nothing here is a safety result.
+
+**Do not say:** that the correction improves the point forecast (mean and +30 s are unchanged by construction); that it is calibrated or safe; that Frankfurt is independent data; that the Heathrow setting transferred cleanly; that the 85-departure flag result and the 104-departure coverage result come from one cohort.
