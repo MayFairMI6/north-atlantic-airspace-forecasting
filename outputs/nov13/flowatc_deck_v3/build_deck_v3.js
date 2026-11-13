@@ -165,7 +165,7 @@ function obsStrip(s, x0, y, step, d, states, o = {}) {
 // =====================================================================
 {
   const s = content("Three ways to choose", "Same twelve observations, same budget of six: three ways to choose",
-    "Dots: JFK window 145. Test windows were filtered using the whole window, future included, so results describe that filtered set.");
+    "Dots: JFK window 145. Splits are by source day; one track can give several windows. Test windows were filtered using the whole window, future included.");
   const kept = N.w145.kept; const x0 = 2.9, step = 0.5, d = 0.3;
   const rows = [["Recent", "Latest six", kept.recent, TEAL], ["Spaced", "Four spread out + latest two", kept.uniform, VIOLET], ["Change-selected", "Four largest displacement changes + latest two", kept.event, AMBER]];
   rows.forEach((r, ri) => {
@@ -186,13 +186,13 @@ function obsStrip(s, x0, y, step, d, states, o = {}) {
   head(s, "Kept the same", 9.2, 3.15, 3.3, NAVY);
   bullets(s, ["Latest two always kept", "One model per method: same size, steps, seed", "Selector sees the observed prefix only"], 9.2, 3.55, 3.4, 2.0, { size: 13.5, gap: 5 });
   // cohort tiles
-  const tiles = [["Train · April 9", "371 windows", "65 aircraft"], ["Validation", "277 windows", "68 aircraft"], ["Test", "667 windows", "82 aircraft"]];
+  const tiles = [["Train · April 9", "371 windows", "from 65 recorded aircraft tracks"], ["Validation", "277 windows", "from 68 recorded aircraft tracks"], ["Test", "667 windows", "from 82 recorded aircraft tracks"]];
   txt(s, "JFK data: one hour for each split", 0.6, 5.62, 6, 0.3, { fontSize: 13, bold: true, color: NAVY });
   tiles.forEach((t, i) => {
     const x = 0.6 + i * 4.1; card(s, x, 5.98, 3.9, 0.85, { fill: WHITE, line: RULE });
     txt(s, t[0], x + 0.2, 6.05, 2.0, 0.28, { fontSize: 12, bold: true, color: SLATE });
     txt(s, t[1], x + 0.2, 6.35, 1.9, 0.4, { fontSize: 18, bold: true, fontFace: HEAD, color: TEAL });
-    txt(s, t[2], x + 2.1, 6.4, 1.7, 0.3, { fontSize: 13 });
+    txt(s, t[2], x + 2.05, 6.28, 1.75, 0.5, { fontSize: 11.5, valign: "middle" });
   });
 }
 
@@ -255,7 +255,7 @@ function obsStrip(s, x0, y, step, d, states, o = {}) {
 {
   const J = N.jfk;
   const s = content("Main result · preliminary pilot · JFK, metres", "Two-point constant velocity beat every learned model at JFK",
-    "Preliminary pilot: 667 test windows (82 aircraft, one hour), one model seed (17), mean of 20 samples.");
+    "Preliminary pilot: 667 test windows (82 recorded aircraft tracks, one hour), one model seed (17), mean of 20 samples.");
   const labels = ["Constant velocity", "Recent", "Spaced", "Change-selected"];
   const cols = [SLATE, TEAL, VIOLET, AMBER];
   const mk = (idx, name, max) => ({ data: [{ name, labels, values: [J.cv[idx], J.recent[idx], J.uniform[idx], J.event[idx]] }],

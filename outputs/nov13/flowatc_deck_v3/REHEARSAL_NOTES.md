@@ -125,7 +125,7 @@ Supporting files: `scripts/build_forecast_windows.py` lines 15–26 (tracks → 
 ## 5. Numbers to know cold
 
 - JFK, ADE/FDE m: CV 22.18/44.06; recent 24.28/48.16; spaced 25.11/49.63; change 25.75/51.27. 667 windows, 82 aircraft, seed 17, 22,156 parameters, 1,500 updates.
-- Splits: 371 / 277 / 667 windows from 65 / 68 / 82 aircraft; training day April 9; one contributing hour per split.
+- Splits: 371 / 277 / 667 windows from 65 / 68 / 82 recorded aircraft tracks; training day April 9; one contributing hour per split. One recorded track can yield several forecast windows. Each policy was evaluated on the same 667 test windows from 82 tracks. Splits are separated by source day, and the same physical aircraft could appear on more than one day.
 - Seed sweep (seeds 1–10, same splits): recent best 10/10; order recent < spaced < change 8/10 at 200 samples, 7/10 at 20; 0/30 fits beat CV. Recent ADE 24.58 ± 0.23 (20 samples), 23.05 ± 0.31 (200). Gap to CV at 200 samples is 0.87 m, about 2.8 seed standard deviations.
 - Three airports (4,840 windows): recent two/four/six 42.02 / 41.16 / 40.56 m; six vs two −1.46 m (1.06 to 1.83); CV 33.19 m; six-recent trails CV by 7.37 m. Fixed six: spaced − recent +0.10 m (−0.22 to +0.43); change − recent +0.30 m (+0.05 to +0.55).
 - Baselines: JFK straight-line fit 26.47, constant acceleration 23.27, CV 22.18 m. Three airports: CV 33.19, direct regression 38.07, flow 40.56 m. Fresh JFK (2,115 windows): CV 29.83, jerk 31.11, acceleration 31.61, line 33.28 m.
