@@ -177,6 +177,54 @@ ay.set_xticks(xs); ay.set_xticklabels(["+1 s", "+2 s", "+3 s"]); ay.set_xlim(0.8
 ay.set_xlabel("Approximate time after cutoff", fontsize=12.5); ay.set_ylabel("Error of the mean forecast (px)", fontsize=12.5); ay.tick_params(labelsize=11.5)
 save(fig, "fig_heathrow006.png")
 
+
+# ---------- geometric median versus mean (post-hoc check on saved JFK samples) ----------
+import sys as _sys
+_sys.path.insert(0, str(ROOT / "scripts"))
+from score_jfk_geometric_median import geometric_median
+GM = json.loads((ROOT / "outputs/forecast_pilot/jfk_geometric_median_v1/results.json").read_text())["policies"]
+N["median"] = {k: dict(mean=[v["scores"]["sample_mean"]["ade_m"], v["scores"]["sample_mean"]["fde_m"]],
+                       median=[v["scores"]["geometric_median"]["ade_m"], v["scores"]["geometric_median"]["fde_m"]],
+                       cv=[v["scores"]["cv"]["ade_m"], v["scores"]["cv"]["fde_m"]],
+                       diff=v["median_minus_mean"]["ade_m"], ci=v["median_minus_mean"]["ade_95pct_m"], fde_diff=v["median_minus_mean"]["fde_m"],
+                       lower=v["median_minus_mean"]["windows_with_lower_ade"], within=v["within_sample_distance_reduction_m"],
+                       by_horizon=v["median_minus_mean"]["by_horizon_m"]) for k, v in GM.items()}
+# independent recomputation of the recent-history median score from the saved samples
+_clouds = P["recent"]["samples"].transpose(0, 2, 1, 3).reshape(-1, 20, 2).astype("float64")
+_med = geometric_median(_clouds).reshape(len(truth), 6, 2)
+_e = np.linalg.norm(_med - truth, axis=-1)
+assert abs(_e.mean() - N["median"]["recent"]["median"][0]) < 1e-6 and abs(_e[:, -1].mean() - N["median"]["recent"]["median"][1]) < 1e-6
+N["median_w145"] = dict(mean=P["recent"]["samples"][145, :, 5].mean(0).tolist(), median=_med[145, 5].tolist(), cv=cv[145, 5].tolist(), truth=truth[145, 5].tolist(),
+                        err_mean=float(np.linalg.norm(P["recent"]["samples"][145, :, 5].mean(0) - truth[145, 5])), err_median=float(np.linalg.norm(_med[145, 5] - truth[145, 5])))
+cl = P["recent"]["samples"][145, :, 5]; w = N["median_w145"]
+fig, ax = plt.subplots(figsize=(6.0, 4.5))
+ax.scatter(cl[:, 0], cl[:, 1], s=55, color=TEAL, alpha=.35, label="20 generated positions", zorder=2)
+ax.scatter(*w["cv"], marker="s", s=120, color=SLATE, label="Constant velocity", zorder=4)
+ax.scatter(*w["mean"], marker="D", s=140, color=TEAL, edgecolor=NAVY, lw=1.5, label="Sample mean", zorder=5)
+ax.scatter(*w["median"], marker="*", s=300, color=VIOLET, edgecolor=NAVY, lw=1.2, label="Geometric median", zorder=5)
+ax.scatter(*w["truth"], marker="o", s=150, color=CORAL, edgecolor=NAVY, lw=1.5, label="Observed position", zorder=6)
+ax.set_xlabel("x at +30 s (m from last observed position)", fontsize=12.5); ax.set_ylabel("y (m)", fontsize=12.5)
+ax.grid(alpha=.25); ax.tick_params(labelsize=11.5); ax.legend(frameon=False, fontsize=11, loc="upper right")
+ax.set_xlim(60, 215); ax.set_ylim(-125, 95)
+save(fig, "fig_median_window.png")
+# typeset objectives
+matplotlib.rcParams["mathtext.fontset"] = "stixsans"
+for k, tex in {"eqmean": r"$\mathrm{mean}:\ \min_q\ \sum_j \|q-y_j\|^{2}$", "eqmedian": r"$\mathrm{median}:\ \min_q\ \sum_j \|q-y_j\|$"}.items():
+    fig = plt.figure(figsize=(3, 1)); fig.text(0, 0.5, tex, fontsize=26, color=INK, va="center", ha="left")
+    save(fig, f"{k}.png"); N.setdefault("eq_w", {})[f"{k}.png"] = matplotlib.image.imread(OUT / f"{k}.png").shape[1] / 250
+# compact Heathrow trajectory panel for the merged slide
+_z = {n: np.load(H / f"{n}_predictions.npz", allow_pickle=True) for n in ["track_only", "recent_b4", "feature_change_b4"]}
+fig, ax = plt.subplots(figsize=(6.2, 3.5))
+def _path(arr): return np.r_[obs[-1:], arr]
+ax.plot(_path(tr)[:, 0], _path(tr)[:, 1], "-o", color=CORAL, lw=3.4, ms=6, label="Annotated reference", zorder=6)
+ax.plot(_path(_z["track_only"]["samples"][ci].mean(0))[:, 0], _path(_z["track_only"]["samples"][ci].mean(0))[:, 1], "-o", color=NAVY, lw=2.4, ms=5, label="Track-only flow", zorder=4)
+ax.plot(_path(_z["recent_b4"]["samples"][ci].mean(0))[:, 0], _path(_z["recent_b4"]["samples"][ci].mean(0))[:, 1], "-o", color=TEAL, lw=3, ms=6, label="Recent four frames", zorder=5)
+ax.plot(_path(_z["feature_change_b4"]["samples"][ci].mean(0))[:, 0], _path(_z["feature_change_b4"]["samples"][ci].mean(0))[:, 1], "-o", color=AMBER, lw=3, ms=6, label="Feature-change four frames", zorder=5)
+ax.plot(obs[:, 0], obs[:, 1], "s", color=INK, ms=9, label="Shared observed points", zorder=7)
+ax.invert_yaxis(); ax.set_xlabel("Image x (px)", fontsize=12.5); ax.set_ylabel("Image y (px, downward)", fontsize=12.5); ax.grid(alpha=.25); ax.tick_params(labelsize=11.5)
+ax.legend(frameon=False, fontsize=10.5, loc="lower left", labelspacing=.3)
+save(fig, "fig_heathrow006_traj.png")
+
 # ---------- tables copied from audited result files ----------
 hist_res = json.loads((ROOT / "outputs/forecast_pilot/amelia_history_ablation_v1/evaluation/results.json").read_text())
 N["airports3"] = {"n": {a: v["n"] for a, v in hist_res["airports"].items()},

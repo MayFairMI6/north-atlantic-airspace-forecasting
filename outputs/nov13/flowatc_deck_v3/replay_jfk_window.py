@@ -1,4 +1,4 @@
-"""Read-only replay of one saved JFK test window from GAIVI run 584141 (no training, no network).
+"""PROCEDURAL — Read-only replay of one saved JFK test window from run 584141.
 Usage (project root):  .venv/bin/python outputs/nov13/flowatc_deck_v3/replay_jfk_window.py [window] [policy]
 Prints the retained indices, the CV path, the mean of the 20 samples, the realized future and the ADE/FDE."""
 import sys
@@ -21,5 +21,6 @@ print("mean of 20 (m)   :", mean.round(1).tolist())
 print("realized (m)     :", truth.round(1).tolist())
 for name, f in (("CV", cv), ("mean forecast", mean)):
     e = err(f); print(f"{name:14s} errors {e.round(1).tolist()}  ADE {e.mean():.2f} m  FDE {e[-1]:.2f} m")
+# This diagnostic uses truth to rank complete sampled paths after forecasting.
 best = np.linalg.norm(samples - truth[None], axis=-1).mean(1).min()
 print(f"best-of-20 ADE {best:.2f} m (uses the realized future to choose; not a forecast)")
