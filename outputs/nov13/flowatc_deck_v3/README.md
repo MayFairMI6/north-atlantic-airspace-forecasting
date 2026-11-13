@@ -8,6 +8,9 @@ Built from scratch for a mixed aviation and AI audience. v2 is untouched.
 
 ## Rebuild
 
+The nine PNG figures (`fig_*.png`, `eq*.png`) are committed with `git add -f` because the repository ignores `*.png`; `make_figures_v3.py` regenerates them.
+
+
 ```sh
 .venv/bin/python outputs/nov13/flowatc_deck_v3/make_figures_v3.py          # figures + deck_numbers_v3.json (re-reads saved results, asserts headline numbers)
 outputs/nov13/flowatc_deck_v3/build.sh                                      # pptx + validation + LibreOffice PDF render
