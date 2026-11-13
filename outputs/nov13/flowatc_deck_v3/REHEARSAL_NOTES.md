@@ -10,13 +10,13 @@ Deck: `FlowATC_Selective_History_Slot_A.pdf` (slides 1–14 main, 15 appendix di
 |---|---|---|
 | 1 | Title only. Say the question in one sentence over it. | 0:15 |
 | 2 | Which six of twelve? Falsifiable comparison; budget = retained inputs. | 0:45 |
-| 3 | FlowATC is the anchor; we test equal-budget retention in a compact residual MLP. | 0:40 |
+| 3 | We build on FlowATC: same flow-matching objective, a much smaller residual network, and an equal-budget question about which observations to keep. | 0:40 |
 | 4 | Three policies, what is held fixed, JFK split sizes, cohort caveat. | 0:50 |
 | 5 | CV residual, flow loss, Euler sampling, two clocks. | 0:55 |
 | 6 | Window 145: mechanism and scoring; flag that this window flatters the model. | 0:45 |
 | 7 | Label it a preliminary pilot. CV beats every learned policy at JFK (22.18 vs 24.28 / 25.11 / 25.75 m ADE). | 0:50 |
 | 8 | Seed check: 10/10, 8/10 (7/10), 0/30. Post-hoc. | 0:45 |
-| 9 | Budget helps (−1.46 m); best fixed-six policy varies; CV leads. | 0:55 |
+| 9 | Budget helps (1.46 m lower ADE); the best method at a budget of six varies; CV leads. | 0:55 |
 | 10 | Baseline fairness: acceleration fit and direct regression do not beat CV. | **0:30 (flex)** |
 | 11 | Heathrow video, pixels: no benefit from four frames. Caveats. | 0:45 |
 | 12 | `heathrow_006`: one swapped frame, both drift right. | **0:35 (flex)** |
