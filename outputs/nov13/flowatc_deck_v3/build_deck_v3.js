@@ -117,8 +117,8 @@ function obsStrip(s, x0, y, step, d, states, o = {}) {
 // 2. The decision
 // =====================================================================
 {
-  const s = content("The decision", "Which six of twelve observed positions should the forecaster keep to predict the next 30 seconds?",
-    "Source: saved JFK results, test window 145. ADS-B at low altitude and speed; observations 5 s apart (−55 to 0 s); forecast +5 to +30 s. The selector can inspect the whole prefix, so the budget counts retained inputs, not acquisition or encoding cost.");
+  const s = content("The decision", "Which six of twelve observed positions should we keep to forecast the next 30 seconds?",
+    "ADS-B at JFK, low altitude and speed; observations 5 s apart, forecast +5 to +30 s. ADE and FDE: mean and final displacement error. The budget counts retained inputs, not acquisition cost.");
   s.addImage({ path: img("fig_question_track.png"), x: 0.6, y: 1.8, w: 5.7, h: 5.7 * N.aspect["fig_question_track.png"], altText: "A JFK airport-surface track: twelve observed positions, the latest two highlighted, and six realized future positions." });
   const x0 = 6.8, step = 0.325, y = 2.3, d = 0.22;
   txt(s, "Observed: 12 positions, one every 5 s", x0 - 0.1, 1.78, 3.9, 0.3, { fontSize: 13, bold: true, color: NAVY });
@@ -129,15 +129,11 @@ function obsStrip(s, x0, y, step, d, states, o = {}) {
   txt(s, "latest two", x0 + 8.9 * step, y + 0.2, 1.5, 0.25, { fontSize: 11, color: NAVY, bold: true });
   txt(s, "+5 … +30 s", x0 + 12.4 * step, y + 0.2, 1.8, 0.25, { fontSize: 11, color: CORAL, bold: true });
   const cx = 6.7, cw = 6.03;
-  card(s, cx, 3.0, cw, 1.45, { fill: "DDF1F1" });
-  head(s, "The comparison we test", cx + 0.22, 3.1, cw - 0.4, TEAL);
-  txt(s, "At the same budget of six, does change-selected history give lower point error (average and final displacement error, ADE and FDE) than recent history? Two-point constant velocity (CV) is the baseline.", cx + 0.22, 3.48, cw - 0.45, 0.95, { fontSize: 14 });
-  card(s, cx, 4.6, cw, 1.0);
-  head(s, "Why it might matter", cx + 0.22, 4.68, cw - 0.4, NAVY);
-  txt(s, "An earlier turn or speed change may hold information the six most recent positions miss.", cx + 0.22, 5.04, cw - 0.45, 0.55, { fontSize: 14 });
-  card(s, cx, 5.75, cw, 1.1);
-  head(s, "What “budget” means", cx + 0.22, 5.82, cw - 0.4, NAVY);
-  txt(s, "Positions retained for the forecaster. The latest two are always kept: they define CV.", cx + 0.22, 6.17, cw - 0.45, 0.65, { fontSize: 14 });
+  card(s, cx, 3.1, cw, 1.9, { fill: "DDF1F1" });
+  head(s, "The comparison we test", cx + 0.22, 3.22, cw - 0.4, TEAL);
+  txt(s, "At the same budget of six, does change-selected history beat recent history? Baseline: two-point constant velocity (CV).", cx + 0.22, 3.7, cw - 0.45, 1.2, { fontSize: 16 });
+  card(s, cx, 5.2, cw, 1.1);
+  txt(s, "The latest two positions are always kept: they define CV.", cx + 0.22, 5.2, cw - 0.45, 1.1, { fontSize: 15, valign: "middle" });
 }
 
 // =====================================================================
@@ -145,19 +141,15 @@ function obsStrip(s, x0, y, step, d, states, o = {}) {
 // =====================================================================
 {
   const s = content("Building on prior work", "We build on FlowATC and ask which observations to keep when the budget is fixed",
-    "Source: FlowATC, arXiv:2609.16528, §§5 and 6.4. Its metrics are not comparable with ours: different region, horizon and model.");
+    "FlowATC, arXiv:2609.16528, §§5 and 6.4. Its metrics are not comparable with ours.");
   const w = 5.95, y = 1.8, h = 3.0;
   card(s, 0.6, y, w, h); card(s, 0.6 + w + 0.2, y, w, h, { fill: "DDF1F1" });
   head(s, "What the FlowATC paper does", 0.9, y + 0.2, w - 0.6, SLATE);
-  bullets(s, ["Conditional flow matching with a block-causal Transformer", "Generates trajectories from irregular ADS-B position reports (Bay Area terminal airspace)", "Also tests coarser sampling and shorter prefixes"], 0.9, y + 0.68, w - 0.6, h - 0.8, { size: 14.5 });
+  bullets(s, ["Conditional flow matching, block-causal Transformer", "Irregular ADS-B reports, Bay Area airspace", "Tests coarser sampling and shorter prefixes"], 0.9, y + 0.68, w - 0.6, h - 0.8, { size: 18, gap: 10 });
   head(s, "What we do with it", 0.6 + w + 0.5, y + 0.2, w - 0.6, TEAL);
-  bullets(s, ["Use the same flow-matching objective in a much smaller residual neural network (an MLP, 22,156 parameters)", "Forecast 30 seconds ahead on the airport surface", "Ask which observations to keep at an equal budget"], 0.6 + w + 0.5, y + 0.68, w - 0.6, h - 0.8, { size: 14.5 });
-  const y2 = 5.05, h2 = 1.4;
-  card(s, 0.6, y2, w, h2, { fill: WHITE, line: RULE }); card(s, 0.6 + w + 0.2, y2, w, h2, { fill: WHITE, line: RULE });
-  stat(s, 0.9, y2 + 0.12, 1.6, "+4.9%", "", CORAL, { bigSize: 34 });
-  txt(s, "minADE@20 with stride-two sampling (separately retrained model)", 2.65, y2 + 0.2, w - 2.2, 1.3, { fontSize: 14 });
-  stat(s, 0.6 + w + 0.5, y2 + 0.12, 1.6, "≈ flat", "", CORAL, { bigSize: 30 });
-  txt(s, "minFDE@5 down to 21 of 43 prefix points (earlier tokens replaced by the first retained point)", 0.6 + w + 2.4, y2 + 0.2, w - 2.2, 1.3, { fontSize: 14 });
+  bullets(s, ["Same flow-matching objective, small residual MLP (22,156 parameters)", "30 seconds ahead on the airport surface", "Which observations to keep at an equal budget?"], 0.6 + w + 0.5, y + 0.68, w - 0.6, h - 0.8, { size: 18, gap: 10 });
+  card(s, 0.6, 5.1, 2 * w + 0.2, 0.8, { fill: WHITE, line: RULE });
+  txt(s, "In FlowATC: stride-two sampling gave +4.9% minADE@20; minFDE@5 stayed roughly flat down to 21 of 43 prefix points.", 0.85, 5.1, 2 * w - 0.3, 0.8, { fontSize: 16, valign: "middle" });
 }
 
 // =====================================================================
@@ -165,7 +157,7 @@ function obsStrip(s, x0, y, step, d, states, o = {}) {
 // =====================================================================
 {
   const s = content("Three ways to choose", "Same twelve observations, same budget of six: three ways to choose",
-    "Dots: JFK window 145. Change score = change in displacement between successive 5 s steps, from the observed prefix only. The filters that picked which windows to include looked at the whole window, future included, so results describe that filtered set.");
+    "Dots: JFK window 145. Test windows were filtered using the whole window, future included, so results describe that filtered set.");
   const kept = N.w145.kept; const x0 = 2.9, step = 0.5, d = 0.3;
   const rows = [["Recent", "Latest six", kept.recent, TEAL], ["Spaced", "Four spread out + latest two", kept.uniform, VIOLET], ["Change-selected", "Four largest displacement changes + latest two", kept.event, AMBER]];
   rows.forEach((r, ri) => {
@@ -184,7 +176,7 @@ function obsStrip(s, x0, y, step, d, states, o = {}) {
   // held fixed
   card(s, 9.0, 3.05, 3.73, 2.55);
   head(s, "Kept the same", 9.2, 3.15, 3.3, NAVY);
-  bullets(s, ["Latest two always kept", "A separate model for each method: 22,156 parameters, 1,500 updates, seed 17", "Selector sees the observed prefix only"], 9.2, 3.55, 3.4, 2.0, { size: 13.5, gap: 5 });
+  bullets(s, ["Latest two always kept", "One model per method: same size, steps, seed", "Selector sees the observed prefix only"], 9.2, 3.55, 3.4, 2.0, { size: 13.5, gap: 5 });
   // cohort tiles
   const tiles = [["Train · April 9", "371 windows", "65 aircraft"], ["Validation", "277 windows", "68 aircraft"], ["Test", "667 windows", "82 aircraft"]];
   txt(s, "JFK data: one hour for each split", 0.6, 5.62, 6, 0.3, { fontSize: 13, bold: true, color: NAVY });
@@ -201,7 +193,7 @@ function obsStrip(s, x0, y, step, d, states, o = {}) {
 // =====================================================================
 {
   const s = content("How one forecast is made", "A flow-matching model learns the correction to a constant-velocity path",
-    "Positions in metres. Network v_θ input = 12 noisy residual values + 18 history values h (six positions × x, y, time) + flow time = 31.");
+    "Metres. Network input: 12 noisy residual values + 18 history values + flow time = 31.");
   const steps = [
     ["1", "Reference", "CV path from the latest two positions", "eq1.png"],
     ["2", "Target", "Scaled residual, in metres", "eq2.png"],
@@ -221,9 +213,9 @@ function obsStrip(s, x0, y, step, d, states, o = {}) {
   });
   const y = 4.5, h = 2.25, w3 = 3.95;
   const boxes = [
-    ["Why a CV residual", "A simple motion reference: the network learns only how the future departs from straight-line motion."],
-    ["Why a small MLP", "371 training windows suit a 22,156-parameter network. FlowATC’s Transformer trains on over a million windows."],
-    ["Two different clocks", "Flow time t (0→1) runs from noise to residual inside the generator. Forecast time (+5 … +30 s) is physical."],
+    ["Why a CV residual", "The network learns only the departure from straight-line motion."],
+    ["Why a small MLP", "371 training windows fit a 22,156-parameter network; FlowATC trains on over a million."],
+    ["Two different clocks", "Flow time 0→1 runs noise to residual; forecast time +5…+30 s is physical."],
   ];
   boxes.forEach((b, i) => {
     const x = 0.6 + i * (w3 + 0.18); card(s, x, y, w3, h, { fill: i === 2 ? "DDF1F1" : MIST });
@@ -237,16 +229,16 @@ function obsStrip(s, x0, y, step, d, states, o = {}) {
 {
   const w = N.w145;
   const s = content("One saved forecast · JFK window 145", "Tracing one window from retained positions to its score",
-    "Source: saved JFK results, recent-history model, window 145. Metres. ADE = mean Euclidean error over +5…+30 s; FDE = error at +30 s; both from the mean of 20 samples.");
+    "JFK window 145, recent-history model. Metres; ADE over +5…+30 s, FDE at +30 s, from the mean of 20 samples.");
   s.addImage({ path: img("fig_w145.png"), x: 0.6, y: 1.7, w: 6.15, h: 6.15 * N.aspect["fig_w145.png"], altText: "Window 145: observed and retained positions, constant-velocity path, 20 sampled forecasts with their mean, and the realized future." });
   const x = 7.1, wd = 5.63;
   head(s, "Error of the mean forecast (m)", x, 1.75, wd, NAVY);
   table(s, [["", "ADE", "FDE (+30 s)"], [{ text: "Constant velocity" }, { text: fmt(w.ADE_cv, 1), options: { bold: true } }, fmt(w.FDE_cv, 1)], [{ text: "Mean of 20 samples" }, { text: fmt(w.ADE_mean, 1), options: { bold: true } }, fmt(w.FDE_mean, 1)]], x, 2.15, wd, [2.6, 1.4, 1.63], { size: 14, rowH: 0.45 });
   card(s, x, 3.75, wd, 1.2, { fill: WHITE, line: RULE });
-  txt(s, `Best-of-20 uses the realized future to pick a sample (ADE ${fmt(w.best_of_20_ADE, 1)} m): a coverage measure, not a forecast.`, x + 0.2, 3.9, wd - 0.4, 0.95, { fontSize: 14 });
+  txt(s, `Best-of-20 picks a sample using the realized future (ADE ${fmt(w.best_of_20_ADE, 1)} m): coverage, not a forecast.`, x + 0.2, 3.9, wd - 0.4, 0.95, { fontSize: 14 });
   card(s, x, 5.2, wd, 1.55, { fill: "FBE9E5", line: "FBE9E5" });
   head(s, "This window flatters the model", x + 0.25, 5.33, wd - 0.5, CORAL);
-  txt(s, `Here the flow mean beats CV (${fmt(w.ADE_mean, 1)} vs ${fmt(w.ADE_cv, 1)} m ADE). Across all 667 test windows CV leads (next slide).`, x + 0.25, 5.73, wd - 0.5, 0.95, { fontSize: 14 });
+  txt(s, `Flow beats CV here (${fmt(w.ADE_mean, 1)} vs ${fmt(w.ADE_cv, 1)} m ADE); across all 667 test windows CV leads.`, x + 0.25, 5.73, wd - 0.5, 0.95, { fontSize: 14 });
 }
 
 // =====================================================================
@@ -255,7 +247,7 @@ function obsStrip(s, x0, y, step, d, states, o = {}) {
 {
   const J = N.jfk;
   const s = content("Main result · preliminary pilot · JFK, metres", "Two-point constant velocity beat every learned model at JFK",
-    "Source: saved JFK results, recomputed from saved samples. Preliminary pilot: 667 test windows (82 aircraft, one hour), one model seed (17), mean of 20 samples. The next slide adds a post-hoc seed check.");
+    "Preliminary pilot: 667 test windows (82 aircraft, one hour), one model seed (17), mean of 20 samples.");
   const labels = ["Constant velocity", "Recent", "Spaced", "Change-selected"];
   const cols = [SLATE, TEAL, VIOLET, AMBER];
   const mk = (idx, name, max) => ({ data: [{ name, labels, values: [J.cv[idx], J.recent[idx], J.uniform[idx], J.event[idx]] }],
@@ -279,13 +271,13 @@ function obsStrip(s, x0, y, step, d, states, o = {}) {
 {
   const S = N.seeds;
   const s = content("Post-hoc seed and sample-count check · JFK, metres", "Recent came out best in all ten reruns; the order beneath it was less stable",
-    "Source: post-hoc seed re-run (CPU, seeds 1–10, same splits and settings; the frozen primary result is unchanged). Each fit draws 200 samples; the first 20 reproduce the original protocol.");
+    "Post-hoc rerun: seeds 1–10, same splits, CPU. The frozen primary result is unchanged.");
   s.addImage({ path: img("fig_seeds.png"), x: 0.6, y: 1.65, w: 8.55, h: 8.55 * N.aspect["fig_seeds.png"], altText: "Ten reruns: JFK test ADE for three methods with 200 samples per fit, constant velocity at 22.18 m, and the order of the three methods per run at 20 and 200 samples." });
-  stat(s, 9.5, 1.7, 3.2, "10 / 10", "reruns where recent was the best learned model, at both sample counts", TEAL, { bigSize: 34, h: 0.8 });
-  stat(s, 9.5, 3.15, 3.2, "8 / 10", "seeds kept the full recent < spaced < change order with 200 samples (7 / 10 with 20)", VIOLET, { bigSize: 34, h: 0.9 });
-  stat(s, 9.5, 4.65, 3.2, "0 / 30", "learned fits beat constant velocity (22.18 m), at either sample count", CORAL, { bigSize: 34, h: 0.8 });
+  stat(s, 9.5, 1.7, 3.2, "10 / 10", "reruns: recent best learned model", TEAL, { bigSize: 34, h: 0.8 });
+  stat(s, 9.5, 3.15, 3.2, "8 / 10", "seeds kept the full order (7 / 10 with 20 samples)", VIOLET, { bigSize: 34, h: 0.9 });
+  stat(s, 9.5, 4.65, 3.2, "0 / 30", "fits beat CV (22.18 m)", CORAL, { bigSize: 34, h: 0.8 });
   card(s, 0.6, 6.2, 8.55, 0.65, { fill: MIST });
-  txt(s, `More samples refine the mean forecast; the weights are unchanged. Recent ADE (mean of 10 seeds): ${fmt(S.ADE20.recent[0])} m (20 samples), ${fmt(S.ADE200.recent[0])} m (200).`, 0.8, 6.27, 8.15, 0.55, { fontSize: 12.5 });
+  txt(s, `More samples refine the mean, not the weights. Recent ADE: ${fmt(S.ADE20.recent[0])} m (20 samples), ${fmt(S.ADE200.recent[0])} m (200).`, 0.8, 6.27, 8.15, 0.55, { fontSize: 12.5 });
 }
 
 
@@ -295,7 +287,7 @@ function obsStrip(s, x0, y, step, d, states, o = {}) {
 {
   const A = N.airports3; const arms = A.arms;
   const s = content("Surface · fresh dates at three U.S. airports · ADE, metres", "More recent positions helped; the best method at a budget of six depended on the airport",
-    "Source: three-airport history study. 4,840 windows, nine previously unused dates (DFW 2,524; Miami 1,269; Seattle–Tacoma 1,047); three seeds averaged; equal airport weights; same-capacity models (22,156 parameters). CV also leads on FDE.");
+    "4,840 windows, nine unused dates (Dallas/Fort Worth, Miami, Seattle–Tacoma); three seeds; equal airport weights. CV also leads on FDE.");
   head(s, "Budget: recent positions retained", 0.6, 1.75, 5.8, NAVY);
   s.addChart(pres.charts.LINE, [
     { name: "Flow matching, equal-airport mean", labels: [`2 positions: ${fmt(A.equal.recent_2[0])} m`, `4 positions: ${fmt(A.equal.recent_4[0])} m`, `6 positions: ${fmt(A.equal.recent_6[0])} m`], values: [A.equal.recent_2[0], A.equal.recent_4[0], A.equal.recent_6[0]] },
@@ -303,7 +295,7 @@ function obsStrip(s, x0, y, step, d, states, o = {}) {
     chartBase({ x: 0.5, y: 2.1, w: 5.9, h: 3.55, chartColors: [TEAL, SLATE], lineSize: 3, lineDataSymbol: "circle", lineDataSymbolSize: 11, showValue: false,
       valAxisMinVal: 28, valAxisMaxVal: 46, valAxisMajorUnit: 6, valAxisLabelFormatCode: "0", showLegend: true, legendPos: "b", showTitle: false, catAxisLabelFontSize: 13 }));
   card(s, 0.6, 5.8, 5.8, 1.0, { fill: "DDF1F1" });
-  txt(s, "Six vs two recent positions: 1.46 m lower ADE (paired 95% interval 1.06–1.83 m lower). Six-recent still trails CV by 7.37 m.", 0.8, 5.9, 5.4, 0.85, { fontSize: 13.5 });
+  txt(s, "Six vs two positions: 1.46 m lower ADE (95% interval 1.06–1.83). Six still trails CV by 7.37 m.", 0.8, 5.9, 5.4, 0.85, { fontSize: 13.5 });
 
   head(s, "At a budget of six: error versus recent (m)", 6.9, 1.75, 5.8, NAVY);
   const cats = ["Dallas/Fort Worth", "Miami", "Seattle–Tacoma"]; const ks = ["KDFW", "KMIA", "KSEA"];
@@ -313,7 +305,7 @@ function obsStrip(s, x0, y, step, d, states, o = {}) {
       valAxisMinVal: -1, valAxisMaxVal: 1, valAxisMajorUnit: 0.5, valAxisLabelFormatCode: "0.0;−0.0", showLegend: true, legendPos: "b", showTitle: false, catAxisLabelFontSize: 13, catAxisLabelPos: "low", barGapWidthPct: 60 }));
   const gap = ks.map((k) => arms[k].recent_6[0] - arms[k].cv[0]);
   card(s, 6.9, 5.8, 5.83, 1.0, { fill: MIST });
-  txt(s, [{ text: "Below zero = lower error than recent. ", options: { bold: true } }, { text: `Best: spaced at Dallas/Fort Worth, change-selected at Miami, recent at Seattle. The gaps between methods are small; CV error is far lower than recent at every airport.` }], 7.1, 5.88, 5.45, 0.9, { fontSize: 12.5 });
+  txt(s, [{ text: "Below zero = lower error than recent. ", options: { bold: true } }, { text: `Differences between methods are small; CV is far lower at every airport.` }], 7.1, 5.88, 5.45, 0.9, { fontSize: 12.5 });
 }
 
 
@@ -341,8 +333,8 @@ function recTable(s, x, y, w, items, o = {}) {
 {
   const Sm = TN.smooth.fresh.m; const Ca = TN.calib.m;
   const s = content("A separate experiment · airborne terminal departures · JFK", "Smoothing the draws removed flags but narrowed the uncertainty",
-    "Source: JFK terminal-departure studies. Two different cohorts: 85 later-date departures (flags) and a separate block of 104 (coverage). Flags: speed, vertical-rate, acceleration or cutoff-jump thresholds. Coverage: widest 20-draw interval, target 90.48%.");
-  txt(s, "The talk now changes data and question. Airborne departures in the terminal area (east, north, altitude), forecast by the same frozen flow model. The object of study is its 20 draws per flight, not the mean path.", 0.6, 1.74, 12.1, 0.55, { fontSize: 14, color: INK });
+    "Flags: speed, vertical-rate, acceleration or cutoff-jump thresholds. Gap: coverage of the widest interval versus its 90.48% target.");
+  txt(s, "New cohort, new question: airborne terminal departures, same frozen flow model. We study its 20 draws per flight, not the mean path.", 0.6, 1.74, 12.1, 0.55, { fontSize: 14, color: INK });
   head(s, "Draws flagged by the screen (%) · 85 later departures", 0.6, 2.45, 6.0, TEAL);
   s.addChart(pres.charts.BAR, [{ name: "Draws flagged (%)", labels: ["Raw flow", "Mean-preserving smoothing"], values: [Number(pc(Sm.raw.draw_flags, 1)), Number(pc(Sm.mean_preserving.draw_flags, 1))] }],
     chartBase({ x: 0.5, y: 2.8, w: 6.0, h: 2.5, barDir: "col", chartColors: [SLATE, TEAL], showValue: true, dataLabelFormatCode: "0.0", dataLabelPosition: "outEnd", dataLabelFontSize: 16, dataLabelFontBold: true,
@@ -352,8 +344,8 @@ function recTable(s, x, y, w, items, o = {}) {
     chartBase({ x: 6.8, y: 2.8, w: 5.95, h: 2.5, barDir: "col", chartColors: [SLATE, CORAL], showValue: true, dataLabelFormatCode: "0.00", dataLabelPosition: "outEnd", dataLabelFontSize: 16, dataLabelFontBold: true,
       showLegend: false, showTitle: false, valAxisMinVal: 0, valAxisMaxVal: 40, valAxisMajorUnit: 10, valAxisLabelFormatCode: "0", catAxisLabelFontSize: 13, barGapWidthPct: 60 }));
   card(s, 0.6, 5.5, 12.13, 1.2, { fill: "FBF1DC", line: "FBF1DC" });
-  txt(s, [{ text: "Different cohorts, different questions. ", options: { bold: true, color: "9A6700" } },
-    { text: "Smoothing makes draws look like trajectories, and takes uncertainty away: the mean path is unchanged, but the ensemble narrows and misses more observed positions. The next step adds spread back to the smoothed draws without moving the mean path or any +30 s endpoint, then tests it on departures it never saw." }], 0.85, 5.6, 11.65, 1.05, { fontSize: 14 });
+  txt(s, [{ text: "Two cohorts, two questions. ", options: { bold: true, color: "9A6700" } },
+    { text: "Smoothing narrows the ensemble. Next: add spread back without moving the mean path or any +30 s endpoint, and test on departures never used to set it." }], 0.85, 5.6, 11.65, 1.05, { fontSize: 16, valign: "middle" });
 }
 
 // =====================================================================
@@ -361,23 +353,20 @@ function recTable(s, x, y, w, items, o = {}) {
 // =====================================================================
 {
   const s = content("The correction · this project’s postprocessing, not part of FlowATC", "Each smoothed draw gets a rank-scaled sine arch added",
-    "Source: the project’s postprocessing code, run against the written equation on test arrays. Illustration: synthetic draws, one coordinate. Ranks use the 20 raw draws only; future labels are used only to choose A on validation dates.");
+    "Illustration: synthetic draws. Rank r (0–19) orders the raw draws by mean displacement, +5 to +25 s. Future labels only choose A, on validation dates.");
   const chip = (x, w, t, col) => { s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y: 1.74, w, h: 0.5, rectRadius: 0.06, fill: { color: col }, line: { color: col, width: 0.5 }, objectName: "Pipeline step" }); txt(s, t, x, 1.74, w, 0.5, { fontSize: 12.5, bold: true, color: WHITE, align: "center", valign: "middle" }); };
-  chip(0.6, 4.0, "FlowATC flow matching → 20 raw draws", NAVY); txt(s, "→", 4.6, 1.74, 0.4, 0.5, { fontSize: 20, bold: true, color: SLATE, align: "center", valign: "middle" });
-  chip(5.0, 3.6, "Smoother: keeps mean and +30 s", SLATE); txt(s, "→", 8.6, 1.74, 0.4, 0.5, { fontSize: 20, bold: true, color: SLATE, align: "center", valign: "middle" });
-  chip(9.0, 3.73, "This project: rank-based correction", TEAL);
+  chip(0.6, 4.0, "FlowATC: 20 raw draws", NAVY); txt(s, "→", 4.6, 1.74, 0.4, 0.5, { fontSize: 20, bold: true, color: SLATE, align: "center", valign: "middle" });
+  chip(5.0, 3.6, "Smoother: keeps mean, +30 s", SLATE); txt(s, "→", 8.6, 1.74, 0.4, 0.5, { fontSize: 20, bold: true, color: SLATE, align: "center", valign: "middle" });
+  chip(9.0, 3.73, "This project: the correction", TEAL);
   const ew = 7.9;
   s.addImage({ path: img("eqc_main.png"), x: 0.6, y: 2.5, w: ew, h: ew * TN.aspect["eqc_main.png"], altText: "x corrected for draw j and coordinate a at time t equals x smoothed plus A sub a times z sub j,a times sine of pi t over 30." });
   s.addImage({ path: img("eqc_z.png"), x: 9.1, y: 2.45, w: 2.5, h: 2.5 * TN.aspect["eqc_z.png"], altText: "z sub j,a equals the inverse normal cumulative distribution of (r sub j,a plus 0.5) over 20." });
   txt(s, "where", 8.55, 2.65, 0.55, 0.3, { fontSize: 13, color: SLATE });
-  const ann = [["x smooth", "the smoothed draw j, coordinate a (east, north, altitude), t seconds after the cutoff"], ["A", "amplitude in metres for each coordinate, fitted on local validation dates"],
-    ["r and z", "r: rank 0 to 19 of the raw draw by mean displacement, +5 to +25 s. z: its normal score"], ["sin(πt/30)", "0 at the cutoff and +30 s, 0.5 at +5 s, 1 at +15 s"]];
-  const aw = 2.92;
-  ann.forEach((a, i) => { const x = 0.6 + i * (aw + 0.15); card(s, x, 3.4, aw, 1.05); txt(s, a[0], x + 0.14, 3.45, aw - 0.25, 0.28, { fontSize: 12.5, bold: true, color: TEAL }); txt(s, a[1], x + 0.14, 3.74, aw - 0.25, 0.7, { fontSize: 11.5 }); });
-  const iw = 7.3;
-  s.addImage({ path: img("fig_correction_schematic.png"), x: 0.6, y: 4.6, w: iw, h: iw * TN.aspect["fig_correction_schematic.png"], altText: "Illustration with synthetic draws: raw draws are jagged, smoothed draws collapse near the cutoff, and adding a sine-shaped displacement ranked by the raw draws restores a smooth spread that vanishes at the cutoff and at +30 seconds." });
-  const cards = [["Mean fixed at every time", "The 20 rank scores sum to zero, so the average draw does not move.", "DDF1F1"], ["Cutoff and +30 s fixed", "sin(πt/30) is zero there, so every draw keeps its endpoint.", "DDF1F1"], ["Spread returns inside", "Even at +5 s, where the smoother collapsed the draws. Whether it helps is tested on held-out dates.", "FBF1DC"]];
-  cards.forEach((c, i) => { const y = 4.6 + i * 0.77; card(s, 8.15, y, 4.58, 0.71, { fill: c[2], line: c[2] }); txt(s, c[0], 8.3, y + 0.04, 4.3, 0.25, { fontSize: 12.5, bold: true, color: i === 2 ? "9A6700" : TEAL }); txt(s, c[1], 8.3, y + 0.28, 4.35, 0.43, { fontSize: 11 }); });
+  txt(s, [{ text: "x smooth", options: { bold: true, color: TEAL } }, { text: ": smoothed draw    " }, { text: "A", options: { bold: true, color: TEAL } }, { text: ": amplitude (m), fitted on validation dates    " }, { text: "z", options: { bold: true, color: TEAL } }, { text: ": normal score of the raw draw’s rank among 20    " }, { text: "sin", options: { bold: true, color: TEAL } }, { text: ": 0 at cutoff and +30 s" }], 0.6, 3.5, 12.1, 0.6, { fontSize: 12.5 });
+  const iw = 7.5;
+  s.addImage({ path: img("fig_correction_schematic.png"), x: 0.6, y: 4.4, w: iw, h: iw * TN.aspect["fig_correction_schematic.png"], altText: "Illustration with synthetic draws: raw draws are jagged, smoothed draws collapse near the cutoff, and adding a sine-shaped displacement ranked by the raw draws restores a smooth spread that vanishes at the cutoff and at +30 seconds." });
+  const cards = [["Mean fixed", "The 20 scores sum to zero.", "DDF1F1"], ["Endpoints fixed", "The sine is zero at the cutoff and +30 s.", "DDF1F1"], ["Spread returns inside", "Even at +5 s. Held-out dates decide if it helps.", "FBF1DC"]];
+  cards.forEach((c, i) => { const y = 4.4 + i * 0.8; card(s, 8.3, y, 4.43, 0.74, { fill: c[2], line: c[2] }); txt(s, c[0], 8.45, y + 0.05, 4.1, 0.28, { fontSize: 14, bold: true, color: i === 2 ? "9A6700" : TEAL }); txt(s, c[1], 8.45, y + 0.36, 4.15, 0.36, { fontSize: 12.5 }); });
 }
 
 // =====================================================================
@@ -386,8 +375,8 @@ function recTable(s, x, y, w, items, o = {}) {
 {
   const M = TN.modes;
   const s = content("Terminal departures · three European airports", "The correction narrowed the coverage gap and cut flags at all three airports, with no Frankfurt fitting",
-    "Source: JFK recalibration modes and Frankfurt reports (EUROCONTROL archive, one frozen JFK checkpoint). Gap: primary marginal coverage gap, +10 to +25 s. Flags: share of draws over a diagnostic threshold. Six source dates per block.");
-  txt(s, "Heathrow and Schiphol: amplitudes chosen on four local dates (lowest coverage gap while keeping at least half of smoothing’s flag reduction), tested on six unused dates. Frankfurt: the frozen Schiphol amplitudes, no Frankfurt fitting. Frankfurt 2: six later dates, no shared flights.", 0.6, 1.72, 12.1, 0.7, { fontSize: 13, color: INK });
+    "One frozen JFK checkpoint; EUROCONTROL archive; six source dates per block. Gap: marginal coverage gap, +10 to +25 s.");
+  txt(s, "Heathrow, Schiphol: amplitudes fitted on four local dates, tested on six unused dates. Frankfurt: frozen Schiphol amplitudes, no fitting.", 0.6, 1.72, 12.1, 0.7, { fontSize: 13, color: INK });
   const cats = [`Heathrow (${M.EGLL.n})`, `Schiphol (${M.EHAM.n})`, `Frankfurt 1 (${TN.fra1.n})`, `Frankfurt 2 (${TN.fra2.n})`];
   const rawB = [M.EGLL.m.raw, M.EHAM.m.raw, TN.fra1.m.raw, TN.fra2.m.raw];
   const corB = [M.EGLL.m.mode_half_benefit, M.EHAM.m.mode_half_benefit, TN.fra1.m.schiphol_frozen, TN.fra2.m.schiphol_frozen];
@@ -401,10 +390,10 @@ function recTable(s, x, y, w, items, o = {}) {
   const F2 = TN.fra2;
   card(s, 0.6, 5.5, 7.55, 1.25, { fill: "DDF1F1" });
   txt(s, [{ text: "Later Frankfurt block, 135 departures: ", options: { bold: true, color: TEAL } },
-    { text: `both gains held on all six dates and after dropping any one date. The correction kept ${pc(F2.retained.schiphol_frozen, 1)}% of smoothing’s flag reduction, close to ${pc(TN.fra1.retained.schiphol_frozen, 1)}% on the first block.` }], 0.8, 5.6, 7.2, 1.1, { fontSize: 13.5 });
+    { text: `six later dates, no shared flights. Both gains held on every date and every leave-one-out check; ${pc(F2.retained.schiphol_frozen, 1)}% of smoothing’s flag cut kept, vs ${pc(TN.fra1.retained.schiphol_frozen, 1)}% earlier.` }], 0.8, 5.6, 7.2, 1.1, { fontSize: 13.5 });
   card(s, 8.3, 5.5, 4.43, 1.25);
   txt(s, [{ text: "Frozen Heathrow setting: ", options: { bold: true, color: NAVY } },
-    { text: "flags fell on both Frankfurt blocks, but its coverage effect was uncertain and its all-horizon gap worsened." }], 8.5, 5.6, 4.1, 1.1, { fontSize: 13 });
+    { text: "flags fell on both blocks; coverage effect uncertain, all-horizon gap worse." }], 8.5, 5.6, 4.1, 1.1, { fontSize: 13 });
 }
 
 // =====================================================================
@@ -416,29 +405,29 @@ function recTable(s, x, y, w, items, o = {}) {
   title(s, "Constant velocity stayed strongest on the surface; smooth spread improved terminal-departure draws", true, 28);
   const w = 3.88, gx = 0.23;
   const a = [
-    ["On the airport surface", "Recent history led the learned comparisons (10/10 seeds), but no learned fit beat constant velocity at JFK (22.18 m ADE). Across three U.S. airports more recent positions helped, and constant velocity led all three."],
-    ["In the terminal area", "Smoothing cut draw flags but widened the coverage gap. Adding a smooth spread narrowed the gap and cut flags at Heathrow, Schiphol and, with no Frankfurt fitting, on two Frankfurt blocks."],
-    ["How far this goes", `Later Frankfurt block: the widest interval covered ${pc(F2.schiphol_frozen.widest)}% against a 90.48% target, and ${pc(F2.schiphol_frozen.flags)}% of draws still tripped a threshold.`],
+    ["On the airport surface", "Recent led the learned methods (10/10 seeds), but none beat constant velocity (22.18 m ADE)."],
+    ["In the terminal area", "Smooth spread narrowed the coverage gap and cut flags at Heathrow, Schiphol and, unfitted, two Frankfurt blocks."],
+    ["How far this goes", `Later Frankfurt: widest interval ${pc(F2.schiphol_frozen.widest)}% against a 90.48% target; ${pc(F2.schiphol_frozen.flags)}% of draws still flagged.`],
   ];
   a.forEach((c, i) => {
     const x = 0.6 + i * (w + gx);
     s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y: 1.9, w, h: 2.05, rectRadius: 0.08, fill: { color: "132F4A" }, line: { color: "1F4466", width: 0.75 }, objectName: "Finding" });
     txt(s, c[0], x + 0.25, 2.03, w - 0.5, 0.35, { fontSize: 15, bold: true, color: "5CC8C8" });
-    txt(s, c[1], x + 0.25, 2.47, w - 0.5, 1.45, { fontSize: 13, color: WHITE });
+    txt(s, c[1], x + 0.25, 2.47, w - 0.5, 1.45, { fontSize: 16, color: WHITE });
   });
   s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 0.6, y: 4.12, w: 3 * w + 2 * gx, h: 0.95, rectRadius: 0.08, fill: { color: "132F4A" }, line: { color: "1F4466", width: 0.75 }, objectName: "Contributions" });
-  txt(s, [{ text: "What this adds: ", options: { bold: true, color: "F2B65C" } }, { text: "a test of which observations to keep at an equal budget, using FlowATC’s flow-matching objective in a compact residual MLP, and this project’s own rank-based correction that restores smooth spread to its draws. The mean path and every +30 s draw are unchanged by construction; the gain is in the distribution between the endpoints.", options: { color: WHITE } }], 0.85, 4.17, 3 * w + 2 * gx - 0.5, 0.85, { fontSize: 13, valign: "middle" });
+  txt(s, [{ text: "What this adds: ", options: { bold: true, color: "F2B65C" } }, { text: "an equal-budget test of which observations to keep (FlowATC objective, compact MLP) and a rank-based correction. Mean path and +30 s draws are unchanged by construction.", options: { color: WHITE } }], 0.85, 4.17, 3 * w + 2 * gx - 0.5, 0.85, { fontSize: 14.5, valign: "middle" });
   txt(s, "What I would test next", 0.6, 5.2, 6, 0.35, { fontSize: 16, bold: true, color: "F2B65C" });
   const nx = [
-    ["Timestamp-aware forecaster", "Give the learned model actual report intervals at a fixed budget; compare with actual-time CV on fresh tracks."],
-    ["New archive, retrained model", "Both Frankfurt blocks share one archive and one frozen checkpoint, so they replicate within that setting only."],
-    ["Joint path calibration", "Coverage here is marginal, one coordinate and time at a time. Test whole paths, and flag rates against measured outcomes."],
+    ["Timestamp-aware forecaster", "Actual report intervals at a fixed budget."],
+    ["New archive, retrained model", "Both Frankfurt blocks share one archive and checkpoint."],
+    ["Joint path calibration", "Coverage here is marginal; test whole paths."],
   ];
   nx.forEach((c, i) => {
     const x = 0.6 + i * (w + gx);
     s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y: 5.6, w, h: 1.3, rectRadius: 0.08, fill: { color: NAVY }, line: { color: "3A6285", width: 1 }, objectName: "Next test" });
     txt(s, c[0], x + 0.25, 5.68, w - 0.5, 0.3, { fontSize: 14, bold: true, color: WHITE });
-    txt(s, c[1], x + 0.25, 6.02, w - 0.5, 0.85, { fontSize: 12, color: "D6E2EC" });
+    txt(s, c[1], x + 0.25, 6.02, w - 0.5, 0.85, { fontSize: 14, color: "D6E2EC" });
   });
 }
 
@@ -450,9 +439,9 @@ pres.addSection({ title: "Appendix" });
 {
   const s = newSlide("DARK");
   txt(s, "Appendix", 0.9, 0.9, 8, 0.9, { fontFace: HEAD, fontSize: 44, bold: true, color: WHITE });
-  const items = ["A1  JFK full metrics and error by horizon", "A2  Seed and sample-count detail", "A3  Geometric median, all methods", "A4  Baseline checks", "A5  Kinematic checks", "A6  Three-airport history ablation (U.S. surface)", "A7  Direct regression", "A8  Transfer, adaptation and motion rule", "A9  JFK terminal 3D: summary", "A10  JFK terminal 3D: all methods", "A11  JFK terminal 3D: dates and horizons", "A12  JFK terminal 3D: rule and exploratory model", "A13  Altitude-history ablation", "A14  Smoothing: mean paths versus draws, hard cap", "A15  Smoothing: 104-departure calibration check", "A16  First blend correction at JFK (91 departures)", "A17  Blend correction: frozen JFK transfer to Europe", "A18  Blend correction: local fit at Heathrow and Schiphol", "A19  Smooth-spread correction in full", "A20  Amplitude selection and Frankfurt transfer", "A21  Smooth spread: Heathrow and Schiphol", "A22  Smooth spread: Frankfurt, two blocks", "A23  Metric definitions and robustness", "A24  Heathrow video pilot (summary)", "A25  Heathrow video, all models", "A26  Heathrow case: heathrow_006 in detail", "A27  Actual-time study (summary)", "A28  Actual-time study, all methods", "A29  Weather alignment", "A30  Turbulence coverage and literature", "A31  Related work: Grid-Coded RAG", "A32  Untimed video-QA diagnostic (not forecasting)", "A33  Scope and caveats", "A34  References and credits"];
-  const col = (arr, x) => txt(s, arr.map((t, i) => ({ text: t, options: { breakLine: i < arr.length - 1, paraSpaceAfter: 5 } })), x, 2.0, 6.0, 5.0, { fontSize: 13, color: "D6E2EC" });
-  col(items.slice(0, 17), 0.9); col(items.slice(17), 6.9);
+  const items = ["A1  JFK full metrics and error by horizon", "A2  Seed and sample-count detail", "A3  Geometric median, all methods", "A4  Baseline checks", "A5  Kinematic checks", "A6  Three-airport history ablation (U.S. surface)", "A7  Direct regression", "A8  Transfer, adaptation and motion rule", "A9  JFK terminal 3D: summary", "A10  JFK terminal 3D: all methods", "A11  JFK terminal 3D: dates and horizons", "A12  JFK terminal 3D: rule and exploratory model", "A13  Altitude-history ablation", "A14  Smoothing: mean paths versus draws, hard cap", "A15  Smoothing: 104-departure calibration check", "A16  First blend correction at JFK (91 departures)", "A17  Blend correction: frozen JFK transfer to Europe", "A18  Blend correction: local fit at Heathrow and Schiphol", "A19  Smooth-spread correction in full", "A20  Amplitude selection and Frankfurt transfer", "A21  Smooth spread: Heathrow and Schiphol", "A22  Smooth spread: Frankfurt, two blocks", "A23  Metric definitions and robustness", "A24  Heathrow video pilot (summary)", "A25  Heathrow video, all models", "A26  Heathrow case: heathrow_006 in detail", "A27  Actual-time study (summary)", "A28  Actual-time study, all methods", "A29  Weather alignment", "A30  Turbulence coverage and literature", "A31  Related work: Grid-Coded RAG", "A32  Earlier untimed video-QA diagnostic (four clips)", "A33  Fresh Gemini comparison: three new recordings", "A34  Cited frames: Düsseldorf and Copenhagen", "A35  Cited frames: Berlin and the strict score", "A36  Scope and caveats", "A37  References and credits"];
+  const col = (arr, x) => txt(s, arr.map((t, i) => ({ text: t, options: { breakLine: i < arr.length - 1, paraSpaceAfter: 4 } })), x, 1.95, 6.0, 5.1, { fontSize: 12.5, color: "D6E2EC" });
+  col(items.slice(0, 19), 0.9); col(items.slice(19), 6.9);
 }
 
 // A1
@@ -937,7 +926,7 @@ pres.addSection({ title: "Appendix" });
 {
   const Hh = N.heathrow;
   const s = content("A25 · Heathrow video, all models", "Heathrow video: every model, in pixels",
-    "Source: saved Heathrow results (run 584920); audit replay in FOUR_FRAME_AUDIT.md. Training: Taipei and Dubai (20 windows); validation: Toronto (14); test: one Heathrow C-17 recording (14 overlapping windows). 61,350 parameters per model, 1,000 updates, one seed. Sources credited on A34.");
+    "Source: saved Heathrow results (run 584920); audit replay in FOUR_FRAME_AUDIT.md. Training: Taipei and Dubai (20 windows); validation: Toronto (14); test: one Heathrow C-17 recording (14 overlapping windows). 61,350 parameters per model, 1,000 updates, one seed. Sources credited on A37.");
   const rows = [["Condition", "History frames", "Current frames", "ADE (px)", "FDE (px)"]];
   [["Track-only flow", "track_only", 0, 0], ["Two-point constant velocity", "cv", 0, 0], ["Recent", "recent_b4", 4, 2], ["Feature change", "feature_change_b4", 4, 2], ["Spaced", "spaced_b4", 4, 2], ["Recent", "recent_b2", 2, 2], ["Spaced", "spaced_b2", 2, 2], ["Feature change", "feature_change_b2", 2, 2], ["Current-only flow", "current_only", 0, 2]]
     .forEach(([nm, k, h, c]) => rows.push([nm, String(h), String(c), fmt(Hh[k][0]), fmt(Hh[k][1])]));
@@ -1062,16 +1051,62 @@ pres.addSection({ title: "Appendix" });
 
 // A11
 {
-  const s = content("A32 · Separate diagnostic, not forecasting", "Untimed video-QA diagnostic: substantive answers differ, strict citations do not",
+  const s = content("A32 · Earlier diagnostic, not forecasting", "Untimed video-QA diagnostic: substantive answers differ, strict citations do not",
     "Source: gemini_six_recordings/untimed_v1. Gemini 3.8 Flash; four recordings (Haneda, Frankfurt de-icing, JFK gate, Toronto takeoff), four answerable questions, two controls; assistant review blind to which method produced each answer. Haneda’s external licence is awaiting independent review: no footage is shown here.");
   table(s, [["Condition", "Correct in substance (of 4)", "Both frozen states available (of 4)", "Correct with strict two-state citations (of 4)", "Correct control abstentions (of 2)"], ["Recent history", "0", "0", "0", "2"], ["Feature-change history", "4", "1", "0", "2"]], 0.6, 1.9, 12.13, [2.8, 2.3, 2.5, 2.9, 1.63], { size: 12.5, rowH: 0.62, align: "center" });
-  bullets(s, ["Feature-change history: 4/4 substantive answers versus 0/4 for recent history; strict two-state citations were 0/4 for both.", "Four historical frames plus the same two current frames for both; identical input token counts; selection happens before the question is seen.", "Small, previously inspected sample with assistant review; strict grounding was zero for both.", "Omitting Haneda leaves three substantive answers for selected history and zero for recent.", "Kept apart from the forecasting results: it concerns what a video model can answer from retained frames."], 0.6, 4.1, 12.13, 2.7, { size: 13.5 });
+  bullets(s, ["Feature-change history: 4/4 substantive answers versus 0/4 for recent history; strict two-state citations were 0/4 for both.", "Four historical frames plus the same two current frames for both; identical input token counts; selection happens before the question is seen.", "Small, previously inspected sample with assistant review; strict grounding was zero for both.", "Omitting Haneda leaves three substantive answers for selected history and zero for recent.", "Kept apart from the forecasting results: it concerns what a video model can answer from retained frames. A33 repeats the comparison on three new recordings."], 0.6, 4.1, 12.13, 2.7, { size: 13.5 });
+}
+
+
+// =====================================================================
+// A33 to A35 · fresh untimed Gemini comparison
+// =====================================================================
+const GN = JSON.parse(fs.readFileSync(path.join(DIR, "gemini_numbers_v3.json"), "utf8"));
+{
+  const S = GN.summary;
+  const s = content("A33 · Visual frame selection and citation grounding · three new clips", "Strict grounding with four-frame history: recent 0/3, selected 2/3, reviewed 3/3",
+    "Gemini 3.8 Flash, 18 calls. Three clips, assistant-reviewed, one cutoff per clip; no trajectory accuracy or streaming eviction measured. Separate from the Heathrow pixel-space result (A24–A26).");
+  head(s, "Correct with citations to both states (of 3)", 0.6, 1.75, 4.6, NAVY);
+  s.addChart(pres.charts.BAR, [{ name: "Strictly grounded (of 3)", labels: ["Recent", "Selected", "Reviewed"], values: [S.recent.strict_grounded, S.selected.strict_grounded, S.reviewed.strict_grounded] }],
+    chartBase({ x: 0.5, y: 2.1, w: 4.6, h: 2.95, barDir: "col", chartColors: [TEAL, AMBER, NAVY], showValue: true, dataLabelFormatCode: "0", dataLabelPosition: "outEnd", dataLabelFontSize: 20, dataLabelFontBold: true,
+      showLegend: false, showTitle: false, valAxisMinVal: 0, valAxisMaxVal: 3, valAxisMajorUnit: 1, valAxisLabelFormatCode: "0", catAxisLabelFontSize: 13, barGapWidthPct: 55 }));
+  const f = (a, k) => `${S[a][k]}/3`;
+  table(s, [["Four-frame history", "Both states available", "Substantively correct", "Correct, cites both states", "Correct abstentions"],
+    ["Recent", f("recent", "both_states_available"), f("recent", "substantive"), f("recent", "strict_grounded"), f("recent", "abstentions")],
+    ["Automatically selected", f("selected", "both_states_available"), f("selected", "substantive"), f("selected", "strict_grounded"), f("selected", "abstentions")],
+    ["Reviewed evidence", f("reviewed", "both_states_available"), f("reviewed", "substantive"), f("reviewed", "strict_grounded"), f("reviewed", "abstentions")]],
+    5.4, 1.85, 7.33, [2.1, 1.25, 1.3, 1.45, 1.23], { size: 12, rowH: 0.5, align: "center" });
+  txt(s, "A correct description earned the strict score only when the answer cited a frame from each frozen evidence group: one from the earlier state and one from the later state.", 5.4, 4.15, 7.33, 0.75, { fontSize: 13.5, bold: true, color: NAVY });
+  const cards = [["Same input, three histories", "Four historical frames plus the same two current frames, in time order, opaque IDs, no timestamps."],
+    ["How the frames were chosen", "Recent: last four. Selected: four largest changes in grayscale gradient features, chosen before the question. Reviewed: assistant-supplied frames from both states, not deployable."],
+    ["Controls", "One unobservable control per clip (tower wind report). All 18 responses valid; every arm abstained correctly, 3/3."]];
+  cards.forEach((c, i) => { const x = 0.6 + i * 4.11; card(s, x, 5.1, 3.9, 1.75, { fill: i === 1 ? "DDF1F1" : MIST }); txt(s, c[0], x + 0.17, 5.16, 3.6, 0.28, { fontSize: 12.5, bold: true, color: i === 1 ? TEAL : NAVY }); txt(s, c[1], x + 0.17, 5.46, 3.6, 1.35, { fontSize: 12.5 }); });
+}
+{
+  const wd = 5.5;
+  const s = content("A34 · Cited frames · Düsseldorf and Copenhagen", "Where selected history cited both states: Düsseldorf and Copenhagen",
+    "Frames: Quahadi, “Düsseldorf take off 073519”, CC BY-SA 3.0; Rose Abrams, “Taking off from CPH”, CC BY 4.0 (Wikimedia Commons), resized. Each row shows the two frames the answer cited; strict credit needs one from each frozen evidence group.");
+  head(s, "Düsseldorf · runway and ground through the window", 0.6, 1.72, 6, NAVY); head(s, "Copenhagen · view under the wing", 6.85, 1.72, 6, NAVY);
+  s.addImage({ path: img("fig_gemini_dus.png"), x: 0.6, y: 2.08, w: wd, h: wd * GN.aspect["fig_gemini_dus.png"], altText: "Düsseldorf: for each of three histories, the two cited frames. Recent history cited two later aerial frames; selected and reviewed histories each cited one near-ground frame and one aerial frame." });
+  s.addImage({ path: img("fig_gemini_cph.png"), x: 6.85, y: 2.08, w: wd, h: wd * GN.aspect["fig_gemini_cph.png"], altText: "Copenhagen: for each of three histories, the two cited frames. Recent history cited a frame outside both groups and a later frame; selected and reviewed histories each cited one early and one later frame." });
+  txt(s, "Teal border: cited frame in a frozen evidence group. Grey: the same state cited twice. Amber: outside both groups.", 0.6, 6.62, 12.1, 0.25, { fontSize: 11, color: SLATE });
+}
+{
+  const wd = 5.5;
+  const s = content("A35 · Cited frames · Berlin", "Berlin: a correct description is not the same as a strict citation pass",
+    "Frames: NutzerAusBerlin, “Flughafen BER 20260623 Abflug Embraer 190 Helvetic Airways”, CC0 1.0 (Wikimedia Commons), resized. The frozen early and later evidence groups were fixed before frames were selected or Gemini was called.");
+  head(s, "Berlin Brandenburg · red-tailed aircraft, runway to climb", 0.6, 1.72, 6, NAVY);
+  s.addImage({ path: img("fig_gemini_ber.png"), x: 0.6, y: 2.08, w: wd, h: wd * GN.aspect["fig_gemini_ber.png"], altText: "Berlin: for each of three histories, the two cited frames. Selected history cited a 22 second frame outside the frozen early group, behind a window pillar, and a later climbing frame." });
+  const cards = [["Correct in substance, not strictly grounded", "Selected history described the change correctly but cited the 22 s frame, outside the frozen early group. Strict score stays 2/3.", CORAL, "FBE9E5"],
+    ["Post-run observation, not scored", "Gear on the runway, nearly level fuselage, nose hidden by a window pillar. Accepting it would make selected 3/3; the frozen 2/3 is the result.", "9A6700", "FBF1DC"],
+    ["Continuity check", "One-second sample screen: Berlin’s last three transitions flagged (the pan reveals bright sky and window structures); the aircraft stays traceable. No flags at Düsseldorf or Copenhagen. A sampled check.", NAVY, MIST]];
+  cards.forEach((c, i) => { const y = 1.8 + i * 1.7; card(s, 6.5, y, 6.23, 1.6, { fill: c[3], line: c[3] }); txt(s, c[0], 6.7, y + 0.08, 5.85, 0.3, { fontSize: 13, bold: true, color: c[2] }); txt(s, c[1], 6.7, y + 0.42, 5.85, 1.15, { fontSize: 13 }); });
 }
 
 
 // A12
 {
-  const s = content("A33 · Scope and caveats", "What each result does and does not support",
+  const s = content("A36 · Scope and caveats", "What each result does and does not support",
     "One page of caveats gathered from the reports behind the main talk.");
   const rows = [["Study", "Population", "Main caveat"],
     ["JFK primary run", "667 windows, 82 aircraft, one hour", "One seed (17); one validation and test hour; cohort filters inspected the full window; windows within tracks are correlated"],
@@ -1084,15 +1119,16 @@ pres.addSection({ title: "Appendix" });
     ["Geometric median", "Same 667 JFK windows, 20 samples each", "Post-hoc; one fitted seed and one test hour; intervals resample the 82 tracks"],
     ["Smoothing and calibration (JFK)", "85 / 104 / 91 departures", "Three different cohorts; six source dates for the two calibration blocks; flags are diagnostic thresholds that also flag observed tracks"],
     ["Smooth-spread correction", "307 Heathrow, 98 Schiphol, 122 and 135 Frankfurt departures", "One checkpoint and archive; six dates per block; amplitudes fitted on validation labels; marginal coverage and flags, not safety; Frankfurt blocks replicate within one archive"],
+    ["Fresh Gemini comparison", "3 new recordings, 18 calls, one cutoff per clip", "Assistant-reviewed; reviewed arm deliberately supplies both states; the gradient selector differs from the ResNet18 one; Berlin alternative frame is post hoc"],
     ["Turbulence scan", "72 MADIS files", "Coverage evidence only; no forecast target tested"],
     ["Grid-Coded RAG (Liu et al.)", "62 held-out flights, 0.25° grid, +1 to +5 min", "Published grid-hit results, not run here and not comparable with metres; the archive experiment is a proposal"]];
-  table(s, rows, 0.6, 1.7, 12.13, [2.6, 3.6, 5.93], { size: 10, rowH: 0.35, align: "left" });
+  table(s, rows, 0.6, 1.7, 12.13, [2.6, 3.6, 5.93], { size: 9.5, rowH: 0.33, align: "left" });
 }
 
 
 // A13
 {
-  const s = content("A34 · References and credits", "References and credits", "Data licences and attributions are as recorded in the source files. Private repository: github.com/MayFairMI6/aircraft-video-context-compaction.");
+  const s = content("A37 · References and credits", "References and credits", "Data licences and attributions are as recorded in the source files. Private repository: github.com/MayFairMI6/aircraft-video-context-compaction.");
   bullets(s, [
     "FlowATC: Aircraft Trajectory Prediction via Flow Matching. arXiv:2609.16528, §§2, 5, 6.4. https://arxiv.org/abs/2609.16528",
     "Amelia-TF: airport holdout design, https://arxiv.org/html/2407.21185v4; Amelia-10 and Amelia42-Mini data on Hugging Face (AmeliaCMU).",
@@ -1105,7 +1141,9 @@ pres.addSection({ title: "Appendix" });
     "adsb.lol archive (Heathrow and Schiphol ADS-B); Iowa Environmental Mesonet METAR archive; NOAA MADIS aircraft reports; NOAA GFS.",
     "Heathrow footage: Simon Boddy, “RAF C-17 being marshalled at Heathrow”, CC BY-SA 2.0, Wikimedia Commons. Training and validation clips: small Jia (Taoyuan, CC BY 3.0), Klaus Hesse (Dubai, CC BY 3.0), LeoTor (Toronto, CC BY 4.0).",
     "Untimed video-QA recordings credited to Tokyo Big Bird, Olga Ernst, Benoît Prieur and LeoTor; see the QA report for licences.",
-  ], 0.6, 1.8, 12.13, 5.0, { size: 12.5, gap: 5 });
+    "Fresh Gemini clips (Wikimedia Commons): NutzerAusBerlin, “Flughafen BER 20260623 Abflug Embraer 190 Helvetic Airways”, CC0 1.0; Quahadi, “Düsseldorf take off 073519”, CC BY-SA 3.0; Rose Abrams, “Taking off from CPH”, CC BY 4.0. Frames resized.",
+    "AI assistance: this deck, its figures and the project code were prepared with an AI coding assistant (Claude Code); the declaration in the report follows course §4.5.",
+  ], 0.6, 1.8, 12.13, 5.0, { size: 12, gap: 4 });
 }
 
 

@@ -2,8 +2,8 @@
 
 Built from scratch for a mixed aviation and AI audience. v2 is untouched.
 
-- `FlowATC_Selective_History_Slot_A.pptx`: editable deck, 48 slides. Slides 1–13 main talk (slide 1 is title-only), 14 appendix divider, 15–48 appendix A1–A34. A31 is the Grid-Coded RAG related-work slide. Charts are native PowerPoint charts; dot strips and cards are native shapes; three matplotlib figures (window 145, seed check, heathrow_006) are PNGs.
-- `FlowATC_Selective_History_Slot_A.pdf`: Canvas PDF, 48 pages, 16:9, fonts embedded, no name on the title slide.
+- `FlowATC_Selective_History_Slot_A.pptx`: editable deck, 51 slides. Slides 1–13 main talk (slide 1 is title-only), 14 appendix divider, 15–51 appendix A1–A37. A31 is the Grid-Coded RAG related-work slide. Charts are native PowerPoint charts; dot strips and cards are native shapes; three matplotlib figures (window 145, seed check, heathrow_006) are PNGs.
+- `FlowATC_Selective_History_Slot_A.pdf`: Canvas PDF, 51 pages, 16:9, fonts embedded, no name on the title slide.
 - `REHEARSAL_NOTES.md`: pacing, replay commands, code map, number sheet and a Q&A bank for the seven rubric categories. `replay_jfk_window.py`: read-only replay of one saved JFK window. (An earlier instruction deferred the notes; the re-issued brief asked for them, so they are included.)
 
 ## Rebuild
@@ -46,6 +46,8 @@ outputs/nov13/flowatc_deck_v3/build.sh                                      # pp
 - JFK terminal 3D revision (Nov 12): added main slide 11 (fresh-date replication of the constant-rate altitude hybrid, arrivals versus departures) and backup A4–A6 (all methods; per date and horizon; validation rule and the exploratory dedicated horizontal model); appendix renumbered to A1–A20. Figures come from `jfk_hybrid_v1/results.json`; the figure script asserts the report's headline values and `replay_jfk_hybrid.py` recomputes them independently from the saved arrays.
 
 - Terminal-departure revision (Nov 12): main talk now 13 slides. Added slide 10 (smoothing tradeoff, separate experiment), slide 11 (annotated correction equation, with a synthetic-draw illustration) and slide 12 (Heathrow, Schiphol, Frankfurt 1 and 2, raw versus corrected); closing rewritten. Moved to the appendix: geometric median (A3 only), JFK terminal 3D summary (A9), Heathrow video (A24) and actual-time summary (A27). New backup A13–A23: altitude ablation, smoothing audit, 104-departure check, 91-departure blend, European blends, full correction, amplitude selection, smooth-spread tables, Frankfurt, metric definitions. Appendix renumbered A1–A34. Numbers: `make_terminal_numbers_v3.py` reads the saved results, asserts the report values and runs the project’s own correction functions against the written equation; it writes `deck_numbers_terminal_v3.json`, `fig_correction_schematic.png` (synthetic illustration) and `eqc_*.png`.
+
+- Fresh Gemini comparison and text pass (Nov 13): added A33 (strict grounding 0/3, 2/3, 3/3 with the table), A34 (Düsseldorf and Copenhagen cited frames) and A35 (Berlin: correct description, strict fail; post-run observation labelled; continuity screen). Caveats and references updated; clip credits and an AI-assistance line added to A37. `make_gemini_figures_v3.py` re-derives each strict score from the frozen evidence groups and cited IDs and asserts it equals `evaluation.json`; it writes `gemini_numbers_v3.json` and `fig_gemini_*.png`. Rubric review: main slides cut to a conference-template style (about 100 to 170 words per page including chart labels, down from 130 to 250), with the removed detail kept in the appendix and rehearsal notes; the Slot A bar (working pipeline, main result, one baseline, preliminary label) is met on slides 5 to 8; mechanism, metric definitions and uncertainty are on slides 5, 6, 8, 11 and 12; timing 9:40.
 
 ## Items to resolve with the project owner
 

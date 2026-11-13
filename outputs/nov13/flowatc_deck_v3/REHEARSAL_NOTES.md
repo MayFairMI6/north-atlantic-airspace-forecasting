@@ -2,7 +2,7 @@
 
 Practice material only. The course rule is no notes, no script and no reading from the slides, and you present from the submitted PDF. Everything below is checked against the saved results and code; where something was **not tested**, the answer says so, because the Q&A rubric rewards reasoning and an honest "I did not run that".
 
-Deck: `FlowATC_Selective_History_Slot_A.pdf` (slides 1–13 main, 14 appendix divider, 15–48 appendix A1–A34).
+Deck: `FlowATC_Selective_History_Slot_A.pdf` (slides 1–13 main, 14 appendix divider, 15–51 appendix A1–A37).
 
 ## 1. Pacing (10 minutes, then 6 of Q&A)
 
@@ -22,7 +22,7 @@ Deck: `FlowATC_Selective_History_Slot_A.pdf` (slides 1–13 main, 14 appendix di
 | 12 | Results: gap and flags, raw → corrected, at Heathrow, Schiphol, Frankfurt 1 and 2. Dwell on later Frankfurt (18.12 → 8.61 pp; 98.33% → 73.30%; all six dates; 71.7% vs 72.3% retained). One sentence on frozen Heathrow. **Flex slide.** | 7:25–8:40 |
 | 13 | Scope: widest interval 83.77% vs 90.48% target; 73.30% still flagged; mean and +30 s preserved by construction; gain is between the endpoints. | 8:40–9:40 |
 
-Total 9:40. If you run long, shorten slides 9 and 12. Never cut the caveats on slides 4, 7, 10 or 13. Backup for Q&A: A1–A8 surface; A9–A13 terminal point forecasts; A14–A18 smoothing and blend corrections; **A19 full correction (rank transform, shape, preservation); A20 amplitude selection and Frankfurt transfer**; A21–A22 smooth-spread tables; A23 metric definitions; A24–A28 Heathrow video and timing; A29–A34 weather, turbulence, RAG, QA diagnostic, caveats, references.
+Total 9:40. If you run long, shorten slides 9 and 12. Never cut the caveats on slides 4, 7, 10 or 13. Backup for Q&A: A1–A8 surface; A9–A13 terminal point forecasts; A14–A18 smoothing and blend corrections; **A19 full correction (rank transform, shape, preservation); A20 amplitude selection and Frankfurt transfer**; A21–A22 smooth-spread tables; A23 metric definitions; A24–A28 Heathrow video and timing; A29–A31 weather, turbulence, RAG; A32 earlier video-QA diagnostic; **A33–A35 fresh Gemini comparison (summary; Düsseldorf and Copenhagen frames; Berlin)**; A36 caveats; A37 references and credits.
 
 Open Q&A with: "The strongest objection is that CV wins, so I cannot yet claim retention matters above the baseline; I can show where the evidence stops." Then let them ask.
 
@@ -243,3 +243,27 @@ Later Frankfurt: both gains on all six dates and every leave-one-date-out check;
 **Likely questions.** *Why do the mean and endpoint stay fixed?* Scores sum to zero; sin(π·30/30) = 0 (A19). *Where do future labels enter?* Only to choose A on validation dates; the correction itself uses the 20 raw draws (A20). *Is this calibration?* Marginal coverage and diagnostic flags only; joint path energy is separate (A23). *Independent evidence?* Two Frankfurt blocks, one archive, one frozen checkpoint: replication within that setting. *Is it safe?* The flags are diagnostic thresholds that also flag observed tracks; nothing here is a safety result.
 
 **Do not say:** that the correction improves the point forecast (mean and +30 s are unchanged by construction); that it is calibrated or safe; that Frankfurt is independent data; that the Heathrow setting transferred cleanly; that the 85-departure flag result and the 104-departure coverage result come from one cohort.
+
+## 9. Fresh untimed Gemini comparison (A33–A35, added Nov 13)
+
+Evidence about visual frame selection and citation grounding, not about forecasting. Keep it apart from the Heathrow pixel-space forecast (A24–A26).
+
+**Result to lead with.** Strict grounding, four-frame history, three new clips (Berlin Brandenburg, Düsseldorf, Copenhagen): recent 0/3, automatically selected 2/3, reviewed 3/3. Both states available 0/3, 2/3, 3/3; substantively correct 1/3, 3/3, 3/3; correct abstentions 3/3 in every arm. A correct description earns the strict score only when it cites a frame from each frozen evidence group.
+
+**How the three inputs are built** (`run_gemini_fresh_untimed.py`, `make_requests`). The last two frames of each clip are the current pair, shared by every arm. Recent = the four frames immediately before them. Selected = `select_history(..., 4, 'feature_change')`: the four largest adjacent changes in normalized gradient-orientation histograms (grayscale, 128×128, 8×8 cells, 9 orientation bins), computed on the history only and chosen before the question. Reviewed = frame IDs frozen in `references.json` by an assistant who looked at the clips, supplying both states at the same budget; not deployable. Frame IDs are opaque and the runner overwrites the per-frame label with "Frame <id>.", so no timestamps reach the model; order supplies chronology. System text: answer only from the frames, cite IDs, cite both moments for a comparison, answer `unknown` with no citations when the evidence is insufficient.
+
+**How citations are validated** (`payload_for`, `read_answer` in `gemini_haneda.py`). The response schema limits `citations` to at most two IDs drawn from the six supplied frames. `read_answer` requires a complete (STOP) response, exactly the three fields, no duplicates, only supplied IDs, and agreement between abstention and citations (`unknown` plus empty array, or `supported` plus at least one ID). All 18 responses passed. The strict score is applied afterwards against the frozen evidence groups; I re-derived it from the cited IDs (`make_gemini_figures_v3.py`) and it matches `evaluation.json`.
+
+**Examples.** Düsseldorf and Copenhagen: selected history cited one early and one later frame (25 s and 38 s; 21 s and 38 s), both strict passes. Berlin: selected history described the runway-to-climb change correctly but cited the 22 s frame, outside the frozen early group, so it is a strict fail and the primary score stays 2/3. Post-run observation only: that frame shows the gear on the runway and a nearly level visible fuselage with the nose hidden by a window pillar; accepting it would raise selected to 3/3. Recent history at Copenhagen cited a frame outside both groups and a later frame.
+
+**Continuity.** One-second sample screen: Berlin's last three transitions were flagged (the pan brings bright sky, a roof edge and window structures into view; the same aircraft stays traceable); no flags at Düsseldorf or Copenhagen. A native-frame screen did not complete, so this is a sampled check.
+
+**Cost.** Reservation ceiling $0.229554 for 18 generations; the campaign added $0.1512345; final gross ledger $1.71106125, under the $5 cap.
+
+**Likely questions.** *Why is reviewed 3/3 not a result for your selector?* It deliberately supplies both states; it shows the solver can ground these comparisons given the evidence. *Is selected beating recent significant?* No: three clips, one cutoff each, assistant review. *Why does selected differ from your earlier ResNet18 selector?* This one uses gradient-orientation histograms and is question-independent; the earlier diagnostic (A32) used a different feature set and four recordings. *Does this say anything about forecasting?* No. *Why count Berlin as a fail?* The groups were frozen before frames were selected or Gemini was called; changing them afterwards would be fitting the scoring to the result.
+
+**Do not say:** that selected history is better than recent history in general; that the reviewed arm is a method; that Berlin was 3/3; that this measures trajectory accuracy, streaming eviction or human annotation agreement; that the clips are the same as the earlier six-recording comparison (they are new).
+
+## 10. Slide text policy (Nov 13)
+
+Main slides were cut to a conference-template style: action title, one visual, two or three short call-outs, a one-line source. Detail removed from the main slides is in the appendix or here: FlowATC's own +4.9% minADE@20 and flat minFDE@5 (slide 3); "the budget counts retained inputs, not acquisition cost" is now in the slide 2 footer; the change-score definition (slide 4) is in section 3.1; the Frankfurt 2 date range and the flag/threshold definitions are on A20 and A23; the "best method varies by airport" detail (slide 9) is on A6.
