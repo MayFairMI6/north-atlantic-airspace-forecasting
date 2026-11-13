@@ -55,6 +55,8 @@ outputs/nov13/flowatc_deck_v3/build.sh                                      # pp
 
 - Density point-forecast revision (Nov 13): new main slide 12 (one illustrative departure, equal-weight vs density-weighted mean, one finding), backup A6 (method) and A7 (full table), `make_density_v3.py` (asserts the report table and intervals, replays the density support from frozen draws, draws the flight). The three-airport surface slide moved from the main talk to A11 to keep the 10-minute budget; appendix renumbered A1–A43.
 
+- Exponential-distance weighting (Nov 13): main slide 12 now shows the exponential-distance weighted mean (equation, illustrative flight, later-arrival 118.45 to 117.07 m and departure results); A6 and A7 gain the exponential row and the Gaussian comparator. `make_density_v3.py` asserts the table, intervals and exact replay of the weights.
+
 ## Items to resolve with the project owner
 
 1. **Scope of "constant velocity remained the strongest point reference."** True at JFK, on the three-airport cohort and on Heathrow–Schiphol ADS-B. Not true in the Heathrow video: track-only flow scored 5.61/7.09 px against 6.99/10.06 px for CV. The closing slide’s title now says surface (not ADS-B) and the video card moved to A30; earlier wording said "strongest ADS-B reference" and its third card states the video exception. Confirm that wording.

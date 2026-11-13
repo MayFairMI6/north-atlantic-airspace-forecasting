@@ -378,27 +378,28 @@ function recTable(s, x, y, w, items, o = {}) {
 }
 
 // =====================================================================
-// 12. Reading the 20 paths: density-weighted mean on one illustrative flight
+// 12. Reading the 20 paths: exponential-distance weighted mean
 // =====================================================================
 const DN = JSON.parse(fs.readFileSync(path.join(DIR, "density_numbers_v3.json"), "utf8"));
 {
-  const F = DN.flight; const c = DN.cells;
-  const s = content("Reading the 20 paths · JFK terminal departure, illustrative case", "Weighting paths by nearby support moved this flight, but not the averages",
-    "Illustrative original-cohort departure, frozen draws replayed. Chosen because density weighting changed its average error most (−57.6 m); the largest change the other way is +42.1 m. Full table: A7.");
-  const fw = 6.5;
-  s.addImage({ path: img("fig_density_flight.png"), x: 0.6, y: 1.8, w: fw, h: fw * DN.aspect["fig_density_flight.png"], altText: "Horizontal projection of one departure: 20 generated paths in grey, the equal-weight mean, the density-weighted mean, and the observed future, which curves east of both means." });
-  txt(s, "Horizontal projection of 3D paths. Altitude error is unchanged between the two means.", 0.6, 1.8 + fw * DN.aspect["fig_density_flight.png"] + 0.02, fw, 0.3, { fontSize: 11, color: SLATE });
-  const x = 7.45, w = 5.28;
-  card(s, x, 1.8, w, 1.6);
-  head(s, "Estimated support from nearby draws", x + 0.2, 1.88, w - 0.4, NAVY);
-  txt(s, "For each path: how closely the other 19 follow it across all six forecast times, summed. Computed before the future is known; not an exact likelihood.", x + 0.2, 2.24, w - 0.4, 1.1, { fontSize: 12.5 });
-  card(s, x, 3.55, w, 1.15, { fill: MIST });
-  txt(s, [{ text: `${fmt(F.density_ade, 1)} m`, options: { fontFace: HEAD, bold: true, fontSize: 26, color: TEAL } }, { text: `  vs  ${fmt(F.equal_ade, 1)} m`, options: { fontFace: HEAD, bold: true, fontSize: 20, color: SLATE } }], x + 0.2, 3.6, w - 0.4, 0.6, { valign: "middle" });
-  txt(s, "average error on this flight: density-weighted mean vs equal-weight mean", x + 0.2, 4.2, w - 0.4, 0.45, { fontSize: 11.5 });
-  card(s, x, 4.85, w, 1.3, { fill: "DDF1F1" });
-  txt(s, [{ text: "162 later flights: ", options: { bold: true, color: TEAL } }, { text: `arrivals ${fmt(c["fresh:arr:density_weighted_mean"][0])} vs ${fmt(c["fresh:arr:sample_mean"][0])} m, departures ${fmt(c["fresh:dep:density_weighted_mean"][0])} vs ${fmt(c["fresh:dep:sample_mean"][0])} m. Every interval includes zero.` }], x + 0.2, 4.85, w - 0.4, 1.3, { fontSize: 13, valign: "middle" });
-  card(s, 0.6, 6.25, 12.13, 0.6, { fill: "FBF1DC", line: "FBF1DC" });
-  txt(s, [{ text: "Input selection ", options: { bold: true, color: "9A6700" } }, { text: "(slide 8) picks which past positions the model sees. " }, { text: "Output weighting ", options: { bold: true, color: "9A6700" } }, { text: "picks how to combine the generated future paths." }], 0.8, 6.25, 11.8, 0.6, { fontSize: 13, valign: "middle" });
+  const F = DN.flight; const c = DN.cells; const pa = DN.paired["fresh:arr"].exponential_weighted_mean_minus_sample_mean;
+  const s = content("Reading the 20 paths · exponential-distance weighted mean", "Weighting paths by neighbour support gave a modest arrival gain, not a gain across phases",
+    `Follow-up on previously inspected flights; same history, model and 20 paths for every method. Illustrative flight: the original-cohort departure where this weighting changed average error most (${fmt(F.change, 1)} m); the largest change the other way is +${fmt(F.opposite_example.change, 1)} m. Full table: A7.`);
+  const fw = 5.9, fh = fw * DN.aspect["fig_density_flight.png"];
+  s.addImage({ path: img("fig_density_flight.png"), x: 0.6, y: 1.85, w: fw, h: fh, altText: "Horizontal projection of one departure: 20 generated paths in grey, the equal-weight mean, the exponential-distance weighted mean, and the observed future, which curves east of both means." });
+  txt(s, "Horizontal projection of 3D paths: the two means differ horizontally; altitude error is the same.", 0.6, 1.85 + fh + 0.03, fw, 0.45, { fontSize: 11, color: SLATE });
+  const x = 6.85, w = 5.88, ew = 5.2;
+  s.addImage({ path: img("eqd_main.png"), x: x, y: 1.75, w: ew, h: ew * DN.aspect["eqd_main.png"], altText: "s i is the sum over the other paths of exp of minus d i j over 2 h; w i is s i over the sum of all s; the forecast at time t is the sum of w i times p i of t." });
+  txt(s, "d: root-mean-square 3D distance between two paths over the six forecast times. h: median distance in that flight’s ensemble, so no coefficient is fitted. Paths with more neighbour support get more influence.", x, 3.7, w, 1.0, { fontSize: 12.5 });
+  const cw = 2.84;
+  card(s, x, 4.75, cw, 1.3, { fill: "DDF1F1" });
+  txt(s, `${fmt(c["fresh:arr:sample_mean"][0])} → ${fmt(c["fresh:arr:exponential_weighted_mean"][0])} m`, x + 0.15, 4.8, cw - 0.3, 0.45, { fontFace: HEAD, bold: true, fontSize: 19, color: TEAL, valign: "middle" });
+  txt(s, `77 later arrivals; ${fmt(-pa[1][1])} to ${fmt(-pa[1][0])} m lower (95%)`, x + 0.15, 5.27, cw - 0.3, 0.75, { fontSize: 11.5 });
+  card(s, x + cw + 0.2, 4.75, cw, 1.3, { fill: MIST });
+  txt(s, `${fmt(c["fresh:dep:sample_mean"][0])} → ${fmt(c["fresh:dep:exponential_weighted_mean"][0])} m`, x + cw + 0.35, 4.8, cw - 0.3, 0.45, { fontFace: HEAD, bold: true, fontSize: 19, color: SLATE, valign: "middle" });
+  txt(s, "85 later departures; interval spans zero", x + cw + 0.35, 5.27, cw - 0.3, 0.75, { fontSize: 11.5 });
+  card(s, 0.6, 6.15, 12.13, 0.7, { fill: "FBF1DC", line: "FBF1DC" });
+  txt(s, [{ text: "Two different exponentials. ", options: { bold: true, color: "9A6700" } }, { text: "Slide 8’s exponential keys choose which past observations to keep; here exponential distance decay weights the future paths already generated." }], 0.8, 6.15, 11.8, 0.7, { fontSize: 12.5, valign: "middle" });
 }
 
 // =====================================================================
@@ -551,32 +552,33 @@ pres.addSection({ title: "Appendix" });
 // A6 · density method
 {
   const s = content("A6 · Density from the draws · method", "Estimated support from nearby draws: how each path is scored and used",
-    "Implemented in density_support (score_jfk_single_trajectory.py). Bandwidth h is the median pairwise distance in that flight’s ensemble; if it is zero, only exact matches count.");
-  s.addImage({ path: img("eqd_support.png"), x: 0.6, y: 1.75, w: 6.3, h: 6.3 * DN.aspect["eqd_support.png"], altText: "d i j is the root-mean-square 3D distance between paths i and j over the six forecast times; h is the median distance; u i sums Gaussian similarities to the other 19 paths." });
-  s.addImage({ path: img("eqd_mean.png"), x: 0.6, y: 3.75, w: 5.6, h: 5.6 * DN.aspect["eqd_mean.png"], altText: "The density-selected draw is the path with the largest support; the density-weighted mean weights each path by its support divided by the total, with one weight per path across all six times." });
-  bullets(s, ["x_i(t): generated path i at the six forecast times, in 3D (east, north, altitude), metres.", "Density-selected draw: the actual draw with the largest support. Density-weighted mean: one weight per draw at all six times.",
-    "Geometric median: computed separately at each time; minimizes the summed straight-line distance to the 20 positions (the certified solver from the surface check, A8).", "The equal-weight mean stays the reference."], 7.2, 1.75, 5.53, 3.4, { size: 12.5, gap: 6 });
-  card(s, 7.2, 5.25, 5.53, 1.55, { fill: "DDF1F1" });
-  txt(s, [{ text: "Not FlowATC’s figure. ", options: { bold: true, color: TEAL } }, { text: "FlowATC illustrates density at the endpoint and reports best-of-sample errors using the observed future. Ours uses all six times and is computed before the future is known." }], 7.4, 5.25, 5.13, 1.55, { fontSize: 12, valign: "middle" });
+    "Implemented in density_support (score_jfk_single_trajectory.py). h is the median pairwise distance in that flight’s ensemble; if it is zero, only exact matches count.");
+  s.addImage({ path: img("eqd_support.png"), x: 0.6, y: 1.75, w: 6.3, h: 6.3 * DN.aspect["eqd_support.png"], altText: "d i j is the root-mean-square 3D distance between paths over six forecast times; h is the median distance. The exponential score sums exp of minus d over 2h; the Gaussian comparator sums exp of minus d squared over 2 h squared." });
+  s.addImage({ path: img("eqd_mean.png"), x: 0.6, y: 4.65, w: 5.6, h: 5.6 * DN.aspect["eqd_mean.png"], altText: "The selected draw is the path with the largest score; the weighted mean uses weights equal to each path's score over the total, one weight per path across all six times." });
+  bullets(s, ["p_i(t): generated path i at the six forecast times, in 3D, metres.", "The two kernels give the same similarity at d = h. Beyond h the exponential gives distant paths more influence. No coefficient is fitted on test flights.",
+    "Selected draw: the actual draw with the largest score. Weighted mean: one weight per draw at all six times.", "Geometric median: per time, minimizes summed straight-line distance (A8). Equal-weight mean stays the reference."], 7.2, 1.75, 5.53, 3.5, { size: 12.5, gap: 6 });
+  card(s, 7.2, 5.3, 5.53, 1.5, { fill: "DDF1F1" });
+  txt(s, [{ text: "Not FlowATC’s figure. ", options: { bold: true, color: TEAL } }, { text: "FlowATC illustrates density at the endpoint and reports best-of-sample errors using the observed future. Ours uses all six times and is computed before the future is known." }], 7.4, 5.3, 5.13, 1.5, { fontSize: 12, valign: "middle" });
 }
 
 // A7 · density results
 {
   const c = DN.cells; const p = DN.paired;
-  const s = content("A7 · Density from the draws · later and original flights", "Density helps describe the ensemble; it did not give a consistent accuracy gain",
+  const s = content("A7 · Density from the draws · later and original flights", "Weighting helps describe the ensemble; the gain is modest and not consistent across phases",
     "Inference-only: same checkpoint, 20 draws and two-point constant-velocity reference; previously inspected flights. Each cell: average 3D error over the forecast / error at +30 s, metres.");
   const cols = [["original:arr", "Original arrivals (58)"], ["original:dep", "Original departures (61)"], ["fresh:arr", "Later arrivals (77)"], ["fresh:dep", "Later departures (85)"]];
   const rows = [["Forecast", ...cols.map((x) => x[1])]];
-  [["Two-point constant velocity", "constant_velocity"], ["Equal-weight mean", "sample_mean"], ["Density-weighted mean", "density_weighted_mean"], ["Geometric median", "geometric_median"], ["Density-selected draw", "density_selected"]]
+  [["Two-point constant velocity", "constant_velocity"], ["Equal-weight mean", "sample_mean"], ["Gaussian density-weighted mean", "density_weighted_mean"], ["Exponential-distance weighted mean", "exponential_weighted_mean"], ["Geometric median", "geometric_median"], ["Density-selected draw", "density_selected"]]
     .forEach(([nm, m]) => rows.push([nm, ...cols.map(([k]) => `${fk(c[`${k}:${m}`][0])} / ${fk(c[`${k}:${m}`][1])}`)]));
-  table(s, rows, 0.6, 1.8, 12.13, [3.1, 2.25, 2.3, 2.2, 2.28], { size: 12, rowH: 0.48, hl: [2] });
+  table(s, rows, 0.6, 1.8, 12.13, [3.5, 2.1, 2.2, 2.1, 2.23], { size: 11.5, rowH: 0.42, hl: [2, 4] });
   const sa = p["fresh:arr"].density_selected_minus_sample_mean, sd = p["fresh:dep"].density_selected_minus_sample_mean;
-  bullets(s, [`Density-selected draw raised average error in all four comparisons: later arrivals +${fmt(sa[0])} m (95% interval ${fmt(sa[1][0])} to ${fmt(sa[1][1])}), departures +${fmt(sd[0])} m (${fmt(sd[1][0])} to ${fmt(sd[1][1])}).`,
-    "Density-weighted mean and geometric median: slightly better on arrivals, slightly worse on departures, on both cohorts. Every paired 95% interval against the equal-weight mean includes zero."], 0.6, 4.85, 12.13, 1.2, { size: 13, gap: 6 });
-  card(s, 0.6, 6.1, 12.13, 0.72, { fill: "DDF1F1" });
-  txt(s, "The tested weighting rule did not establish a consistent accuracy gain. The equal-weight mean stays the point-forecast reference.", 0.8, 6.1, 11.7, 0.72, { fontSize: 13.5, bold: true, color: NAVY, valign: "middle" });
+  const ea = p["fresh:arr"].exponential_weighted_mean_minus_sample_mean, ed = p["fresh:dep"].exponential_weighted_mean_minus_sample_mean;
+  bullets(s, [`Exponential-distance weighting: later arrivals ${fmt(ea[0])} m (${fmt(-ea[1][1])} to ${fmt(-ea[1][0])} m lower), later departures +${fmt(ed[0])} m (${fmt(ed[1][0])} to +${fmt(ed[1][1])}, spans zero). Original arrivals and every direct comparison with Gaussian weighting also span zero.`,
+    "Gaussian density-weighted mean and geometric median: slightly better on arrivals, slightly worse on departures; every paired interval against the equal-weight mean spans zero.",
+    `Density-selected draw raised average error in all four comparisons (later arrivals +${fmt(sa[0])} m, ${fmt(sa[1][0])} to ${fmt(sa[1][1])}; departures +${fmt(sd[0])} m, ${fmt(sd[1][0])} to ${fmt(sd[1][1])}).`], 0.6, 4.85, 12.13, 1.4, { size: 11.5, gap: 4 });
+  card(s, 0.6, 6.25, 12.13, 0.6, { fill: "DDF1F1" });
+  txt(s, "A modest arrival gain on these flights, with no gain established across phases. The equal-weight mean stays the reference.", 0.8, 6.25, 11.7, 0.6, { fontSize: 13, bold: true, color: NAVY, valign: "middle" });
 }
-
 
 {
   const G = N.median;
