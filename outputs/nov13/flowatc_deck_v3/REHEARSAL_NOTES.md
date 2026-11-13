@@ -2,7 +2,7 @@
 
 Practice material only. The course rule is no notes, no script and no reading from the slides, and you present from the submitted PDF. Everything below is checked against the saved results and code; where something was **not tested**, the answer says so, because the Q&A rubric rewards reasoning and an honest "I did not run that".
 
-Deck: `FlowATC_Selective_History_Slot_A.pdf` (slides 1–13 main, 14 appendix divider, 15–51 appendix A1–A38).
+Deck: `FlowATC_Selective_History_Slot_A.pdf` (slides 1–13 main, 14 appendix divider, 15–52 appendix A1–A40).
 
 ## 1. Pacing (10 minutes, then 6 of Q&A)
 
@@ -15,14 +15,14 @@ Deck: `FlowATC_Selective_History_Slot_A.pdf` (slides 1–13 main, 14 appendix di
 | 5 | CV residual, why the flow velocity is r − z, one Euler update, two clocks. | 2:05–3:05 |
 | 6 | Window 145 from retained positions to score. Say it is a favourable example for flow. | 3:05–3:50 |
 | 7 | Preliminary pilot, JFK surface: CV 22.18 m beats recent flow 24.28 m and every learned model. | 3:50–4:30 |
-| 8 | Seed check: recent best in 10/10 reruns; 0/30 beat CV. Post-hoc. | 4:30–5:00 |
-| 9 | Three U.S. surface airports: more recent positions helped (1.46 m); CV led all three. Say the Amelia line (section 11). **Flex slide: skip to 20 s if behind.** | 5:00–5:25 |
-| 10 | **Move to a separate experiment: airborne terminal departures.** Smoothing: flags 98.6% → 51.5% (85 later departures), but coverage gap 9.33 → 27.01 pp (separate 104). Different cohorts. | 5:25–6:15 |
-| 11 | The correction, one equation: smoothed draw + A·z·sin(πt/30). z from the rank of the raw draw. Mean fixed (scores sum to zero); cutoff and +30 s fixed (sine is zero). The project forecaster generates the draws using the FlowATC objective. The correction is applied afterward. | 6:15–7:25 |
-| 12 | Results: gap and flags, raw → corrected, at Heathrow, Schiphol, Frankfurt 1 and 2. Dwell on later Frankfurt (18.12 → 8.61 pp; 98.33% → 73.30%; all six dates; 71.7% vs 72.3% retained). One sentence on frozen Heathrow. **Flex slide.** | 7:25–8:40 |
+| 8 | Seed check: recent best in 10/10 reruns; 0/30 beat CV. Post-hoc. One sentence on A3 and A13: keep the last two, then draw four distinct older positions, favoring larger observed motion changes. Recent still led in mean error. | 4:30–5:20 |
+| 9 | Three U.S. surface airports: more recent positions helped (1.46 m); CV led all three. Say the Amelia line (section 11). **Flex slide: skip to 20 s if behind.** | 5:20–5:40 |
+| 10 | **Move to a separate experiment: airborne terminal departures.** Smoothing: flags 98.6% → 51.5% (85 later departures), but coverage gap 9.33 → 27.01 pp (separate 104). Different cohorts. | 5:40–6:25 |
+| 11 | The correction, one equation: smoothed draw + A·z·sin(πt/30). z from the rank of the raw draw. Mean fixed (scores sum to zero); cutoff and +30 s fixed (sine is zero). The project forecaster generates the draws using the FlowATC objective. The correction is applied afterward. | 6:25–7:30 |
+| 12 | Results: gap and flags, raw → corrected, at Heathrow, Schiphol, Frankfurt 1 and 2. Dwell on later Frankfurt (18.12 → 8.61 pp; 98.33% → 73.30%; all six dates; 71.7% vs 72.3% retained). One sentence on frozen Heathrow. **Flex slide.** | 7:30–8:40 |
 | 13 | Scope: widest interval 83.77% vs 90.48% target; 73.30% still flagged; mean and +30 s preserved by construction; gain is between the endpoints. | 8:40–9:40 |
 
-Total 9:40. If you run long, shorten slides 9 and 12. Never cut the caveats on slides 4, 7, 10 or 13. Backup for Q&A: A1–A9 surface; A10–A14 terminal point forecasts; A15–A19 smoothing and blend corrections; **A20 full correction (rank transform, shape, preservation); A21 amplitude selection and Frankfurt transfer**; A22–A23 smooth-spread tables; A24 metric definitions; A25–A29 Heathrow video and timing; A30–A32 weather, turbulence, RAG; A33 earlier video-QA diagnostic; **A34–A36 fresh Gemini comparison (summary; Düsseldorf and Copenhagen frames; Berlin)**; A37 caveats; A38 references and credits.
+Total 9:40. If you run long, shorten slides 9 and 12. Never cut the caveats on slides 4, 7, 10 or 13. Backup for Q&A: A1–A11 surface; A12–A16 terminal point forecasts; A17–A21 smoothing and blend corrections; **A22 full correction (rank transform, shape, preservation); A23 amplitude selection and Frankfurt transfer**; A24–A25 smooth-spread tables; A26 metric definitions; A27–A31 Heathrow video and timing; A32–A34 weather, turbulence, RAG; A35 earlier video-QA diagnostic; **A36–A38 fresh Gemini comparison (summary; Düsseldorf and Copenhagen frames; Berlin)**; A39 caveats; A40 references and credits.
 
 Open Q&A with: "The strongest objection is that CV wins, so I cannot yet claim retention matters above the baseline; I can show where the evidence stops." Then let them ask.
 
@@ -154,7 +154,7 @@ Supporting files: `scripts/build_forecast_windows.py` lines 15–26 (tracks → 
 5. *Why 20 samples and 20 Euler steps?* Fixed before the run, following FlowATC's 20-step sampler. I tested the sample count (20 vs 200) but not the step count.
 6. *What did you try and abandon?* Within this talk: best-of-20 as the headline (rejected as unfair), and the visual four-frame comparison as evidence of benefit (it did not show one). Do not invent earlier variants that are not in the logs.
 
-7. *How does your work relate to retrieval-augmented forecasting?* Different step in the pipeline. I choose which observations from the current track to keep; Liu et al. retrieve transition records from a historical archive at inference (deterministic graph lookup plus FAISS retrieval, fused with a global Markov prior). Slide A32 shows both. They are complementary, not competing, and I did not run theirs.
+7. *How does your work relate to retrieval-augmented forecasting?* Different step in the pipeline. I choose which observations from the current track to keep; Liu et al. retrieve transition records from a historical archive at inference (deterministic graph lookup plus FAISS retrieval, fused with a global Markov prior). Slide A34 shows both. They are complementary, not competing, and I did not run theirs.
 
 8. *Why not report the geometric median instead of the mean?* I did, post hoc, on the same samples: ADE rose 0.49 m (recent), so the mean stays the point forecast. The mean minimises squared distance to the samples; the median minimises Euclidean distance, which looked like the natural match for ADE. It fit its own samples better (0.25–0.26 m) and the observed track worse.
 
@@ -240,13 +240,13 @@ Supporting files: `scripts/build_forecast_windows.py` lines 15–26 (tracks → 
 
 Later Frankfurt: both gains on all six dates and every leave-one-date-out check; 71.7% of smoothing’s flag reduction retained (72.3% on the first block); widest interval covered 83.77% against 90.48%. Frozen Heathrow reduced flags on both blocks; its primary coverage effect was uncertain and its all-horizon gap worsened. Earlier JFK cohorts: smoothing 98.6% → 51.5% flags on 85 later departures; 9.33 → 27.01 pp gap on a separate 104. Blend corrections on 91 JFK departures: 7.36 → 4.68 pp and 95.38% → 82.31% (looser); 9.49 pp and 59.40%, 60.7% retained (stricter).
 
-**Likely questions.** *Why do the mean and endpoint stay fixed?* Scores sum to zero; sin(π·30/30) = 0 (A20). *Where do future labels enter?* Only to choose A on validation dates; the correction itself uses the 20 raw draws (A21). *Is this calibration?* Marginal coverage and diagnostic flags only; joint path energy is separate (A24). *Independent evidence?* Two Frankfurt blocks, one archive, one frozen checkpoint: replication within that setting. *Is it safe?* The flags are diagnostic thresholds that also flag observed tracks; nothing here is a safety result.
+**Likely questions.** *Why do the mean and endpoint stay fixed?* Scores sum to zero; sin(π·30/30) = 0 (A22). *Where do future labels enter?* Only to choose A on validation dates; the correction itself uses the 20 raw draws (A23). *Is this calibration?* Marginal coverage and diagnostic flags only; joint path energy is separate (A26). *Independent evidence?* Two Frankfurt blocks, one archive, one frozen checkpoint: replication within that setting. *Is it safe?* The flags are diagnostic thresholds that also flag observed tracks; nothing here is a safety result.
 
 **Do not say:** that the correction improves the point forecast (mean and +30 s are unchanged by construction); that it is calibrated or safe; that Frankfurt is independent data; that the Heathrow setting transferred cleanly; that the 85-departure flag result and the 104-departure coverage result come from one cohort.
 
-## 9. Fresh untimed Gemini comparison (A34–A36, added Nov 13)
+## 9. Fresh untimed Gemini comparison (A36–A38, added Nov 13)
 
-Evidence about visual frame selection and citation grounding, not about forecasting. Keep it apart from the Heathrow pixel-space forecast (A25–A27).
+Evidence about visual frame selection and citation grounding, not about forecasting. Keep it apart from the Heathrow pixel-space forecast (A27–A29).
 
 **Result to lead with.** Strict grounding, four-frame history, three new clips (Berlin Brandenburg, Düsseldorf, Copenhagen): recent 0/3, automatically selected 2/3, reviewed 3/3. Both states available 0/3, 2/3, 3/3; substantively correct 1/3, 3/3, 3/3; correct abstentions 3/3 in every arm. A correct description earns the strict score only when it cites a frame from each frozen evidence group.
 
@@ -260,21 +260,21 @@ Evidence about visual frame selection and citation grounding, not about forecast
 
 **Cost.** Reservation ceiling $0.229554 for 18 generations; the campaign added $0.1512345; final gross ledger $1.71106125, under the $5 cap.
 
-**Likely questions.** *Why is reviewed 3/3 not a result for your selector?* It deliberately supplies both states; it shows the solver can ground these comparisons given the evidence. *Is selected beating recent significant?* No: three clips, one cutoff each, assistant review. *Why does selected differ from your earlier ResNet18 selector?* This one uses gradient-orientation histograms and is question-independent; the earlier diagnostic (A33) used a different feature set and four recordings. *Does this say anything about forecasting?* No. *Why count Berlin as a fail?* The groups were frozen before frames were selected or Gemini was called; changing them afterwards would be fitting the scoring to the result.
+**Likely questions.** *Why is reviewed 3/3 not a result for your selector?* It deliberately supplies both states; it shows the solver can ground these comparisons given the evidence. *Is selected beating recent significant?* No: three clips, one cutoff each, assistant review. *Why does selected differ from your earlier ResNet18 selector?* This one uses gradient-orientation histograms and is question-independent; the earlier diagnostic (A35) used a different feature set and four recordings. *Does this say anything about forecasting?* No. *Why count Berlin as a fail?* The groups were frozen before frames were selected or Gemini was called; changing them afterwards would be fitting the scoring to the result.
 
 **Do not say:** that selected history is better than recent history in general; that the reviewed arm is a method; that Berlin was 3/3; that this measures trajectory accuracy, streaming eviction or human annotation agreement; that the clips are the same as the earlier six-recording comparison (they are new).
 
 ## 10. Slide text policy (Nov 13)
 
-Main slides were cut to a conference-template style: action title, one visual, two or three short call-outs, a one-line source. Detail removed from the main slides is in the appendix or here: FlowATC's own +4.9% minADE@20 and flat minFDE@5 (slide 3); "the budget counts retained inputs, not acquisition cost" is now in the slide 2 footer; the change-score definition (slide 4) is in section 3.1; the Frankfurt 2 date range and the flag/threshold definitions are on A21 and A24; the "best method varies by airport" detail (slide 9) is on A7.
+Main slides were cut to a conference-template style: action title, one visual, two or three short call-outs, a one-line source. Detail removed from the main slides is in the appendix or here: FlowATC's own +4.9% minADE@20 and flat minFDE@5 (slide 3); "the budget counts retained inputs, not acquisition cost" is now in the slide 2 footer; the change-score definition (slide 4) is in section 3.1; the Frankfurt 2 date range and the flag/threshold definitions are on A23 and A26; the "best method varies by airport" detail (slide 9) is on A9.
 
 ## 11. Supporting papers and where the visual results sit (added Nov 13)
 
-**Keep the visual results in the appendix.** The Heathrow video experiment asks whether adding frames improves a forecast measured in pixels. The Gemini experiment asks whether selected frames support correct answers with citations. The ten minutes go to the numerical forecasting method, the constant-velocity comparison and the Frankfurt replication; a vision slide would take that time. Both visual results stay on A25–A27 and A34–A36.
+**Keep the visual results in the appendix.** The Heathrow video experiment asks whether adding frames improves a forecast measured in pixels. The Gemini experiment asks whether selected frames support correct answers with citations. The ten minutes go to the numerical forecasting method, the constant-velocity comparison and the Frankfurt replication; a vision slide would take that time. Both visual results stay on A27–A29 and A36–A38.
 
-**Say aloud on slide 9 (one supporting paper, one design choice):** "We drew on Amelia’s airport-holdout design to test whether the surface forecaster generalized to airports it hadn’t trained on." Amelia stays a supporting reference; FlowATC is the only research paper named on the main slides. The slide 9 footer carries the credit; the full reference is on A38.
+**Say aloud on slide 9 (one supporting paper, one design choice):** "We drew on Amelia’s airport-holdout design to test whether the surface forecaster generalized to airports it hadn’t trained on." Amelia stays a supporting reference; FlowATC is the only research paper named on the main slides. The slide 9 footer carries the credit; the full reference is on A40.
 
-**If asked what motivated a limited visual history:** StreamChat (Xiong et al., ICLR 2025) supports a bounded streaming video memory with multi-round interaction; it is the design inspiration for keeping only a few frames, not evidence for our results. Our visual experiments are separate and small (A25–A27 in pixels; A34–A36 on citation grounding), and neither tests streaming eviction. StreamChat is credited on A34 and A38.
+**If asked what motivated a limited visual history:** StreamChat (Xiong et al., ICLR 2025) supports a bounded streaming video memory with multi-round interaction; it is the design inspiration for keeping only a few frames, not evidence for our results. Our visual experiments are separate and small (A27–A29 in pixels; A36–A38 on citation grounding), and neither tests streaming eviction. StreamChat is credited on A36 and A40.
 
 **Do not say:** that StreamChat or Amelia is a second primary paper; that either validates our numbers; that Amelia's results are reproduced here (we use its holdout design and data, with our own model).
 
@@ -290,8 +290,20 @@ A post-hoc follow-up on the original JFK split, kept apart from slide 7 (the sin
 
 **Likely questions.** *Why keep the latest two fixed?* They define the shared motion reference; the four variable slots are the part of the selection experiment that varies. *Why does recent win?* Contiguous recent positions are the most informative about current motion on this split; random subsets spread the budget over older points, which here carried less, but that is an interpretation, not a tested result. *Why does motion weighting not help?* On this split it did not; the weight is one specified rule (1 + normalized change), not a tuned one. *Is this independent evidence?* No: same inspected test split, one weighting rule, SD describes training-seed variation on the same flights. *Does it change slide 7?* No; slide 7's frozen single-run numbers stay primary.
 
-**Terms to keep straight.** *Constant velocity*: the next positions continue at the last observed step. *Constant acceleration* (A5 and A6 discuss it): velocity may change at a fixed rate. *Constant jerk*: acceleration may change at a fixed rate. *Change in displacement* (slide 4, A3): the second difference above, a feature for choosing history. *Acceleration on slide 10*: a diagnostic threshold on a sampled path (5 m/s² horizontal or vertical), unrelated to the constant-acceleration baseline.
+**Terms to keep straight.** *Constant velocity*: the next positions continue at the last observed step. *Constant acceleration* (A7 and A8 discuss it): velocity may change at a fixed rate. *Constant jerk*: acceleration may change at a fixed rate. *Change in displacement* (slide 4, A3): the second difference above, a feature for choosing history. *Acceleration on slide 10*: a diagnostic threshold on a sampled path (5 m/s² horizontal or vertical), unrelated to the constant-acceleration baseline.
 
 **Slide 10 and 11 label checks.** Slide 10's footer defines the coverage gap as the mean absolute gap from target across three coordinates, three interval levels and forecast times from 10 to 25 seconds. Slide 11's first chip reads "Project forecaster: 20 raw draws"; FlowATC supplies the learning objective, the correction is applied afterwards.
 
 **Do not say:** that random selection beat any deterministic policy except spaced and change-selected, or CV; that motion weighting was tested beyond this one rule; that these numbers replace slide 7.
+
+**Three-dimensional history follow-up (Slide 3 and A13).** Same original 119 and later 162 terminal flights, one matched training seed and the same two-point constant-velocity reference. Recent had the lowest mean three-dimensional error for arrivals and departures on both cohorts. On later dates, recent beat spaced clearly for departures (32.48 metres lower, paired 95% interval 9.17 to 55.39). Arrival mean errors were close, and spaced had lower arrival error at 30 seconds (191.25 versus 198.73 metres). Recent beat constant velocity in both phases. This is a post-hoc analysis on previously used test cohorts. [Protocol and results](../../forecast_pilot/jfk_terminal_history_v1/REPORT.md). The separate hybrid comparison is summarized on A12 and detailed in its [original report](../../forecast_pilot/jfk_hybrid_v1/REPORT.md).
+
+The three-dimensional follow-up also tested uniform and motion-weighted selection. The latest two are fixed, four distinct older observations are drawn from pre-cutoff data and returned in time order, and the identical constant-velocity reference is reused. A candidate’s weight is one plus its change in displacement divided by the average change in the window. One gives every position a chance. A change equal to the window average doubles the starting weight, and a flat window falls back to uniform selection. The random seeds are repeatability controls. On later arrivals, motion weighting added 18.55 metres of mean error versus uniform (paired 95% interval 6.56 to 30.30). The departure difference spans zero.
+
+## 13. Slide 8 selector, A4 and A5 (added Nov 13)
+
+**Slide 8** shows the project's own motion-weighted selector (FlowATC supplies only the learning objective). s_i is the size of the change between the step into position i and the step out of it; s-bar is the average over the ten older candidates. Weight w_i = 1 + s_i/s-bar if s-bar > 0, else 1. Key k_i = E_i / w_i with E_i independent exponential, mean one. Keep the four older positions with the smallest keys; positions 10 and 11 are always kept. An average-change candidate has twice the weight of a zero-change one; if every change is zero the rule is uniform sampling. The bar figure is one seeded draw on window 145. Sampled once per forecast; the 20 trajectory draws share that history.
+
+**A4** defines s_i = |(p_{i+1} - p_i) - (p_i - p_{i-1})| for i = 1..9, s_0 = 0 (surface east/north; terminal adds altitude; metres) and gives the pseudocode. **A5** explains why the four smallest keys are weighted sampling without replacement (timers, first ring wins with probability proportional to weight, memorylessness) and shows the 3D terminal follow-up: recent lowest on later arrivals and departures; motion weighting raised arrival error versus uniform by 18.55 m (95% interval 6.56 to 30.30 m higher), departures +7.83 m (-15.19 to +29.29), inconclusive; one training seed, one sampled history per flight.
+
+`make_random_history_v3.py` runs the project's own `history_sampler` against these rules (2D and 3D), checks the weights, the key rule and the chosen positions exactly, simulates 400,000 draws against the theory, and asserts the saved surface and terminal numbers.
