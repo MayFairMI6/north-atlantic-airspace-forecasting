@@ -59,6 +59,8 @@ outputs/nov13/flowatc_deck_v3/build.sh                                      # pp
 
 - Slide 2 and 8 wording (Nov 13): slide 2 says six is a fixed comparison budget (latest two = shared constant-velocity reference; four older slots test reaching back) and that actual report times or a wider pair are separate follow-ups; slide 8 says weights change the odds of keeping each older position and that both randomized policies trailed recent. Rehearsal notes are no longer maintained.
 
+- Slide 8 (Nov 13): both history-selection policies shown from one motion score on a shared twelve-position timeline (window 145: deterministic [1, 2, 3, 9] vs one seeded random draw [2, 7, 8, 9]; deterministic subset checked against the project's `indices`), with the weight formula and exponential-key rule together and the result tied to slide 12's separate exponential weighting.
+
 ## Items to resolve with the project owner
 
 1. **Scope of "constant velocity remained the strongest point reference."** True at JFK, on the three-airport cohort and on Heathrow–Schiphol ADS-B. Not true in the Heathrow video: track-only flow scored 5.61/7.09 px against 6.99/10.06 px for CV. The closing slide’s title now says surface (not ADS-B) and the video card moved to A30; earlier wording said "strongest ADS-B reference" and its third card states the video exception. Confirm that wording.

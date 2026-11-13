@@ -274,28 +274,28 @@ function obsStrip(s, x0, y, step, d, states, o = {}) {
 }
 
 // =====================================================================
-// 8. A motion score becomes a selection (this project's randomized history selector)
+// 8. Two history-selection policies from one motion score (both this project's)
 // =====================================================================
 const RH = JSON.parse(fs.readFileSync(path.join(DIR, "random_history_numbers_v3.json"), "utf8"));
 {
   const P = RH.policies;
-  const s = content("Probabilistic history selection · this project’s selector · JFK surface", "A motion score becomes a selection: bigger change, bigger weight, smaller key",
-    "The selector is this project’s own design; FlowATC supplies the learning objective. Positions 0–9 are the older candidates; 10 and 11 are always kept. Post-hoc follow-up on the original split.");
-  const ew = 5.9;
+  const s = content("History selection · both policies are this project’s", "Same twelve positions, same motion score, two ways to keep four older ones",
+    "Positions 0–9 are the older candidates; 10 and 11 are always kept. Scores and draw: window 145, one seeded example. Post-hoc follow-up on the original split.");
+  const ew = 5.7;
   s.addImage({ path: img("eqs_rule.png"), x: 0.6, y: 1.75, w: ew, h: ew * RH.aspect["eqs_rule.png"], altText: "Weight w i equals 1 plus s i over s bar when s bar is positive, and 1 when s bar is zero. Key k i equals E i divided by w i, with E i independent exponential draws of mean one." });
-  txt(s, [{ text: "s", options: { italic: true, bold: true } }, { text: "i", options: { subscript: true, bold: true } }, { text: ": size of the change between the step into position i and the step out of it.  " }, { text: "s-bar", options: { italic: true, bold: true } }, { text: ": average of the ten older scores." }], 0.6, 3.25, ew, 0.8, { fontSize: 13 });
-  card(s, 0.6, 4.2, ew, 0.95, { fill: "DDF1F1" });
-  txt(s, "Keep the four older positions with the smallest keys. The latest two are always kept.", 0.8, 4.2, ew - 0.4, 0.95, { fontSize: 14, bold: true, color: NAVY, valign: "middle" });
-  card(s, 0.6, 5.3, ew, 0.75);
-  txt(s, "Sampled once per forecast: the 20 trajectory draws share that history.", 0.8, 5.3, ew - 0.4, 0.75, { fontSize: 13, valign: "middle" });
-  const fw = 5.5, fh = fw * RH.aspect["fig_selector_w145.png"];
-  s.addImage({ path: img("fig_selector_w145.png"), x: 6.9, y: 1.75, w: fw, h: fh, altText: "Window 145, one seeded draw: bars show the weight of each of the ten older positions, numbers below show each key, and the four smallest keys are filled." });
-  txt(s, "Window 145, one seeded draw: weights w, keys k below. Filled bars have the four smallest keys.", 6.75, 1.75 + fh + 0.02, 5.95, 0.4, { fontSize: 11, color: SLATE });
-  bullets(s, ["Larger change → higher weight → better odds that position is kept", "Starting weight 1 keeps every candidate eligible; an average-change candidate gets twice a zero-change one’s weight", "All changes zero: equal weights, plain uniform sampling"], 6.75, 1.75 + fh + 0.45, 5.95, 1.3, { size: 12, gap: 3 });
-  card(s, 0.6, 6.2, 12.13, 0.65, { fill: MIST });
-  txt(s, [{ text: "Surface follow-up, mean displacement error: ", options: { bold: true, color: NAVY } }, { text: `both randomized policies ${fmt(P.random.ade)} m · recent ${fmt(P.recent.ade)} m · constant velocity ${fmt(RH.cv[0])} m.  ` }, { text: "Both trailed recent here and on the 3D terminal flights, so recent stays the reference policy.  " }, { text: "Seed check: ", options: { bold: true, color: NAVY } }, { text: "recent best in 10/10 reruns." }], 0.8, 6.2, 11.7, 0.65, { fontSize: 12.5, valign: "middle" });
+  txt(s, [{ text: "s", options: { italic: true, bold: true } }, { text: "i", options: { subscript: true, bold: true } }, { text: ": size of the change between the step into position i and the step out of it.  " }, { text: "s-bar", options: { italic: true, bold: true } }, { text: ": average of the ten older scores." }], 0.6, 3.15, ew, 0.6, { fontSize: 12.5 });
+  card(s, 0.6, 3.85, ew, 1.15, { fill: "FBF1DC", line: "FBF1DC" });
+  head(s, "Deterministic change selection", 0.8, 3.9, ew - 0.4, "9A6700");
+  txt(s, "Keep the four older positions with the highest scores. Same window, same subset every time.", 0.8, 4.28, ew - 0.4, 0.7, { fontSize: 13 });
+  card(s, 0.6, 5.1, ew, 1.7, { fill: "E3EDF5", line: "E3EDF5" });
+  head(s, "Motion-weighted random selection", 0.8, 5.15, ew - 0.4, "3F6F9A");
+  txt(s, "Keep the four smallest keys. A larger weight tends to give a smaller key, so a better chance of being kept; lower-scoring positions can still be picked. A seed makes the draw reproducible.", 0.8, 5.53, ew - 0.4, 1.25, { fontSize: 13 });
+  const fw = 6.1, fh = fw * RH.aspect["fig_selector_pair.png"];
+  s.addImage({ path: img("fig_selector_pair.png"), x: 6.6, y: 1.75, w: fw, h: fh, altText: "Window 145 motion scores for the ten older positions, and below them the four older positions kept by deterministic change selection and by one seeded random draw, which keeps a different subset." });
+  txt(s, "Real window-145 scores. Blue: kept by at least one policy. The random draw keeps a different subset.", 6.6, 1.75 + fh + 0.02, fw, 0.4, { fontSize: 11, color: SLATE });
+  card(s, 6.6, 1.75 + fh + 0.5, fw, 6.8 - (1.75 + fh + 0.5), { fill: "DDF1F1" });
+  txt(s, [{ text: "Result: ", options: { bold: true, color: TEAL } }, { text: `both randomized policies trailed recent history (surface ${fmt(P.random.ade)} vs ${fmt(P.recent.ade)} m; 3D terminal too). The randomness picks which past observations the forecaster receives; slide 12’s exponential weights decide how much each generated future path counts.` }], 6.8, 1.75 + fh + 0.5, fw - 0.4, 6.8 - (1.75 + fh + 0.5), { fontSize: 12.5, valign: "middle" });
 }
-
 
 // ---------- terminal-departure numbers (make_terminal_numbers_v3.py asserts them against the saved results) ----------
 const TN = JSON.parse(fs.readFileSync(path.join(DIR, "deck_numbers_terminal_v3.json"), "utf8"));

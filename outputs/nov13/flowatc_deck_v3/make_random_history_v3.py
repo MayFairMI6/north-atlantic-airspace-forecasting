@@ -188,3 +188,37 @@ eq_lines("eqs_score.png", [r"$s_i\;=\;\left\|\,(p_{i+1}-p_i)-(p_i-p_{i-1})\,\rig
 
 (OUT / "random_history_numbers_v3.json").write_text(json.dumps(T, indent=1))
 print("ok", {p: (round(v["ade"], 2), round(v["fde"], 2)) for p, v in T["policies"].items()}, T["sampler_checks"], T["w145"]["selected"])
+
+# ---------- shared timeline: deterministic change selection and one randomized draw from the same scores (window 145) ----------
+fsrc = (ROOT / "scripts/forecast_flow_pilot.py").read_text()
+fnode = next(n for n in ast.parse(fsrc).body if isinstance(n, ast.FunctionDef) and n.name == "indices")
+ns2 = {"np": np}
+exec(ast.get_source_segment(fsrc, fnode), ns2)
+det_impl = sorted(int(i) for i in ns2["indices"](H145, "event")[:4])          # the project's deterministic change-selected rule
+s_arr = np.array(T["w145"]["s"])
+det = sorted(np.argsort(-s_arr)[:4].tolist())
+assert det == det_impl, (det, det_impl)                                        # same score, highest four, same subset every time
+assert det != T["w145"]["selected"]                                            # this seeded draw keeps a different subset
+T["w145"]["deterministic"] = det
+fig, (ax, bx) = plt.subplots(2, 1, figsize=(6.6, 3.7), gridspec_kw={"height_ratios": [1.5, 1]}, sharex=True)
+for i in range(10):
+    ax.bar(i, s_arr[i], width=0.7, color=STEEL if i in T["w145"]["selected"] or i in det else PALE)
+    ax.text(i, s_arr[i] + s_arr.max() * 0.03, f"{s_arr[i]:.0f}", ha="center", va="bottom", fontsize=11, color=INK)
+ax.set_ylabel("motion score s (m)", fontsize=11); ax.set_ylim(0, s_arr.max() * 1.2)
+for sp in ("top", "right"): ax.spines[sp].set_visible(False)
+ax.tick_params(labelsize=10)
+rows = [("Deterministic", det, 1.0), ("Random draw", T["w145"]["selected"], 0.0)]
+for name, chosen, y in rows:
+    for i in range(12):
+        if i >= 10: bx.scatter(i, y, s=170, color=NAVY, zorder=3)
+        elif i in chosen: bx.scatter(i, y, s=170, color=STEEL, zorder=3)
+        else: bx.scatter(i, y, s=170, facecolor="white", edgecolor=PALE, linewidth=2, zorder=3)
+    bx.text(-0.9, y, name, ha="right", va="center", fontsize=11.5, fontweight="bold", color=NAVY)
+bx.set_xlim(-0.6, 11.6); bx.set_ylim(-0.6, 1.6); bx.set_yticks([])
+bx.set_xticks(range(12)); bx.tick_params(labelsize=11); bx.set_xlabel("observed position (0 oldest, 11 latest)", fontsize=11)
+for sp in ("top", "right", "left"): bx.spines[sp].set_visible(False)
+fig.subplots_adjust(left=0.2, hspace=0.12)
+fig.savefig(OUT / "fig_selector_pair.png", dpi=220, bbox_inches="tight", pad_inches=0.03); plt.close(fig)
+im2 = matplotlib.image.imread(OUT / "fig_selector_pair.png"); T["aspect"]["fig_selector_pair.png"] = im2.shape[0] / im2.shape[1]
+(OUT / "random_history_numbers_v3.json").write_text(json.dumps(T, indent=1))
+print("pair ok", det, T["w145"]["selected"], round(T["aspect"]["fig_selector_pair.png"], 3))
