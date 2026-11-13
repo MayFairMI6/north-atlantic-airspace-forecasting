@@ -2,7 +2,7 @@
 
 Practice material only. The course rule is no notes, no script and no reading from the slides, and you present from the submitted PDF. Everything below is checked against the saved results and code; where something was **not tested**, the answer says so, because the Q&A rubric rewards reasoning and an honest "I did not run that".
 
-Deck: `FlowATC_Selective_History_Slot_A.pdf` (slides 1–13 main, 14 appendix divider, 15–52 appendix A1–A43).
+Deck: `FlowATC_Selective_History_Slot_A.pdf` (slides 1–13 main, 14 appendix divider, 15–57 appendix A1–A43).
 
 ## 1. Pacing (10 minutes, then 6 of Q&A)
 
@@ -12,17 +12,19 @@ Deck: `FlowATC_Selective_History_Slot_A.pdf` (slides 1–13 main, 14 appendix di
 | 2 | Which six of twelve? What the comparison tests; budget = retained inputs. | 0:12–0:47 |
 | 3 | We build on FlowATC: same flow-matching objective, a much smaller residual network, an equal-budget question. Two FlowATC experiments (coarser sampling: 157 → 84 ms, +4.9% best-of-20 error; shorter history: flat to 21 of 43, no speedup), then the one-sentence link. Keep to about 35 s. | 0:47–1:20 |
 | 4 | Three ways to choose, what is kept the same, JFK split sizes, cohort caveat. | 1:20–2:05 |
-| 5 | CV residual, why the flow velocity is r − z, one Euler update, two clocks. | 2:05–3:05 |
+| 5 | CV residual, why the flow velocity is r − z, one Euler update, two clocks. Say: the inputs are selected first (slides 4 and 8); the model then generates the 20 paths. | 2:05–3:05 |
 | 6 | Window 145 from retained positions to score. Say it is a favourable example for flow. | 3:05–3:50 |
-| 7 | Preliminary pilot, JFK surface: CV 22.18 m beats recent flow 24.28 m and every learned model. | 3:50–4:30 |
-| 8 | Seed check: recent best in 10/10 reruns; 0/30 beat CV. Post-hoc. One sentence on A3 and A16: keep the last two, then draw four distinct older positions, favoring larger observed motion changes. Recent still led in mean error. | 4:30–5:20 |
+| 7 | Preliminary pilot, JFK surface cohort: constant velocity had lower position error than every learned policy on the same 667 test windows (22.18 m vs 24.28 m for recent flow). | 3:50–4:30 |
+| 8 | Two ways to choose four older positions from one motion score: deterministic change selection (highest four) vs motion-weighted random (four smallest exponential keys). Say: first we choose the six inputs; the model then generates 20 paths that share that history; slide 12 combines the paths. Both randomized policies trailed recent history (surface 24.96 vs 24.46 m). The detailed seed check (recent best in 10/10 reruns; 0/30 beat CV) stays in A2. | 4:30–5:20 |
 | 9 | **Move to a separate experiment: airborne terminal departures.** Smoothing: flags 98.6% → 51.5% (85 later departures), but coverage gap 9.33 → 27.01 pp (separate 104). Different cohorts. | 5:20–6:05 |
 | 10 | The correction, one equation: smoothed draw + A·z·sin(πt/30). z from the rank of the raw draw. Mean fixed (scores sum to zero); cutoff and +30 s fixed (sine is zero). The project forecaster generates the draws using the FlowATC objective. The correction is applied afterward. | 6:05–7:10 |
 | 11 | Results: gap and flags, raw → corrected, at Heathrow, Schiphol, Frankfurt 1 and 2. Dwell on later Frankfurt (18.12 → 8.61 pp; 98.33% → 73.30%; all six dates; 71.7% vs 72.3% retained). One sentence on frozen Heathrow. **Flex slide.** | 7:10–8:15 |
 | 12 | Reading the 20 paths: weight each path by its neighbours’ support, s_i = sum of exp(−d_ij/2h), w_i = s_i/sum s, p-hat(t) = sum w_i p_i(t). Say aloud: paths with more support from their neighbours get more influence. Later arrivals 118.45 → 117.07 m (0.16 to 2.63 lower); departures 271.31 → 271.86 m (spans zero). Modest arrival gain, no gain across phases. Separate from slide 8’s exponential keys. **Flex slide.** | 8:15–9:00 |
 | 13 | Scope: widest interval 83.77% vs 90.48% target; 73.30% still flagged; mean and +30 s preserved by construction; gain is between the endpoints. | 9:00–9:50 |
 
-Total 9:50. If you run long, shorten slides 11 and 12. Never cut the caveats on slides 4, 7, 9 or 13. Backup for Q&A: A1–A14 surface; A15–A19 terminal point forecasts; A20–A24 smoothing and blend corrections; **A25 full correction (rank transform, shape, preservation); A26 amplitude selection and Frankfurt transfer**; A27–A28 smooth-spread tables; A29 metric definitions; A30–A34 Heathrow video and timing; A35–A37 weather, turbulence, RAG; A38 earlier video-QA diagnostic; **A39–A41 fresh Gemini comparison (summary; Düsseldorf and Copenhagen frames; Berlin)**; A42 caveats; A43 references and credits.
+Total 9:50. If you run long, shorten slides 11 and 12. Never cut the caveats on slides 4, 7, 9 or 13. Backup for Q&A (A1–A43): A1–A2 surface run and seeds; A3–A5 random history selection, selector pseudocode, timer argument and terminal follow-up; A6–A7 density weighting; A8–A14 surface checks (geometric median, baselines, kinematic, three-airport summary and table, direct regression, transfer); A15–A19 JFK terminal point forecasts and altitude ablation; A20–A24 smoothing and blend corrections; A25–A29 smooth-spread correction in full, amplitude selection, Heathrow and Schiphol, Frankfurt, metric definitions; A30–A32 Heathrow video; A33–A34 actual-time study; A35–A36 weather and turbulence; A37 Grid-Coded RAG; A38–A41 video-QA diagnostic and Gemini cited frames; A42 caveats; A43 references.
+
+**Comparison with two-point constant velocity: name the cohort and say "lower position error on the same test windows."** On the JFK surface cohort, constant velocity had lower average error on the same 667 test windows (22.18 m vs 24.28 m for recent flow). On the later terminal departures (85 flights), the recent-history flow-corrected forecast had lower average three-dimensional error on the same test windows (271.31 m vs 501.34 m; later arrivals 118.45 m vs 150.91 m). Do not merge the two cohorts into one statement.
 
 Open Q&A with: "The strongest objection is that CV wins, so I cannot yet claim retention matters above the baseline; I can show where the evidence stops." Then let them ask.
 

@@ -184,7 +184,7 @@ function obsStrip(s, x0, y, step, d, states, o = {}) {
   // held fixed
   card(s, 9.0, 3.05, 3.73, 2.55);
   head(s, "Kept the same", 9.2, 3.15, 3.3, NAVY);
-  bullets(s, ["Latest two always kept", "One model per method: same size, steps, seed", "Selector sees the observed prefix only"], 9.2, 3.55, 3.4, 2.0, { size: 13.5, gap: 5 });
+  bullets(s, ["Latest two always kept", "One model per method: same size, steps, seed", "Motion score: displacement into vs out of each candidate, from its immediate neighbours in time on the same track, computed before choosing six"], 9.2, 3.55, 3.4, 2.0, { size: 12.5, gap: 4 });
   // cohort tiles
   const tiles = [["Train · April 9", "371 windows", "from 65 recorded aircraft tracks"], ["Validation", "277 windows", "from 68 recorded aircraft tracks"], ["Test", "667 windows", "from 82 recorded aircraft tracks"]];
   txt(s, "JFK data: one hour for each split", 0.6, 5.62, 6, 0.3, { fontSize: 13, bold: true, color: NAVY });
@@ -219,7 +219,7 @@ function obsStrip(s, x0, y, step, d, states, o = {}) {
     const ew = N.eq_w[st[3]] * 0.6;
     s.addImage({ path: img(st[3]), x: x + 0.12, y: 3.3, w: ew, h: ew * N.aspect[st[3]], altText: "Equation for step " + st[0] });
   });
-  const y = 4.5, h = 2.25, w3 = 3.95;
+  const y = 4.45, h = 1.65, w3 = 3.95;
   const boxes = [
     ["Why a CV residual", "The network learns only the departure from straight-line motion."],
     ["Why a small MLP", "371 training windows fit a 22,156-parameter network; FlowATC trains on over a million."],
@@ -229,6 +229,8 @@ function obsStrip(s, x0, y, step, d, states, o = {}) {
     const x = 0.6 + i * (w3 + 0.18); card(s, x, y, w3, h, { fill: i === 2 ? "DDF1F1" : MIST });
     head(s, b[0], x + 0.25, y + 0.18, w3 - 0.5, i === 2 ? TEAL : NAVY); txt(s, b[1], x + 0.25, y + 0.62, w3 - 0.5, h - 0.75, { fontSize: 14.5 });
   });
+  card(s, 0.6, 6.25, 12.13, 0.6, { fill: "DDF1F1", line: "DDF1F1" });
+  txt(s, [{ text: "Order: ", options: { bold: true, color: TEAL } }, { text: "choose six past inputs (slides 4, 8) → the model turns those six positions and timestamps into 20 future paths (this slide) → combine the paths into one forecast (slide 12)." }], 0.8, 6.25, 11.8, 0.6, { fontSize: 12.5, valign: "middle" });
 }
 
 // =====================================================================
@@ -279,7 +281,7 @@ function obsStrip(s, x0, y, step, d, states, o = {}) {
 const RH = JSON.parse(fs.readFileSync(path.join(DIR, "random_history_numbers_v3.json"), "utf8"));
 {
   const P = RH.policies;
-  const s = content("History selection · both policies are this project’s", "Same twelve positions, same motion score, two ways to keep four older ones",
+  const s = content("Step 1: choose the six inputs · both policies are this project’s", "Same twelve positions, same motion score, two ways to keep four older ones",
     "Positions 0–9 are the older candidates; 10 and 11 are always kept. Scores and draw: window 145, one seeded example. Post-hoc follow-up on the original split.");
   const ew = 5.7;
   s.addImage({ path: img("eqs_rule.png"), x: 0.6, y: 1.75, w: ew, h: ew * RH.aspect["eqs_rule.png"], altText: "Weight w i equals 1 plus s i over s bar when s bar is positive, and 1 when s bar is zero. Key k i equals E i divided by w i, with E i independent exponential draws of mean one." });
@@ -294,7 +296,7 @@ const RH = JSON.parse(fs.readFileSync(path.join(DIR, "random_history_numbers_v3.
   s.addImage({ path: img("fig_selector_pair.png"), x: 6.6, y: 1.75, w: fw, h: fh, altText: "Window 145 motion scores for the ten older positions, and below them the four older positions kept by deterministic change selection and by one seeded random draw, which keeps a different subset." });
   txt(s, "Real window-145 scores. Blue: kept by at least one policy. The random draw keeps a different subset.", 6.6, 1.75 + fh + 0.02, fw, 0.4, { fontSize: 11, color: SLATE });
   card(s, 6.6, 1.75 + fh + 0.5, fw, 6.8 - (1.75 + fh + 0.5), { fill: "DDF1F1" });
-  txt(s, [{ text: "Result: ", options: { bold: true, color: TEAL } }, { text: `both randomized policies trailed recent history (surface ${fmt(P.random.ade)} vs ${fmt(P.recent.ade)} m; 3D terminal too). The randomness picks which past observations the forecaster receives; slide 12’s exponential weights decide how much each generated future path counts.` }], 6.8, 1.75 + fh + 0.5, fw - 0.4, 6.8 - (1.75 + fh + 0.5), { fontSize: 12.5, valign: "middle" });
+  txt(s, [{ text: "Result: ", options: { bold: true, color: TEAL } }, { text: `both randomized policies trailed recent history (surface ${fmt(P.random.ade)} vs ${fmt(P.recent.ade)} m; 3D terminal too). Order: the draw picks the six inputs, the model then generates 20 paths that share that history, and slide 12’s exponential weights combine them.` }], 6.8, 1.75 + fh + 0.5, fw - 0.4, 6.8 - (1.75 + fh + 0.5), { fontSize: 12.5, valign: "middle" });
 }
 
 // ---------- terminal-departure numbers (make_terminal_numbers_v3.py asserts them against the saved results) ----------
