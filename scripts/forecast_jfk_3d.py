@@ -125,7 +125,7 @@ def plausible_altitude(times, positions, start, end):
 
 
 def build_prc(paths, *, excluded_flights=(), test_only=False, source_days=None,
-              airport='KJFK', reference=(JFK_LAT, JFK_LON), departure_only=False):
+              airport='KJFK', reference=(JFK_LAT, JFK_LON), departure_only=False, on_eligible=None):
     import pyarrow.compute as pc
     import pyarrow.dataset as ds
 
@@ -187,6 +187,9 @@ def build_prc(paths, *, excluded_flights=(), test_only=False, source_days=None,
                     continue
                 used.add(flight)
                 counts[f'{phase}_eligible'] += 1
+                # The optional observer sees the same causal cutoff even when its future is missing.
+                if on_eligible is not None:
+                    on_eligible(day, str(flight), phase, cutoff, prefix * [1, 1, 0.3048])
                 future = interpolate(times[idx:], positions[idx:, :3], cutoff + HORIZONS)
                 if future is not None and plausible_altitude(times[idx:], positions[idx:], cutoff, cutoff + 30):
                     absolute = np.concatenate((prefix, future)) * [1, 1, 0.3048]

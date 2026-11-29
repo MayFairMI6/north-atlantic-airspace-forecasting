@@ -1,0 +1,26 @@
+{
+  "question": "Does static corridor context improve short-horizon JFK movement forecasts on the matched test flights?",
+  "training_seeds": [17, 29, 41],
+  "sampler_seed": 41,
+  "updates": 1500,
+  "batch_size": 128,
+  "learning_rate": 0.001,
+  "gradient_clip": 1.0,
+  "width": 128,
+  "position_scale_m": 100,
+  "draws": 20,
+  "euler_steps": 20,
+  "cpu_threads": 2,
+  "disk_level": 0.8,
+  "forecast_horizons_s": [5, 10, 15, 20, 25, 30],
+  "retained_timestamps_s": [-25, -20, -15, -10, -5, 0],
+  "arms": {
+    "constant_velocity": "Use the displacement over the last two positions at 5 s intervals in east, north and altitude.",
+    "along_corridor": "Project the two most recent horizontal positions onto the frozen development-only centerline. Continue their signed arc-length rate and apply the resulting displacement to the last measured position. Extend the end segments at constant tangent past the polyline edges. Use the same two-point vertical extrapolation as constant velocity.",
+    "track_only_flow": "Two width-128 SiLU layers predict the conditional flow velocity of the 18 coordinates of the 3D residual around two-point constant velocity. Use the same architecture as corridor_flow with the three corridor inputs all zero.",
+    "corridor_flow": "Use the track_only_flow architecture, reference and fitted target. Add the cutoff arc-length fraction of the frozen route, signed left-positive cross-track offset divided by 100 metres, and signed observed heading minus corridor tangent angle divided by pi. Use the most recent observed displacement for heading."
+  },
+  "fitting": "Use a fixed 1500-update AdamW fit on development windows. For matched seeds initialize both learned arms identically and use the same minibatch indices, Gaussian draws and uniform interpolation times. At inference use the same starting Gaussian noise and explicit Euler schedule in both arms. Use only calibration rows for disk radii.",
+  "scoring": "Use the equal-weight sample mean as the point forecast. Score horizontal ADE, 30 s FDE and empirical energy of the whole six-step horizontal path. For every arm, seed and horizon, center disks on the point forecast and set the disk radius to the ceiling((n + 1) * 0.8)-th smallest calibration error pooled across the allowed calibration corridors. Score test coverage and area at all horizons. Average learned-arm metrics across the three seeds, then give each corridor equal weight.",
+  "leave_one_corridor_out": "Run when at least three corridors qualify. Exclude all eligible windows from the held-out corridor from model fitting and disk calibration and score only that corridor's test flights. The fixed map prior remains available for the held-out corridor and includes its own development geometry."
+}

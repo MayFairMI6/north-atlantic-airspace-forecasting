@@ -1,0 +1,1739 @@
+{
+  "protocol": {
+    "question": "Does static corridor context improve short-horizon JFK movement forecasts on the matched test flights?",
+    "training_seeds": [
+      17,
+      29,
+      41
+    ],
+    "sampler_seed": 41,
+    "updates": 1500,
+    "batch_size": 128,
+    "learning_rate": 0.001,
+    "gradient_clip": 1.0,
+    "width": 128,
+    "position_scale_m": 100,
+    "draws": 20,
+    "euler_steps": 20,
+    "cpu_threads": 2,
+    "disk_level": 0.8,
+    "forecast_horizons_s": [
+      5,
+      10,
+      15,
+      20,
+      25,
+      30
+    ],
+    "retained_timestamps_s": [
+      -25,
+      -20,
+      -15,
+      -10,
+      -5,
+      0
+    ],
+    "arms": {
+      "constant_velocity": "Use the displacement over the last two positions at 5 s intervals in east, north and altitude.",
+      "along_corridor": "Project the two most recent horizontal positions onto the frozen development-only centerline. Continue their signed arc-length rate and apply the resulting displacement to the last measured position. Extend the end segments at constant tangent past the polyline edges. Use the same two-point vertical extrapolation as constant velocity.",
+      "track_only_flow": "Two width-128 SiLU layers predict the conditional flow velocity of the 18 coordinates of the 3D residual around two-point constant velocity. Use the same architecture as corridor_flow with the three corridor inputs all zero.",
+      "corridor_flow": "Use the track_only_flow architecture, reference and fitted target. Add the cutoff arc-length fraction of the frozen route, signed left-positive cross-track offset divided by 100 metres, and signed observed heading minus corridor tangent angle divided by pi. Use the most recent observed displacement for heading."
+    },
+    "fitting": "Use a fixed 1500-update AdamW fit on development windows. For matched seeds initialize both learned arms identically and use the same minibatch indices, Gaussian draws and uniform interpolation times. At inference use the same starting Gaussian noise and explicit Euler schedule in both arms. Use only calibration rows for disk radii.",
+    "scoring": "Use the equal-weight sample mean as the point forecast. Score horizontal ADE, 30 s FDE and empirical energy of the whole six-step horizontal path. For every arm, seed and horizon, center disks on the point forecast and set the disk radius to the ceiling((n + 1) * 0.8)-th smallest calibration error pooled across the allowed calibration corridors. Score test coverage and area at all horizons. Average learned-arm metrics across the three seeds, then give each corridor equal weight.",
+    "leave_one_corridor_out": "Run when at least three corridors qualify. Exclude all eligible windows from the held-out corridor from model fitting and disk calibration and score only that corridor's test flights. The fixed map prior remains available for the held-out corridor and includes its own development geometry."
+  },
+  "protocol_sha256": "aaf8aa72e4ed313882c2bbeedfe508fd620b36fab1e748a6c869b33277c44338",
+  "source_sha256": {
+    "development.npz": "f12f36d233f21ecfcdfbe75f4dca226d35b22f83c02a1433e82eede173f06fdc",
+    "calibration.npz": "9d8fadab21a483acb343f5f76c5e247c11ada3641937fb93dfc7b6a69659e257",
+    "test.npz": "5ff795f94026924364af69fc4834484cacc740f0c2e231d315c8283af2d6f113",
+    "corridor_geometry.json": "36df3003f5641b00cd18da83ad998af407459a613d9a3192ebf54698bf0afd76",
+    "cohort_manifest.json": "f776b28ef61d5d360c573e5e65a394b7de0afa75abf9bc507d250fb1bc37387b"
+  },
+  "runner_sha256": "6263262b02395c0d311316fe22565653a6b0997bfb6dd942e2b213f1a05af8d6",
+  "runtime": {
+    "python": "3.12.13",
+    "torch": "2.10.0",
+    "numpy": "2.5.4",
+    "platform": "macOS-27.2-arm64-arm-64bit"
+  },
+  "pooled": {
+    "counts": {
+      "development": {
+        "total": 668,
+        "per_corridor": {
+          "from_northeast": 561,
+          "from_southeast": 107
+        }
+      },
+      "calibration": {
+        "total": 178,
+        "per_corridor": {
+          "from_northeast": 147,
+          "from_southeast": 31
+        }
+      },
+      "test": {
+        "total": 110,
+        "per_corridor": {
+          "from_northeast": 73,
+          "from_southeast": 37
+        }
+      }
+    },
+    "fits": {
+      "track_only_flow": {
+        "17": {
+          "final_batch_mse": 0.735564649105072,
+          "parameters": 24850
+        },
+        "29": {
+          "final_batch_mse": 0.734358549118042,
+          "parameters": 24850
+        },
+        "41": {
+          "final_batch_mse": 0.8414402008056641,
+          "parameters": 24850
+        }
+      },
+      "corridor_flow": {
+        "17": {
+          "final_batch_mse": 0.7434989213943481,
+          "parameters": 24850
+        },
+        "29": {
+          "final_batch_mse": 0.7050068974494934,
+          "parameters": 24850
+        },
+        "41": {
+          "final_batch_mse": 0.7932107448577881,
+          "parameters": 24850
+        }
+      }
+    },
+    "scores": {
+      "constant_velocity": {
+        "per_corridor": {
+          "from_northeast": {
+            "ade_m": 266.9539368961641,
+            "fde_m": 455.74325797749043,
+            "path_energy_m": 742.0154542159688,
+            "by_horizon": {
+              "5": {
+                "displacement_m": 99.75418658594207,
+                "coverage": 0.7397260273972602,
+                "radius_m": 132.38237295911566,
+                "disk_area_m2": 55056.70238645207
+              },
+              "10": {
+                "displacement_m": 153.02929640343547,
+                "coverage": 0.7945205479452054,
+                "radius_m": 225.26473058845121,
+                "disk_area_m2": 159417.60231030977
+              },
+              "15": {
+                "displacement_m": 214.8504333707583,
+                "coverage": 0.7534246575342466,
+                "radius_m": 300.8336881062638,
+                "disk_area_m2": 284316.9874006427
+              },
+              "20": {
+                "displacement_m": 297.12641369081496,
+                "coverage": 0.7808219178082192,
+                "radius_m": 431.93928097987873,
+                "disk_area_m2": 586131.7871405636
+              },
+              "25": {
+                "displacement_m": 381.22003334854327,
+                "coverage": 0.7808219178082192,
+                "radius_m": 549.8388144602144,
+                "disk_area_m2": 949774.8420935135
+              },
+              "30": {
+                "displacement_m": 455.74325797749043,
+                "coverage": 0.7671232876712328,
+                "radius_m": 638.7755983483632,
+                "disk_area_m2": 1281877.449479255
+              }
+            }
+          },
+          "from_southeast": {
+            "ade_m": 186.3416794642146,
+            "fde_m": 321.3184403037916,
+            "path_energy_m": 516.790433836019,
+            "by_horizon": {
+              "5": {
+                "displacement_m": 64.43023151133443,
+                "coverage": 0.8918918918918919,
+                "radius_m": 132.38237295911566,
+                "disk_area_m2": 55056.70238645207
+              },
+              "10": {
+                "displacement_m": 106.14635963329786,
+                "coverage": 0.8918918918918919,
+                "radius_m": 225.26473058845121,
+                "disk_area_m2": 159417.60231030977
+              },
+              "15": {
+                "displacement_m": 161.19846191822057,
+                "coverage": 0.8378378378378378,
+                "radius_m": 300.8336881062638,
+                "disk_area_m2": 284316.9874006427
+              },
+              "20": {
+                "displacement_m": 201.87552474227493,
+                "coverage": 0.8378378378378378,
+                "radius_m": 431.93928097987873,
+                "disk_area_m2": 586131.7871405636
+              },
+              "25": {
+                "displacement_m": 263.0810586763681,
+                "coverage": 0.8648648648648649,
+                "radius_m": 549.8388144602144,
+                "disk_area_m2": 949774.8420935135
+              },
+              "30": {
+                "displacement_m": 321.3184403037916,
+                "coverage": 0.8378378378378378,
+                "radius_m": 638.7755983483632,
+                "disk_area_m2": 1281877.449479255
+              }
+            }
+          }
+        },
+        "equal_corridor": {
+          "ade_m": 226.64780818018937,
+          "fde_m": 388.530849140641,
+          "path_energy_m": 629.402944025994,
+          "by_horizon": {
+            "5": {
+              "displacement_m": 82.09220904863824,
+              "coverage": 0.8158089596445761,
+              "radius_m": 132.38237295911566,
+              "disk_area_m2": 55056.70238645207
+            },
+            "10": {
+              "displacement_m": 129.58782801836668,
+              "coverage": 0.8432062199185486,
+              "radius_m": 225.26473058845121,
+              "disk_area_m2": 159417.60231030977
+            },
+            "15": {
+              "displacement_m": 188.02444764448944,
+              "coverage": 0.7956312476860422,
+              "radius_m": 300.8336881062638,
+              "disk_area_m2": 284316.9874006427
+            },
+            "20": {
+              "displacement_m": 249.50096921654495,
+              "coverage": 0.8093298778230285,
+              "radius_m": 431.93928097987873,
+              "disk_area_m2": 586131.7871405636
+            },
+            "25": {
+              "displacement_m": 322.1505460124557,
+              "coverage": 0.822843391336542,
+              "radius_m": 549.8388144602144,
+              "disk_area_m2": 949774.8420935135
+            },
+            "30": {
+              "displacement_m": 388.530849140641,
+              "coverage": 0.8024805627545353,
+              "radius_m": 638.7755983483632,
+              "disk_area_m2": 1281877.449479255
+            }
+          }
+        },
+        "per_seed": {
+          "deterministic": {
+            "calibration_rank": 144,
+            "per_corridor": {
+              "from_northeast": {
+                "ade_m": 266.9539368961641,
+                "fde_m": 455.74325797749043,
+                "path_energy_m": 742.0154542159688,
+                "by_horizon": {
+                  "5": {
+                    "displacement_m": 99.75418658594207,
+                    "coverage": 0.7397260273972602,
+                    "radius_m": 132.38237295911566,
+                    "disk_area_m2": 55056.70238645207
+                  },
+                  "10": {
+                    "displacement_m": 153.02929640343547,
+                    "coverage": 0.7945205479452054,
+                    "radius_m": 225.26473058845121,
+                    "disk_area_m2": 159417.60231030977
+                  },
+                  "15": {
+                    "displacement_m": 214.8504333707583,
+                    "coverage": 0.7534246575342466,
+                    "radius_m": 300.8336881062638,
+                    "disk_area_m2": 284316.9874006427
+                  },
+                  "20": {
+                    "displacement_m": 297.12641369081496,
+                    "coverage": 0.7808219178082192,
+                    "radius_m": 431.93928097987873,
+                    "disk_area_m2": 586131.7871405636
+                  },
+                  "25": {
+                    "displacement_m": 381.22003334854327,
+                    "coverage": 0.7808219178082192,
+                    "radius_m": 549.8388144602144,
+                    "disk_area_m2": 949774.8420935135
+                  },
+                  "30": {
+                    "displacement_m": 455.74325797749043,
+                    "coverage": 0.7671232876712328,
+                    "radius_m": 638.7755983483632,
+                    "disk_area_m2": 1281877.449479255
+                  }
+                }
+              },
+              "from_southeast": {
+                "ade_m": 186.3416794642146,
+                "fde_m": 321.3184403037916,
+                "path_energy_m": 516.790433836019,
+                "by_horizon": {
+                  "5": {
+                    "displacement_m": 64.43023151133443,
+                    "coverage": 0.8918918918918919,
+                    "radius_m": 132.38237295911566,
+                    "disk_area_m2": 55056.70238645207
+                  },
+                  "10": {
+                    "displacement_m": 106.14635963329786,
+                    "coverage": 0.8918918918918919,
+                    "radius_m": 225.26473058845121,
+                    "disk_area_m2": 159417.60231030977
+                  },
+                  "15": {
+                    "displacement_m": 161.19846191822057,
+                    "coverage": 0.8378378378378378,
+                    "radius_m": 300.8336881062638,
+                    "disk_area_m2": 284316.9874006427
+                  },
+                  "20": {
+                    "displacement_m": 201.87552474227493,
+                    "coverage": 0.8378378378378378,
+                    "radius_m": 431.93928097987873,
+                    "disk_area_m2": 586131.7871405636
+                  },
+                  "25": {
+                    "displacement_m": 263.0810586763681,
+                    "coverage": 0.8648648648648649,
+                    "radius_m": 549.8388144602144,
+                    "disk_area_m2": 949774.8420935135
+                  },
+                  "30": {
+                    "displacement_m": 321.3184403037916,
+                    "coverage": 0.8378378378378378,
+                    "radius_m": 638.7755983483632,
+                    "disk_area_m2": 1281877.449479255
+                  }
+                }
+              }
+            },
+            "equal_corridor": {
+              "ade_m": 226.64780818018937,
+              "fde_m": 388.530849140641,
+              "path_energy_m": 629.402944025994,
+              "by_horizon": {
+                "5": {
+                  "displacement_m": 82.09220904863824,
+                  "coverage": 0.8158089596445761,
+                  "radius_m": 132.38237295911566,
+                  "disk_area_m2": 55056.70238645207
+                },
+                "10": {
+                  "displacement_m": 129.58782801836668,
+                  "coverage": 0.8432062199185486,
+                  "radius_m": 225.26473058845121,
+                  "disk_area_m2": 159417.60231030977
+                },
+                "15": {
+                  "displacement_m": 188.02444764448944,
+                  "coverage": 0.7956312476860422,
+                  "radius_m": 300.8336881062638,
+                  "disk_area_m2": 284316.9874006427
+                },
+                "20": {
+                  "displacement_m": 249.50096921654495,
+                  "coverage": 0.8093298778230285,
+                  "radius_m": 431.93928097987873,
+                  "disk_area_m2": 586131.7871405636
+                },
+                "25": {
+                  "displacement_m": 322.1505460124557,
+                  "coverage": 0.822843391336542,
+                  "radius_m": 549.8388144602144,
+                  "disk_area_m2": 949774.8420935135
+                },
+                "30": {
+                  "displacement_m": 388.530849140641,
+                  "coverage": 0.8024805627545353,
+                  "radius_m": 638.7755983483632,
+                  "disk_area_m2": 1281877.449479255
+                }
+              }
+            }
+          }
+        }
+      },
+      "along_corridor": {
+        "per_corridor": {
+          "from_northeast": {
+            "ade_m": 325.17319072198575,
+            "fde_m": 549.6044202237218,
+            "path_energy_m": 885.6352444014937,
+            "by_horizon": {
+              "5": {
+                "displacement_m": 114.13783402918506,
+                "coverage": 0.7945205479452054,
+                "radius_m": 150.12944861240766,
+                "disk_area_m2": 70807.88979218736
+              },
+              "10": {
+                "displacement_m": 191.56994451840714,
+                "coverage": 0.7945205479452054,
+                "radius_m": 245.73872445076415,
+                "disk_area_m2": 189712.99138293526
+              },
+              "15": {
+                "displacement_m": 273.7023232187642,
+                "coverage": 0.7534246575342466,
+                "radius_m": 335.5110855590412,
+                "disk_area_m2": 353641.8233268765
+              },
+              "20": {
+                "displacement_m": 363.61001339187,
+                "coverage": 0.7808219178082192,
+                "radius_m": 450.51737885628785,
+                "disk_area_m2": 637636.2075488551
+              },
+              "25": {
+                "displacement_m": 458.4146089499666,
+                "coverage": 0.7671232876712328,
+                "radius_m": 581.273290428025,
+                "disk_area_m2": 1061477.0474641605
+              },
+              "30": {
+                "displacement_m": 549.6044202237218,
+                "coverage": 0.7397260273972602,
+                "radius_m": 673.6488093726667,
+                "disk_area_m2": 1425663.2862077926
+              }
+            }
+          },
+          "from_southeast": {
+            "ade_m": 185.28203928324677,
+            "fde_m": 319.3674777823535,
+            "path_energy_m": 514.4064792927363,
+            "by_horizon": {
+              "5": {
+                "displacement_m": 64.52280824170481,
+                "coverage": 0.8918918918918919,
+                "radius_m": 150.12944861240766,
+                "disk_area_m2": 70807.88979218736
+              },
+              "10": {
+                "displacement_m": 106.10462692351284,
+                "coverage": 0.8918918918918919,
+                "radius_m": 245.73872445076415,
+                "disk_area_m2": 189712.99138293526
+              },
+              "15": {
+                "displacement_m": 160.269510110222,
+                "coverage": 0.8378378378378378,
+                "radius_m": 335.5110855590412,
+                "disk_area_m2": 353641.8233268765
+              },
+              "20": {
+                "displacement_m": 200.356788153716,
+                "coverage": 0.8378378378378378,
+                "radius_m": 450.51737885628785,
+                "disk_area_m2": 637636.2075488551
+              },
+              "25": {
+                "displacement_m": 261.0710244879715,
+                "coverage": 0.8648648648648649,
+                "radius_m": 581.273290428025,
+                "disk_area_m2": 1061477.0474641605
+              },
+              "30": {
+                "displacement_m": 319.3674777823535,
+                "coverage": 0.8378378378378378,
+                "radius_m": 673.6488093726667,
+                "disk_area_m2": 1425663.2862077926
+              }
+            }
+          }
+        },
+        "equal_corridor": {
+          "ade_m": 255.22761500261626,
+          "fde_m": 434.48594900303766,
+          "path_energy_m": 700.0208618471149,
+          "by_horizon": {
+            "5": {
+              "displacement_m": 89.33032113544493,
+              "coverage": 0.8432062199185486,
+              "radius_m": 150.12944861240766,
+              "disk_area_m2": 70807.88979218736
+            },
+            "10": {
+              "displacement_m": 148.83728572095998,
+              "coverage": 0.8432062199185486,
+              "radius_m": 245.73872445076415,
+              "disk_area_m2": 189712.99138293526
+            },
+            "15": {
+              "displacement_m": 216.98591666449312,
+              "coverage": 0.7956312476860422,
+              "radius_m": 335.5110855590412,
+              "disk_area_m2": 353641.8233268765
+            },
+            "20": {
+              "displacement_m": 281.983400772793,
+              "coverage": 0.8093298778230285,
+              "radius_m": 450.51737885628785,
+              "disk_area_m2": 637636.2075488551
+            },
+            "25": {
+              "displacement_m": 359.74281671896904,
+              "coverage": 0.8159940762680489,
+              "radius_m": 581.273290428025,
+              "disk_area_m2": 1061477.0474641605
+            },
+            "30": {
+              "displacement_m": 434.48594900303766,
+              "coverage": 0.788781932617549,
+              "radius_m": 673.6488093726667,
+              "disk_area_m2": 1425663.2862077926
+            }
+          }
+        },
+        "per_seed": {
+          "deterministic": {
+            "calibration_rank": 144,
+            "per_corridor": {
+              "from_northeast": {
+                "ade_m": 325.17319072198575,
+                "fde_m": 549.6044202237218,
+                "path_energy_m": 885.6352444014937,
+                "by_horizon": {
+                  "5": {
+                    "displacement_m": 114.13783402918506,
+                    "coverage": 0.7945205479452054,
+                    "radius_m": 150.12944861240766,
+                    "disk_area_m2": 70807.88979218736
+                  },
+                  "10": {
+                    "displacement_m": 191.56994451840714,
+                    "coverage": 0.7945205479452054,
+                    "radius_m": 245.73872445076415,
+                    "disk_area_m2": 189712.99138293526
+                  },
+                  "15": {
+                    "displacement_m": 273.7023232187642,
+                    "coverage": 0.7534246575342466,
+                    "radius_m": 335.5110855590412,
+                    "disk_area_m2": 353641.8233268765
+                  },
+                  "20": {
+                    "displacement_m": 363.61001339187,
+                    "coverage": 0.7808219178082192,
+                    "radius_m": 450.51737885628785,
+                    "disk_area_m2": 637636.2075488551
+                  },
+                  "25": {
+                    "displacement_m": 458.4146089499666,
+                    "coverage": 0.7671232876712328,
+                    "radius_m": 581.273290428025,
+                    "disk_area_m2": 1061477.0474641605
+                  },
+                  "30": {
+                    "displacement_m": 549.6044202237218,
+                    "coverage": 0.7397260273972602,
+                    "radius_m": 673.6488093726667,
+                    "disk_area_m2": 1425663.2862077926
+                  }
+                }
+              },
+              "from_southeast": {
+                "ade_m": 185.28203928324677,
+                "fde_m": 319.3674777823535,
+                "path_energy_m": 514.4064792927363,
+                "by_horizon": {
+                  "5": {
+                    "displacement_m": 64.52280824170481,
+                    "coverage": 0.8918918918918919,
+                    "radius_m": 150.12944861240766,
+                    "disk_area_m2": 70807.88979218736
+                  },
+                  "10": {
+                    "displacement_m": 106.10462692351284,
+                    "coverage": 0.8918918918918919,
+                    "radius_m": 245.73872445076415,
+                    "disk_area_m2": 189712.99138293526
+                  },
+                  "15": {
+                    "displacement_m": 160.269510110222,
+                    "coverage": 0.8378378378378378,
+                    "radius_m": 335.5110855590412,
+                    "disk_area_m2": 353641.8233268765
+                  },
+                  "20": {
+                    "displacement_m": 200.356788153716,
+                    "coverage": 0.8378378378378378,
+                    "radius_m": 450.51737885628785,
+                    "disk_area_m2": 637636.2075488551
+                  },
+                  "25": {
+                    "displacement_m": 261.0710244879715,
+                    "coverage": 0.8648648648648649,
+                    "radius_m": 581.273290428025,
+                    "disk_area_m2": 1061477.0474641605
+                  },
+                  "30": {
+                    "displacement_m": 319.3674777823535,
+                    "coverage": 0.8378378378378378,
+                    "radius_m": 673.6488093726667,
+                    "disk_area_m2": 1425663.2862077926
+                  }
+                }
+              }
+            },
+            "equal_corridor": {
+              "ade_m": 255.22761500261626,
+              "fde_m": 434.48594900303766,
+              "path_energy_m": 700.0208618471149,
+              "by_horizon": {
+                "5": {
+                  "displacement_m": 89.33032113544493,
+                  "coverage": 0.8432062199185486,
+                  "radius_m": 150.12944861240766,
+                  "disk_area_m2": 70807.88979218736
+                },
+                "10": {
+                  "displacement_m": 148.83728572095998,
+                  "coverage": 0.8432062199185486,
+                  "radius_m": 245.73872445076415,
+                  "disk_area_m2": 189712.99138293526
+                },
+                "15": {
+                  "displacement_m": 216.98591666449312,
+                  "coverage": 0.7956312476860422,
+                  "radius_m": 335.5110855590412,
+                  "disk_area_m2": 353641.8233268765
+                },
+                "20": {
+                  "displacement_m": 281.983400772793,
+                  "coverage": 0.8093298778230285,
+                  "radius_m": 450.51737885628785,
+                  "disk_area_m2": 637636.2075488551
+                },
+                "25": {
+                  "displacement_m": 359.74281671896904,
+                  "coverage": 0.8159940762680489,
+                  "radius_m": 581.273290428025,
+                  "disk_area_m2": 1061477.0474641605
+                },
+                "30": {
+                  "displacement_m": 434.48594900303766,
+                  "coverage": 0.788781932617549,
+                  "radius_m": 673.6488093726667,
+                  "disk_area_m2": 1425663.2862077926
+                }
+              }
+            }
+          }
+        }
+      },
+      "track_only_flow": {
+        "per_corridor": {
+          "from_northeast": {
+            "ade_m": 72.23169557052256,
+            "fde_m": 108.46472773887508,
+            "path_energy_m": 154.93267907007098,
+            "by_horizon": {
+              "5": {
+                "displacement_m": 51.20421875722133,
+                "coverage": 0.8036529680365296,
+                "radius_m": 64.92254703399885,
+                "disk_area_m2": 13244.81398824257
+              },
+              "10": {
+                "displacement_m": 52.36655086596327,
+                "coverage": 0.8447488584474886,
+                "radius_m": 86.19177326362006,
+                "disk_area_m2": 23385.83196227285
+              },
+              "15": {
+                "displacement_m": 53.88712817221659,
+                "coverage": 0.9178082191780822,
+                "radius_m": 112.43147894099347,
+                "disk_area_m2": 39722.23547993354
+              },
+              "20": {
+                "displacement_m": 75.61260190393072,
+                "coverage": 0.8949771689497718,
+                "radius_m": 136.200792291321,
+                "disk_area_m2": 58299.57976046639
+              },
+              "25": {
+                "displacement_m": 91.85494598492835,
+                "coverage": 0.9223744292237442,
+                "radius_m": 194.2186283739907,
+                "disk_area_m2": 118941.85681529123
+              },
+              "30": {
+                "displacement_m": 108.46472773887508,
+                "coverage": 0.9223744292237442,
+                "radius_m": 238.01697834968994,
+                "disk_area_m2": 178135.16027542486
+              }
+            }
+          },
+          "from_southeast": {
+            "ade_m": 131.05787878549785,
+            "fde_m": 210.9775610287095,
+            "path_energy_m": 283.7307249420594,
+            "by_horizon": {
+              "5": {
+                "displacement_m": 56.17519223429017,
+                "coverage": 0.7837837837837838,
+                "radius_m": 64.92254703399885,
+                "disk_area_m2": 13244.81398824257
+              },
+              "10": {
+                "displacement_m": 82.32134174186017,
+                "coverage": 0.7567567567567567,
+                "radius_m": 86.19177326362006,
+                "disk_area_m2": 23385.83196227285
+              },
+              "15": {
+                "displacement_m": 121.47107122739497,
+                "coverage": 0.6396396396396397,
+                "radius_m": 112.43147894099347,
+                "disk_area_m2": 39722.23547993354
+              },
+              "20": {
+                "displacement_m": 138.8727252276658,
+                "coverage": 0.6756756756756758,
+                "radius_m": 136.200792291321,
+                "disk_area_m2": 58299.57976046639
+              },
+              "25": {
+                "displacement_m": 176.5293812530665,
+                "coverage": 0.7207207207207208,
+                "radius_m": 194.2186283739907,
+                "disk_area_m2": 118941.85681529123
+              },
+              "30": {
+                "displacement_m": 210.9775610287095,
+                "coverage": 0.7747747747747749,
+                "radius_m": 238.01697834968994,
+                "disk_area_m2": 178135.16027542486
+              }
+            }
+          }
+        },
+        "equal_corridor": {
+          "ade_m": 101.64478717801019,
+          "fde_m": 159.72114438379228,
+          "path_energy_m": 219.33170200606514,
+          "by_horizon": {
+            "5": {
+              "displacement_m": 53.68970549575575,
+              "coverage": 0.7937183759101568,
+              "radius_m": 64.92254703399885,
+              "disk_area_m2": 13244.81398824257
+            },
+            "10": {
+              "displacement_m": 67.34394630391172,
+              "coverage": 0.8007528076021228,
+              "radius_m": 86.19177326362006,
+              "disk_area_m2": 23385.83196227285
+            },
+            "15": {
+              "displacement_m": 87.67909969980576,
+              "coverage": 0.7787239294088609,
+              "radius_m": 112.43147894099347,
+              "disk_area_m2": 39722.23547993354
+            },
+            "20": {
+              "displacement_m": 107.24266356579825,
+              "coverage": 0.7853264223127235,
+              "radius_m": 136.200792291321,
+              "disk_area_m2": 58299.57976046639
+            },
+            "25": {
+              "displacement_m": 134.19216361899745,
+              "coverage": 0.8215475749722324,
+              "radius_m": 194.2186283739907,
+              "disk_area_m2": 118941.85681529123
+            },
+            "30": {
+              "displacement_m": 159.72114438379228,
+              "coverage": 0.8485746019992595,
+              "radius_m": 238.01697834968994,
+              "disk_area_m2": 178135.16027542486
+            }
+          }
+        },
+        "per_seed": {
+          "17": {
+            "calibration_rank": 144,
+            "per_corridor": {
+              "from_northeast": {
+                "ade_m": 70.87307336800738,
+                "fde_m": 108.04129715630546,
+                "path_energy_m": 153.7084063288776,
+                "by_horizon": {
+                  "5": {
+                    "displacement_m": 49.44902533612136,
+                    "coverage": 0.821917808219178,
+                    "radius_m": 63.799253539843505,
+                    "disk_area_m2": 12787.365171218828
+                  },
+                  "10": {
+                    "displacement_m": 51.42371160022836,
+                    "coverage": 0.8082191780821918,
+                    "radius_m": 82.33680696391174,
+                    "disk_area_m2": 21297.95546814433
+                  },
+                  "15": {
+                    "displacement_m": 52.54880881123671,
+                    "coverage": 0.9178082191780822,
+                    "radius_m": 114.75183169295212,
+                    "disk_area_m2": 41368.43826862631
+                  },
+                  "20": {
+                    "displacement_m": 74.84758336952306,
+                    "coverage": 0.8904109589041096,
+                    "radius_m": 132.80358733712188,
+                    "disk_area_m2": 55407.61872355154
+                  },
+                  "25": {
+                    "displacement_m": 88.9280139346293,
+                    "coverage": 0.9315068493150684,
+                    "radius_m": 186.56663913746038,
+                    "disk_area_m2": 109349.76370463688
+                  },
+                  "30": {
+                    "displacement_m": 108.04129715630546,
+                    "coverage": 0.9041095890410958,
+                    "radius_m": 234.94479871371934,
+                    "disk_area_m2": 173412.95648844034
+                  }
+                }
+              },
+              "from_southeast": {
+                "ade_m": 128.92578250991295,
+                "fde_m": 206.12802978316194,
+                "path_energy_m": 281.4037988824963,
+                "by_horizon": {
+                  "5": {
+                    "displacement_m": 56.598958762087456,
+                    "coverage": 0.7567567567567568,
+                    "radius_m": 63.799253539843505,
+                    "disk_area_m2": 12787.365171218828
+                  },
+                  "10": {
+                    "displacement_m": 84.5617323680393,
+                    "coverage": 0.7297297297297297,
+                    "radius_m": 82.33680696391174,
+                    "disk_area_m2": 21297.95546814433
+                  },
+                  "15": {
+                    "displacement_m": 123.69262327215831,
+                    "coverage": 0.6486486486486487,
+                    "radius_m": 114.75183169295212,
+                    "disk_area_m2": 41368.43826862631
+                  },
+                  "20": {
+                    "displacement_m": 133.97355407934094,
+                    "coverage": 0.7297297297297297,
+                    "radius_m": 132.80358733712188,
+                    "disk_area_m2": 55407.61872355154
+                  },
+                  "25": {
+                    "displacement_m": 168.59979679468987,
+                    "coverage": 0.7297297297297297,
+                    "radius_m": 186.56663913746038,
+                    "disk_area_m2": 109349.76370463688
+                  },
+                  "30": {
+                    "displacement_m": 206.12802978316194,
+                    "coverage": 0.7837837837837838,
+                    "radius_m": 234.94479871371934,
+                    "disk_area_m2": 173412.95648844034
+                  }
+                }
+              }
+            },
+            "equal_corridor": {
+              "ade_m": 99.89942793896017,
+              "fde_m": 157.0846634697337,
+              "path_energy_m": 217.55610260568693,
+              "by_horizon": {
+                "5": {
+                  "displacement_m": 53.02399204910441,
+                  "coverage": 0.7893372824879674,
+                  "radius_m": 63.799253539843505,
+                  "disk_area_m2": 12787.365171218828
+                },
+                "10": {
+                  "displacement_m": 67.99272198413382,
+                  "coverage": 0.7689744539059608,
+                  "radius_m": 82.33680696391174,
+                  "disk_area_m2": 21297.95546814433
+                },
+                "15": {
+                  "displacement_m": 88.1207160416975,
+                  "coverage": 0.7832284339133655,
+                  "radius_m": 114.75183169295212,
+                  "disk_area_m2": 41368.43826862631
+                },
+                "20": {
+                  "displacement_m": 104.41056872443201,
+                  "coverage": 0.8100703443169197,
+                  "radius_m": 132.80358733712188,
+                  "disk_area_m2": 55407.61872355154
+                },
+                "25": {
+                  "displacement_m": 128.7639053646596,
+                  "coverage": 0.830618289522399,
+                  "radius_m": 186.56663913746038,
+                  "disk_area_m2": 109349.76370463688
+                },
+                "30": {
+                  "displacement_m": 157.0846634697337,
+                  "coverage": 0.8439466864124399,
+                  "radius_m": 234.94479871371934,
+                  "disk_area_m2": 173412.95648844034
+                }
+              }
+            }
+          },
+          "29": {
+            "calibration_rank": 144,
+            "per_corridor": {
+              "from_northeast": {
+                "ade_m": 72.78874615012614,
+                "fde_m": 109.62608556335364,
+                "path_energy_m": 156.2370630566863,
+                "by_horizon": {
+                  "5": {
+                    "displacement_m": 50.271223404560175,
+                    "coverage": 0.8082191780821918,
+                    "radius_m": 66.24632133356201,
+                    "disk_area_m2": 13787.115263192327
+                  },
+                  "10": {
+                    "displacement_m": 52.599691210495735,
+                    "coverage": 0.8493150684931506,
+                    "radius_m": 84.76753685977752,
+                    "disk_area_m2": 22574.024927158076
+                  },
+                  "15": {
+                    "displacement_m": 54.16176453361032,
+                    "coverage": 0.9178082191780822,
+                    "radius_m": 112.0935974733896,
+                    "disk_area_m2": 39474.03187870619
+                  },
+                  "20": {
+                    "displacement_m": 76.6440755947756,
+                    "coverage": 0.9041095890410958,
+                    "radius_m": 136.73345528698715,
+                    "disk_area_m2": 58735.33498712481
+                  },
+                  "25": {
+                    "displacement_m": 93.42963659396143,
+                    "coverage": 0.9315068493150684,
+                    "radius_m": 210.9025093806823,
+                    "disk_area_m2": 139737.6279962172
+                  },
+                  "30": {
+                    "displacement_m": 109.62608556335364,
+                    "coverage": 0.9452054794520548,
+                    "radius_m": 247.80365596738906,
+                    "disk_area_m2": 192914.68652452785
+                  }
+                }
+              },
+              "from_southeast": {
+                "ade_m": 138.56294303994156,
+                "fde_m": 223.56280863812128,
+                "path_energy_m": 296.18357934466604,
+                "by_horizon": {
+                  "5": {
+                    "displacement_m": 54.586630794545904,
+                    "coverage": 0.8108108108108109,
+                    "radius_m": 66.24632133356201,
+                    "disk_area_m2": 13787.115263192327
+                  },
+                  "10": {
+                    "displacement_m": 82.98522564392046,
+                    "coverage": 0.7297297297297297,
+                    "radius_m": 84.76753685977752,
+                    "disk_area_m2": 22574.024927158076
+                  },
+                  "15": {
+                    "displacement_m": 124.56762722233506,
+                    "coverage": 0.6216216216216216,
+                    "radius_m": 112.0935974733896,
+                    "disk_area_m2": 39474.03187870619
+                  },
+                  "20": {
+                    "displacement_m": 153.0187718055915,
+                    "coverage": 0.5945945945945946,
+                    "radius_m": 136.73345528698715,
+                    "disk_area_m2": 58735.33498712481
+                  },
+                  "25": {
+                    "displacement_m": 192.65659413513512,
+                    "coverage": 0.7027027027027027,
+                    "radius_m": 210.9025093806823,
+                    "disk_area_m2": 139737.6279962172
+                  },
+                  "30": {
+                    "displacement_m": 223.56280863812128,
+                    "coverage": 0.7567567567567568,
+                    "radius_m": 247.80365596738906,
+                    "disk_area_m2": 192914.68652452785
+                  }
+                }
+              }
+            },
+            "equal_corridor": {
+              "ade_m": 105.67584459503385,
+              "fde_m": 166.59444710073745,
+              "path_energy_m": 226.21032120067616,
+              "by_horizon": {
+                "5": {
+                  "displacement_m": 52.428927099553036,
+                  "coverage": 0.8095149944465013,
+                  "radius_m": 66.24632133356201,
+                  "disk_area_m2": 13787.115263192327
+                },
+                "10": {
+                  "displacement_m": 67.79245842720809,
+                  "coverage": 0.7895223991114402,
+                  "radius_m": 84.76753685977752,
+                  "disk_area_m2": 22574.024927158076
+                },
+                "15": {
+                  "displacement_m": 89.3646958779727,
+                  "coverage": 0.7697149203998519,
+                  "radius_m": 112.0935974733896,
+                  "disk_area_m2": 39474.03187870619
+                },
+                "20": {
+                  "displacement_m": 114.83142370018356,
+                  "coverage": 0.7493520918178452,
+                  "radius_m": 136.73345528698715,
+                  "disk_area_m2": 58735.33498712481
+                },
+                "25": {
+                  "displacement_m": 143.04311536454827,
+                  "coverage": 0.8171047760088856,
+                  "radius_m": 210.9025093806823,
+                  "disk_area_m2": 139737.6279962172
+                },
+                "30": {
+                  "displacement_m": 166.59444710073745,
+                  "coverage": 0.8509811181044058,
+                  "radius_m": 247.80365596738906,
+                  "disk_area_m2": 192914.68652452785
+                }
+              }
+            }
+          },
+          "41": {
+            "calibration_rank": 144,
+            "per_corridor": {
+              "from_northeast": {
+                "ade_m": 73.03326719343414,
+                "fde_m": 107.7268004969662,
+                "path_energy_m": 154.85256782464896,
+                "by_horizon": {
+                  "5": {
+                    "displacement_m": 53.89240753098244,
+                    "coverage": 0.7808219178082192,
+                    "radius_m": 64.72206622859105,
+                    "disk_area_m2": 13159.961530316552
+                  },
+                  "10": {
+                    "displacement_m": 53.076249787165736,
+                    "coverage": 0.8767123287671232,
+                    "radius_m": 91.47097596717096,
+                    "disk_area_m2": 26285.515491516137
+                  },
+                  "15": {
+                    "displacement_m": 54.95081117180273,
+                    "coverage": 0.9178082191780822,
+                    "radius_m": 110.44900765663867,
+                    "disk_area_m2": 38324.23629246812
+                  },
+                  "20": {
+                    "displacement_m": 75.34614674749349,
+                    "coverage": 0.8904109589041096,
+                    "radius_m": 139.06533424985386,
+                    "disk_area_m2": 60755.78557072284
+                  },
+                  "25": {
+                    "displacement_m": 93.20718742619432,
+                    "coverage": 0.9041095890410958,
+                    "radius_m": 185.18673660382944,
+                    "disk_area_m2": 107738.17874501964
+                  },
+                  "30": {
+                    "displacement_m": 107.7268004969662,
+                    "coverage": 0.9178082191780822,
+                    "radius_m": 231.30248036796146,
+                    "disk_area_m2": 168077.83781330643
+                  }
+                }
+              },
+              "from_southeast": {
+                "ade_m": 125.68491080663902,
+                "fde_m": 203.24184466484522,
+                "path_energy_m": 273.6047965990158,
+                "by_horizon": {
+                  "5": {
+                    "displacement_m": 57.33998714623715,
+                    "coverage": 0.7837837837837838,
+                    "radius_m": 64.72206622859105,
+                    "disk_area_m2": 13159.961530316552
+                  },
+                  "10": {
+                    "displacement_m": 79.41706721362074,
+                    "coverage": 0.8108108108108109,
+                    "radius_m": 91.47097596717096,
+                    "disk_area_m2": 26285.515491516137
+                  },
+                  "15": {
+                    "displacement_m": 116.15296318769153,
+                    "coverage": 0.6486486486486487,
+                    "radius_m": 110.44900765663867,
+                    "disk_area_m2": 38324.23629246812
+                  },
+                  "20": {
+                    "displacement_m": 129.6258497980649,
+                    "coverage": 0.7027027027027027,
+                    "radius_m": 139.06533424985386,
+                    "disk_area_m2": 60755.78557072284
+                  },
+                  "25": {
+                    "displacement_m": 168.33175282937458,
+                    "coverage": 0.7297297297297297,
+                    "radius_m": 185.18673660382944,
+                    "disk_area_m2": 107738.17874501964
+                  },
+                  "30": {
+                    "displacement_m": 203.24184466484522,
+                    "coverage": 0.7837837837837838,
+                    "radius_m": 231.30248036796146,
+                    "disk_area_m2": 168077.83781330643
+                  }
+                }
+              }
+            },
+            "equal_corridor": {
+              "ade_m": 99.35908900003659,
+              "fde_m": 155.4843225809057,
+              "path_energy_m": 214.2286822118324,
+              "by_horizon": {
+                "5": {
+                  "displacement_m": 55.616197338609794,
+                  "coverage": 0.7823028507960015,
+                  "radius_m": 64.72206622859105,
+                  "disk_area_m2": 13159.961530316552
+                },
+                "10": {
+                  "displacement_m": 66.24665850039324,
+                  "coverage": 0.8437615697889671,
+                  "radius_m": 91.47097596717096,
+                  "disk_area_m2": 26285.515491516137
+                },
+                "15": {
+                  "displacement_m": 85.55188717974713,
+                  "coverage": 0.7832284339133655,
+                  "radius_m": 110.44900765663867,
+                  "disk_area_m2": 38324.23629246812
+                },
+                "20": {
+                  "displacement_m": 102.4859982727792,
+                  "coverage": 0.7965568308034061,
+                  "radius_m": 139.06533424985386,
+                  "disk_area_m2": 60755.78557072284
+                },
+                "25": {
+                  "displacement_m": 130.76947012778444,
+                  "coverage": 0.8169196593854128,
+                  "radius_m": 185.18673660382944,
+                  "disk_area_m2": 107738.17874501964
+                },
+                "30": {
+                  "displacement_m": 155.4843225809057,
+                  "coverage": 0.850796001480933,
+                  "radius_m": 231.30248036796146,
+                  "disk_area_m2": 168077.83781330643
+                }
+              }
+            }
+          }
+        }
+      },
+      "corridor_flow": {
+        "per_corridor": {
+          "from_northeast": {
+            "ade_m": 73.10395453908926,
+            "fde_m": 109.66332678869115,
+            "path_energy_m": 157.99643988967,
+            "by_horizon": {
+              "5": {
+                "displacement_m": 50.359770554807824,
+                "coverage": 0.8264840182648401,
+                "radius_m": 65.3259294979833,
+                "disk_area_m2": 13453.39527063769
+              },
+              "10": {
+                "displacement_m": 50.94176393206367,
+                "coverage": 0.858447488584475,
+                "radius_m": 91.48571687606143,
+                "disk_area_m2": 26304.466502809883
+              },
+              "15": {
+                "displacement_m": 55.862745205585874,
+                "coverage": 0.9269406392694064,
+                "radius_m": 117.37271860542353,
+                "disk_area_m2": 43322.602722324504
+              },
+              "20": {
+                "displacement_m": 77.24077816993787,
+                "coverage": 0.8995433789954338,
+                "radius_m": 140.6982697209526,
+                "disk_area_m2": 62384.372078759654
+              },
+              "25": {
+                "displacement_m": 94.55534258344908,
+                "coverage": 0.9360730593607306,
+                "radius_m": 200.10547505074564,
+                "disk_area_m2": 125851.1661580295
+              },
+              "30": {
+                "displacement_m": 109.66332678869115,
+                "coverage": 0.9315068493150686,
+                "radius_m": 238.71284417360002,
+                "disk_area_m2": 179111.97908521534
+              }
+            }
+          },
+          "from_southeast": {
+            "ade_m": 138.6560793326477,
+            "fde_m": 222.7604647507557,
+            "path_energy_m": 298.6486891294357,
+            "by_horizon": {
+              "5": {
+                "displacement_m": 57.64997261767629,
+                "coverage": 0.7477477477477477,
+                "radius_m": 65.3259294979833,
+                "disk_area_m2": 13453.39527063769
+              },
+              "10": {
+                "displacement_m": 86.10707288609295,
+                "coverage": 0.7207207207207208,
+                "radius_m": 91.48571687606143,
+                "disk_area_m2": 26304.466502809883
+              },
+              "15": {
+                "displacement_m": 127.15491750690046,
+                "coverage": 0.6396396396396397,
+                "radius_m": 117.37271860542353,
+                "disk_area_m2": 43322.602722324504
+              },
+              "20": {
+                "displacement_m": 147.65031176661753,
+                "coverage": 0.6486486486486487,
+                "radius_m": 140.6982697209526,
+                "disk_area_m2": 62384.372078759654
+              },
+              "25": {
+                "displacement_m": 190.61373646784298,
+                "coverage": 0.7027027027027026,
+                "radius_m": 200.10547505074564,
+                "disk_area_m2": 125851.1661580295
+              },
+              "30": {
+                "displacement_m": 222.7604647507557,
+                "coverage": 0.7207207207207208,
+                "radius_m": 238.71284417360002,
+                "disk_area_m2": 179111.97908521534
+              }
+            }
+          }
+        },
+        "equal_corridor": {
+          "ade_m": 105.88001693586847,
+          "fde_m": 166.21189576972344,
+          "path_energy_m": 228.32256450955288,
+          "by_horizon": {
+            "5": {
+              "displacement_m": 54.004871586242054,
+              "coverage": 0.7871158830062939,
+              "radius_m": 65.3259294979833,
+              "disk_area_m2": 13453.39527063769
+            },
+            "10": {
+              "displacement_m": 68.52441840907831,
+              "coverage": 0.7895841046525979,
+              "radius_m": 91.48571687606143,
+              "disk_area_m2": 26304.466502809883
+            },
+            "15": {
+              "displacement_m": 91.50883135624316,
+              "coverage": 0.783290139454523,
+              "radius_m": 117.37271860542353,
+              "disk_area_m2": 43322.602722324504
+            },
+            "20": {
+              "displacement_m": 112.4455449682777,
+              "coverage": 0.7740960138220411,
+              "radius_m": 140.6982697209526,
+              "disk_area_m2": 62384.372078759654
+            },
+            "25": {
+              "displacement_m": 142.58453952564605,
+              "coverage": 0.8193878810317168,
+              "radius_m": 200.10547505074564,
+              "disk_area_m2": 125851.1661580295
+            },
+            "30": {
+              "displacement_m": 166.21189576972344,
+              "coverage": 0.8261137850178946,
+              "radius_m": 238.71284417360002,
+              "disk_area_m2": 179111.97908521534
+            }
+          }
+        },
+        "per_seed": {
+          "17": {
+            "calibration_rank": 144,
+            "per_corridor": {
+              "from_northeast": {
+                "ade_m": 71.01921879803825,
+                "fde_m": 105.07452275663026,
+                "path_energy_m": 153.7642434234451,
+                "by_horizon": {
+                  "5": {
+                    "displacement_m": 49.80231652848535,
+                    "coverage": 0.8356164383561644,
+                    "radius_m": 65.6373733838807,
+                    "disk_area_m2": 13534.812997442996
+                  },
+                  "10": {
+                    "displacement_m": 51.59635737139446,
+                    "coverage": 0.821917808219178,
+                    "radius_m": 88.98372519065032,
+                    "disk_area_m2": 24875.45531097108
+                  },
+                  "15": {
+                    "displacement_m": 55.23161704840697,
+                    "coverage": 0.9178082191780822,
+                    "radius_m": 112.37704043013132,
+                    "disk_area_m2": 39673.91452159822
+                  },
+                  "20": {
+                    "displacement_m": 74.96969170677828,
+                    "coverage": 0.8904109589041096,
+                    "radius_m": 133.35095703117173,
+                    "disk_area_m2": 55865.30143415617
+                  },
+                  "25": {
+                    "displacement_m": 89.44080737653428,
+                    "coverage": 0.9315068493150684,
+                    "radius_m": 197.41552756936298,
+                    "disk_area_m2": 122436.94656403837
+                  },
+                  "30": {
+                    "displacement_m": 105.07452275663026,
+                    "coverage": 0.9452054794520548,
+                    "radius_m": 237.58127964252492,
+                    "disk_area_m2": 177326.77144683033
+                  }
+                }
+              },
+              "from_southeast": {
+                "ade_m": 141.27695380047982,
+                "fde_m": 226.12006105597416,
+                "path_energy_m": 299.3746160030937,
+                "by_horizon": {
+                  "5": {
+                    "displacement_m": 57.98262498990732,
+                    "coverage": 0.6756756756756757,
+                    "radius_m": 65.6373733838807,
+                    "disk_area_m2": 13534.812997442996
+                  },
+                  "10": {
+                    "displacement_m": 87.74314572008102,
+                    "coverage": 0.6486486486486487,
+                    "radius_m": 88.98372519065032,
+                    "disk_area_m2": 24875.45531097108
+                  },
+                  "15": {
+                    "displacement_m": 131.05099905114662,
+                    "coverage": 0.5945945945945946,
+                    "radius_m": 112.37704043013132,
+                    "disk_area_m2": 39673.91452159822
+                  },
+                  "20": {
+                    "displacement_m": 148.88131729216977,
+                    "coverage": 0.6216216216216216,
+                    "radius_m": 133.35095703117173,
+                    "disk_area_m2": 55865.30143415617
+                  },
+                  "25": {
+                    "displacement_m": 195.8835746935999,
+                    "coverage": 0.6486486486486487,
+                    "radius_m": 197.41552756936298,
+                    "disk_area_m2": 122436.94656403837
+                  },
+                  "30": {
+                    "displacement_m": 226.12006105597416,
+                    "coverage": 0.7027027027027027,
+                    "radius_m": 237.58127964252492,
+                    "disk_area_m2": 177326.77144683033
+                  }
+                }
+              }
+            },
+            "equal_corridor": {
+              "ade_m": 106.14808629925903,
+              "fde_m": 165.59729190630222,
+              "path_energy_m": 226.56942971326941,
+              "by_horizon": {
+                "5": {
+                  "displacement_m": 53.892470759196335,
+                  "coverage": 0.75564605701592,
+                  "radius_m": 65.6373733838807,
+                  "disk_area_m2": 13534.812997442996
+                },
+                "10": {
+                  "displacement_m": 69.66975154573774,
+                  "coverage": 0.7352832284339134,
+                  "radius_m": 88.98372519065032,
+                  "disk_area_m2": 24875.45531097108
+                },
+                "15": {
+                  "displacement_m": 93.1413080497768,
+                  "coverage": 0.7562014068863384,
+                  "radius_m": 112.37704043013132,
+                  "disk_area_m2": 39673.91452159822
+                },
+                "20": {
+                  "displacement_m": 111.92550449947402,
+                  "coverage": 0.7560162902628655,
+                  "radius_m": 133.35095703117173,
+                  "disk_area_m2": 55865.30143415617
+                },
+                "25": {
+                  "displacement_m": 142.6621910350671,
+                  "coverage": 0.7900777489818586,
+                  "radius_m": 197.41552756936298,
+                  "disk_area_m2": 122436.94656403837
+                },
+                "30": {
+                  "displacement_m": 165.59729190630222,
+                  "coverage": 0.8239540910773788,
+                  "radius_m": 237.58127964252492,
+                  "disk_area_m2": 177326.77144683033
+                }
+              }
+            }
+          },
+          "29": {
+            "calibration_rank": 144,
+            "per_corridor": {
+              "from_northeast": {
+                "ade_m": 74.90666238548901,
+                "fde_m": 114.21155497208655,
+                "path_energy_m": 161.73773342978902,
+                "by_horizon": {
+                  "5": {
+                    "displacement_m": 49.54062282548274,
+                    "coverage": 0.821917808219178,
+                    "radius_m": 69.88557932612255,
+                    "disk_area_m2": 15343.520291819565
+                  },
+                  "10": {
+                    "displacement_m": 50.26298105330525,
+                    "coverage": 0.8493150684931506,
+                    "radius_m": 92.18169229895496,
+                    "disk_area_m2": 26695.57171778452
+                  },
+                  "15": {
+                    "displacement_m": 57.26307196980226,
+                    "coverage": 0.9178082191780822,
+                    "radius_m": 118.54055655479323,
+                    "disk_area_m2": 44145.23129264873
+                  },
+                  "20": {
+                    "displacement_m": 79.75140079391892,
+                    "coverage": 0.9041095890410958,
+                    "radius_m": 137.17111656066209,
+                    "disk_area_m2": 59111.94102100404
+                  },
+                  "25": {
+                    "displacement_m": 98.4103426983384,
+                    "coverage": 0.9452054794520548,
+                    "radius_m": 206.00862636292612,
+                    "disk_area_m2": 133327.79149509448
+                  },
+                  "30": {
+                    "displacement_m": 114.21155497208655,
+                    "coverage": 0.9315068493150684,
+                    "radius_m": 245.8343282522497,
+                    "disk_area_m2": 189860.63446468086
+                  }
+                }
+              },
+              "from_southeast": {
+                "ade_m": 140.94790515080814,
+                "fde_m": 226.26061324418652,
+                "path_energy_m": 304.2047389102878,
+                "by_horizon": {
+                  "5": {
+                    "displacement_m": 56.021977970993014,
+                    "coverage": 0.8108108108108109,
+                    "radius_m": 69.88557932612255,
+                    "disk_area_m2": 15343.520291819565
+                  },
+                  "10": {
+                    "displacement_m": 87.29587618864672,
+                    "coverage": 0.7297297297297297,
+                    "radius_m": 92.18169229895496,
+                    "disk_area_m2": 26695.57171778452
+                  },
+                  "15": {
+                    "displacement_m": 128.67358514149132,
+                    "coverage": 0.6216216216216216,
+                    "radius_m": 118.54055655479323,
+                    "disk_area_m2": 44145.23129264873
+                  },
+                  "20": {
+                    "displacement_m": 151.92828902578168,
+                    "coverage": 0.6216216216216216,
+                    "radius_m": 137.17111656066209,
+                    "disk_area_m2": 59111.94102100404
+                  },
+                  "25": {
+                    "displacement_m": 195.50708933374943,
+                    "coverage": 0.7027027027027027,
+                    "radius_m": 206.00862636292612,
+                    "disk_area_m2": 133327.79149509448
+                  },
+                  "30": {
+                    "displacement_m": 226.26061324418652,
+                    "coverage": 0.7297297297297297,
+                    "radius_m": 245.8343282522497,
+                    "disk_area_m2": 189860.63446468086
+                  }
+                }
+              }
+            },
+            "equal_corridor": {
+              "ade_m": 107.92728376814858,
+              "fde_m": 170.23608410813654,
+              "path_energy_m": 232.97123617003842,
+              "by_horizon": {
+                "5": {
+                  "displacement_m": 52.781300398237875,
+                  "coverage": 0.8163643095149944,
+                  "radius_m": 69.88557932612255,
+                  "disk_area_m2": 15343.520291819565
+                },
+                "10": {
+                  "displacement_m": 68.77942862097598,
+                  "coverage": 0.7895223991114402,
+                  "radius_m": 92.18169229895496,
+                  "disk_area_m2": 26695.57171778452
+                },
+                "15": {
+                  "displacement_m": 92.96832855564679,
+                  "coverage": 0.7697149203998519,
+                  "radius_m": 118.54055655479323,
+                  "disk_area_m2": 44145.23129264873
+                },
+                "20": {
+                  "displacement_m": 115.8398449098503,
+                  "coverage": 0.7628656053313587,
+                  "radius_m": 137.17111656066209,
+                  "disk_area_m2": 59111.94102100404
+                },
+                "25": {
+                  "displacement_m": 146.95871601604392,
+                  "coverage": 0.8239540910773788,
+                  "radius_m": 206.00862636292612,
+                  "disk_area_m2": 133327.79149509448
+                },
+                "30": {
+                  "displacement_m": 170.23608410813654,
+                  "coverage": 0.830618289522399,
+                  "radius_m": 245.8343282522497,
+                  "disk_area_m2": 189860.63446468086
+                }
+              }
+            }
+          },
+          "41": {
+            "calibration_rank": 144,
+            "per_corridor": {
+              "from_northeast": {
+                "ade_m": 73.38598243374047,
+                "fde_m": 109.70390263735665,
+                "path_energy_m": 158.48734281577592,
+                "by_horizon": {
+                  "5": {
+                    "displacement_m": 51.73637231045539,
+                    "coverage": 0.821917808219178,
+                    "radius_m": 60.45483578394663,
+                    "disk_area_m2": 11481.85252265051
+                  },
+                  "10": {
+                    "displacement_m": 50.965953371491295,
+                    "coverage": 0.9041095890410958,
+                    "radius_m": 93.29173313857908,
+                    "disk_area_m2": 27342.37247967404
+                  },
+                  "15": {
+                    "displacement_m": 55.09354659854839,
+                    "coverage": 0.9452054794520548,
+                    "radius_m": 121.20055883134606,
+                    "disk_area_m2": 46148.66235272656
+                  },
+                  "20": {
+                    "displacement_m": 77.00124200911642,
+                    "coverage": 0.9041095890410958,
+                    "radius_m": 151.57273557102394,
+                    "disk_area_m2": 72175.87378111873
+                  },
+                  "25": {
+                    "displacement_m": 95.81487767547453,
+                    "coverage": 0.9315068493150684,
+                    "radius_m": 196.89227121994782,
+                    "disk_area_m2": 121788.76041495566
+                  },
+                  "30": {
+                    "displacement_m": 109.70390263735665,
+                    "coverage": 0.9178082191780822,
+                    "radius_m": 232.7229246260254,
+                    "disk_area_m2": 170148.5313441348
+                  }
+                }
+              },
+              "from_southeast": {
+                "ade_m": 133.7433790466551,
+                "fde_m": 215.90071995210647,
+                "path_energy_m": 292.3667124749255,
+                "by_horizon": {
+                  "5": {
+                    "displacement_m": 58.94531489212853,
+                    "coverage": 0.7567567567567568,
+                    "radius_m": 60.45483578394663,
+                    "disk_area_m2": 11481.85252265051
+                  },
+                  "10": {
+                    "displacement_m": 83.2821967495511,
+                    "coverage": 0.7837837837837838,
+                    "radius_m": 93.29173313857908,
+                    "disk_area_m2": 27342.37247967404
+                  },
+                  "15": {
+                    "displacement_m": 121.74016832806343,
+                    "coverage": 0.7027027027027027,
+                    "radius_m": 121.20055883134606,
+                    "disk_area_m2": 46148.66235272656
+                  },
+                  "20": {
+                    "displacement_m": 142.14132898190115,
+                    "coverage": 0.7027027027027027,
+                    "radius_m": 151.57273557102394,
+                    "disk_area_m2": 72175.87378111873
+                  },
+                  "25": {
+                    "displacement_m": 180.45054537617963,
+                    "coverage": 0.7567567567567568,
+                    "radius_m": 196.89227121994782,
+                    "disk_area_m2": 121788.76041495566
+                  },
+                  "30": {
+                    "displacement_m": 215.90071995210647,
+                    "coverage": 0.7297297297297297,
+                    "radius_m": 232.7229246260254,
+                    "disk_area_m2": 170148.5313441348
+                  }
+                }
+              }
+            },
+            "equal_corridor": {
+              "ade_m": 103.56468074019779,
+              "fde_m": 162.80231129473157,
+              "path_energy_m": 225.42702764535073,
+              "by_horizon": {
+                "5": {
+                  "displacement_m": 55.34084360129196,
+                  "coverage": 0.7893372824879674,
+                  "radius_m": 60.45483578394663,
+                  "disk_area_m2": 11481.85252265051
+                },
+                "10": {
+                  "displacement_m": 67.12407506052119,
+                  "coverage": 0.8439466864124399,
+                  "radius_m": 93.29173313857908,
+                  "disk_area_m2": 27342.37247967404
+                },
+                "15": {
+                  "displacement_m": 88.41685746330592,
+                  "coverage": 0.8239540910773788,
+                  "radius_m": 121.20055883134606,
+                  "disk_area_m2": 46148.66235272656
+                },
+                "20": {
+                  "displacement_m": 109.57128549550879,
+                  "coverage": 0.8034061458718993,
+                  "radius_m": 151.57273557102394,
+                  "disk_area_m2": 72175.87378111873
+                },
+                "25": {
+                  "displacement_m": 138.1327115258271,
+                  "coverage": 0.8441318030359126,
+                  "radius_m": 196.89227121994782,
+                  "disk_area_m2": 121788.76041495566
+                },
+                "30": {
+                  "displacement_m": 162.80231129473157,
+                  "coverage": 0.823768974453906,
+                  "radius_m": 232.7229246260254,
+                  "disk_area_m2": 170148.5313441348
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "predictions": {
+      "path": "test_forecasts.npz",
+      "sha256": "07bb9091feadde086c66d25db6e6ba5540b7803c48d03aaf6839bc53570551d8"
+    }
+  },
+  "leave_one_corridor_out": {
+    "folds": {},
+    "status": "fewer than three corridors qualified",
+    "equal_held_out_corridor": null
+  }
+}

@@ -2,6 +2,8 @@
 
 This study asks which six of twelve observed positions to keep when forecasting an aircraft's next 30 seconds. It compares five history policies at JFK, tests compact and block-causal flow models under the same data and training schedule, and measures how the frozen JFK forecast and its horizontal regions transfer to Heathrow. The offline replay includes a separate check of timing and separation on simulated Bluebird tracks.
 
+This research branch adds a JFK corridor replay and compares four forecasts on two recorded arrival approaches. The [corridor results](outputs/forecast_pilot/jfk_corridor_twin_v1/REPORT.md) give the held-out comparison. The [reproduction guide](docs/jfk_corridor_forecasts.md) covers the forecast, offline replay and separate Bluebird check.
+
 ## Install and run
 
 Use Python 3.12 from a checkout of this repository. The pinned environment uses CPU PyTorch on Apple Silicon macOS and supported Linux systems.
