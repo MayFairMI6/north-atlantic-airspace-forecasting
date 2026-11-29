@@ -10,6 +10,8 @@ The [North Atlantic authority extension](outputs/forecast_pilot/nat_boundaries_v
 
 The [Santa Maria–Shanwick transfer study](outputs/forecast_pilot/oceanic_transfer_v1/REPORT.md) tests a distinct boundary on later dates and adds residual resampling as a probabilistic baseline for both pairs.
 
+The [2025 confirmation](outputs/forecast_pilot/oceanic_confirmation_2025/REPORT.md) freezes the heading-aligned model and its comparators on the original source region before evaluating fresh Santa Maria–Shanwick reports.
+
 ## Install and run
 
 Use Python 3.12 from a checkout of this repository. The pinned environment uses CPU PyTorch on Apple Silicon macOS and supported Linux systems.
