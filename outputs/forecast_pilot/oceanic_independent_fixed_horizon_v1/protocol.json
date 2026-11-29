@@ -1,0 +1,60 @@
+{
+  "anchor": "https://arxiv.org/abs/2609.16528",
+  "reference_commit": "1a9f6bd93b7f62d19841c646f2ef30b157791815",
+  "archive": {
+    "version": "1.5",
+    "doi": "10.5281/zenodo.15272131",
+    "md5": "9d606f2f3c9420e02b74c820abe6939c"
+  },
+  "geometry_sha256": "3f9cda50695764bff682154d57b6e61a43139ef0999f50080899d4f630c40042",
+  "authority_scope": "The six North Atlantic oceanic control areas in the versioned high-level research overlay. The two candidates below are the only positive-length shared boundaries in that overlay once Gander and Shanwick are excluded. Adjacent flight information regions and delegated areas outside the six are out of scope.",
+  "candidates": [
+    {
+      "key": "new_york_santa_maria",
+      "name": "New York Oceanic East–Santa Maria",
+      "west": "KZWY",
+      "east": "LPPO",
+      "longitude_deg": -40,
+      "latitude_range_deg": [28, 44]
+    },
+    {
+      "key": "reykjavik_bodo",
+      "name": "Reykjavik–Bodø",
+      "west": "BIRD",
+      "east": "ENOB",
+      "longitude_deg": 0,
+      "latitude_range_deg": [64, 72]
+    }
+  ],
+  "target_dates_utc": ["2023-10-21", "2025-04-24"],
+  "recent_start_utc": "2025-01-16",
+  "date_policy": "Include the first date, exclude the last, and require the complete scored window inside its date block. The full block starts after all Gander–Shanwick reference reports, including the earlier evaluation block. Prefer the fresh 2025 block for each pair and horizon if it passes. Otherwise use the full post-reference block if it passes and label that explicitly. Report the earlier and recent screening counts separately.",
+  "session_and_issue": "Use the prior cruise altitude, polygon membership, continuous-session speed/gap, and first three-report monotonic approach rules. Each candidate uses its above interior latitude segment and a 180 km issue limit. At most one issue per continuous session per candidate. The cutoff uses observed positions and times only.",
+  "fixed_horizons_s": [300, 600, 900],
+  "truth": {
+    "max_bracket_s": 120,
+    "diagnostic_near_report_s": 15,
+    "diagnostic_loose_bracket_s": 600,
+    "rule": "Score at exactly +5, +10, or +15 minutes on the issue clock. Use an exact measured report when available. Otherwise interpolate geodesically between two consecutive measured reports strictly after the cutoff in the same session only when at most 120 seconds apart. Exact and interpolated labels are counted separately. The endpoints must be in the analysis block. No extrapolation. Near reports and up-to-600-second brackets are feasibility diagnostics only."
+  },
+  "gate": {
+    "min_windows_per_pair_per_horizon": 50,
+    "min_issue_days_per_pair_per_horizon": 5,
+    "rule": "Check each pair and horizon independently. Every passing cell is scored. No pooling across boundaries or scheduled horizons to pass the floor."
+  },
+  "methods": ["two_report_constant_velocity", "source_residual_resampling", "source_heading_aligned_flow"],
+  "coordinates": "Reuse the cutoff-centered east and north metric projection and observed-heading rotation from the 2025 benchmark. Zero the boundary-side flow feature.",
+  "fit_and_calibration": {
+    "source_only_recipe": "Rebuild the deterministic 2025 source model and empirical residual archive on the same pinned Gander–Shanwick fit inputs. Use the previously saved 80% source calibration disk radii. Verify rebuilt predictions on the pinned calibration windows against the saved draws. Keep source radii pooled over the original query times and report their fixed-horizon coverage without claiming fixed-horizon calibration.",
+    "reference_forecast_sha256": "de8714a617b04246fff6ac0acd75b950c2330b81d6765e04b89a4495af10b4b5",
+    "flow_seed_order": [17, 29, 41],
+    "draws": 32,
+    "euler_steps": 20,
+    "updates": 900,
+    "sample_seed": 150,
+    "target_fit_or_recalibration": false
+  },
+  "metrics": ["mean horizontal position error", "energy score", "coverage at the frozen source radius", "mean prediction disk area", "paired 95% intervals resampling UTC issue days"],
+  "crossing": "Keep geometry crossing times as observed intervals when both sides are reported within 45 minutes. Report bracket counts and widths for the feasibility cohort.",
+  "stop_rule": "If no cell passes, publish counts, source checksums, and the specific verification gap. Compute no confirmatory forecast metrics."
+}
