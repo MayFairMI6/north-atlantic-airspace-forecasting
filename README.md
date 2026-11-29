@@ -12,6 +12,8 @@ The [Santa Maria–Shanwick transfer study](outputs/forecast_pilot/oceanic_trans
 
 The [2025 confirmation](outputs/forecast_pilot/oceanic_confirmation_2025/REPORT.md) freezes the heading-aligned model and its comparators on the original source region before evaluating fresh Santa Maria–Shanwick reports.
 
+The [transatlantic proposal](docs/TRANSATLANTIC_PROPOSAL.md) sets out the revised claim and Bluebird’s simulation role. The [independent-boundary screen](outputs/forecast_pilot/oceanic_independent_fixed_horizon_v1/REPORT.md) documents the available evidence at fixed horizons and the data needed to score them.
+
 ## Install and run
 
 Use Python 3.12 from a checkout of this repository. The pinned environment uses CPU PyTorch on Apple Silicon macOS and supported Linux systems.
