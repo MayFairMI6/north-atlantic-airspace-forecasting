@@ -1,0 +1,79 @@
+{
+  "anchor": "https://arxiv.org/abs/2609.16528",
+  "starting_commit": "097f8e8",
+  "source_reference": "outputs/forecast_pilot/nat_boundaries_v1",
+  "source_development": "Gander–Shanwick development_positions.npz, original 2023 split",
+  "source_calibration": "Gander–Shanwick calibration_positions.npz, original 2023 split, all prediction radii",
+  "target_archive_doi": "10.5281/zenodo.15272131",
+  "target_archive_md5": "9d606f2f3c9420e02b74c820abe6939c",
+  "target_dates_utc": [
+    "2025-01-16",
+    "2025-04-24"
+  ],
+  "target_dates_interval": "Include the first date, exclude the second. Every feature timestamp and every scored report is within the block.",
+  "target_pair": "santa_maria_shanwick",
+  "target_regions": [
+    "LPPO",
+    "EGGX"
+  ],
+  "axis_latitude_deg": 45,
+  "longitude_range_deg": [
+    -29,
+    -14
+  ],
+  "control_geometry_sha256": "3f9cda50695764bff682154d57b6e61a43139ef0999f50080899d4f630c40042",
+  "pressure_altitude_ft": [
+    28500,
+    42000
+  ],
+  "session_limits": {
+    "max_gap_s": 1800,
+    "geodesic_speed_m_s": [
+      110,
+      380
+    ],
+    "max_latitude_offset_deg": 6
+  },
+  "issue": {
+    "history_reports": 3,
+    "max_distance_to_boundary_km": 180,
+    "require_same_side_and_monotonic_approach": true,
+    "once_per_session": true
+  },
+  "endpoint_target": "First subsequent eligible report in the same session, either side. Report elapsed time is the retrospective horizon supplied to each method.",
+  "coordinates": "Cutoff-centered east and north metres from the frozen local projection. Rotate each window into the heading of its last two measured reports. Zero the boundary-side feature for flow. Transform calibration and scoring positions with the same rotation as the prefix.",
+  "methods": [
+    "two_report_constant_velocity",
+    "source_residual_resampling",
+    "source_heading_aligned_flow"
+  ],
+  "source_fit": {
+    "flow_seed_order": [
+      17,
+      29,
+      41
+    ],
+    "draws": 32,
+    "euler_steps": 20,
+    "updates": 900,
+    "sample_seed": 150
+  },
+  "target_fit_or_calibration": false,
+  "region_target_coverage": 0.8,
+  "metrics": [
+    "mean_horizontal_position_error_m",
+    "energy_score_m",
+    "source_calibrated_disk_coverage",
+    "mean_source_calibrated_disk_area_km2"
+  ],
+  "paired_uncertainty": "Paired 4000-draw bootstrap by UTC target issue day, percentile 95% interval. Flow cases averaged over all three fixed seeds.",
+  "evaluation_gate": {
+    "min_matched_position_windows": 50,
+    "min_utc_issue_days": 5
+  },
+  "crossing": {
+    "verify_horizon_s": 2700,
+    "observations": "Last same-side and first opposite-side report bracket the crossing. Unverified triggers stay unscored. Two-report and three-report linear crossing-time controls are compared with error bounds over the feasible interval. No exact crossing-time label is imputed."
+  },
+  "stop_rule": "Complete when target counts, results where the gate passes, and source manifest reproduce from saved inputs. If the gate fails, preserve this protocol, report the counts and gap, and make no confirmatory accuracy claim."
+}
