@@ -1,0 +1,13 @@
+{
+  "anchor": "https://arxiv.org/abs/2609.16528",
+  "policy": "recent",
+  "correction": "Per-phase, horizon-invariant multiplier of each ensemble member's east/north deviation from the mean. Mean and every altitude remain unchanged.",
+  "scale_candidates": [1, 1.25, 1.5, 2, 3, 4],
+  "selection": "Minimize mean horizontal whole-path energy on reserved JFK validation flights separately by phase. Break ties with the smaller scale. Never fit on Heathrow.",
+  "grids_m": [50, 100, 200],
+  "primary_grid_m": 100,
+  "confirmation_dates": ["2022-08-20", "2022-08-22", "2022-08-24", "2022-08-26", "2022-08-28", "2022-08-30"],
+  "confirmation_selection": "First six alternate dates after the August 8–18 baseline inspection. Reuse earlier airport definitions and exclude all previously analyzed or calibration flight IDs and overlap across airports.",
+  "report": "Coverage and area of the at-least-80%-mass region, cell Brier, horizontal whole-path energy, and 3D point errors. Compare with raw recent and constant velocity plus training residuals. Aggregate each phase and date separately. Treat baseline August 8–18 as diagnostic and confirmation as the held-out evaluation.",
+  "display": "Keep the original replay. An improved coverage rate alone does not justify calibrated probability language."
+}

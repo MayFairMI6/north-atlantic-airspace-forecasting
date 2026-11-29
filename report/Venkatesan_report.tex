@@ -1,0 +1,197 @@
+\documentclass[10pt,twocolumn,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[pagenumbers]{cvpr}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\m}{\,\mathrm{m}}
+\title{Fixed-Budget History Selection and Occupancy Reliability in Aircraft Trajectory Forecasting}
+\author{}
+\begin{document}
+\raggedbottom
+\maketitle
+\begin{abstract}
+We ask which six of twelve past aircraft positions should condition a 30-second probabilistic forecast at a fixed budget of twenty draws. Using public surveillance trajectories near John F. Kennedy International Airport (JFK), we compare history policies at a fixed input and sampling budget, and benchmark two local implementations of conditional flow matching. Recent history gave the lowest pooled three-dimensional mean displacement error among the tested history policies. On 85 later JFK departures, a compact residual model scored 283.3 m against 332.2 m for a matched local FlowATC-style Transformer and 501.3 m for constant velocity. The strong point forecast did not ensure reliable spatial coverage. On a further September block, a validation-fitted region covered 80.0\% of JFK departure endpoints over 3.25 km\textsuperscript{2}, with coverage dropping to 49.7\% when the same region transferred to Heathrow. An offline replay exposes these distinctions and uses two-aircraft Bluebird simulations to verify the separation display.
+\end{abstract}
+
+\section{Introduction and research question}
+Short-horizon aircraft forecasts must extrapolate through changes in speed, heading and climb rate. Retaining more observations can supply context for these changes, but a budgeted forecast must decide which observations to keep. The primary question is: \emph{At six retained observations and twenty forecast draws, does retaining widely spaced or motion-selected positions reduce 30-second three-dimensional error relative to retaining the most recent positions?} The latest two observations are common to every policy, so they define the same constant-velocity reference.
+
+This project adapts FlowATC~\cite{flowatc} to a compact, fixed-horizon terminal forecasting task. The first contribution is a controlled history-policy comparison and an architecture-by-target benchmark on JFK flights. The second tests whether a better mean trajectory translates to useful spatial coverage. A dedicated Heathrow block tests transfer. The offline viewer makes the forecasting and geometric checks inspectable on recorded and simulated tracks.
+
+\section{Related work}
+FlowATC~\cite{flowatc} casts forecasting as sequence inpainting and draws alternative paths using a block-causal Transformer. Its Bay Area benchmarks use native irregular surveillance times. Its observation and future blocks have 43 tokens each. We adopt conditional flow matching, block-wise information flow in the Transformer comparator, and fixed-step sampling. Our six-input, six-output JFK task deliberately changes the data, coordinates and architecture scale. It tests an extension on a different task.
+
+Conditional flow matching~\cite{lipman} supplies a regression objective for learning a time-dependent velocity field from noise to trajectories. Figuet et al.~\cite{figuet} apply that objective to short-term aircraft paths and demonstrate how ensembles can support a paired encounter analysis. Our main scored unit is one aircraft. The separate paired simulator check exercises the display geometry on known states. Amelia~\cite{amelia} provides a broader airport surface benchmark with cross-airport splits. For this report, the public EUROCONTROL Performance Review Commission archive~\cite{prc} supplies altitude and coverage for the terminal phase proxies.
+
+Proper scoring rules distinguish the quality of a forecast distribution from the error of its mean~\cite{gneiting}. We use that distinction to interpret the map. Split conformal calibration~\cite{lei} motivates the order statistic for a continuous prediction region. We test its empirical chronological coverage. Bluebird~\cite{bluebird} supplies reproducible synthetic tracks for the interactive viewer.
+
+\section{Method}
+\subsection{Causal inputs and history policies}
+Let $\mathbf{x}_i \in \mathbb R^3$ be a position in local east, north and vertical coordinates, with $i=0,\ldots,11$ on a 5-second grid ending at the cutoff. Subtract $\mathbf{x}_{11}$ from the positions. Each selected token has three position coordinates scaled by $100\m$ and its time relative to cutoff scaled by 60 seconds. The resulting 24-element conditioning vector is $c$. The reference path uses constant velocity. At future step $j=1,\ldots,6$ it predicts
+\[
+ \mathbf b_j=j(\mathbf{x}_{11}-\mathbf{x}_{10}).
+\]
+The forecast predicts cutoff-relative positions at $5j$ seconds.
+
+Recent selects indices 6--11. Evenly spaced selects $0,2,4,6,10,11$. Change-selected keeps $10,11$ and chooses the four largest scores among the earlier indices. Its score is
+\[
+ s_i=\lVert\mathbf{x}_{i+1}-2\mathbf{x}_i+\mathbf{x}_{i-1}\rVert_2,
+ \qquad 1\le i\le9,\quad s_0=0 .
+\]
+Stable older-index order breaks ties. On this regular grid the second difference measures change in displacement, which makes it sensitive to both acceleration and tracking noise. Two controls sample four distinct older indices: one uniformly and one weighted by $1+s_i/\bar s$, where $\bar s$ is the mean of the ten older scores. Zero mean reduces to uniform weights. Draw independent exponential variables with unit rate, divide by candidate weights and keep the four smallest keys. Training redraws subsets. Validation and test use fixed seeded subsets per flight. Every policy sorts its chosen indices chronologically.
+
+\subsection{Flow objective and sampler}
+For the residual model, flatten the six target corrections $(\mathbf y_j-\mathbf b_j)/100$ into an 18-element vector $r$. For the direct ablation, use $\mathbf y_j/100$. Sample independent $z\sim\mathcal N(0,I_{18})$ and $\tau\sim U[0,1]$. Train a neural velocity field $v_\theta$ with
+\[
+ \mathcal L =
+ \mathbb E\left[\left\|v_\theta((1-\tau)z+\tau r,\tau,c)
+                     -(r-z)\right\|_2^2\right].
+\]
+The target $r-z$ is the derivative of the linear interpolation. At inference, integrate from each of 20 Gaussian draws using 20 explicit Euler steps. For a current state $u_k$, take $u_{k+1}=u_k+v_\theta(u_k,k/20,c)/20$. Rescale the output to metres and add $\mathbf b$ in the residual arm. The mean of the 20 paths is the point forecast. The flow time $\tau$ governs generation and is distinct from aircraft time.
+
+The compact network has two 128-unit hidden layers with SiLU activations and 24,466 parameters. Its input concatenates the flattened generation state, history and flow time. The local Transformer has width 32, four attention heads, two blocks and 34,275 parameters. It projects six clean observed and six noisy future position tokens, adds time and learned position features, and modulates normalization with flow time. The attention mask prevents observed tokens from attending to future tokens. Future tokens can attend to both blocks. The linear output predicts three velocity coordinates per future token. Parameter counts differ, so the comparison controls the data, update and sampling budgets.
+
+\subsection{From trajectories to regions}
+For a 100 m horizontal grid centered on cutoff, count forecast draws in each cell at each horizon. Each occupied cell displays its draw count divided by 20. Rank cells by mass and take the union through 80\% of draws, including ties at the boundary. The measured coverage is the fraction of observed positions contained in that union. Its area is the number of included cells times $10{,}000\,\mathrm{m}^{2}$. The selected cells can be disconnected. Their share of model draws describes the ensemble and carries no independent calibration guarantee.
+
+We compare two postprocessing procedures. The first multiplies each draw's horizontal displacement from the ensemble mean by a phase-specific scale, preserving the mean and all vertical coordinates. Select the scale from $1,1.25,1.5,2,3,4$ by minimizing validation horizontal whole-path energy. The second fits a continuous disk around a point forecast. For each flight phase and horizon, order validation horizontal errors and choose the radius at one-indexed rank $\lceil0.8(n+1)\rceil$ for $n$ calibration flights. Use the same construction around both flow and constant velocity. The 80\% target for observed coverage of a disk differs from the fraction of generated paths in an occupancy region. Chronological evaluation measures achieved coverage without assuming exchangeability across airports or dates.
+
+\section{Experimental setup}
+\subsection{Data and splits}
+The source is the public 2022 EUROCONTROL PRC archive with OpenSky trajectory samples~\cite{prc}. Convert latitude and longitude to airport-centered local horizontal coordinates and altitude in feet to metres. Define JFK approach and climb-out proxies from the airport role and the observed prefix. The last report lies within 10 km of the airport, at 112.5--5,000 ft reported altitude and with speed at least 60 knots. The prefix must change altitude by at least 150 ft and radial range by at least 500 m in the expected directions. Require 5-second-grid values bracketed by reports at most 10 seconds apart. Reject gross altitude jumps exceeding 30 m/s within the relevant span. Historical interpolation uses reports through cutoff only. The first prefix-eligible cutoff is frozen per flight. Its future is retained for scoring if complete.
+
+The original JFK split uses six source dates from May 3--19 for training (211 flights), three from May 22--26 for validation (125), and May 29, May 31 and June 2 for testing (119). The later June 4--10 block gives 162 flights. Both test blocks appeared in earlier analysis and are retrospective for the history and architecture tables. The frozen transfer test uses six alternate days from August 8--18 and contains 238 JFK flights and 363 Heathrow departures with disjoint flight IDs. July 26--August 6 supplies 175 disjoint JFK calibration flights. August 20--30 independently verifies the frozen spread fit. September 1--11 supplies the final region test, with 228 JFK flights and 362 Heathrow departures on six dates. The Heathrow local-disk sensitivity uses the already inspected August 8--18 Heathrow block. September flight IDs are excluded from earlier airport cohorts and do not overlap across test airports.
+
+\subsection{Training, controls and metrics}
+On local CPU with two PyTorch threads and PyTorch 2.10.0, use AdamW, learning rate $10^{-3}$, batch size 128 and 1,500 updates. Clip gradient norm to 1 and select a checkpoint on held-out flow loss checked every 100 updates. History comparisons use training seed 17. The architecture-by-target benchmark fits all four arms with seeds 17, 29 and 41. Validation random draws use seed 29 in the benchmark. At generation, seed 41 controls the matched sampler. For probabilistic occupancy the training-residual control adds twenty seeded full residual paths from the matching training phase to constant velocity.
+
+Average displacement error (ADE) averages Euclidean distances between the mean forecast and the measured positions at six future times. Final displacement error (FDE) uses the last position. Report three-dimensional errors except where explicitly labeled horizontal. For architecture comparisons, compute the 20-draw mean per seed, then average per-flight errors across seeds. Paired flight bootstraps hold methods matched on flights. The three-seed standard deviations measure training variation in the specified cohort. For coverage comparisons, resample whole source dates to describe date variation. The empirical energy score is the average distance from a draw to truth minus half the average pairwise distance among draws, using the flattened path. Cell Brier score sums squared errors of forecast cell probabilities against the observed one-hot cell.
+
+\section{Results}
+\begin{table}[t]
+\centering\small\setlength{\tabcolsep}{3pt}
+\caption{JFK history-policy ablation on the later, previously inspected block. Each cell gives 3D ADE / FDE in metres. All learned policies retain six positions and use one training seed.}
+\label{tab:history}
+\begin{tabular}{lrr}
+\toprule
+Forecast & Arrivals (77) & Departures (85) \\
+\midrule
+Constant velocity & 150.91 / 268.36 & 501.34 / 1124.40 \\
+Recent & 118.45 / 198.73 & 271.31 / 560.46 \\
+Evenly spaced & 119.67 / 191.25 & 303.80 / 627.19 \\
+Change-selected & 140.61 / 237.11 & 322.98 / 665.35 \\
+Uniform random & 124.89 / 203.78 & 306.96 / 626.19 \\
+Motion-weighted & 143.44 / 244.82 & 314.79 / 651.80 \\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{table}[t]
+\centering\small\setlength{\tabcolsep}{4pt}
+\caption{Matched local architecture and target benchmark. Later JFK 3D ADE in metres, averaged across three training seeds for each learned arm.}
+\label{tab:benchmark}
+\begin{tabular}{lrr}
+\toprule
+Forecast & Arrivals (77) & Departures (85) \\
+\midrule
+Constant velocity & 150.91 & 501.34 \\
+Compact, residual & 112.13 & 283.26 \\
+Compact, direct & 108.12 & 305.47 \\
+Block-causal, residual & 109.30 & 332.16 \\
+Block-causal, direct & 107.68 & 295.83 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{JFK point forecasts and transfer}
+Recent history had the lowest pooled ADE of the single-seed history policies in both phases on both original and later blocks. On later departures it reduced ADE by 32.48 m versus evenly spaced history, with a paired 95\% interval of 9.17--55.39 m lower. The later arrival ADE difference was 1.22 m, with an interval spanning zero, and evenly spaced history had the better arrival FDE (Table~\ref{tab:history}).
+
+In the three-seed benchmark all four learned arms improved on constant velocity in each phase and both JFK blocks. Compact residual reduced later-departure ADE by 48.90 m relative to the block-causal residual comparator (paired interval 30.44--66.80 m). Their standard deviations across training seeds were 15.43 and 47.28 m, respectively. The residual-model difference on arrivals was small relative to flight-level uncertainty. Table~\ref{tab:benchmark} compares configurations on this task. The published Bay Area results use different inputs and architecture sizes and have no numeric role in the matched table.
+
+On the August transfer block recent-history ADE was 155.2 m against 203.1 m for constant velocity on JFK arrivals, and 544.7 m against 641.2 m on JFK departures. At Heathrow, constant velocity scored 358.9 m against 452.0 m for frozen recent history. The flow-minus-constant-velocity gap there was 93.0 m (paired interval 71.2--114.4 m). Thus a learned correction that helps within JFK can worsen the point forecast at a new airport.
+
+\subsection{Occupancy reliability}
+Fitting spread on the reserved JFK block selected $1\times$ for arrivals and $1.5\times$ for departures. On the independent August 20--30 dates, widening lowered horizontal departure path energy by 38.1 m at JFK and 53.1 m at Heathrow. It changed 30-second occupancy coverage from 9.9\% to 12.4\% at JFK and 3.7\% to 2.3\% at Heathrow. On the 100 m grid ties included all 20 departure draws. A smaller Brier score came from probability being less concentrated, with no improvement in probability assigned to the observed cell at JFK and a decline at Heathrow.
+
+\begin{table}[t]
+\centering\small\setlength{\tabcolsep}{3pt}
+\caption{September horizontal location coverage and mean region area at +30 seconds. Raw refers to 100 m occupied grid cells containing at least 80\% of the recent model's draws. Both disk methods estimate radii with an 80\% target on JFK validation, then apply them unchanged. Entries are percent covered / km\textsuperscript{2}. CV is constant velocity. LHR denotes Heathrow and tests transfer.}
+\label{tab:regions}
+\begin{tabular}{lrrr}
+\toprule
+Cohort ($n$) & Raw grid & Flow disk & CV disk \\
+\midrule
+JFK arr. (113) & 54.0 / 0.137 & 77.0 / 0.238 & 77.0 / 0.324 \\
+JFK dep. (115) & 10.4 / 0.180 & 80.0 / 3.254 & 89.6 / 14.413 \\
+LHR dep. (362) & 3.0 / 0.174 & 49.7 / 3.254 & 96.4 / 14.413 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+On September JFK departures the continuous flow disk reached 80.0\% coverage at +30 seconds over 3.254 km\textsuperscript{2}, roughly 18 times the raw grid's area. The constant-velocity disk fitted at JFK used more area and covered 89.6\%. Blind transfer left the flow region at 49.7\% at Heathrow (Table~\ref{tab:regions}). Local Heathrow calibration increased the flow disk to 85.9\% over 8.180 km\textsuperscript{2}. Locally calibrated constant velocity covered 81.8\% over 5.372 km\textsuperscript{2}. The flow numbers therefore support a coverage-area trade-off, with no evidence that the JFK radii generalize across horizons or airports (Fig.~\ref{fig:coverage}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{coverage.pdf}
+\caption{Departure coverage of the JFK-fitted flow disk on September flights. The same radii are applied to both airports at each horizon. The dashed horizontal line is the 80\% target.}
+\label{fig:coverage}
+\end{figure}
+
+\section{Ablations}
+The deterministic change policy increased later departure ADE relative to both recent and evenly spaced selection. Motion-weighted random selection increased later-arrival ADE by 18.55 m relative to uniform random selection (paired interval 6.56--30.53 m higher), suggesting that emphasizing the largest past displacement changes does not consistently reveal the next maneuver. Single-seed training and one stochastic history per test flight limit this comparison. The architecture-by-target experiment shows a further interaction: residual targets helped the compact arm most clearly on later departures, while changing to a direct target reduced the matched Transformer's error in that phase. This interaction motivates reporting target definition and network size alongside architecture. We omit a public-checkpoint comparison because a published FlowATC implementation or checkpoint could not be verified during the benchmark.
+
+\section{Limitations and failure analysis}
+The PRC archive samples European-linked traffic, and the cutoff gate favors continuous tracks near the airport. Arrival and departure labels are proxies, without independent maneuver annotations. Interpolation, quantized altitude and measurement noise can alter the relative appeal of recent and change-based selection. Paired flight intervals do not capture dependence across dates or broad training variation. The architecture arms also have unequal parameter counts, so the results do not rank compact models against Transformers in general.
+
+September Heathrow departure endpoint error in the horizontal plane was 1,090 m for flow and 711 m for constant velocity. Widening an ensemble preserves its mean, so it cannot correct that deficit. The fitted JFK flow disk covered just 53.9\% of JFK departures at +5 seconds and 67.8\% at +20 seconds. Larger regions can improve endpoint coverage while reducing spatial specificity. A useful next comparison would freeze separate late-turn and straight-motion groups using pre-cutoff information and test whether the transfer gap persists after matching geometry. The current replay labels cell weights as ensemble shares and reports measured coverage separately.
+
+\paragraph{Bluebird replay and verification.}
+BluebirdATC 0.4.0 supplies synchronized two-aircraft I-sector tracks. Twenty seeded simulations and 60 forecast windows verified 5-second sampling, causal cutoff, local projection and pressure-altitude conversion. Both display encounters cross at the same horizontal position at +15 seconds, with 0 ft versus 2,000 ft vertical separation. Those simulations follow straight, level tracks. They verify separation calculations and replay geometry. The recorded JFK view shows the learned 20-path ensemble, and the Bluebird view uses constant velocity with simulator outcomes. The offline viewer makes no live inference calls.
+
+\clearpage
+\section{Reproducibility}
+The submission repository includes the archived numeric inputs, frozen checkpoints and an offline replay. After installing the pinned dependencies, run \texttt{python -m flowatc reproduce} from the repository root. This recomputes the headline metrics from archived forecasts and compares them with the original results. The raw-data notes record the upstream archive version, source days, checksums and checkpoint lineage. A separate CPU smoke command, \texttt{python -m flowatc smoke}, trains and evaluates a tiny subset through the actual forecasting pipeline. It checks executable behavior on the pinned fixtures. Full-budget training and the archive preparation remain separately documented procedures.
+
+A reproducible benchmark needs matching input, target and accounting rules as well as matching point values. The reproduction path checks cohort identity and independent test blocks where identifiers are available, uses the same mean-of-draws convention as the reported tables, and retains the Bluebird state sequences. The report includes the smaller retrospective benchmark and the later held-out coverage test because the two experiments answer distinct questions about error and reliability.
+
+\section{Conclusion}
+Under a six-position history budget, recent observations were the strongest pooled choice on JFK in this study. The compact residual model outperformed the matched residual Transformer on later departures, and constant velocity remained stronger than frozen flow for Heathrow departure point forecasts. A better mean path or whole-path score did not imply reliable occupancy coverage. The continuous-region test makes the required area and failed transfer measurable. These findings motivate keeping probabilistic scores, point errors, and coverage together in short-horizon trajectory evaluation.
+
+\newpage
+\section*{Contribution table}
+\begin{center}
+\small
+\begin{tabular}{@{}p{.22\columnwidth}p{.29\columnwidth}p{.40\columnwidth}@{}}
+\toprule
+Component & Starting point & Project contribution \\
+\midrule
+Flow objective & FlowATC and flow matching & Compact residual network and independent block-causal comparator \\
+Data and controls & Public PRC trajectories & Causal terminal cutoffs, fixed-budget policies and matched constant-velocity controls \\
+Reliability & Energy score and split conformal methods & Spatial audit, spread test and held-out region transfer \\
+Replay & BluebirdATC 0.4.0 & Offline integration with recorded forecasts and audited separation display \\
+\bottomrule
+\end{tabular}
+\end{center}
+No FlowATC author code or weights were used. The course snapshot preserves the project history through base commit \texttt{839dbf0}. The reproduction notes pin data and external software versions.
+
+\section*{AI tool declaration}
+I used OpenAI Codex and ChatGPT to develop and debug loaders, training and evaluation scripts, the replay, and the reproduction package, and to assist with paper synthesis, figure production and report drafting. I set the project scope, selected the forecasting direction and reviewed design choices during development. The reported results were generated by the documented runs and checked against the archived predictions and cohort manifests. Separate visual-language pilots and presentation assistance are outside the reported experiments.
+
+\clearpage
+\begin{thebibliography}{8}
+\bibitem{flowatc} M. Petit, E. Torun, L. Brusset, J. Kam, and A. M. Bayen.
+FlowATC: Aircraft trajectory prediction via flow matching. \href{https://arxiv.org/abs/2609.16528}{arXiv:2609.16528}, 2026.
+\bibitem{lipman} Y. Lipman, R. T. Q. Chen, H. Ben-Hamu, M. Nickel, and M. Le.
+Flow matching for generative modeling. \href{https://arxiv.org/abs/2210.02747}{ICLR}, 2023.
+\bibitem{figuet} B. Figuet, T. Krauth, and S. Barry.
+Generative short-term aircraft trajectory prediction with conditional flow matching. \href{https://doi.org/10.59490/joas.2026.8468}{Journal of Open Aviation Science}, 4(2), 2026.
+\bibitem{amelia} I. Navarro, P. Ortega-Kral, J. Patrikar, H. Wang, A. Cano, Z. Ye, J. H. Park, S. Scherer, and J. Oh.
+Amelia: A large dataset and benchmark for airport surface movement forecasting. \href{https://arxiv.org/abs/2407.21185}{arXiv:2407.21185}, 2025 revision.
+\bibitem{prc} EUROCONTROL Performance Review Commission.
+PRC Data Challenge dataset, version 2. \href{https://doi.org/10.4121/8cb8484b-dbe7-4750-8b87-a5b1dbc621b4.v2}{4TU.ResearchData}, 2025.
+\bibitem{gneiting} T. Gneiting and A. E. Raftery.
+Strictly proper scoring rules, prediction, and estimation. \href{https://doi.org/10.1198/016214506000001437}{JASA}, 102(477):359--378, 2007.
+\bibitem{lei} J. Lei, M. G'Sell, A. Rinaldo, R. J. Tibshirani, and L. Wasserman.
+Distribution-free predictive inference for regression. \href{https://arxiv.org/abs/1604.04173}{JASA}, 113(523):1094--1111, 2018.
+\bibitem{bluebird} N. Pepper et al.
+A probabilistic digital twin of UK en route airspace for training and evaluating AI agents for air traffic control. \href{https://arxiv.org/abs/2601.03113}{arXiv:2601.03113}, 2026.
+\end{thebibliography}
+\end{document}

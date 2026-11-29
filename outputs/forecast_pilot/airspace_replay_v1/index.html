@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aircraft forecast replay</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header class="page-header">
+      <h1>Aircraft forecast replay</h1>
+      <div class="mode-switch" role="group" aria-label="Replay source">
+        <button type="button" id="bluebird-mode" aria-pressed="true">Bluebird sector</button>
+        <button type="button" id="jfk-mode" aria-pressed="false">Recorded JFK</button>
+      </div>
+    </header>
+
+    <p id="load-error" role="alert" hidden></p>
+    <div id="replay" hidden>
+      <div class="workspace">
+        <section class="panel map-panel" aria-labelledby="map-title">
+          <div class="panel-header">
+            <div>
+              <h2 id="map-title">Simulated I-sector</h2>
+              <p id="map-detail"></p>
+            </div>
+            <div class="controls">
+              <label for="case-select" id="case-label">Encounter</label>
+              <select id="case-select"></select>
+              <label for="policy-select" id="policy-label" hidden>History selection</label>
+              <select id="policy-select" hidden>
+                <option value="recent">Recent</option>
+                <option value="spaced">Evenly spaced</option>
+                <option value="change_selected">Change-selected</option>
+                <option value="cv_residual">Constant velocity + residuals</option>
+              </select>
+            </div>
+          </div>
+          <canvas id="map" role="img" aria-labelledby="map-title" aria-describedby="map-detail map-summary"></canvas>
+          <p id="map-summary" class="visually-hidden"></p>
+          <div class="legend" aria-label="Track legend">
+            <span><i class="swatch observed"></i>History</span>
+            <span><i class="swatch predicted"></i><span id="forecast-legend">Constant-velocity forecast</span></span>
+            <span id="velocity-legend" hidden><i class="swatch reference"></i>Constant velocity</span>
+            <span id="outcome-legend" hidden><i class="swatch outcome"></i>Outcome</span>
+          </div>
+        </section>
+
+        <div class="results">
+          <section class="panel chart-panel" aria-labelledby="altitude-title">
+            <h2 id="altitude-title">Pressure altitude</h2>
+            <canvas id="altitude" role="img" aria-labelledby="altitude-title" aria-describedby="altitude-summary"></canvas>
+            <p id="altitude-summary" class="chart-summary"></p>
+          </section>
+          <section id="separation-panel" class="panel chart-panel" aria-labelledby="separation-title">
+            <h2 id="separation-title">Separation</h2>
+            <canvas id="separation" role="img" aria-labelledby="separation-title" aria-describedby="separation-summary"></canvas>
+            <p id="separation-summary" class="chart-summary"></p>
+          </section>
+          <section id="occupancy-panel" class="panel score-panel" aria-labelledby="occupancy-title" hidden>
+            <h2 id="occupancy-title">Occupancy at <span id="occupancy-time"></span></h2>
+            <p id="occupancy-status"></p>
+            <dl>
+              <div><dt>Highest cell share</dt><dd id="cell-share"></dd></div>
+              <div><dt>Observed coverage</dt><dd id="coverage"></dd></div>
+              <div><dt>Mean region area</dt><dd id="region-area"></dd></div>
+              <div><dt>Cohort flights</dt><dd id="score-count"></dd></div>
+            </dl>
+            <p id="occupancy-note" class="chart-summary">Coverage and area use the previously inspected cohort. Cells show shares of forecast draws.</p>
+          </section>
+        </div>
+      </div>
+
+      <section class="panel timeline" aria-label="Replay timeline">
+        <button id="play" type="button" class="play"><span aria-hidden="true">▶</span> <span id="play-label">Play</span></button>
+        <div class="time-controls">
+          <div class="time-heading">
+            <output id="time-output" for="time">0 s</output>
+            <button type="button" id="cutoff">Forecast cutoff</button>
+          </div>
+          <input type="range" id="time" min="-55" max="30" step="1" value="0" aria-label="Time from forecast cutoff" list="timeline-ticks">
+          <datalist id="timeline-ticks">
+            <option value="-55"></option><option value="0"></option><option value="15"></option><option value="30"></option>
+          </datalist>
+          <div class="ticks" aria-hidden="true"><span>−55 s</span><span>0 s</span><span>+15 s</span><span>+30 s</span></div>
+        </div>
+        <label class="outcome-control"><input type="checkbox" id="outcome"> Show outcome</label>
+      </section>
+      <footer>
+        <span id="source-note"></span>
+        <a href="https://arxiv.org/abs/2609.16528">Forecasting anchor · FlowATC</a>
+      </footer>
+    </div>
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+{
+  "fresh_dates": {
+    "2022-06-04": "https://data.4tu.nl/file/8cb8484b-dbe7-4750-8b87-a5b1dbc621b4/572b994c-9d9f-4179-a23f-1296185eb41a",
+    "2022-06-06": "https://data.4tu.nl/file/8cb8484b-dbe7-4750-8b87-a5b1dbc621b4/cb22a919-3e35-4338-9242-d91ed6875899",
+    "2022-06-08": "https://data.4tu.nl/file/8cb8484b-dbe7-4750-8b87-a5b1dbc621b4/1bfeb459-8dd5-4931-a995-bc6bc064d7b3",
+    "2022-06-10": "https://data.4tu.nl/file/8cb8484b-dbe7-4750-8b87-a5b1dbc621b4/116c04a3-04f2-401e-939f-a7df7b91104e"
+  },
+  "checkpoint": "jfk_3d_v1/model.pt",
+  "altitude": "six-point least-squares slope for both phases, anchored at the cutoff",
+  "control": "full flow and both two-point and smoothed-altitude CV",
+  "selection": "four alternating UTC dates after original test, fixed before scoring",
+  "adaptation": "none",
+  "follow_up": {
+    "altitude_routing": "select from two-point CV, six-point CV, and full flow independently by phase on original validation vertical ADE, then freeze for both test cohorts",
+    "robustness": "paired by flight and reported per date and at +5, +15, +30 seconds",
+    "trigger": "if fixed hybrid lowers fresh 3D ADE against full flow in either phase, train a dedicated horizontal-only output head on original training data and select its checkpoint on original validation loss; compare on both frozen test cohorts as an exploratory implementation follow-up"
+  }
+}

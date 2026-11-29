@@ -1,0 +1,1926 @@
+{
+  "protocol_sha256": "273eba1457303968c7334b77aa200f9d79c15dd491ad92e106524b314850dfa8",
+  "train": 211,
+  "validation": 125,
+  "torch": "2.10.0",
+  "fits": {
+    "compact_residual": {
+      "17": {
+        "validation_loss": 1.4188936948776245,
+        "best_step": 1400,
+        "parameters": 24466
+      },
+      "29": {
+        "validation_loss": 1.4313513040542603,
+        "best_step": 1400,
+        "parameters": 24466
+      },
+      "41": {
+        "validation_loss": 1.4616416692733765,
+        "best_step": 1500,
+        "parameters": 24466
+      }
+    },
+    "compact_direct": {
+      "17": {
+        "validation_loss": 1.493867039680481,
+        "best_step": 1300,
+        "parameters": 24466
+      },
+      "29": {
+        "validation_loss": 1.5609402656555176,
+        "best_step": 1500,
+        "parameters": 24466
+      },
+      "41": {
+        "validation_loss": 1.4592652320861816,
+        "best_step": 1500,
+        "parameters": 24466
+      }
+    },
+    "transformer_residual": {
+      "17": {
+        "validation_loss": 1.2243810892105103,
+        "best_step": 1500,
+        "parameters": 34275
+      },
+      "29": {
+        "validation_loss": 1.1693822145462036,
+        "best_step": 1400,
+        "parameters": 34275
+      },
+      "41": {
+        "validation_loss": 1.2655659914016724,
+        "best_step": 1400,
+        "parameters": 34275
+      }
+    },
+    "transformer_direct": {
+      "17": {
+        "validation_loss": 1.4475449323654175,
+        "best_step": 1500,
+        "parameters": 34275
+      },
+      "29": {
+        "validation_loss": 1.4809017181396484,
+        "best_step": 1500,
+        "parameters": 34275
+      },
+      "41": {
+        "validation_loss": 1.365097999572754,
+        "best_step": 1500,
+        "parameters": 34275
+      }
+    }
+  },
+  "cohorts": {
+    "original": {
+      "per_seed": {
+        "17": {
+          "all": {
+            "n_windows": 119,
+            "n_day_tracks": 119,
+            "errors_m": {
+              "constant_velocity": {
+                "horizontal": {
+                  "ade": 402.1608833028126,
+                  "fde": 852.6771579420297
+                },
+                "vertical": {
+                  "ade": 22.81731092436976,
+                  "fde": 40.469243697479
+                },
+                "three_d": {
+                  "ade": 404.47451458977685,
+                  "fde": 855.7254401036636
+                }
+              },
+              "compact_residual": {
+                "horizontal": {
+                  "ade": 186.34105684804007,
+                  "fde": 346.56212223866976
+                },
+                "vertical": {
+                  "ade": 24.470176294347123,
+                  "fde": 37.78118846040845
+                },
+                "three_d": {
+                  "ade": 190.301127871762,
+                  "fde": 351.98309189755076
+                }
+              },
+              "compact_direct": {
+                "horizontal": {
+                  "ade": 169.89009170062448,
+                  "fde": 308.09982383225395
+                },
+                "vertical": {
+                  "ade": 22.922757845536,
+                  "fde": 33.2259666763434
+                },
+                "three_d": {
+                  "ade": 173.94560689450134,
+                  "fde": 313.4413203310937
+                }
+              },
+              "transformer_residual": {
+                "horizontal": {
+                  "ade": 202.96571924663994,
+                  "fde": 360.0928894223728
+                },
+                "vertical": {
+                  "ade": 24.82646746826964,
+                  "fde": 41.645500260744896
+                },
+                "three_d": {
+                  "ade": 206.7090523595215,
+                  "fde": 366.1574414074006
+                }
+              },
+              "transformer_direct": {
+                "horizontal": {
+                  "ade": 169.39833264383572,
+                  "fde": 318.9047824371438
+                },
+                "vertical": {
+                  "ade": 24.100868903989554,
+                  "fde": 35.20025227779101
+                },
+                "three_d": {
+                  "ade": 173.16104289013293,
+                  "fde": 323.19156435253916
+                }
+              }
+            },
+            "paired_ade_delta_m": {}
+          },
+          "arrival_proxy": {
+            "n_windows": 58,
+            "n_day_tracks": 58,
+            "errors_m": {
+              "constant_velocity": {
+                "horizontal": {
+                  "ade": 158.43184258573768,
+                  "fde": 270.32710690811695
+                },
+                "vertical": {
+                  "ade": 16.838448275862095,
+                  "fde": 28.509310344827604
+                },
+                "three_d": {
+                  "ade": 161.16308524651092,
+                  "fde": 274.4115604428178
+                }
+              },
+              "compact_residual": {
+                "horizontal": {
+                  "ade": 118.55769907146515,
+                  "fde": 181.2913240091262
+                },
+                "vertical": {
+                  "ade": 19.367946528349623,
+                  "fde": 30.66315759965637
+                },
+                "three_d": {
+                  "ade": 122.19392824106508,
+                  "fde": 186.66882052000963
+                }
+              },
+              "compact_direct": {
+                "horizontal": {
+                  "ade": 97.73043718277239,
+                  "fde": 132.43480604685334
+                },
+                "vertical": {
+                  "ade": 14.040211468277308,
+                  "fde": 15.844098710684943
+                },
+                "three_d": {
+                  "ade": 100.16712717511201,
+                  "fde": 134.7762321747646
+                }
+              },
+              "transformer_residual": {
+                "horizontal": {
+                  "ade": 122.13054322671634,
+                  "fde": 185.5280034191212
+                },
+                "vertical": {
+                  "ade": 15.822958659658514,
+                  "fde": 25.239584670579383
+                },
+                "three_d": {
+                  "ade": 124.85279838579983,
+                  "fde": 189.0173224078164
+                }
+              },
+              "transformer_direct": {
+                "horizontal": {
+                  "ade": 104.85185755660567,
+                  "fde": 173.1687848386669
+                },
+                "vertical": {
+                  "ade": 15.179740442352733,
+                  "fde": 22.692844885464368
+                },
+                "three_d": {
+                  "ade": 107.2996210955927,
+                  "fde": 175.7302519580822
+                }
+              }
+            },
+            "paired_ade_delta_m": {}
+          },
+          "departure_proxy": {
+            "n_windows": 61,
+            "n_day_tracks": 61,
+            "errors_m": {
+              "constant_velocity": {
+                "horizontal": {
+                  "ade": 633.9032498862607,
+                  "fde": 1406.3870425316516
+                },
+                "vertical": {
+                  "ade": 28.50213114754098,
+                  "fde": 51.84098360655738
+                },
+                "three_d": {
+                  "ade": 635.8198080637018,
+                  "fde": 1408.4501125680742
+                }
+              },
+              "compact_residual": {
+                "horizontal": {
+                  "ade": 250.7908068651113,
+                  "fde": 503.7048484241372
+                },
+                "vertical": {
+                  "ade": 29.321476727590642,
+                  "fde": 44.549152229648136
+                },
+                "three_d": {
+                  "ade": 255.0587930943918,
+                  "fde": 509.167153207344
+                }
+              },
+              "compact_direct": {
+                "horizontal": {
+                  "ade": 238.50091075038551,
+                  "fde": 475.12557844788074
+                },
+                "vertical": {
+                  "ade": 31.36845767965082,
+                  "fde": 49.752988676477656
+                },
+                "three_d": {
+                  "ade": 244.09563679162565,
+                  "fde": 483.319600873177
+                }
+              },
+              "transformer_residual": {
+                "horizontal": {
+                  "ade": 279.8253948065672,
+                  "fde": 526.0726170975958
+                },
+                "vertical": {
+                  "ade": 33.38718076170317,
+                  "fde": 57.24456754319737
+                },
+                "three_d": {
+                  "ade": 284.5395889246995,
+                  "fde": 534.5857512758577
+                }
+              },
+              "transformer_direct": {
+                "horizontal": {
+                  "ade": 230.77039092349702,
+                  "fde": 457.47343589143327
+                },
+                "vertical": {
+                  "ade": 32.58325334292291,
+                  "fde": 47.09254127377368
+                },
+                "three_d": {
+                  "ade": 235.7833783669089,
+                  "fde": 463.4006810554655
+                }
+              }
+            },
+            "paired_ade_delta_m": {}
+          }
+        },
+        "29": {
+          "all": {
+            "n_windows": 119,
+            "n_day_tracks": 119,
+            "errors_m": {
+              "constant_velocity": {
+                "horizontal": {
+                  "ade": 402.1608833028126,
+                  "fde": 852.6771579420297
+                },
+                "vertical": {
+                  "ade": 22.81731092436976,
+                  "fde": 40.469243697479
+                },
+                "three_d": {
+                  "ade": 404.47451458977685,
+                  "fde": 855.7254401036636
+                }
+              },
+              "compact_residual": {
+                "horizontal": {
+                  "ade": 191.2304837350955,
+                  "fde": 354.5826959381636
+                },
+                "vertical": {
+                  "ade": 24.1769234140761,
+                  "fde": 37.869367801580545
+                },
+                "three_d": {
+                  "ade": 195.50096820337535,
+                  "fde": 361.2715187268654
+                }
+              },
+              "compact_direct": {
+                "horizontal": {
+                  "ade": 181.69768117630218,
+                  "fde": 344.21777097557754
+                },
+                "vertical": {
+                  "ade": 23.545796245749752,
+                  "fde": 29.835281926002825
+                },
+                "three_d": {
+                  "ade": 185.9274401754981,
+                  "fde": 348.8041950192048
+                }
+              },
+              "transformer_residual": {
+                "horizontal": {
+                  "ade": 184.1484550277355,
+                  "fde": 339.59382793441057
+                },
+                "vertical": {
+                  "ade": 22.642152852560205,
+                  "fde": 38.88474221204932
+                },
+                "three_d": {
+                  "ade": 187.98556638592083,
+                  "fde": 345.96553432242484
+                }
+              },
+              "transformer_direct": {
+                "horizontal": {
+                  "ade": 175.2051381216608,
+                  "fde": 347.60141029923176
+                },
+                "vertical": {
+                  "ade": 23.306558067965568,
+                  "fde": 36.102897692127385
+                },
+                "three_d": {
+                  "ade": 178.6178130165462,
+                  "fde": 352.07581578006113
+                }
+              }
+            },
+            "paired_ade_delta_m": {}
+          },
+          "arrival_proxy": {
+            "n_windows": 58,
+            "n_day_tracks": 58,
+            "errors_m": {
+              "constant_velocity": {
+                "horizontal": {
+                  "ade": 158.43184258573768,
+                  "fde": 270.32710690811695
+                },
+                "vertical": {
+                  "ade": 16.838448275862095,
+                  "fde": 28.509310344827604
+                },
+                "three_d": {
+                  "ade": 161.16308524651092,
+                  "fde": 274.4115604428178
+                }
+              },
+              "compact_residual": {
+                "horizontal": {
+                  "ade": 115.57916764603014,
+                  "fde": 182.50480489311585
+                },
+                "vertical": {
+                  "ade": 17.28543204198335,
+                  "fde": 27.193308825813354
+                },
+                "three_d": {
+                  "ade": 118.6091647319482,
+                  "fde": 186.63089155891305
+                }
+              },
+              "compact_direct": {
+                "horizontal": {
+                  "ade": 122.19040977095045,
+                  "fde": 205.54047716136728
+                },
+                "vertical": {
+                  "ade": 16.020085157709218,
+                  "fde": 15.723499524346709
+                },
+                "three_d": {
+                  "ade": 124.77385872420818,
+                  "fde": 206.8643496984894
+                }
+              },
+              "transformer_residual": {
+                "horizontal": {
+                  "ade": 101.74886571493197,
+                  "fde": 152.72432978083663
+                },
+                "vertical": {
+                  "ade": 16.047733202755634,
+                  "fde": 26.0417893349055
+                },
+                "three_d": {
+                  "ade": 104.88410556745873,
+                  "fde": 157.96060333757634
+                }
+              },
+              "transformer_direct": {
+                "horizontal": {
+                  "ade": 105.12395433996741,
+                  "fde": 180.3846091092566
+                },
+                "vertical": {
+                  "ade": 12.324107145221756,
+                  "fde": 18.999189632021135
+                },
+                "three_d": {
+                  "ade": 106.7437258563075,
+                  "fde": 182.43506966427478
+                }
+              }
+            },
+            "paired_ade_delta_m": {}
+          },
+          "departure_proxy": {
+            "n_windows": 61,
+            "n_day_tracks": 61,
+            "errors_m": {
+              "constant_velocity": {
+                "horizontal": {
+                  "ade": 633.9032498862607,
+                  "fde": 1406.3870425316516
+                },
+                "vertical": {
+                  "ade": 28.50213114754098,
+                  "fde": 51.84098360655738
+                },
+                "three_d": {
+                  "ade": 635.8198080637018,
+                  "fde": 1408.4501125680742
+                }
+              },
+              "compact_residual": {
+                "horizontal": {
+                  "ade": 263.16124329519045,
+                  "fde": 518.1977398826351
+                },
+                "vertical": {
+                  "ade": 30.72948898098397,
+                  "fde": 48.0203746965723
+                },
+                "three_d": {
+                  "ade": 268.6112075696503,
+                  "fde": 527.3232625914759
+                }
+              },
+              "compact_direct": {
+                "horizontal": {
+                  "ade": 238.2783654633579,
+                  "fde": 476.07487001203947
+                },
+                "vertical": {
+                  "ade": 30.701390395034206,
+                  "fde": 43.25304224233159
+                },
+                "three_d": {
+                  "ade": 244.07346844065904,
+                  "fde": 483.76339220939315
+                }
+              },
+              "transformer_residual": {
+                "horizontal": {
+                  "ade": 262.4956055218766,
+                  "fde": 517.2730229001038
+                },
+                "vertical": {
+                  "ade": 28.912256781882583,
+                  "fde": 51.096074455890985
+                },
+                "three_d": {
+                  "ade": 267.00007011495035,
+                  "fde": 524.7243211604775
+                }
+              },
+              "transformer_direct": {
+                "horizontal": {
+                  "ade": 241.83970630753322,
+                  "fde": 506.5944343815032
+                },
+                "vertical": {
+                  "ade": 33.74888845352527,
+                  "fde": 52.36543978206447
+                },
+                "three_d": {
+                  "ade": 246.95710900496977,
+                  "fde": 513.3735743819564
+                }
+              }
+            },
+            "paired_ade_delta_m": {}
+          }
+        },
+        "41": {
+          "all": {
+            "n_windows": 119,
+            "n_day_tracks": 119,
+            "errors_m": {
+              "constant_velocity": {
+                "horizontal": {
+                  "ade": 402.1608833028126,
+                  "fde": 852.6771579420297
+                },
+                "vertical": {
+                  "ade": 22.81731092436976,
+                  "fde": 40.469243697479
+                },
+                "three_d": {
+                  "ade": 404.47451458977685,
+                  "fde": 855.7254401036636
+                }
+              },
+              "compact_residual": {
+                "horizontal": {
+                  "ade": 182.7962633639852,
+                  "fde": 339.01170312137987
+                },
+                "vertical": {
+                  "ade": 23.219681717298688,
+                  "fde": 38.32992060572083
+                },
+                "three_d": {
+                  "ade": 186.7284046313684,
+                  "fde": 345.03578925930094
+                }
+              },
+              "compact_direct": {
+                "horizontal": {
+                  "ade": 178.69130966662433,
+                  "fde": 329.3473563237317
+                },
+                "vertical": {
+                  "ade": 25.387395162468863,
+                  "fde": 34.155555548147
+                },
+                "three_d": {
+                  "ade": 183.49887989246196,
+                  "fde": 334.979104309429
+                }
+              },
+              "transformer_residual": {
+                "horizontal": {
+                  "ade": 203.09503825027645,
+                  "fde": 387.6762906127276
+                },
+                "vertical": {
+                  "ade": 24.413186316960623,
+                  "fde": 40.482907153232105
+                },
+                "three_d": {
+                  "ade": 206.8895112998767,
+                  "fde": 393.1425414157074
+                }
+              },
+              "transformer_direct": {
+                "horizontal": {
+                  "ade": 202.06704445586402,
+                  "fde": 388.72565097122015
+                },
+                "vertical": {
+                  "ade": 19.676880312526922,
+                  "fde": 30.557112031824442
+                },
+                "three_d": {
+                  "ade": 204.9087167746635,
+                  "fde": 392.2246176159046
+                }
+              }
+            },
+            "paired_ade_delta_m": {}
+          },
+          "arrival_proxy": {
+            "n_windows": 58,
+            "n_day_tracks": 58,
+            "errors_m": {
+              "constant_velocity": {
+                "horizontal": {
+                  "ade": 158.43184258573768,
+                  "fde": 270.32710690811695
+                },
+                "vertical": {
+                  "ade": 16.838448275862095,
+                  "fde": 28.509310344827604
+                },
+                "three_d": {
+                  "ade": 161.16308524651092,
+                  "fde": 274.4115604428178
+                }
+              },
+              "compact_residual": {
+                "horizontal": {
+                  "ade": 113.59971843086817,
+                  "fde": 173.62997316925552
+                },
+                "vertical": {
+                  "ade": 17.68442497155486,
+                  "fde": 30.351122678824986
+                },
+                "three_d": {
+                  "ade": 117.14860799795566,
+                  "fde": 179.80944727060756
+                }
+              },
+              "compact_direct": {
+                "horizontal": {
+                  "ade": 99.4757870490894,
+                  "fde": 140.70913422007393
+                },
+                "vertical": {
+                  "ade": 14.575446037835091,
+                  "fde": 16.72276566077923
+                },
+                "three_d": {
+                  "ade": 102.01538927231373,
+                  "fde": 142.4068936810479
+                }
+              },
+              "transformer_residual": {
+                "horizontal": {
+                  "ade": 118.85138321900341,
+                  "fde": 191.12443290654343
+                },
+                "vertical": {
+                  "ade": 18.38961554618999,
+                  "fde": 27.876694536268143
+                },
+                "three_d": {
+                  "ade": 122.41051516451948,
+                  "fde": 195.22261727392592
+                }
+              },
+              "transformer_direct": {
+                "horizontal": {
+                  "ade": 122.13842539422588,
+                  "fde": 212.36310513634896
+                },
+                "vertical": {
+                  "ade": 11.069700463284024,
+                  "fde": 12.48312111690126
+                },
+                "three_d": {
+                  "ade": 123.87005877312869,
+                  "fde": 213.2677890179474
+                }
+              }
+            },
+            "paired_ade_delta_m": {}
+          },
+          "departure_proxy": {
+            "n_windows": 61,
+            "n_day_tracks": 61,
+            "errors_m": {
+              "constant_velocity": {
+                "horizontal": {
+                  "ade": 633.9032498862607,
+                  "fde": 1406.3870425316516
+                },
+                "vertical": {
+                  "ade": 28.50213114754098,
+                  "fde": 51.84098360655738
+                },
+                "three_d": {
+                  "ade": 635.8198080637018,
+                  "fde": 1408.4501125680742
+                }
+              },
+              "compact_residual": {
+                "horizontal": {
+                  "ade": 248.58969952989975,
+                  "fde": 496.2599053709406
+                },
+                "vertical": {
+                  "ade": 28.482712721448557,
+                  "fde": 45.916318634572576
+                },
+                "three_d": {
+                  "ade": 252.88624405330185,
+                  "fde": 502.13624557641896
+                }
+              },
+              "compact_direct": {
+                "horizontal": {
+                  "ade": 254.01098690952637,
+                  "fde": 508.7082888157342
+                },
+                "vertical": {
+                  "ade": 35.6676090842518,
+                  "fde": 50.73099511318519
+                },
+                "three_d": {
+                  "ade": 260.97498572801277,
+                  "fde": 518.0805504806765
+                }
+              },
+              "transformer_residual": {
+                "horizontal": {
+                  "ade": 283.195562706241,
+                  "fde": 574.5616635136896
+                },
+                "vertical": {
+                  "ade": 30.14051590228353,
+                  "fde": 52.46914210050934
+                },
+                "three_d": {
+                  "ade": 287.2138027072655,
+                  "fde": 581.3286987964175
+                }
+              },
+              "transformer_direct": {
+                "horizontal": {
+                  "ade": 278.06474782594614,
+                  "fde": 556.4146289781468
+                },
+                "vertical": {
+                  "ade": 27.860756234757876,
+                  "fde": 47.74221814765305
+                },
+                "three_d": {
+                  "ade": 281.961867005631,
+                  "fde": 562.3802907090441
+                }
+              }
+            },
+            "paired_ade_delta_m": {}
+          }
+        }
+      },
+      "comparison": {
+        "arrival_proxy": {
+          "n": 58,
+          "ensemble": {
+            "compact_residual": {
+              "best_of_20_mean_m": 82.16630025877488,
+              "best_of_20_endpoint_m": 70.17442379949094,
+              "joint_energy_m": 249.91454455991132
+            },
+            "compact_direct": {
+              "best_of_20_mean_m": 114.57792915569651,
+              "best_of_20_endpoint_m": 85.95335979906136,
+              "joint_energy_m": 236.42355009039662
+            },
+            "transformer_residual": {
+              "best_of_20_mean_m": 73.18850354492226,
+              "best_of_20_endpoint_m": 62.73965639873227,
+              "joint_energy_m": 248.826459852018
+            },
+            "transformer_direct": {
+              "best_of_20_mean_m": 94.5206059450309,
+              "best_of_20_endpoint_m": 84.3283355343669,
+              "joint_energy_m": 243.01325932472997
+            }
+          },
+          "paired_three_d_mean": {
+            "compact_residual_minus_constant_velocity": {
+              "mean": -41.845851589521274,
+              "ci95": [
+                -62.90144898741117,
+                -19.673569602765568
+              ]
+            },
+            "compact_direct_minus_constant_velocity": {
+              "mean": -52.17762685596628,
+              "ci95": [
+                -77.59958281219106,
+                -27.002884641812763
+              ]
+            },
+            "transformer_residual_minus_constant_velocity": {
+              "mean": -43.78061220725157,
+              "ci95": [
+                -63.88575907024702,
+                -22.66407893768768
+              ]
+            },
+            "transformer_direct_minus_constant_velocity": {
+              "mean": -48.52528333816795,
+              "ci95": [
+                -74.07345607198481,
+                -19.477532583572412
+              ]
+            },
+            "transformer_residual_minus_compact_residual": {
+              "mean": -1.9347606177302927,
+              "ci95": [
+                -7.143704097794499,
+                3.06942779848158
+              ]
+            },
+            "transformer_direct_minus_compact_direct": {
+              "mean": 3.6523435177983297,
+              "ci95": [
+                -9.78951736042179,
+                18.49319490897847
+              ]
+            },
+            "transformer_residual_minus_transformer_direct": {
+              "mean": 4.744671130916384,
+              "ci95": [
+                -10.612491223178598,
+                18.83720700997357
+              ]
+            },
+            "compact_residual_minus_compact_direct": {
+              "mean": 10.331775266445007,
+              "ci95": [
+                -1.4779855979555514,
+                23.322528293407746
+              ]
+            }
+          },
+          "by_date": {
+            "2022-05-29": {
+              "constant_velocity": 102.04614654955978,
+              "compact_residual": 92.90783532195859,
+              "compact_direct": 100.18293937161059,
+              "transformer_residual": 92.29989628609741,
+              "transformer_direct": 79.1362299940916
+            },
+            "2022-05-31": {
+              "constant_velocity": 193.18859392743852,
+              "compact_residual": 139.45471773947654,
+              "compact_direct": 100.17565052263573,
+              "transformer_residual": 133.94801148200813,
+              "transformer_direct": 150.90746198260777
+            },
+            "2022-06-02": {
+              "constant_velocity": 191.3659330886898,
+              "compact_residual": 126.97911624295651,
+              "compact_direct": 127.0610757520683,
+              "transformer_residual": 127.21964696826,
+              "transformer_direct": 109.63295437539539
+            }
+          }
+        },
+        "departure_proxy": {
+          "n": 61,
+          "ensemble": {
+            "compact_residual": {
+              "best_of_20_mean_m": 148.07661197294433,
+              "best_of_20_endpoint_m": 251.8403511532835,
+              "joint_energy_m": 572.8822015900993
+            },
+            "compact_direct": {
+              "best_of_20_mean_m": 162.5211855964536,
+              "best_of_20_endpoint_m": 190.1824694064944,
+              "joint_energy_m": 542.6296524826441
+            },
+            "transformer_residual": {
+              "best_of_20_mean_m": 162.07706437246028,
+              "best_of_20_endpoint_m": 252.6437748357386,
+              "joint_energy_m": 618.21422634899
+            },
+            "transformer_direct": {
+              "best_of_20_mean_m": 169.71372476557596,
+              "best_of_20_endpoint_m": 233.5402807230074,
+              "joint_energy_m": 564.0053903641182
+            }
+          },
+          "paired_three_d_mean": {
+            "compact_residual_minus_constant_velocity": {
+              "mean": -376.96772649125376,
+              "ci95": [
+                -483.94925422059197,
+                -268.9037240644973
+              ]
+            },
+            "compact_direct_minus_constant_velocity": {
+              "mean": -386.10511107693594,
+              "ci95": [
+                -500.2694961725917,
+                -272.94679661097086
+              ]
+            },
+            "transformer_residual_minus_constant_velocity": {
+              "mean": -356.23532081473,
+              "ci95": [
+                -466.98637589709597,
+                -244.46428253786905
+              ]
+            },
+            "transformer_direct_minus_constant_velocity": {
+              "mean": -380.91902327119857,
+              "ci95": [
+                -488.1960085844668,
+                -275.5837089125359
+              ]
+            },
+            "transformer_residual_minus_compact_residual": {
+              "mean": 20.732405676523786,
+              "ci95": [
+                3.8520441482543744,
+                37.940320965281856
+              ]
+            },
+            "transformer_direct_minus_compact_direct": {
+              "mean": 5.1860878057374515,
+              "ci95": [
+                -18.02642373656295,
+                27.85543152857221
+              ]
+            },
+            "transformer_residual_minus_transformer_direct": {
+              "mean": 24.683702456468517,
+              "ci95": [
+                9.726779147095835,
+                40.93888517558869
+              ]
+            },
+            "compact_residual_minus_compact_direct": {
+              "mean": 9.137384585682181,
+              "ci95": [
+                -9.860887436625845,
+                28.311812115155327
+              ]
+            }
+          },
+          "by_date": {
+            "2022-05-29": {
+              "constant_velocity": 722.2352676458947,
+              "compact_residual": 261.5556050942026,
+              "compact_direct": 274.3949102896148,
+              "transformer_residual": 264.6526338487074,
+              "transformer_direct": 240.18895744796947
+            },
+            "2022-05-31": {
+              "constant_velocity": 616.3026916289687,
+              "compact_residual": 268.1613893958297,
+              "compact_direct": 244.01912810648565,
+              "transformer_residual": 291.46853354016537,
+              "transformer_direct": 274.5936105238156
+            },
+            "2022-06-02": {
+              "constant_velocity": 567.4549327963475,
+              "compact_residual": 245.22706880668548,
+              "compact_direct": 230.33039431882807,
+              "transformer_residual": 281.5417530173417,
+              "transformer_direct": 247.5846995715455
+            }
+          }
+        }
+      }
+    },
+    "later": {
+      "per_seed": {
+        "17": {
+          "all": {
+            "n_windows": 162,
+            "n_day_tracks": 162,
+            "errors_m": {
+              "constant_velocity": {
+                "horizontal": {
+                  "ade": 330.7163106386916,
+                  "fde": 711.3304164061017
+                },
+                "vertical": {
+                  "ade": 26.670000000000005,
+                  "fde": 47.22518518518517
+                },
+                "three_d": {
+                  "ade": 334.7783631393358,
+                  "fde": 717.5125675988206
+                }
+              },
+              "compact_residual": {
+                "horizontal": {
+                  "ade": 196.66315859794327,
+                  "fde": 389.3219490984543
+                },
+                "vertical": {
+                  "ade": 25.559133838037692,
+                  "fde": 38.82487837958737
+                },
+                "three_d": {
+                  "ade": 200.68579763497226,
+                  "fde": 394.37001334453277
+                }
+              },
+              "compact_direct": {
+                "horizontal": {
+                  "ade": 203.48843672906742,
+                  "fde": 391.1386415344283
+                },
+                "vertical": {
+                  "ade": 27.419152170942578,
+                  "fde": 39.00526850947628
+                },
+                "three_d": {
+                  "ade": 208.10274462599637,
+                  "fde": 395.8325598568145
+                }
+              },
+              "transformer_residual": {
+                "horizontal": {
+                  "ade": 254.7327096522883,
+                  "fde": 487.9722658733862
+                },
+                "vertical": {
+                  "ade": 28.688136929004234,
+                  "fde": 48.11860106950308
+                },
+                "three_d": {
+                  "ade": 258.84056877228414,
+                  "fde": 494.8087011120052
+                }
+              },
+              "transformer_direct": {
+                "horizontal": {
+                  "ade": 199.62389218723763,
+                  "fde": 399.08433580511604
+                },
+                "vertical": {
+                  "ade": 23.112115108047007,
+                  "fde": 35.170355427118
+                },
+                "three_d": {
+                  "ade": 202.61679298824686,
+                  "fde": 402.23915795109264
+                }
+              }
+            },
+            "paired_ade_delta_m": {}
+          },
+          "arrival_proxy": {
+            "n_windows": 77,
+            "n_day_tracks": 77,
+            "errors_m": {
+              "constant_velocity": {
+                "horizontal": {
+                  "ade": 147.593659476308,
+                  "fde": 263.1995378532688
+                },
+                "vertical": {
+                  "ade": 18.406753246753237,
+                  "fde": 30.578961038961
+                },
+                "three_d": {
+                  "ade": 150.91367651429258,
+                  "fde": 268.35626867414913
+                }
+              },
+              "compact_residual": {
+                "horizontal": {
+                  "ade": 109.48445963392183,
+                  "fde": 180.19557862972667
+                },
+                "vertical": {
+                  "ade": 20.35535203254049,
+                  "fde": 32.73126243690486
+                },
+                "three_d": {
+                  "ade": 113.4433181415632,
+                  "fde": 185.8898931063203
+                }
+              },
+              "compact_direct": {
+                "horizontal": {
+                  "ade": 97.54653528746964,
+                  "fde": 149.89390334862287
+                },
+                "vertical": {
+                  "ade": 16.19314539721647,
+                  "fde": 18.27612001889712
+                },
+                "three_d": {
+                  "ade": 100.48996597837498,
+                  "fde": 152.33134832789432
+                }
+              },
+              "transformer_residual": {
+                "horizontal": {
+                  "ade": 113.7151354939121,
+                  "fde": 176.41599910944976
+                },
+                "vertical": {
+                  "ade": 18.73025230835297,
+                  "fde": 29.213422143775258
+                },
+                "three_d": {
+                  "ade": 117.67134024258804,
+                  "fde": 182.67274075980066
+                }
+              },
+              "transformer_direct": {
+                "horizontal": {
+                  "ade": 98.26153343787898,
+                  "fde": 171.75178409365483
+                },
+                "vertical": {
+                  "ade": 14.72822955889619,
+                  "fde": 21.144879033472638
+                },
+                "three_d": {
+                  "ade": 100.6703535841488,
+                  "fde": 173.97576475252143
+                }
+              }
+            },
+            "paired_ade_delta_m": {}
+          },
+          "departure_proxy": {
+            "n_windows": 85,
+            "n_day_tracks": 85,
+            "errors_m": {
+              "constant_velocity": {
+                "horizontal": {
+                  "ade": 496.60388875049796,
+                  "fde": 1117.2842710951386
+                },
+                "vertical": {
+                  "ade": 34.155529411764725,
+                  "fde": 62.304705882352955
+                },
+                "three_d": {
+                  "ade": 501.3381380820221,
+                  "fde": 1124.395332507052
+                }
+              },
+              "compact_residual": {
+                "horizontal": {
+                  "ade": 275.6368035418215,
+                  "fde": 578.7658376407135
+                },
+                "vertical": {
+                  "ade": 30.273147944193983,
+                  "fde": 44.34497752766445
+                },
+                "three_d": {
+                  "ade": 279.717220234884,
+                  "fde": 583.2284752073841
+                }
+              },
+              "compact_direct": {
+                "horizontal": {
+                  "ade": 299.4593356820442,
+                  "fde": 609.6779925968639
+                },
+                "vertical": {
+                  "ade": 37.58859360125918,
+                  "fde": 57.78343831858917
+                },
+                "three_d": {
+                  "ade": 305.5872617538416,
+                  "fde": 616.4160103006599
+                }
+              },
+              "transformer_residual": {
+                "horizontal": {
+                  "ade": 382.478041536935,
+                  "fde": 770.2055898830696
+                },
+                "vertical": {
+                  "ade": 37.708808879476564,
+                  "fde": 65.24446903751534
+                },
+                "three_d": {
+                  "ade": 386.7232816756559,
+                  "fde": 777.5671593134139
+                }
+              },
+              "transformer_direct": {
+                "horizontal": {
+                  "ade": 291.4462642307743,
+                  "fde": 605.0208826496162
+                },
+                "vertical": {
+                  "ade": 30.70692907610127,
+                  "fde": 47.875786983714384
+                },
+                "three_d": {
+                  "ade": 294.96827338960634,
+                  "fde": 609.0189376721511
+                }
+              }
+            },
+            "paired_ade_delta_m": {}
+          }
+        },
+        "29": {
+          "all": {
+            "n_windows": 162,
+            "n_day_tracks": 162,
+            "errors_m": {
+              "constant_velocity": {
+                "horizontal": {
+                  "ade": 330.7163106386916,
+                  "fde": 711.3304164061017
+                },
+                "vertical": {
+                  "ade": 26.670000000000005,
+                  "fde": 47.22518518518517
+                },
+                "three_d": {
+                  "ade": 334.7783631393358,
+                  "fde": 717.5125675988206
+                }
+              },
+              "compact_residual": {
+                "horizontal": {
+                  "ade": 207.45384197570775,
+                  "fde": 408.03597057787096
+                },
+                "vertical": {
+                  "ade": 26.536712556060674,
+                  "fde": 39.120952758497516
+                },
+                "three_d": {
+                  "ade": 211.40430623887815,
+                  "fde": 412.28907237523646
+                }
+              },
+              "compact_direct": {
+                "horizontal": {
+                  "ade": 208.8285274619556,
+                  "fde": 411.6048920407789
+                },
+                "vertical": {
+                  "ade": 28.38543384820016,
+                  "fde": 39.23475896953065
+                },
+                "three_d": {
+                  "ade": 213.5885864792489,
+                  "fde": 415.9276561456133
+                }
+              },
+              "transformer_residual": {
+                "horizontal": {
+                  "ade": 203.84139277327446,
+                  "fde": 390.37796428779995
+                },
+                "vertical": {
+                  "ade": 26.788845984219982,
+                  "fde": 44.90210593996641
+                },
+                "three_d": {
+                  "ade": 207.9275064428185,
+                  "fde": 396.66529580809765
+                }
+              },
+              "transformer_direct": {
+                "horizontal": {
+                  "ade": 205.24319802563994,
+                  "fde": 410.88539461744404
+                },
+                "vertical": {
+                  "ade": 23.5579101108082,
+                  "fde": 36.77467327541776
+                },
+                "three_d": {
+                  "ade": 208.32638867240598,
+                  "fde": 414.2452676423398
+                }
+              }
+            },
+            "paired_ade_delta_m": {}
+          },
+          "arrival_proxy": {
+            "n_windows": 77,
+            "n_day_tracks": 77,
+            "errors_m": {
+              "constant_velocity": {
+                "horizontal": {
+                  "ade": 147.593659476308,
+                  "fde": 263.1995378532688
+                },
+                "vertical": {
+                  "ade": 18.406753246753237,
+                  "fde": 30.578961038961
+                },
+                "three_d": {
+                  "ade": 150.91367651429258,
+                  "fde": 268.35626867414913
+                }
+              },
+              "compact_residual": {
+                "horizontal": {
+                  "ade": 109.55572448664684,
+                  "fde": 181.3225153139374
+                },
+                "vertical": {
+                  "ade": 19.590110383312503,
+                  "fde": 28.257715470480267
+                },
+                "three_d": {
+                  "ade": 113.4368398983832,
+                  "fde": 185.9069279165361
+                }
+              },
+              "compact_direct": {
+                "horizontal": {
+                  "ade": 117.91262851031746,
+                  "fde": 209.81738584763667
+                },
+                "vertical": {
+                  "ade": 19.012034565590447,
+                  "fde": 19.46612638002866
+                },
+                "three_d": {
+                  "ade": 121.46117621213548,
+                  "fde": 211.80310137357287
+                }
+              },
+              "transformer_residual": {
+                "horizontal": {
+                  "ade": 94.99629447677073,
+                  "fde": 148.33509216161795
+                },
+                "vertical": {
+                  "ade": 18.73365893577465,
+                  "fde": 29.318807728545995
+                },
+                "three_d": {
+                  "ade": 99.18006145209708,
+                  "fde": 154.52342971488042
+                }
+              },
+              "transformer_direct": {
+                "horizontal": {
+                  "ade": 104.69261552907946,
+                  "fde": 184.35058537939994
+                },
+                "vertical": {
+                  "ade": 13.980372133709132,
+                  "fde": 20.85579019125406
+                },
+                "three_d": {
+                  "ade": 106.77556584827101,
+                  "fde": 186.81718123327406
+                }
+              }
+            },
+            "paired_ade_delta_m": {}
+          },
+          "departure_proxy": {
+            "n_windows": 85,
+            "n_day_tracks": 85,
+            "errors_m": {
+              "constant_velocity": {
+                "horizontal": {
+                  "ade": 496.60388875049796,
+                  "fde": 1117.2842710951386
+                },
+                "vertical": {
+                  "ade": 34.155529411764725,
+                  "fde": 62.304705882352955
+                },
+                "three_d": {
+                  "ade": 501.3381380820221,
+                  "fde": 1124.395332507052
+                }
+              },
+              "compact_residual": {
+                "horizontal": {
+                  "ade": 296.13801899520996,
+                  "fde": 613.4116888757873
+                },
+                "vertical": {
+                  "ade": 32.82951687725608,
+                  "fde": 48.9617677135249
+                },
+                "three_d": {
+                  "ade": 300.15130515909124,
+                  "fde": 617.3646620613531
+                }
+              },
+              "compact_direct": {
+                "horizontal": {
+                  "ade": 291.18763592402775,
+                  "fde": 594.4006329451548
+                },
+                "vertical": {
+                  "ade": 36.87663084538777,
+                  "fde": 57.14281437413833
+                },
+                "three_d": {
+                  "ade": 297.0451816623987,
+                  "fde": 600.8404881155794
+                }
+              },
+              "transformer_residual": {
+                "horizontal": {
+                  "ade": 302.4422465242249,
+                  "fde": 609.640330802106
+                },
+                "vertical": {
+                  "ade": 34.08589778104693,
+                  "fde": 59.018740790311966
+                },
+                "three_d": {
+                  "ade": 306.4398977873543,
+                  "fde": 616.0173392101887
+                }
+              },
+              "transformer_direct": {
+                "horizontal": {
+                  "ade": 296.3301962872301,
+                  "fde": 616.0992806330838
+                },
+                "vertical": {
+                  "ade": 32.234032748886186,
+                  "fde": 51.195308539895464
+                },
+                "three_d": {
+                  "ade": 300.31948699544586,
+                  "fde": 620.2683576834934
+                }
+              }
+            },
+            "paired_ade_delta_m": {}
+          }
+        },
+        "41": {
+          "all": {
+            "n_windows": 162,
+            "n_day_tracks": 162,
+            "errors_m": {
+              "constant_velocity": {
+                "horizontal": {
+                  "ade": 330.7163106386916,
+                  "fde": 711.3304164061017
+                },
+                "vertical": {
+                  "ade": 26.670000000000005,
+                  "fde": 47.22518518518517
+                },
+                "three_d": {
+                  "ade": 334.7783631393358,
+                  "fde": 717.5125675988206
+                }
+              },
+              "compact_residual": {
+                "horizontal": {
+                  "ade": 189.12659386793865,
+                  "fde": 374.95692225618245
+                },
+                "vertical": {
+                  "ade": 26.7006437683339,
+                  "fde": 38.9297559728279
+                },
+                "three_d": {
+                  "ade": 193.66742661471852,
+                  "fde": 380.3038031017293
+                }
+              },
+              "compact_direct": {
+                "horizontal": {
+                  "ade": 208.67175571092093,
+                  "fde": 404.87145003285684
+                },
+                "vertical": {
+                  "ade": 28.90615545791854,
+                  "fde": 36.883041864559985
+                },
+                "three_d": {
+                  "ade": 213.31801826929922,
+                  "fde": 408.86247886818916
+                }
+              },
+              "transformer_residual": {
+                "horizontal": {
+                  "ade": 207.40933860565335,
+                  "fde": 413.5391427325752
+                },
+                "vertical": {
+                  "ade": 27.17940784111321,
+                  "fde": 44.51151903230586
+                },
+                "three_d": {
+                  "ade": 211.92841321100423,
+                  "fde": 419.5819783327431
+                }
+              },
+              "transformer_direct": {
+                "horizontal": {
+                  "ade": 205.37582715674176,
+                  "fde": 412.0144181135991
+                },
+                "vertical": {
+                  "ade": 21.59756756662341,
+                  "fde": 32.03496821650752
+                },
+                "three_d": {
+                  "ade": 208.2533916676471,
+                  "fde": 414.8251036899317
+                }
+              }
+            },
+            "paired_ade_delta_m": {}
+          },
+          "arrival_proxy": {
+            "n_windows": 77,
+            "n_day_tracks": 77,
+            "errors_m": {
+              "constant_velocity": {
+                "horizontal": {
+                  "ade": 147.593659476308,
+                  "fde": 263.1995378532688
+                },
+                "vertical": {
+                  "ade": 18.406753246753237,
+                  "fde": 30.578961038961
+                },
+                "three_d": {
+                  "ade": 150.91367651429258,
+                  "fde": 268.35626867414913
+                }
+              },
+              "compact_residual": {
+                "horizontal": {
+                  "ade": 105.41953678622248,
+                  "fde": 168.9708891490524
+                },
+                "vertical": {
+                  "ade": 19.70073291618319,
+                  "fde": 32.815085565829
+                },
+                "three_d": {
+                  "ade": 109.50690110761626,
+                  "fde": 175.93081186602578
+                }
+              },
+              "compact_direct": {
+                "horizontal": {
+                  "ade": 99.86431961956436,
+                  "fde": 158.57832156039763
+                },
+                "vertical": {
+                  "ade": 15.94418870473837,
+                  "fde": 20.248841375375726
+                },
+                "three_d": {
+                  "ade": 102.42324229318987,
+                  "fde": 160.88850533236234
+                }
+              },
+              "transformer_residual": {
+                "horizontal": {
+                  "ade": 106.24965003700278,
+                  "fde": 172.51678716949468
+                },
+                "vertical": {
+                  "ade": 20.196532253092535,
+                  "fde": 30.875435224157602
+                },
+                "three_d": {
+                  "ade": 111.03789819003109,
+                  "fde": 179.56190898881363
+                }
+              },
+              "transformer_direct": {
+                "horizontal": {
+                  "ade": 113.54271418769649,
+                  "fde": 199.45132196428625
+                },
+                "vertical": {
+                  "ade": 12.965136665823136,
+                  "fde": 14.688806354473167
+                },
+                "three_d": {
+                  "ade": 115.5821621069219,
+                  "fde": 200.74681375049448
+                }
+              }
+            },
+            "paired_ade_delta_m": {}
+          },
+          "departure_proxy": {
+            "n_windows": 85,
+            "n_day_tracks": 85,
+            "errors_m": {
+              "constant_velocity": {
+                "horizontal": {
+                  "ade": 496.60388875049796,
+                  "fde": 1117.2842710951386
+                },
+                "vertical": {
+                  "ade": 34.155529411764725,
+                  "fde": 62.304705882352955
+                },
+                "three_d": {
+                  "ade": 501.3381380820221,
+                  "fde": 1124.395332507052
+                }
+              },
+              "compact_residual": {
+                "horizontal": {
+                  "ade": 264.95533969490504,
+                  "fde": 561.5560346002885
+                },
+                "vertical": {
+                  "ade": 33.04173948145867,
+                  "fde": 44.46892798857985
+                },
+                "three_d": {
+                  "ade": 269.9069614858582,
+                  "fde": 565.4416892799547
+                }
+              },
+              "compact_direct": {
+                "horizontal": {
+                  "ade": 307.23849193485563,
+                  "fde": 627.9840487667317
+                },
+                "vertical": {
+                  "ade": 40.64817239903469,
+                  "fde": 51.951670542997476
+                },
+                "three_d": {
+                  "ade": 313.77563885942186,
+                  "fde": 633.4977254829971
+                }
+              },
+              "transformer_residual": {
+                "horizontal": {
+                  "ade": 299.0481153090191,
+                  "fde": 631.8770413014834
+                },
+                "vertical": {
+                  "ade": 33.50507160908488,
+                  "fde": 56.8642067173343
+                },
+                "three_d": {
+                  "ade": 303.32335034765055,
+                  "fde": 637.0119235031262
+                }
+              },
+              "transformer_direct": {
+                "horizontal": {
+                  "ade": 288.56582361105336,
+                  "fde": 604.5715758018001
+                },
+                "vertical": {
+                  "ade": 29.417534382642486,
+                  "fde": 47.74855013858571
+                },
+                "three_d": {
+                  "ade": 292.2026231520687,
+                  "fde": 608.7548486938927
+                }
+              }
+            },
+            "paired_ade_delta_m": {}
+          }
+        }
+      },
+      "comparison": {
+        "arrival_proxy": {
+          "n": 77,
+          "ensemble": {
+            "compact_residual": {
+              "best_of_20_mean_m": 83.29673882469869,
+              "best_of_20_endpoint_m": 77.16894268071185,
+              "joint_energy_m": 229.60530137974467
+            },
+            "compact_direct": {
+              "best_of_20_mean_m": 113.30971952394854,
+              "best_of_20_endpoint_m": 82.57034238917534,
+              "joint_energy_m": 227.19669580267276
+            },
+            "transformer_residual": {
+              "best_of_20_mean_m": 74.48428533464762,
+              "best_of_20_endpoint_m": 75.07665326719949,
+              "joint_energy_m": 227.6161783959378
+            },
+            "transformer_direct": {
+              "best_of_20_mean_m": 90.05625500832016,
+              "best_of_20_endpoint_m": 86.35306312319467,
+              "joint_energy_m": 224.68442027141813
+            }
+          },
+          "paired_three_d_mean": {
+            "compact_residual_minus_constant_velocity": {
+              "mean": -38.78465679843836,
+              "ci95": [
+                -58.19892308884193,
+                -20.90285436119586
+              ]
+            },
+            "compact_direct_minus_constant_velocity": {
+              "mean": -42.78888168639246,
+              "ci95": [
+                -70.37591168821652,
+                -19.88017613002761
+              ]
+            },
+            "transformer_residual_minus_constant_velocity": {
+              "mean": -41.61724321938719,
+              "ci95": [
+                -59.36916915732682,
+                -25.07802451569904
+              ]
+            },
+            "transformer_direct_minus_constant_velocity": {
+              "mean": -43.23764933451201,
+              "ci95": [
+                -69.95127423466208,
+                -21.14296104763903
+              ]
+            },
+            "transformer_residual_minus_compact_residual": {
+              "mean": -2.8325864209488265,
+              "ci95": [
+                -8.778571243398218,
+                3.4190497919200338
+              ]
+            },
+            "transformer_direct_minus_compact_direct": {
+              "mean": -0.44876764811955433,
+              "ci95": [
+                -10.852937478606005,
+                10.320326270001747
+              ]
+            },
+            "transformer_residual_minus_transformer_direct": {
+              "mean": 1.6204061151248201,
+              "ci95": [
+                -10.97153353850103,
+                17.06702733489411
+              ]
+            },
+            "compact_residual_minus_compact_direct": {
+              "mean": 4.004224887954091,
+              "ci95": [
+                -7.268191860595858,
+                18.115143656720498
+              ]
+            }
+          },
+          "by_date": {
+            "2022-06-04": {
+              "constant_velocity": 169.52455972095376,
+              "compact_residual": 130.4001977407534,
+              "compact_direct": 106.14175694124722,
+              "transformer_residual": 129.2024527652266,
+              "transformer_direct": 106.52247519803988
+            },
+            "2022-06-06": {
+              "constant_velocity": 117.81222564199166,
+              "compact_residual": 110.68015339135091,
+              "compact_direct": 124.01386515942295,
+              "transformer_residual": 106.80167535968232,
+              "transformer_direct": 102.70552382466111
+            },
+            "2022-06-08": {
+              "constant_velocity": 163.6500964001374,
+              "compact_residual": 91.70886833818905,
+              "compact_direct": 101.92863522953759,
+              "transformer_residual": 91.22922929757235,
+              "transformer_direct": 95.17067845484104
+            },
+            "2022-06-10": {
+              "constant_velocity": 152.28639373905696,
+              "compact_residual": 113.61240093913185,
+              "compact_direct": 100.58975953813258,
+              "transformer_residual": 108.02091746064582,
+              "transformer_direct": 124.80637120133031
+            }
+          }
+        },
+        "departure_proxy": {
+          "n": 85,
+          "ensemble": {
+            "compact_residual": {
+              "best_of_20_mean_m": 159.41926085035277,
+              "best_of_20_endpoint_m": 276.6495691337728,
+              "joint_energy_m": 640.8222717261331
+            },
+            "compact_direct": {
+              "best_of_20_mean_m": 180.26004256675148,
+              "best_of_20_endpoint_m": 243.18163409220048,
+              "joint_energy_m": 662.6934676021524
+            },
+            "transformer_residual": {
+              "best_of_20_mean_m": 166.46951510373825,
+              "best_of_20_endpoint_m": 273.54425011261833,
+              "joint_energy_m": 731.3642342391773
+            },
+            "transformer_direct": {
+              "best_of_20_mean_m": 183.17802273798185,
+              "best_of_20_endpoint_m": 264.44838574892407,
+              "joint_energy_m": 664.9081494898589
+            }
+          },
+          "paired_three_d_mean": {
+            "compact_residual_minus_constant_velocity": {
+              "mean": -218.0796424554109,
+              "ci95": [
+                -312.3353919327704,
+                -128.87882211094634
+              ]
+            },
+            "compact_direct_minus_constant_velocity": {
+              "mean": -195.8687773234681,
+              "ci95": [
+                -295.7101049987443,
+                -100.67556870228897
+              ]
+            },
+            "transformer_residual_minus_constant_velocity": {
+              "mean": -169.17596147846848,
+              "ci95": [
+                -268.0056826573412,
+                -76.34931943514805
+              ]
+            },
+            "transformer_direct_minus_constant_velocity": {
+              "mean": -205.5080102363151,
+              "ci95": [
+                -300.987628105458,
+                -117.40630917519995
+              ]
+            },
+            "transformer_residual_minus_compact_residual": {
+              "mean": 48.90368097694246,
+              "ci95": [
+                30.43696602462238,
+                66.79921598256026
+              ]
+            },
+            "transformer_direct_minus_compact_direct": {
+              "mean": -9.639232912847035,
+              "ci95": [
+                -35.72418371716957,
+                15.117092229812744
+              ]
+            },
+            "transformer_residual_minus_transformer_direct": {
+              "mean": 36.33204875784663,
+              "ci95": [
+                15.685906650990738,
+                57.27542249783154
+              ]
+            },
+            "compact_residual_minus_compact_direct": {
+              "mean": -22.21086513194287,
+              "ci95": [
+                -43.02021175006745,
+                -2.7284209613450665
+              ]
+            }
+          },
+          "by_date": {
+            "2022-06-04": {
+              "constant_velocity": 284.51248588553005,
+              "compact_residual": 298.9778908886671,
+              "compact_direct": 329.25073689724303,
+              "transformer_residual": 365.12426494399597,
+              "transformer_direct": 323.1813474429271
+            },
+            "2022-06-06": {
+              "constant_velocity": 390.8236496143895,
+              "compact_residual": 267.70001184607156,
+              "compact_direct": 276.7302734963673,
+              "transformer_residual": 324.966716623076,
+              "transformer_direct": 257.483639294558
+            },
+            "2022-06-08": {
+              "constant_velocity": 735.7055988783484,
+              "compact_residual": 219.5051408543415,
+              "compact_direct": 260.49556502006743,
+              "transformer_residual": 260.64752203894636,
+              "transformer_direct": 250.87724301098825
+            },
+            "2022-06-10": {
+              "constant_velocity": 583.1504626738048,
+              "compact_residual": 349.8868129541391,
+              "compact_direct": 357.5424769414186,
+              "transformer_residual": 381.31566254936797,
+              "transformer_direct": 353.91889519791266
+            }
+          }
+        }
+      }
+    }
+  }
+}

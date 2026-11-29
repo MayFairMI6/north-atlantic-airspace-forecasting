@@ -1,0 +1,19 @@
+{
+  "anchor": "https://arxiv.org/html/2609.16528v1#S5",
+  "scope": "Matched local benchmark of a paper-inspired block-causal Transformer on frozen JFK terminal flights. Uses a fresh local implementation and does not reproduce the published Bay Area experiment.",
+  "input": "Six most recent east, north, altitude positions and their relative timestamps. Position vectors are relative to the forecast cutoff and divided by 100 metres.",
+  "targets": "Six three-dimensional positions at five-second intervals through 30 seconds. Direct and two-point constant-velocity residual targets crossed with both architectures.",
+  "arms": ["constant_velocity", "compact_residual", "compact_direct", "transformer_residual", "transformer_direct"],
+  "training_seeds": [17, 29, 41],
+  "updates": 1500,
+  "batch_size": 128,
+  "learning_rate": 0.001,
+  "draws": 20,
+  "euler_steps": 20,
+  "transformer_width": 32,
+  "transformer_heads": 4,
+  "transformer_depth": 2,
+  "primary": "Three-dimensional mean displacement error of the equal-weight point forecast on later arrivals and departures. Report original cohort and 30-second, horizontal and vertical errors separately.",
+  "secondary": "Best-of-twenty mean and endpoint errors, independently minimized using the recorded future. Also report energy score over the whole path.",
+  "uncertainty": "Show per-seed variation and paired flight-bootstrap intervals on seed-averaged per-flight errors. The later dates have already appeared in earlier project experiments."
+}

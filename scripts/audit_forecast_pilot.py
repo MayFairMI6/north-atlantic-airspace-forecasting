@@ -3,13 +3,14 @@ import collections
 import csv
 import hashlib
 import json
+import runpy
 from pathlib import Path
 import numpy as np
-from forecast_flow_pilot import indices, prepare
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'outputs/forecast_pilot'
 RUN = OUT / 'run_584141'
+FROZEN_FORECAST = RUN / 'code_snapshot/forecast_flow_pilot.py'
 
 def main():
     checks = []
@@ -25,7 +26,10 @@ def main():
     data = np.load(data_path)
     check('Completed result and frozen window hash', result['complete'] and hashlib.sha256(data_path.read_bytes()).hexdigest() == result['data_sha256'])
     for name, digest in protocol['script_sha256'].items():
-        check('Frozen script hash: '+name, hashlib.sha256((ROOT/'scripts'/name).read_bytes()).hexdigest() == digest)
+        path = FROZEN_FORECAST if name == FROZEN_FORECAST.name else ROOT/'scripts'/name
+        check('Frozen script hash: '+name, hashlib.sha256(path.read_bytes()).hexdigest() == digest)
+    frozen = runpy.run_path(str(FROZEN_FORECAST))
+    indices, prepare = frozen['indices'], frozen['prepare']
     rows_by_file = {}
     for entry in source['files']:
         p = ROOT/entry['file']
@@ -72,13 +76,13 @@ def main():
         old = result['policies'][policy]['metrics']['all']
         check(policy+': independent float64 recomputation of all seven metrics', all(np.isclose(v,old[k],rtol=1e-6,atol=1e-5) for k,v in metrics.items()))
         summaries[policy] = {k:float(v) for k,v in metrics.items()}
-    audit = dict(passed=True,checks=checks,scope='Automated consistency checks plus same-agent source review; not an independent human audit',metrics=summaries,source_windows=sum(counter.values()),limitations=[
+    audit = dict(passed=True,checks=checks,scope='Automated consistency checks plus same-agent source review; not an independent human audit',metrics=summaries,source_windows=sum(counter.values()),frozen_forecaster=str(FROZEN_FORECAST.relative_to(ROOT)),limitations=[
         'Whole-window altitude/speed/interpolation/jump filters condition cohort inclusion on the future; forecast inputs remain causal, but evaluation is conditional on a clean low-speed future.',
         'energy_score is a time-average of marginal 2D empirical energy scores (V-statistic), not a joint 12D trajectory score or calibration proof.',
         'Change-focused policy ranks scores at candidate indices 0..9; changes use two following displacements within the observed prefix. It is retrospective, not a streaming instantaneous detector.',
         'Uniform policy is a fixed spaced schedule with the final two states forced in; it is not perfectly equidistant.',
         'Disjoint numeric IDs do not prove distinct physical aircraft across days; no aircraft-identity generalization claim.',
-        'Four hours at one airport, one seed and correlated within-aircraft windows limit inference. No significance claim.',
+        'One contributing hour per split at one airport, one seed and correlated within-aircraft windows limit inference. No significance claim.',
         'No new run or paid call performed.'
     ])
     (OUT/'code_data_audit.json').write_text(json.dumps(audit,indent=2)+'\n')

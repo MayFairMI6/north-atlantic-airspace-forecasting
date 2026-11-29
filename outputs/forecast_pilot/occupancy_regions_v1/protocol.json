@@ -1,0 +1,11 @@
+{
+  "anchor": "https://arxiv.org/abs/2609.16528",
+  "target": 0.8,
+  "method": "Horizon- and phase-specific fixed disk around each raw point forecast (recent-history ensemble mean or two-point constant velocity). Radius is the ceil((n+1)*0.8)-th horizontal error in the calibration block. No model weights, trajectory paths, or probability values change.",
+  "jfk_calibration": "The reserved 175-flight July 26–August 6 block from occupancy_holdout_v1.",
+  "heathrow_calibration_sensitivity": "The 363 previously inspected August 8–18 Heathrow departures. Report local radii separately from blind transfer of the frozen JFK departure radii.",
+  "test_dates": ["2022-09-01", "2022-09-03", "2022-09-05", "2022-09-07", "2022-09-09", "2022-09-11"],
+  "test_selection": "The next six alternating dates in the source archive after August 30. Airport cohorts exclude all known same-airport development/evaluation date IDs and prior saved IDs and are mutually flight-disjoint.",
+  "primary": "Observed horizontal coverage, area, and mean forecast error at +30 seconds. Show the 100 m raw ensemble region as a reference; it is an empirical draw-mass region, not an 80% prediction-coverage target.",
+  "scope": "Coverage is marginal at each horizon; report observed per-date variation and descriptive paired date-bootstrap intervals. The exchangeability assumption is not established for date-shifted data."
+}

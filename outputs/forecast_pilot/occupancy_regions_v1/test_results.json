@@ -1,0 +1,597 @@
+{
+  "fit_sha256": "74efbd8e877040b1ca7449b522a7260b6124ca12f4d76dba6ffbb6b25adc7cc6",
+  "protocol_sha256": "4e0459515a5bb00a77cfb3da1bf01c5200b6975ee1d03a39cabe40dd258b0d4d",
+  "horizons_seconds": [
+    5,
+    10,
+    15,
+    20,
+    25,
+    30
+  ],
+  "sources": {
+    "2022-09-01": "414febb3a0b8b02e9fcc4253126088871059300c1c2ef3ac1b44a51d347ee004",
+    "2022-09-03": "225a7145769da01aa2590974f2ec6fe64811c46e59d55bc7338fe9894c00fc4d",
+    "2022-09-05": "de23ca49d93bf33c3eb3d8b4774a0691367bc2022264630d75461df488df6262",
+    "2022-09-07": "6d3c2e6d6fa5a1bbdab88ea62b78d0145224fb8811015a1b6193088d54d0004e",
+    "2022-09-09": "147099cc687fbbcbf83955a7ef23ee4a9ee659cada7d139e428d8e2c77b44463",
+    "2022-09-11": "041ea6217f535724cad2c0f157306eceb5336c2df0e35d878636f0d7e0c50534"
+  },
+  "airports": {
+    "jfk": {
+      "source_coverage": [
+        {
+          "date": "2022-09-01",
+          "split": "test",
+          "source": "data/private/international_surface_transfer_v1/raw/2022-09-01_columns.parquet",
+          "sha256": "414febb3a0b8b02e9fcc4253126088871059300c1c2ef3ac1b44a51d347ee004",
+          "raw_rows": 24849,
+          "tracks": 41,
+          "arrival_proxy_eligible": 20,
+          "arrival_proxy_scoreable": 20,
+          "departure_proxy_rejected_prefix_altitude_jump": 355,
+          "departure_proxy_eligible": 21,
+          "departure_proxy_scoreable": 21,
+          "arrival_proxy_rejected_prefix_altitude_jump": 1
+        },
+        {
+          "date": "2022-09-03",
+          "split": "test",
+          "source": "data/private/international_surface_transfer_v1/raw/2022-09-03_columns.parquet",
+          "sha256": "225a7145769da01aa2590974f2ec6fe64811c46e59d55bc7338fe9894c00fc4d",
+          "raw_rows": 14269,
+          "tracks": 25,
+          "departure_proxy_eligible": 8,
+          "departure_proxy_scoreable": 8,
+          "arrival_proxy_eligible": 17,
+          "arrival_proxy_scoreable": 17,
+          "departure_proxy_rejected_prefix_altitude_jump": 3
+        },
+        {
+          "date": "2022-09-05",
+          "split": "test",
+          "source": "data/private/international_surface_transfer_v1/raw/2022-09-05_columns.parquet",
+          "sha256": "de23ca49d93bf33c3eb3d8b4774a0691367bc2022264630d75461df488df6262",
+          "raw_rows": 18881,
+          "tracks": 39,
+          "arrival_proxy_eligible": 19,
+          "arrival_proxy_scoreable": 19,
+          "departure_proxy_eligible": 20,
+          "departure_proxy_scoreable": 20,
+          "departure_proxy_rejected_prefix_altitude_jump": 58
+        },
+        {
+          "date": "2022-09-07",
+          "split": "test",
+          "source": "data/private/international_surface_transfer_v1/raw/2022-09-07_columns.parquet",
+          "sha256": "6d3c2e6d6fa5a1bbdab88ea62b78d0145224fb8811015a1b6193088d54d0004e",
+          "raw_rows": 21269,
+          "tracks": 42,
+          "arrival_proxy_eligible": 20,
+          "arrival_proxy_scoreable": 20,
+          "departure_proxy_eligible": 22,
+          "departure_proxy_scoreable": 22,
+          "departure_proxy_rejected_prefix_altitude_jump": 48
+        },
+        {
+          "date": "2022-09-09",
+          "split": "test",
+          "source": "data/private/international_surface_transfer_v1/raw/2022-09-09_columns.parquet",
+          "sha256": "147099cc687fbbcbf83955a7ef23ee4a9ee659cada7d139e428d8e2c77b44463",
+          "raw_rows": 22152,
+          "tracks": 42,
+          "departure_proxy_rejected_prefix_altitude_jump": 17,
+          "departure_proxy_eligible": 24,
+          "departure_proxy_scoreable": 24,
+          "arrival_proxy_eligible": 18,
+          "arrival_proxy_scoreable": 18,
+          "arrival_proxy_rejected_prefix_altitude_jump": 52
+        },
+        {
+          "date": "2022-09-11",
+          "split": "test",
+          "source": "data/private/international_surface_transfer_v1/raw/2022-09-11_columns.parquet",
+          "sha256": "041ea6217f535724cad2c0f157306eceb5336c2df0e35d878636f0d7e0c50534",
+          "raw_rows": 19927,
+          "tracks": 39,
+          "arrival_proxy_eligible": 19,
+          "arrival_proxy_scoreable": 19,
+          "departure_proxy_rejected_prefix_altitude_jump": 12,
+          "departure_proxy_eligible": 20,
+          "departure_proxy_scoreable": 20
+        }
+      ],
+      "phases": {
+        "arrival_proxy": {
+          "flights": 113,
+          "methods": {
+            "raw_grid": {
+              "coverage": [
+                0.8938053097345132,
+                0.8495575221238938,
+                0.8141592920353983,
+                0.7433628318584071,
+                0.672566371681416,
+                0.5398230088495575
+              ],
+              "mean_area_m2": [
+                29026.548672566372,
+                55309.734513274336,
+                65929.20353982301,
+                97699.11504424778,
+                118141.59292035399,
+                136637.16814159293
+              ],
+              "endpoint_hits": 61,
+              "endpoint_coverage_by_date": {
+                "2022-09-01": 0.65,
+                "2022-09-03": 0.17647058823529413,
+                "2022-09-05": 0.5263157894736842,
+                "2022-09-07": 0.85,
+                "2022-09-09": 0.5,
+                "2022-09-11": 0.47368421052631576
+              },
+              "cell_brier": [
+                0.5719469026548674,
+                0.7943805309734516,
+                0.8559734513274337,
+                0.9179646017699112,
+                0.9647345132743362,
+                0.9927433628318583
+              ]
+            },
+            "jfk_flow_disk": {
+              "coverage": [
+                0.7964601769911505,
+                0.6991150442477876,
+                0.7787610619469026,
+                0.8141592920353983,
+                0.7876106194690266,
+                0.7699115044247787
+              ],
+              "mean_area_m2": [
+                11276.795177320393,
+                22026.979528125335,
+                46217.082801657656,
+                94033.5862205712,
+                139441.96094832945,
+                237959.10523434635
+              ],
+              "endpoint_hits": 87,
+              "endpoint_coverage_by_date": {
+                "2022-09-01": 0.55,
+                "2022-09-03": 0.6470588235294118,
+                "2022-09-05": 0.8421052631578947,
+                "2022-09-07": 0.95,
+                "2022-09-09": 0.6666666666666666,
+                "2022-09-11": 0.9473684210526315
+              }
+            },
+            "jfk_cv_disk": {
+              "coverage": [
+                0.7787610619469026,
+                0.7610619469026548,
+                0.8053097345132744,
+                0.7699115044247787,
+                0.7964601769911505,
+                0.7699115044247787
+              ],
+              "mean_area_m2": [
+                15803.755117861325,
+                33605.29767931997,
+                68858.52046565617,
+                132519.93408789314,
+                221294.40575318813,
+                323705.96885456063
+              ],
+              "endpoint_hits": 87,
+              "endpoint_coverage_by_date": {
+                "2022-09-01": 0.65,
+                "2022-09-03": 0.7647058823529411,
+                "2022-09-05": 0.7368421052631579,
+                "2022-09-07": 0.95,
+                "2022-09-09": 0.8333333333333334,
+                "2022-09-11": 0.6842105263157895
+              }
+            }
+          },
+          "horizontal_mean_error_m": {
+            "flow": [
+              46.32744114536601,
+              74.26559147169243,
+              96.69347060127994,
+              130.2471568606045,
+              158.42245945136366,
+              209.46299151616813
+            ],
+            "cv": [
+              49.93815925005224,
+              77.32920636383545,
+              111.18941903766496,
+              158.09832433504158,
+              190.29039272724387,
+              256.13694429757436
+            ]
+          },
+          "jfk_disk_flow_minus_cv_coverage_30s": {
+            "mean": 0.0,
+            "date_bootstrap95": [
+              -0.10909090909090909,
+              0.12173913043478261
+            ]
+          }
+        },
+        "departure_proxy": {
+          "flights": 115,
+          "methods": {
+            "raw_grid": {
+              "coverage": [
+                0.6260869565217392,
+                0.5130434782608696,
+                0.3565217391304348,
+                0.23478260869565218,
+                0.10434782608695652,
+                0.10434782608695652
+              ],
+              "mean_area_m2": [
+                29565.217391304348,
+                73478.26086956522,
+                131913.04347826086,
+                158782.60869565216,
+                171217.39130434784,
+                179913.04347826086
+              ],
+              "endpoint_hits": 12,
+              "endpoint_coverage_by_date": {
+                "2022-09-01": 0.09523809523809523,
+                "2022-09-03": 0.125,
+                "2022-09-05": 0.0,
+                "2022-09-07": 0.13636363636363635,
+                "2022-09-09": 0.125,
+                "2022-09-11": 0.15
+              },
+              "cell_brier": [
+                0.8733043478260869,
+                0.998608695652174,
+                1.0468695652173912,
+                1.050565217391304,
+                1.0535217391304346,
+                1.0487826086956527
+              ]
+            },
+            "jfk_flow_disk": {
+              "coverage": [
+                0.5391304347826087,
+                0.6347826086956522,
+                0.6608695652173913,
+                0.6782608695652174,
+                0.782608695652174,
+                0.8
+              ],
+              "mean_area_m2": [
+                18633.570350566657,
+                85514.7369857795,
+                270086.18265663454,
+                669769.5089552797,
+                1595497.4028149245,
+                3253743.766034072
+              ],
+              "endpoint_hits": 92,
+              "endpoint_coverage_by_date": {
+                "2022-09-01": 0.6190476190476191,
+                "2022-09-03": 0.625,
+                "2022-09-05": 0.9,
+                "2022-09-07": 0.7727272727272727,
+                "2022-09-09": 0.875,
+                "2022-09-11": 0.9
+              }
+            },
+            "jfk_cv_disk": {
+              "coverage": [
+                0.7217391304347827,
+                0.8608695652173913,
+                0.8869565217391304,
+                0.8869565217391304,
+                0.9130434782608695,
+                0.8956521739130435
+              ],
+              "mean_area_m2": [
+                43244.51008728146,
+                351394.8238002011,
+                1343141.534932842,
+                3505282.970528428,
+                7688012.643049267,
+                14412885.517215012
+              ],
+              "endpoint_hits": 103,
+              "endpoint_coverage_by_date": {
+                "2022-09-01": 0.8571428571428571,
+                "2022-09-03": 0.75,
+                "2022-09-05": 0.85,
+                "2022-09-07": 1.0,
+                "2022-09-09": 0.875,
+                "2022-09-11": 0.95
+              }
+            }
+          },
+          "horizontal_mean_error_m": {
+            "flow": [
+              91.65774316142719,
+              163.14378523942673,
+              271.42892053794117,
+              406.54324256155945,
+              549.3968718296347,
+              721.1927443806678
+            ],
+            "cv": [
+              100.31438477614824,
+              193.64345872965995,
+              335.98721183814854,
+              529.2770720615408,
+              755.4061156651359,
+              1044.6137120996957
+            ]
+          },
+          "jfk_disk_flow_minus_cv_coverage_30s": {
+            "mean": -0.09565217391304348,
+            "date_bootstrap95": [
+              -0.19298245614035087,
+              0.0
+            ]
+          }
+        }
+      }
+    },
+    "heathrow": {
+      "source_coverage": [
+        {
+          "date": "2022-09-01",
+          "split": "test",
+          "source": "data/private/international_surface_transfer_v1/raw/2022-09-01_columns.parquet",
+          "sha256": "414febb3a0b8b02e9fcc4253126088871059300c1c2ef3ac1b44a51d347ee004",
+          "raw_rows": 19013,
+          "tracks": 70,
+          "departure_proxy_rejected_prefix_altitude_jump": 707,
+          "departure_proxy_eligible": 65,
+          "departure_proxy_scoreable": 63,
+          "departure_proxy_unscoreable_future_altitude_jump": 2
+        },
+        {
+          "date": "2022-09-03",
+          "split": "test",
+          "source": "data/private/international_surface_transfer_v1/raw/2022-09-03_columns.parquet",
+          "sha256": "225a7145769da01aa2590974f2ec6fe64811c46e59d55bc7338fe9894c00fc4d",
+          "raw_rows": 16273,
+          "tracks": 60,
+          "departure_proxy_eligible": 52,
+          "departure_proxy_scoreable": 49,
+          "departure_proxy_rejected_prefix_altitude_jump": 868,
+          "departure_proxy_unscoreable_future_altitude_jump": 3
+        },
+        {
+          "date": "2022-09-05",
+          "split": "test",
+          "source": "data/private/international_surface_transfer_v1/raw/2022-09-05_columns.parquet",
+          "sha256": "de23ca49d93bf33c3eb3d8b4774a0691367bc2022264630d75461df488df6262",
+          "raw_rows": 20784,
+          "tracks": 73,
+          "departure_proxy_rejected_prefix_altitude_jump": 905,
+          "departure_proxy_eligible": 67,
+          "departure_proxy_unscoreable_future_altitude_jump": 3,
+          "departure_proxy_scoreable": 64
+        },
+        {
+          "date": "2022-09-07",
+          "split": "test",
+          "source": "data/private/international_surface_transfer_v1/raw/2022-09-07_columns.parquet",
+          "sha256": "6d3c2e6d6fa5a1bbdab88ea62b78d0145224fb8811015a1b6193088d54d0004e",
+          "raw_rows": 21490,
+          "tracks": 73,
+          "departure_proxy_rejected_prefix_altitude_jump": 1225,
+          "departure_proxy_eligible": 64,
+          "departure_proxy_scoreable": 61,
+          "departure_proxy_unscoreable_future_altitude_jump": 3
+        },
+        {
+          "date": "2022-09-09",
+          "split": "test",
+          "source": "data/private/international_surface_transfer_v1/raw/2022-09-09_columns.parquet",
+          "sha256": "147099cc687fbbcbf83955a7ef23ee4a9ee659cada7d139e428d8e2c77b44463",
+          "raw_rows": 21680,
+          "tracks": 75,
+          "departure_proxy_rejected_prefix_altitude_jump": 1064,
+          "departure_proxy_eligible": 69,
+          "departure_proxy_scoreable": 67,
+          "departure_proxy_unscoreable_future_altitude_jump": 2
+        },
+        {
+          "date": "2022-09-11",
+          "split": "test",
+          "source": "data/private/international_surface_transfer_v1/raw/2022-09-11_columns.parquet",
+          "sha256": "041ea6217f535724cad2c0f157306eceb5336c2df0e35d878636f0d7e0c50534",
+          "raw_rows": 19103,
+          "tracks": 71,
+          "departure_proxy_eligible": 62,
+          "departure_proxy_scoreable": 58,
+          "departure_proxy_rejected_prefix_altitude_jump": 792,
+          "departure_proxy_unscoreable_future_altitude_jump": 4
+        }
+      ],
+      "phases": {
+        "departure_proxy": {
+          "flights": 362,
+          "methods": {
+            "raw_grid": {
+              "coverage": [
+                0.4281767955801105,
+                0.19613259668508287,
+                0.11878453038674033,
+                0.09944751381215469,
+                0.055248618784530384,
+                0.03038674033149171
+              ],
+              "mean_area_m2": [
+                33977.900552486186,
+                78922.65193370165,
+                118839.77900552486,
+                144198.8950276243,
+                163287.29281767955,
+                174475.13812154697
+              ],
+              "endpoint_hits": 11,
+              "endpoint_coverage_by_date": {
+                "2022-09-01": 0.1111111111111111,
+                "2022-09-03": 0.0,
+                "2022-09-05": 0.015625,
+                "2022-09-07": 0.01639344262295082,
+                "2022-09-09": 0.014925373134328358,
+                "2022-09-11": 0.017241379310344827
+              },
+              "cell_brier": [
+                1.01360497237569,
+                1.090124309392265,
+                1.0849585635359118,
+                1.0746961325966824,
+                1.0657734806629824,
+                1.0606077348066303
+              ]
+            },
+            "jfk_flow_disk": {
+              "coverage": [
+                0.3259668508287293,
+                0.27348066298342544,
+                0.3011049723756906,
+                0.35359116022099446,
+                0.40607734806629836,
+                0.4972375690607735
+              ],
+              "mean_area_m2": [
+                18633.570350566806,
+                85514.73698578004,
+                270086.18265663215,
+                669769.5089552767,
+                1595497.4028149205,
+                3253743.7660341007
+              ],
+              "endpoint_hits": 180,
+              "endpoint_coverage_by_date": {
+                "2022-09-01": 0.6031746031746031,
+                "2022-09-03": 0.5102040816326531,
+                "2022-09-05": 0.5625,
+                "2022-09-07": 0.39344262295081966,
+                "2022-09-09": 0.3880597014925373,
+                "2022-09-11": 0.5344827586206896
+              }
+            },
+            "jfk_cv_disk": {
+              "coverage": [
+                0.919889502762431,
+                0.9558011049723757,
+                0.9613259668508287,
+                0.9613259668508287,
+                0.9723756906077348,
+                0.9640883977900553
+              ],
+              "mean_area_m2": [
+                43244.51008728146,
+                351394.82380020304,
+                1343141.5349328488,
+                3505282.970528441,
+                7688012.643049249,
+                14412885.517214872
+              ],
+              "endpoint_hits": 349,
+              "endpoint_coverage_by_date": {
+                "2022-09-01": 0.8888888888888888,
+                "2022-09-03": 1.0,
+                "2022-09-05": 0.96875,
+                "2022-09-07": 0.9836065573770492,
+                "2022-09-09": 0.9701492537313433,
+                "2022-09-11": 0.9827586206896551
+              }
+            },
+            "heathrow_flow_disk": {
+              "coverage": [
+                0.5441988950276243,
+                0.5248618784530387,
+                0.6878453038674033,
+                0.7845303867403315,
+                0.8259668508287292,
+                0.8591160220994475
+              ],
+              "mean_area_m2": [
+                43757.652181388694,
+                246407.720549245,
+                849064.3841231661,
+                2167023.1977061825,
+                4683016.470928837,
+                8180410.860199484
+              ],
+              "endpoint_hits": 311,
+              "endpoint_coverage_by_date": {
+                "2022-09-01": 0.7142857142857143,
+                "2022-09-03": 0.9183673469387755,
+                "2022-09-05": 0.828125,
+                "2022-09-07": 0.8852459016393442,
+                "2022-09-09": 0.9104477611940298,
+                "2022-09-11": 0.9137931034482759
+              }
+            },
+            "heathrow_cv_disk": {
+              "coverage": [
+                0.8342541436464088,
+                0.8287292817679558,
+                0.850828729281768,
+                0.8287292817679558,
+                0.8397790055248618,
+                0.8176795580110497
+              ],
+              "mean_area_m2": [
+                31056.14345753686,
+                206934.25599879684,
+                726008.8327323478,
+                1615091.5379326313,
+                3286682.3688144474,
+                5372226.722707498
+              ],
+              "endpoint_hits": 296,
+              "endpoint_coverage_by_date": {
+                "2022-09-01": 0.6984126984126984,
+                "2022-09-03": 0.8775510204081632,
+                "2022-09-05": 0.84375,
+                "2022-09-07": 0.819672131147541,
+                "2022-09-09": 0.8656716417910447,
+                "2022-09-11": 0.8103448275862069
+              }
+            }
+          },
+          "horizontal_mean_error_m": {
+            "flow": [
+              112.89539055341858,
+              264.1976280679267,
+              425.1977073561398,
+              611.0892577770081,
+              864.889699239877,
+              1090.4201100311889
+            ],
+            "cv": [
+              60.271957397841064,
+              134.05961299407085,
+              239.5497021283282,
+              372.6681385473729,
+              530.424753022339,
+              710.9100471912157
+            ]
+          },
+          "jfk_disk_flow_minus_cv_coverage_30s": {
+            "mean": -0.46685082872928174,
+            "date_bootstrap95": [
+              -0.5509641873278237,
+              -0.38163687881429786
+            ]
+          }
+        }
+      }
+    }
+  }
+}

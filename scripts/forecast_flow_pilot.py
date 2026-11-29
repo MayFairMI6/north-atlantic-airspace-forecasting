@@ -9,11 +9,21 @@ def indices(x,policy):
  # Past-only change in observed displacement. Reserve final two for matched CV.
  v=np.diff(x,axis=0);score=np.zeros(10);score[1:]=np.linalg.norm(np.diff(v,axis=0)[:9],axis=1)
  return np.sort(np.r_[np.argsort(-score,kind='stable')[:4],10,11])
+def prepare_history(observed, policy):
+    times = np.arange(-55, 1, 5) / 60
+    selected = [indices(history, policy) for history in observed]
+    condition = np.stack([np.column_stack((history[keep] / 100, times[keep]))
+                          for history, keep in zip(observed, selected)]).reshape(len(observed), -1)
+    displacement = observed[:, -1] - observed[:, -2]
+    cv = displacement[:, None, :] * np.arange(1, 7)[None, :, None]
+    return condition.astype('float32'), cv
+
+
 def prepare(a,policy):
- obs=a[:,:12];truth=a[:,12:];times=np.arange(-55,1,5)/60
- ix=np.stack([indices(x,policy) for x in obs]);cond=np.stack([np.column_stack((x[i]/100,times[i])) for x,i in zip(obs,ix)]).reshape(len(a),-1)
- cv=(obs[:,-1]-obs[:,-2])[:,None,:]*np.arange(1,7)[None,:,None]
- return cond.astype('float32'),((truth-cv)/100).reshape(len(a),12).astype('float32'),cv,truth
+    condition, cv = prepare_history(a[:, :12], policy)
+    truth = a[:, 12:]
+    residual = ((truth - cv) / 100).reshape(len(a), 12).astype('float32')
+    return condition, residual, cv, truth
 
 def main():
  p=argparse.ArgumentParser();p.add_argument('--data',type=Path,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--steps',type=int,default=1500);a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True)
