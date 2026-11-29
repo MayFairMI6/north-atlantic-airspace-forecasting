@@ -37,7 +37,7 @@ def to_local(points):
     ))
 
 
-def make_airspace(centerlines):
+def make_airspace(centerlines, fl_limits=(30, 150)):
     """Project synthetic/empirical polylines into Bluebird fixes in the JFK frame."""
     locations = {}
     routes = {}
@@ -58,7 +58,7 @@ def make_airspace(centerlines):
     right, top = all_points.max(axis=0) + 15000
     corners = to_geo([[left, bottom], [right, bottom], [right, top], [left, top]])
     area = Area([Pos2D(*coord) for coord in corners])
-    return Airspace({'JFKRESEARCH': Sector([Volume(area, 30, 150)])}, Fixes(locations)), routes
+    return Airspace({'JFKRESEARCH': Sector([Volume(area, *fl_limits)])}, Fixes(locations)), routes
 
 
 def run_fixture(airspace, route, seed):

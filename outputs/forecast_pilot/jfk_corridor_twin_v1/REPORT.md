@@ -42,4 +42,6 @@ The offline viewer opens in Bluebird mode. In Recorded JFK, select a corridor, a
 
 A repeat fit produced byte-identical forecast paths and scores. The packaged viewer passed desktop and mobile-width checks in Chrome with networking disabled. The original report reproduction tests and submission checksums passed after the new viewer was packaged separately.
 
+The [weather scenario extension](../jfk_weather_scenarios_v1/REPORT.md) runs both approach routes and an initial climb together with Bluebird wind and forecast fields. It tests the simulated effect of wind shear and synthetic gusts separately from the recorded-flight FlowATC experiment.
+
 [Full scores](forecast_results.json) · [Forecast protocol](forecast_protocol.json) · [Cohort manifest](cohort_manifest.json) · [September sources](test_sources.json) · [Bluebird audit](bluebird_checks.json) · [Reproduction guide](../../../docs/jfk_corridor_forecasts.md)
