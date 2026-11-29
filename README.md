@@ -6,6 +6,8 @@ This research branch adds a JFK corridor replay and compares four forecasts on t
 
 The [eastern Atlantic pilot](outputs/forecast_pilot/atlantic_crossings_v1/REPORT.md) compares wind-conditioned and track-only FlowATC-inspired forecasts on recorded JFK–Heathrow flights, with a Bluebird wind-aware benchmark and a separate synthetic traffic simulation.
 
+The [North Atlantic authority extension](outputs/forecast_pilot/nat_boundaries_v1/REPORT.md) builds versioned control-area and territorial layers, scores interval-observed Gander–Shanwick crossings, and compares forecasts at irregular recorded times on both sides.
+
 ## Install and run
 
 Use Python 3.12 from a checkout of this repository. The pinned environment uses CPU PyTorch on Apple Silicon macOS and supported Linux systems.
