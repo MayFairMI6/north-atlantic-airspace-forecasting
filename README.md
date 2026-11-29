@@ -8,6 +8,8 @@ The [eastern Atlantic pilot](outputs/forecast_pilot/atlantic_crossings_v1/REPORT
 
 The [North Atlantic authority extension](outputs/forecast_pilot/nat_boundaries_v1/REPORT.md) builds versioned control-area and territorial layers, scores interval-observed Gander–Shanwick crossings, and compares forecasts at irregular recorded times on both sides.
 
+The [Santa Maria–Shanwick transfer study](outputs/forecast_pilot/oceanic_transfer_v1/REPORT.md) tests a distinct boundary on later dates and adds residual resampling as a probabilistic baseline for both pairs.
+
 ## Install and run
 
 Use Python 3.12 from a checkout of this repository. The pinned environment uses CPU PyTorch on Apple Silicon macOS and supported Linux systems.

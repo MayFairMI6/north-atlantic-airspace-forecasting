@@ -39,6 +39,8 @@ The flow and linear residual models use the same historical features and three-r
 
 Lower energy score is better. It rewards mass near the observed location and accounts for the spread across draws. The flow model had the lowest energy score and the smallest calibrated disk. The disk contained fewer observations than the wider constant-velocity disks while exceeding its nominal 80% coverage. The strongest deterministic forecaster had 0.93 km lower mean point error pooled over the two authorities. A paired source-day resampling interval for flow minus two-report constant velocity was −0.27 to +2.27 km on point error and −2.70 to −0.49 km on energy score. The side-specific differences are descriptive. Authority is associated with direction and reporting patterns, so the split cannot isolate an authority effect.
 
+The [Santa Maria–Shanwick transfer study](../oceanic_transfer_v1/REPORT.md) adds a probabilistic residual-resampling comparator to these same Gander–Shanwick windows. Its energy-score point estimate was lower than flow's, with a paired interval that included zero.
+
 ## Bluebird geometric crossing check
 
 Two adjacent simulation sectors share a clipped part of the published 30°W boundary at cruise levels. Bluebird propagated four concurrent aircraft during each of six 15-minute simulations, two in each direction. Steady synthetic wind was active in every run. Paired gusts changed the geometric crossing time by a median absolute **0.34 seconds** under the chosen disturbance. These scripted simulations verify the boundary and the shared simulator clock. They do not supply the forecast labels above. [Simulation settings and results](bluebird_border_checks.json)
