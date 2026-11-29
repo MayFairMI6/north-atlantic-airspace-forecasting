@@ -1,0 +1,758 @@
+{
+  "cohort": {
+    "meridian_deg": -11.0,
+    "trigger_distance_deg": 0.33,
+    "max_gap_s": 10,
+    "history_s": [
+      -50,
+      -40,
+      -30,
+      -20,
+      -10,
+      0
+    ],
+    "horizons_s": [
+      30,
+      60,
+      90,
+      120,
+      150,
+      180
+    ],
+    "splits": {
+      "development": {
+        "counts": {
+          "retained": 246,
+          "trigger_without_complete_future": 5,
+          "no_valid_trigger": 7
+        },
+        "eastbound": 127,
+        "westbound": 119,
+        "crossings": 245,
+        "dates": [
+          "2022-05-03",
+          "2022-05-05",
+          "2022-05-10",
+          "2022-05-12",
+          "2022-05-17",
+          "2022-05-19",
+          "2022-05-22",
+          "2022-05-24",
+          "2022-05-26",
+          "2022-05-29",
+          "2022-05-31",
+          "2022-06-02",
+          "2022-06-04",
+          "2022-06-06",
+          "2022-06-08",
+          "2022-06-10",
+          "2022-06-12",
+          "2022-06-14",
+          "2022-06-16",
+          "2022-06-18",
+          "2022-06-20",
+          "2022-06-22",
+          "2022-06-24",
+          "2022-06-26",
+          "2022-06-28",
+          "2022-06-30",
+          "2022-08-02",
+          "2022-08-04",
+          "2022-08-06",
+          "2022-08-08",
+          "2022-08-10",
+          "2022-08-12",
+          "2022-08-14",
+          "2022-08-16",
+          "2022-08-18"
+        ],
+        "window_sha256": "e3cb63fa0aca08dff3d0715150cf058602a95e4fcb53b9d0013e2ef2077edcf5"
+      },
+      "calibration": {
+        "counts": {
+          "retained": 85,
+          "no_valid_trigger": 2,
+          "trigger_without_complete_future": 1
+        },
+        "eastbound": 45,
+        "westbound": 40,
+        "crossings": 85,
+        "dates": [
+          "2022-08-20",
+          "2022-08-22",
+          "2022-08-24",
+          "2022-08-26",
+          "2022-08-28",
+          "2022-08-30",
+          "2022-09-01",
+          "2022-09-03",
+          "2022-09-05",
+          "2022-09-07",
+          "2022-09-09",
+          "2022-09-11"
+        ],
+        "window_sha256": "f6a81541dfd5719737b35b42897a7f92b168d27b9df8adae7c3a09d77b3409c7"
+      },
+      "test": {
+        "counts": {
+          "no_valid_trigger": 1,
+          "retained": 43
+        },
+        "eastbound": 20,
+        "westbound": 23,
+        "crossings": 43,
+        "dates": [
+          "2022-09-13",
+          "2022-09-15",
+          "2022-09-17",
+          "2022-09-19",
+          "2022-09-21",
+          "2022-09-23"
+        ],
+        "window_sha256": "21c9c445ffb6abe27f59051c3f6f1aea3071b656b7a49608ac447cda809b0009"
+      }
+    }
+  },
+  "protocol": {
+    "width": 128,
+    "batch_size": 128,
+    "updates": 1500,
+    "learning_rate": 0.001,
+    "gradient_clip": 1.0,
+    "draws": 20,
+    "sampler_seed": 41,
+    "euler_steps": 20,
+    "position_scale_m": 1000.0,
+    "coverage_target": 0.8
+  },
+  "seeds": [
+    17,
+    29,
+    41
+  ],
+  "fitting": {
+    "track_only_flow": [
+      {
+        "final_batch_mse": 0.2420993149280548,
+        "parameters": 24850
+      },
+      {
+        "final_batch_mse": 0.2386876791715622,
+        "parameters": 24850
+      },
+      {
+        "final_batch_mse": 0.2717098891735077,
+        "parameters": 24850
+      }
+    ],
+    "wind_conditioned_flow": [
+      {
+        "final_batch_mse": 0.2417260855436325,
+        "parameters": 24850
+      },
+      {
+        "final_batch_mse": 0.2313811480998993,
+        "parameters": 24850
+      },
+      {
+        "final_batch_mse": 0.2552173137664795,
+        "parameters": 24850
+      }
+    ]
+  },
+  "comparisons": {
+    "two_point_constant_velocity": {
+      "all": {
+        "ade_m": 578.3120147287827,
+        "fde_m": 978.9557572935324,
+        "coverage_180": 0.9069767441860465,
+        "disk_area_180_km2": 11.465619649105603,
+        "path_energy_m": 1569.1803593682146,
+        "capped_crossing_mae_s": 1.9935699223871586,
+        "crossing_mae_on_hit_s": 1.9935699223871586,
+        "missed_observed_crossings": 0.0,
+        "per_seed": [
+          {
+            "flights": 43,
+            "ade_m": 578.3120147287827,
+            "fde_m": 978.9557572935324,
+            "coverage_180": 0.9069767441860465,
+            "disk_area_180_km2": 11.465619649105603,
+            "path_energy_m": 1569.1803593682146,
+            "capped_crossing_mae_s": 1.9935699223871586,
+            "crossing_mae_on_hit_s": 1.9935699223871586,
+            "missed_observed_crossings": 0
+          }
+        ]
+      },
+      "eastbound": {
+        "ade_m": 679.903192479286,
+        "fde_m": 1143.3354134830092,
+        "coverage_180": 0.85,
+        "disk_area_180_km2": 11.465619649105603,
+        "path_energy_m": 1845.9029282583967,
+        "capped_crossing_mae_s": 2.1894618063357547,
+        "crossing_mae_on_hit_s": 2.1894618063357547,
+        "missed_observed_crossings": 0.0,
+        "per_seed": [
+          {
+            "flights": 20,
+            "ade_m": 679.903192479286,
+            "fde_m": 1143.3354134830092,
+            "coverage_180": 0.85,
+            "disk_area_180_km2": 11.465619649105603,
+            "path_energy_m": 1845.9029282583967,
+            "capped_crossing_mae_s": 2.1894618063357547,
+            "crossing_mae_on_hit_s": 2.1894618063357547,
+            "missed_observed_crossings": 0
+          }
+        ]
+      },
+      "westbound": {
+        "ade_m": 489.9718601631276,
+        "fde_m": 836.016925824422,
+        "coverage_180": 0.9565217391304348,
+        "disk_area_180_km2": 11.465619649105603,
+        "path_energy_m": 1328.5520385941434,
+        "capped_crossing_mae_s": 1.8232291537362055,
+        "crossing_mae_on_hit_s": 1.8232291537362055,
+        "missed_observed_crossings": 0.0,
+        "per_seed": [
+          {
+            "flights": 23,
+            "ade_m": 489.9718601631276,
+            "fde_m": 836.016925824422,
+            "coverage_180": 0.9565217391304348,
+            "disk_area_180_km2": 11.465619649105603,
+            "path_energy_m": 1328.5520385941434,
+            "capped_crossing_mae_s": 1.8232291537362055,
+            "crossing_mae_on_hit_s": 1.8232291537362055,
+            "missed_observed_crossings": 0
+          }
+        ]
+      }
+    },
+    "six_point_constant_velocity": {
+      "all": {
+        "ade_m": 220.3447125992875,
+        "fde_m": 409.39551751125623,
+        "coverage_180": 0.8837209302325582,
+        "disk_area_180_km2": 1.2596851924369137,
+        "path_energy_m": 616.1949998927788,
+        "capped_crossing_mae_s": 0.6174026283127255,
+        "crossing_mae_on_hit_s": 0.6174026283127255,
+        "missed_observed_crossings": 0.0,
+        "per_seed": [
+          {
+            "flights": 43,
+            "ade_m": 220.3447125992875,
+            "fde_m": 409.39551751125623,
+            "coverage_180": 0.8837209302325582,
+            "disk_area_180_km2": 1.2596851924369137,
+            "path_energy_m": 616.1949998927788,
+            "capped_crossing_mae_s": 0.6174026283127255,
+            "crossing_mae_on_hit_s": 0.6174026283127255,
+            "missed_observed_crossings": 0
+          }
+        ]
+      },
+      "eastbound": {
+        "ade_m": 247.6672698439379,
+        "fde_m": 458.89186820407593,
+        "coverage_180": 0.85,
+        "disk_area_180_km2": 1.2596851924369137,
+        "path_energy_m": 686.6685867055999,
+        "capped_crossing_mae_s": 0.6646239729860433,
+        "crossing_mae_on_hit_s": 0.6646239729860433,
+        "missed_observed_crossings": 0.0,
+        "per_seed": [
+          {
+            "flights": 20,
+            "ade_m": 247.6672698439379,
+            "fde_m": 458.89186820407593,
+            "coverage_180": 0.85,
+            "disk_area_180_km2": 1.2596851924369137,
+            "path_energy_m": 686.6685867055999,
+            "capped_crossing_mae_s": 0.6646239729860433,
+            "crossing_mae_on_hit_s": 0.6646239729860433,
+            "missed_observed_crossings": 0
+          }
+        ]
+      },
+      "westbound": {
+        "ade_m": 196.5859671691568,
+        "fde_m": 366.3552125609783,
+        "coverage_180": 0.9130434782608695,
+        "disk_area_180_km2": 1.2596851924369137,
+        "path_energy_m": 554.9136200555431,
+        "capped_crossing_mae_s": 0.5763405894663624,
+        "crossing_mae_on_hit_s": 0.5763405894663624,
+        "missed_observed_crossings": 0.0,
+        "per_seed": [
+          {
+            "flights": 23,
+            "ade_m": 196.5859671691568,
+            "fde_m": 366.3552125609783,
+            "coverage_180": 0.9130434782608695,
+            "disk_area_180_km2": 1.2596851924369137,
+            "path_energy_m": 554.9136200555431,
+            "capped_crossing_mae_s": 0.5763405894663624,
+            "crossing_mae_on_hit_s": 0.5763405894663624,
+            "missed_observed_crossings": 0
+          }
+        ]
+      }
+    },
+    "bluebird_mean_wind": {
+      "all": {
+        "ade_m": 230.1276109334685,
+        "fde_m": 432.8942699644542,
+        "coverage_180": 0.8604651162790697,
+        "disk_area_180_km2": 1.4340091649567588,
+        "path_energy_m": 652.1603718115575,
+        "capped_crossing_mae_s": 0.666708603054806,
+        "crossing_mae_on_hit_s": 0.666708603054806,
+        "missed_observed_crossings": 0.0,
+        "per_seed": [
+          {
+            "flights": 43,
+            "ade_m": 230.1276109334685,
+            "fde_m": 432.8942699644542,
+            "coverage_180": 0.8604651162790697,
+            "disk_area_180_km2": 1.4340091649567588,
+            "path_energy_m": 652.1603718115575,
+            "capped_crossing_mae_s": 0.666708603054806,
+            "crossing_mae_on_hit_s": 0.666708603054806,
+            "missed_observed_crossings": 0
+          }
+        ]
+      },
+      "eastbound": {
+        "ade_m": 230.12861390116814,
+        "fde_m": 429.737609933895,
+        "coverage_180": 0.85,
+        "disk_area_180_km2": 1.4340091649567588,
+        "path_energy_m": 648.414068211883,
+        "capped_crossing_mae_s": 0.6214378865603806,
+        "crossing_mae_on_hit_s": 0.6214378865603806,
+        "missed_observed_crossings": 0.0,
+        "per_seed": [
+          {
+            "flights": 20,
+            "ade_m": 230.12861390116814,
+            "fde_m": 429.737609933895,
+            "coverage_180": 0.85,
+            "disk_area_180_km2": 1.4340091649567588,
+            "path_energy_m": 648.414068211883,
+            "capped_crossing_mae_s": 0.6214378865603806,
+            "crossing_mae_on_hit_s": 0.6214378865603806,
+            "missed_observed_crossings": 0
+          }
+        ]
+      },
+      "westbound": {
+        "ade_m": 230.12673878764275,
+        "fde_m": 435.63919173015813,
+        "coverage_180": 0.8695652173913043,
+        "disk_area_180_km2": 1.4340091649567588,
+        "path_energy_m": 655.4180271156223,
+        "capped_crossing_mae_s": 0.706074443484741,
+        "crossing_mae_on_hit_s": 0.706074443484741,
+        "missed_observed_crossings": 0.0,
+        "per_seed": [
+          {
+            "flights": 23,
+            "ade_m": 230.12673878764275,
+            "fde_m": 435.63919173015813,
+            "coverage_180": 0.8695652173913043,
+            "disk_area_180_km2": 1.4340091649567588,
+            "path_energy_m": 655.4180271156223,
+            "capped_crossing_mae_s": 0.706074443484741,
+            "crossing_mae_on_hit_s": 0.706074443484741,
+            "missed_observed_crossings": 0
+          }
+        ]
+      }
+    },
+    "track_only_flow": {
+      "all": {
+        "ade_m": 196.1454640935417,
+        "fde_m": 321.0897093980024,
+        "coverage_180": 0.883720930232558,
+        "disk_area_180_km2": 1.179520711284704,
+        "path_energy_m": 394.0379407683272,
+        "capped_crossing_mae_s": 0.6536351540654258,
+        "crossing_mae_on_hit_s": 0.6536351540654258,
+        "missed_observed_crossings": 0.0,
+        "per_seed": [
+          {
+            "flights": 43,
+            "ade_m": 200.58746860475168,
+            "fde_m": 330.3561712745064,
+            "coverage_180": 0.8372093023255814,
+            "disk_area_180_km2": 1.1089040385261213,
+            "path_energy_m": 392.62205599768566,
+            "capped_crossing_mae_s": 0.6564216127389545,
+            "crossing_mae_on_hit_s": 0.6564216127389545,
+            "missed_observed_crossings": 0
+          },
+          {
+            "flights": 43,
+            "ade_m": 207.67567589620498,
+            "fde_m": 338.8740966329054,
+            "coverage_180": 0.8604651162790697,
+            "disk_area_180_km2": 1.2503952654359194,
+            "path_energy_m": 410.8544460345278,
+            "capped_crossing_mae_s": 0.7240142114658386,
+            "crossing_mae_on_hit_s": 0.7240142114658386,
+            "missed_observed_crossings": 0
+          },
+          {
+            "flights": 43,
+            "ade_m": 180.17324777966846,
+            "fde_m": 294.0388602865955,
+            "coverage_180": 0.9534883720930233,
+            "disk_area_180_km2": 1.1792628298920715,
+            "path_energy_m": 378.637320272768,
+            "capped_crossing_mae_s": 0.5804696379914844,
+            "crossing_mae_on_hit_s": 0.5804696379914844,
+            "missed_observed_crossings": 0
+          }
+        ]
+      },
+      "eastbound": {
+        "ade_m": 228.60378075033262,
+        "fde_m": 357.60584588623277,
+        "coverage_180": 0.85,
+        "disk_area_180_km2": 1.179520711284704,
+        "path_energy_m": 439.68336845685286,
+        "capped_crossing_mae_s": 0.7008893972254802,
+        "crossing_mae_on_hit_s": 0.7008893972254802,
+        "missed_observed_crossings": 0.0,
+        "per_seed": [
+          {
+            "flights": 20,
+            "ade_m": 246.8361576268594,
+            "fde_m": 392.84361078009306,
+            "coverage_180": 0.8,
+            "disk_area_180_km2": 1.1089040385261213,
+            "path_energy_m": 451.49512900240717,
+            "capped_crossing_mae_s": 0.7188695525241435,
+            "crossing_mae_on_hit_s": 0.7188695525241435,
+            "missed_observed_crossings": 0
+          },
+          {
+            "flights": 20,
+            "ade_m": 227.06917170145508,
+            "fde_m": 347.0862037634746,
+            "coverage_180": 0.85,
+            "disk_area_180_km2": 1.2503952654359194,
+            "path_energy_m": 436.77858392273413,
+            "capped_crossing_mae_s": 0.7229363447500468,
+            "crossing_mae_on_hit_s": 0.7229363447500468,
+            "missed_observed_crossings": 0
+          },
+          {
+            "flights": 20,
+            "ade_m": 211.90601292268343,
+            "fde_m": 332.8877231151307,
+            "coverage_180": 0.9,
+            "disk_area_180_km2": 1.1792628298920715,
+            "path_energy_m": 430.77639244541723,
+            "capped_crossing_mae_s": 0.66086229440225,
+            "crossing_mae_on_hit_s": 0.66086229440225,
+            "missed_observed_crossings": 0
+          }
+        ]
+      },
+      "westbound": {
+        "ade_m": 167.92084091372348,
+        "fde_m": 289.33654723432386,
+        "coverage_180": 0.9130434782608695,
+        "disk_area_180_km2": 1.179520711284704,
+        "path_energy_m": 354.34626451743515,
+        "capped_crossing_mae_s": 0.6125445078392917,
+        "crossing_mae_on_hit_s": 0.6125445078392917,
+        "missed_observed_crossings": 0.0,
+        "per_seed": [
+          {
+            "flights": 23,
+            "ade_m": 160.37121728117978,
+            "fde_m": 276.0192673566049,
+            "coverage_180": 0.8695652173913043,
+            "disk_area_180_km2": 1.1089040385261213,
+            "path_energy_m": 341.4280794718408,
+            "capped_crossing_mae_s": 0.6021190564040075,
+            "crossing_mae_on_hit_s": 0.6021190564040075,
+            "missed_observed_crossings": 0
+          },
+          {
+            "flights": 23,
+            "ade_m": 190.81176650033527,
+            "fde_m": 331.7331339106713,
+            "coverage_180": 0.8695652173913043,
+            "disk_area_180_km2": 1.2503952654359194,
+            "path_energy_m": 388.3117174360874,
+            "capped_crossing_mae_s": 0.724951486870875,
+            "crossing_mae_on_hit_s": 0.724951486870875,
+            "missed_observed_crossings": 0
+          },
+          {
+            "flights": 23,
+            "ade_m": 152.57953895965537,
+            "fde_m": 260.2572404356953,
+            "coverage_180": 1.0,
+            "disk_area_180_km2": 1.1792628298920715,
+            "path_energy_m": 333.2989966443773,
+            "capped_crossing_mae_s": 0.5105629802429926,
+            "crossing_mae_on_hit_s": 0.5105629802429926,
+            "missed_observed_crossings": 0
+          }
+        ]
+      }
+    },
+    "wind_conditioned_flow": {
+      "all": {
+        "ade_m": 208.5554919756788,
+        "fde_m": 344.84876242270155,
+        "coverage_180": 0.8992248062015503,
+        "disk_area_180_km2": 1.2420774563811017,
+        "path_energy_m": 402.7172230065808,
+        "capped_crossing_mae_s": 0.7051790761117126,
+        "crossing_mae_on_hit_s": 0.7051790761117126,
+        "missed_observed_crossings": 0.0,
+        "per_seed": [
+          {
+            "flights": 43,
+            "ade_m": 227.84303711264508,
+            "fde_m": 384.26982497720485,
+            "coverage_180": 0.9069767441860465,
+            "disk_area_180_km2": 1.4113605029568106,
+            "path_energy_m": 412.9281878972454,
+            "capped_crossing_mae_s": 0.7763458110036751,
+            "crossing_mae_on_hit_s": 0.7763458110036751,
+            "missed_observed_crossings": 0
+          },
+          {
+            "flights": 43,
+            "ade_m": 212.02002125370427,
+            "fde_m": 346.8057083301146,
+            "coverage_180": 0.8837209302325582,
+            "disk_area_180_km2": 1.2909315113022286,
+            "path_energy_m": 414.77414266940195,
+            "capped_crossing_mae_s": 0.746037257927781,
+            "crossing_mae_on_hit_s": 0.746037257927781,
+            "missed_observed_crossings": 0
+          },
+          {
+            "flights": 43,
+            "ade_m": 185.8034175606869,
+            "fde_m": 303.47075396078526,
+            "coverage_180": 0.9069767441860465,
+            "disk_area_180_km2": 1.0239403548842658,
+            "path_energy_m": 380.44933845309515,
+            "capped_crossing_mae_s": 0.5931541594036815,
+            "crossing_mae_on_hit_s": 0.5931541594036815,
+            "missed_observed_crossings": 0
+          }
+        ]
+      },
+      "eastbound": {
+        "ade_m": 247.39437994721058,
+        "fde_m": 393.08198849066116,
+        "coverage_180": 0.85,
+        "disk_area_180_km2": 1.2420774563811017,
+        "path_energy_m": 452.9202817723091,
+        "capped_crossing_mae_s": 0.7779981637402988,
+        "crossing_mae_on_hit_s": 0.7779981637402988,
+        "missed_observed_crossings": 0.0,
+        "per_seed": [
+          {
+            "flights": 20,
+            "ade_m": 292.51731578896096,
+            "fde_m": 479.7224404930207,
+            "coverage_180": 0.85,
+            "disk_area_180_km2": 1.4113605029568106,
+            "path_energy_m": 481.0835111810564,
+            "capped_crossing_mae_s": 0.9185956917822005,
+            "crossing_mae_on_hit_s": 0.9185956917822005,
+            "missed_observed_crossings": 0
+          },
+          {
+            "flights": 20,
+            "ade_m": 233.3355237775952,
+            "fde_m": 361.5907823236396,
+            "coverage_180": 0.85,
+            "disk_area_180_km2": 1.2909315113022286,
+            "path_energy_m": 444.49061290258214,
+            "capped_crossing_mae_s": 0.7591908376297702,
+            "crossing_mae_on_hit_s": 0.7591908376297702,
+            "missed_observed_crossings": 0
+          },
+          {
+            "flights": 20,
+            "ade_m": 216.33030027507553,
+            "fde_m": 337.93274265532324,
+            "coverage_180": 0.85,
+            "disk_area_180_km2": 1.0239403548842658,
+            "path_energy_m": 433.1867212332888,
+            "capped_crossing_mae_s": 0.6562079618089257,
+            "crossing_mae_on_hit_s": 0.6562079618089257,
+            "missed_observed_crossings": 0
+          }
+        ]
+      },
+      "westbound": {
+        "ade_m": 174.78254591347718,
+        "fde_m": 302.9068267114323,
+        "coverage_180": 0.9420289855072465,
+        "disk_area_180_km2": 1.2420774563811017,
+        "path_energy_m": 359.0623892972519,
+        "capped_crossing_mae_s": 0.6418581303477245,
+        "crossing_mae_on_hit_s": 0.6418581303477245,
+        "missed_observed_crossings": 0.0,
+        "per_seed": [
+          {
+            "flights": 23,
+            "ade_m": 171.6045339158487,
+            "fde_m": 301.2675506156258,
+            "coverage_180": 0.9565217391304348,
+            "disk_area_180_km2": 1.4113605029568106,
+            "path_energy_m": 353.6626893895837,
+            "capped_crossing_mae_s": 0.6526502625006095,
+            "crossing_mae_on_hit_s": 0.6526502625006095,
+            "missed_observed_crossings": 0
+          },
+          {
+            "flights": 23,
+            "ade_m": 193.4848016677121,
+            "fde_m": 333.94912224878857,
+            "coverage_180": 0.9130434782608695,
+            "disk_area_180_km2": 1.2909315113022286,
+            "path_energy_m": 388.9337337709844,
+            "capped_crossing_mae_s": 0.7345993625347468,
+            "crossing_mae_on_hit_s": 0.7345993625347468,
+            "missed_observed_crossings": 0
+          },
+          {
+            "flights": 23,
+            "ade_m": 159.25830215687068,
+            "fde_m": 273.5038072698826,
+            "coverage_180": 0.9565217391304348,
+            "disk_area_180_km2": 1.0239403548842658,
+            "path_energy_m": 334.5907447311876,
+            "capped_crossing_mae_s": 0.5383247660078171,
+            "crossing_mae_on_hit_s": 0.5383247660078171,
+            "missed_observed_crossings": 0
+          }
+        ]
+      }
+    }
+  },
+  "paired_contrasts": {
+    "wind_conditioned_flow_minus_track_only_flow": {
+      "fde_m": {
+        "delta": 23.75905302469913,
+        "percentile_95_interval": [
+          -3.8450867862940146,
+          60.670624422734434
+        ],
+        "by_date": {
+          "2022-09-13": -20.945597389991644,
+          "2022-09-15": 35.991739078143915,
+          "2022-09-17": 8.157175045853704,
+          "2022-09-19": 14.92020313004829,
+          "2022-09-21": -2.342943898022975,
+          "2022-09-23": 101.18874140950133
+        }
+      },
+      "capped_crossing_mae_s": {
+        "delta": 0.0515439220462867,
+        "percentile_95_interval": [
+          0.0035825679959904473,
+          0.11640546190229265
+        ],
+        "by_date": {
+          "2022-09-13": -0.022706215504494965,
+          "2022-09-15": 0.07585249912290945,
+          "2022-09-17": 0.006099255568477428,
+          "2022-09-19": 0.017005055809277563,
+          "2022-09-21": 0.03343905903336147,
+          "2022-09-23": 0.18637181373414496
+        }
+      }
+    },
+    "track_only_flow_minus_six_point_constant_velocity": {
+      "fde_m": {
+        "delta": -88.30580811325383,
+        "percentile_95_interval": [
+          -128.93008376274895,
+          -38.48201553232723
+        ],
+        "by_date": {
+          "2022-09-13": -142.35969654854208,
+          "2022-09-15": -26.647332440867533,
+          "2022-09-17": -86.81132816177659,
+          "2022-09-19": -135.82414373356164,
+          "2022-09-21": -130.2175675895396,
+          "2022-09-23": -5.069879300153815
+        }
+      },
+      "capped_crossing_mae_s": {
+        "delta": 0.03623252575270027,
+        "percentile_95_interval": [
+          -0.004770008481534816,
+          0.10982500084703727
+        ],
+        "by_date": {
+          "2022-09-13": -0.011560424257087977,
+          "2022-09-15": -0.006589759768913611,
+          "2022-09-17": 0.21986853194563324,
+          "2022-09-19": 0.005452416751205914,
+          "2022-09-21": 0.010115268075058616,
+          "2022-09-23": 0.0025364187876082966
+        }
+      }
+    },
+    "bluebird_mean_wind_minus_six_point_constant_velocity": {
+      "fde_m": {
+        "delta": 23.498752453198048,
+        "percentile_95_interval": [
+          -17.690296364657687,
+          68.70557539742829
+        ],
+        "by_date": {
+          "2022-09-13": -53.33921782148393,
+          "2022-09-15": 115.54953042427462,
+          "2022-09-17": 5.227213035644403,
+          "2022-09-19": -1.720282076741577,
+          "2022-09-21": 86.55192716682132,
+          "2022-09-23": -3.3050295443292796
+        }
+      },
+      "capped_crossing_mae_s": {
+        "delta": 0.04930597474208034,
+        "percentile_95_interval": [
+          -0.006238428950426137,
+          0.10160778766538998
+        ],
+        "by_date": {
+          "2022-09-13": 0.04784600913322379,
+          "2022-09-15": 0.07481346582841297,
+          "2022-09-17": 0.12698552979033195,
+          "2022-09-19": -0.03794706210265174,
+          "2022-09-21": 0.12168537479497132,
+          "2022-09-23": -0.032549777145890246
+        }
+      }
+    }
+  },
+  "sha256": {
+    "development.npz": "e3cb63fa0aca08dff3d0715150cf058602a95e4fcb53b9d0013e2ef2077edcf5",
+    "calibration.npz": "f6a81541dfd5719737b35b42897a7f92b168d27b9df8adae7c3a09d77b3409c7",
+    "test.npz": "21c9c445ffb6abe27f59051c3f6f1aea3071b656b7a49608ac447cda809b0009",
+    "weather.npz": "46df1d6b930510ff349ae60e808a73dc024f27ece0d56b4db2f66fc2667716fc",
+    "bluebird.npz": "0d3526ceb63d5bb6043e160cff8e90e44c5727dd4f659d7eb39a7c3a34762d92",
+    "scored_paths.npz": "aec8bdf91e71edbdb0d66020fa0c74815a299cc03de3ff62f314627022b11fc6"
+  }
+}

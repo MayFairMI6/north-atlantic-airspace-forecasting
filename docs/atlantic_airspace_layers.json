@@ -1,0 +1,25 @@
+{
+  "domain": "North Atlantic high-level airspace",
+  "reference": "https://tc.canada.ca/sites/default/files/2026-03/aim-2026-1_nat_en.pdf",
+  "oceanic_control_areas": ["Gander Oceanic", "Shanwick Oceanic", "Reykjavik Oceanic", "Santa Maria Oceanic", "New York Oceanic East", "Bodø Oceanic"],
+  "east_subset": {
+    "uk_aip_url": "https://www.aurora.nats.co.uk/htmlAIP/Publications/2022-09-08-AIRAC/html/eAIP/EG-ENR-2.2-en-GB.html",
+    "uk_aip_sha256": "cf6ebff488cc77a135f5537fd1d3a2622438560c66d16ada1d5cd8e5630ff7eb",
+    "ireland_aip_url": "https://www.airnav.ie/getattachment/9a4300f5-2a47-4516-a4b6-befbeec4c495/EI_Amdt_A_2022_012_EN.pdf?lang=en-IE",
+    "ireland_aip_caveat": "Same-year amendment. Verify the effective September 2022 Shannon UIR issue before reporting operational boundaries from this layer.",
+    "coordinate_order": "longitude, latitude, decimal degrees",
+    "regions_by_precedence": [
+      {"id":"shannon_oceanic_transition", "service":"Shannon", "limit_fl":[55,660], "outline":[[-15,51],[-8,51],[-8,48.5],[-15,49],[-15,51]]},
+      {"id":"northern_oceanic_transition", "service":"Shannon", "limit_fl":[55,660], "outline":[[-15,54],[-15,57],[-10,57],[-10,54.5666666667],[-15,54]]},
+      {"id":"brest_oceanic_transition", "service":"Brest", "limit_fl":[55,660], "outline":[[-8.75,48.5666666667],[-8,48.5],[-8,45],[-8.75,45],[-8.75,48.5666666667]]},
+      {"id":"shanwick_oceanic", "service":"Shanwick", "limit_fl":[55,999], "outline":[[-30,61],[-10,61],[-10,54.5666666667],[-15,54],[-15,51],[-8,51],[-8,45],[-30,45],[-30,61]]},
+      {"id":"shannon_upper_information_region", "service":"Shannon", "limit_fl":[245,660], "outline":[[-6.9166666667,55.3333333333],[-8.1666666667,54.4166666667],[-5.5,53.9166666667],[-5.5,52.3333333333],[-8,51],[-15,51],[-15,54],[-10,54.5666666667],[-9,54.75],[-8.25,55.3333333333],[-7.3333333333,55.4166666667],[-6.9166666667,55.3333333333]]}
+    ]
+  },
+  "sovereignty": {
+    "reference": "https://www.icao.int/publications/doc-series/convention-international-civil-aviation-doc-7300",
+    "definition": "State territory includes land and territorial waters. Flight information region, delegated service area, and sovereignty are independent fields.",
+    "candidate_territorial_sea_source": "https://www.marineregions.org/downloads.php",
+    "status": "Sovereign territorial boundaries are not assigned in this audit."
+  }
+}

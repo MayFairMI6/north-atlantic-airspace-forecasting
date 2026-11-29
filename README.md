@@ -4,6 +4,8 @@ This study asks which six of twelve observed positions to keep when forecasting 
 
 This research branch adds a JFK corridor replay and compares four forecasts on two recorded arrival approaches. The [corridor results](outputs/forecast_pilot/jfk_corridor_twin_v1/REPORT.md) give the held-out comparison. The [reproduction guide](docs/jfk_corridor_forecasts.md) covers the forecast, offline replay and separate Bluebird check.
 
+The [eastern Atlantic pilot](outputs/forecast_pilot/atlantic_crossings_v1/REPORT.md) compares wind-conditioned and track-only FlowATC-inspired forecasts on recorded JFK–Heathrow flights, with a Bluebird wind-aware benchmark and a separate synthetic traffic simulation.
+
 ## Install and run
 
 Use Python 3.12 from a checkout of this repository. The pinned environment uses CPU PyTorch on Apple Silicon macOS and supported Linux systems.
