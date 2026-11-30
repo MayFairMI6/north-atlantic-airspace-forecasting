@@ -1,0 +1,39 @@
+{
+  "anchor": "https://arxiv.org/abs/2609.16528",
+  "reference_commit": "384731c026185792330aa4ab4fbccca75302f23d",
+  "source": "outputs/forecast_pilot/oceanic_confirmation_2025",
+  "source_forecasts_sha256": "de8714a617b04246fff6ac0acd75b950c2330b81d6765e04b89a4495af10b4b5",
+  "geometry_sha256": "3f9cda50695764bff682154d57b6e61a43139ef0999f50080899d4f630c40042",
+  "boundaries": [
+    {"id": "gander_shanwick", "west": "Gander", "east": "Shanwick", "latitude_deg": 53, "longitude_deg": -30},
+    {"id": "new_york_santa_maria", "west": "New York Oceanic East", "east": "Santa Maria", "latitude_deg": 36, "longitude_deg": -40}
+  ],
+  "clock": {"step_s": 2, "cutoff_s": 1200, "duration_s": 2100, "cadences_s": [60, 300, 600], "horizons_s": [300, 600, 900]},
+  "profile": {
+    "start_distances_km": [365, 405],
+    "speed_kt": [445, 475],
+    "boundary_turn_deg": [0, 20],
+    "seeds": [17, 29, 41, 53, 67, 79, 97, 113],
+    "ordering": "Cartesian product in distance, speed, turn order, then assign the seeds in order.",
+    "sector_half_width_deg": 16,
+    "sector_half_height_deg": 5,
+    "route_finish_km_after_fix": 600
+  },
+  "aircraft": [
+    {"id": "E1", "latitude_offset_deg": -0.65, "bearing_deg": 90, "flight_level": 350},
+    {"id": "E2", "latitude_offset_deg": -0.23, "bearing_deg": 90, "flight_level": 370},
+    {"id": "W1", "latitude_offset_deg": 0.23, "bearing_deg": 270, "flight_level": 360},
+    {"id": "W2", "latitude_offset_deg": 0.65, "bearing_deg": 270, "flight_level": 380}
+  ],
+  "weather": {
+    "arms": ["steady", "gusts"],
+    "background_east_north_mps": [18, -4],
+    "gust_stationary_sd_mps": [2, 2, 1],
+    "gust_correlation_seconds": 6
+  },
+  "comparators": ["two_report_constant_velocity", "source_residual_resampling", "source_heading_aligned_flow"],
+  "source_model": {"seeds": [17, 29, 41], "draws": 32, "steps": 20, "updates": 900, "sample_seed": 150},
+  "paired_uncertainty": {"bootstrap_draws": 4000, "seed": 924, "unit": "Scenario profile within boundary, retaining both weather cases and all four aircraft."},
+  "replay": {"boundary_id": "new_york_santa_maria", "profile_index": 0, "weather": "gusts", "cadence_s": 300, "flow_seed": 17},
+  "scope": "Diagnostic synthetic scenario comparison. Fixed issue time is independent of later crossings. No target fit or calibration. Source-calibrated circles measure conditional test coverage and retain the source radii. Geometric boundary crossings are distinct from controller handoffs."
+}
