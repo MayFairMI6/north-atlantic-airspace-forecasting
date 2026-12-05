@@ -1,0 +1,92 @@
+{
+  "case_id": "V12",
+  "model": "gpt-6-luna",
+  "condition": "numeric",
+  "status": "completed",
+  "output": {
+    "case_id": "V12",
+    "aircraft_id": "NAT9823",
+    "issue_time_s": 1800,
+    "boundary_side": "west",
+    "motion": "away",
+    "forecast_intersections": {
+      "two_report_constant_velocity": false,
+      "source_residual_resampling": false,
+      "source_heading_aligned_flow": false
+    },
+    "supporting_timestamps_s": [
+      1740,
+      1770,
+      1800
+    ],
+    "future_turn": "not_identifiable",
+    "evidence": "NAT9823 is west of the boundary in all three displayed reports; its absolute distance increases from 1.4 km at 1740 s to 7.8 km at 1770 s and 14.2 km at 1800 s. At issue, each forecast disk\u2019s eastern extent remains west of the boundary, so none touches or crosses it. The forecast outlines are predictions, not observations of the aircraft after issue, so the actual planned turn cannot be identified from this evidence."
+  },
+  "provider_calls": [
+    {
+      "sequence": 1,
+      "role": "executor",
+      "status": "completed",
+      "requested_model": "gpt-6-luna",
+      "model": "gpt-6-luna",
+      "reasoning_effort": "low",
+      "max_output_tokens": 4096,
+      "service_tier": "default",
+      "wire_request_sha256": "0ff6984886ab49c56099ab390def2bf3e44befa7e52b115275213898aaf31229",
+      "input_images": [],
+      "image_count": 0,
+      "client_request_id": "a6f4d94e-c5f9-42b8-b891-b86b9095fd96",
+      "started_at": "2026-12-05T04:56:22.776926+00:00",
+      "token_counts": {
+        "input_tokens": 895,
+        "output_tokens": 316,
+        "total_tokens": 1211,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": 120,
+        "image_input_tokens": null
+      },
+      "estimated_cost_usd": 0.0002475,
+      "elapsed_s": 2.3557,
+      "http_status": 200,
+      "openai_request_id": "req_483f36dec05c4556bf383b5c96fc6811",
+      "response_id": "resp_0095a07417707b87016b139976e9ec87d299e49ca3596de623",
+      "cost_nanodollars": 247500,
+      "reason": null,
+      "error_code": null
+    }
+  ],
+  "usage": {
+    "calls": 1,
+    "priced_calls": 1,
+    "unpriced_calls": 0,
+    "input_tokens": 895,
+    "output_tokens": 316,
+    "total_tokens": 1211,
+    "cached_input_tokens": 0,
+    "cache_write_tokens": 0,
+    "reasoning_tokens": 120,
+    "image_input_tokens": null,
+    "known_estimated_cost_usd": 0.0002475,
+    "estimated_cost_usd": 0.0002475,
+    "by_model": {
+      "gpt-6-luna": {
+        "calls": 1,
+        "priced_calls": 1,
+        "unpriced_calls": 0,
+        "input_tokens": 895,
+        "output_tokens": 316,
+        "total_tokens": 1211,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": 120,
+        "image_input_tokens": null,
+        "known_estimated_cost_usd": 0.0002475,
+        "estimated_cost_usd": 0.0002475
+      }
+    }
+  },
+  "elapsed_s": 2.3649,
+  "estimated_cost_usd": 0.0002475,
+  "sdk_receipt_id": "visual-v1:V12:gpt-6-luna:numeric"
+}

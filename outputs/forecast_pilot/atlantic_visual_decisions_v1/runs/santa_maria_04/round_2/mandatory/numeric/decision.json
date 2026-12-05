@@ -1,0 +1,60 @@
+{
+  "case_id": "santa_maria_04",
+  "round": 2,
+  "policy": "mandatory",
+  "modality": "numeric",
+  "proposals_sha256": "cdce5f47cf42eaf2021c732bf5024d15c842382504b9aa7a3291f9d01bb61fd5",
+  "request_id": "visual-decision-v1:santa_maria_04:2:mandatory:numeric",
+  "receipt_sha256": "d998cbc8a27cba38889ad593e2382c86c518cf5ce4c27dd2a084202a72b1a97b",
+  "provisional_pair": [
+    "E2_gusts",
+    "W2_steady"
+  ],
+  "consultation": {
+    "question": "Which two distinct candidates would you choose to represent the eight-scenario mean signed interaction? Identify at least one relevant geometric observation from the issue-time evidence with its frame ID and candidate ID. Explain how it bears on your recommendation and what the frames leave uncertain.",
+    "recorded_tool_question": "Which two distinct candidates would you choose to represent the eight-scenario mean signed interaction? Identify at least one relevant geometric observation from the issue-time evidence with its frame ID and candidate ID. Explain how it bears on your recommendation and what the frames leave uncertain.",
+    "question_verbatim": true,
+    "provisional_pair": [
+      "E2_gusts",
+      "W2_steady"
+    ],
+    "reply": {
+      "first": "E2_steady",
+      "second": "W1_steady",
+      "rationale": "I would use these as a cautious, same-wind pair spanning eastbound and westbound traffic, with markers in comparable north\u2013south bands. The issue frames show both moving toward the boundary, but they do not reveal the sealed long-minus-short interaction values. Thus this is a geometric coverage heuristic, not evidence that this pair minimizes the mean error; the target-time geometry and turn realization remain unobserved.",
+      "claims": [
+        {
+          "feature": "boundary_side",
+          "candidate_id": "E2_steady",
+          "frame_id": "steady_1500",
+          "value": "west"
+        },
+        {
+          "feature": "distance_trend",
+          "candidate_id": "E2_steady",
+          "frame_id": "steady_1500",
+          "value": "toward"
+        },
+        {
+          "feature": "distance_trend",
+          "candidate_id": "W1_steady",
+          "frame_id": "steady_1500",
+          "value": "toward"
+        }
+      ]
+    },
+    "tool_call_id": "call_d6559db5a44c4de8b3426ca4658f88ca"
+  },
+  "final_pair": [
+    "E2_steady",
+    "W1_steady"
+  ],
+  "changed_mind": true,
+  "rationale": "I changed the provisional pair to the specialist\u2019s eastbound/westbound steady-wind pair. In the issue-time frame steady_1500, E2_steady is west of the boundary and moving toward it; W1_steady is also moving toward the boundary. This offers cross-direction coverage, but those issue-time observations do not reveal the sealed interactions or establish which pair minimizes the mean error.",
+  "cell_provider_calls": 3,
+  "cell_elapsed_s": 10.5245,
+  "cell_estimated_cost_usd": 0.001199625,
+  "shared_proposal_call_count": 2,
+  "attributed_elapsed_s": 11.9164,
+  "attributed_estimated_cost_usd": 0.00130755
+}

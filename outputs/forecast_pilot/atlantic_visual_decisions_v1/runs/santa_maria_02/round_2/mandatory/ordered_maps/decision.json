@@ -1,0 +1,54 @@
+{
+  "case_id": "santa_maria_02",
+  "round": 2,
+  "policy": "mandatory",
+  "modality": "ordered_maps",
+  "proposals_sha256": "85ee4989dfae62cb7e064b0fbdc5a3c1616d1b5ab33fde255e6cd5ebfeecdcc0",
+  "request_id": "visual-decision-v1:santa_maria_02:2:mandatory:ordered_maps",
+  "receipt_sha256": "ee0f027da9bbb3c67b2a71f893ab0738a861eae18ae4d38c0cdefa54a01ee07f",
+  "provisional_pair": [
+    "E2_gusts",
+    "W1_steady"
+  ],
+  "consultation": {
+    "question": "Which two distinct candidates would you choose to represent the eight-scenario mean signed interaction? Identify at least one relevant geometric observation from the issue-time evidence with its frame ID and candidate ID. Explain how it bears on your recommendation and what the frames leave uncertain.",
+    "recorded_tool_question": "Which two distinct candidates would you choose to represent the eight-scenario mean signed interaction? Identify at least one relevant geometric observation from the issue-time evidence with its frame ID and candidate ID. Explain how it bears on your recommendation and what the frames leave uncertain.",
+    "question_verbatim": true,
+    "provisional_pair": [
+      "E2_gusts",
+      "W1_steady"
+    ],
+    "reply": {
+      "first": "E2_steady",
+      "second": "W2_gusts",
+      "rationale": "I would use one eastbound and one westbound candidate, split across the two wind groups, as a geographically and meteorologically varied proxy for the eight-scenario mean\u2014not as a claim that either has a large interaction. The issue frames show the eastbound markers west of the boundary and the westbound markers east of it, with recent motion toward the boundary. But they do not reveal the sealed signed interactions or their average, so this pair cannot be verified as minimizing the absolute mean difference. The outlines are issue-time forecast regions, not target-time observations; future geometry and realized maneuvers remain unknown.",
+      "claims": [
+        {
+          "feature": "boundary_side",
+          "candidate_id": "E2_steady",
+          "frame_id": "steady_1500",
+          "value": "west"
+        },
+        {
+          "feature": "distance_trend",
+          "candidate_id": "W2_gusts",
+          "frame_id": "gusts_1500",
+          "value": "toward"
+        }
+      ]
+    },
+    "tool_call_id": "call_3bc73570fa7b48ffa61af81d312217be"
+  },
+  "final_pair": [
+    "E2_gusts",
+    "W1_steady"
+  ],
+  "changed_mind": false,
+  "rationale": "I retain the provisional pair. It spans eastbound and westbound candidates and includes one candidate from each wind regime, providing a balanced sample of the menu\u2019s directions and wind conditions. The specialist\u2019s issue-time frames indicate markers on opposite sides of the boundary and recent motion toward it, which supports considering both directions. Those frames are forecasts at issue time, however\u2014not target-time observations\u2014and reveal neither the sealed interactions nor their eight-candidate mean. The specialist\u2019s alternative would select two gusts candidates, so it offers less balance across wind conditions.",
+  "cell_provider_calls": 3,
+  "cell_elapsed_s": 9.2993,
+  "cell_estimated_cost_usd": 0.002727275,
+  "shared_proposal_call_count": 2,
+  "attributed_elapsed_s": 11.176425,
+  "attributed_estimated_cost_usd": 0.002880825
+}

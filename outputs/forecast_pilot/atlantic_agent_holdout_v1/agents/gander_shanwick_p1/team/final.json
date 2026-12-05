@@ -1,0 +1,77 @@
+{
+  "case": "gander_shanwick_p1",
+  "issue_min": 20,
+  "target_min": 30,
+  "age_0": {
+    "case_id": "gander_shanwick__p1__steady__E1__age00",
+    "report_age_min": 0,
+    "report_minutes": [
+      10,
+      15,
+      20
+    ],
+    "lead_from_latest_report_min": 10,
+    "methods": {
+      "two_report_constant_velocity": {
+        "absolute_signed_distance_error_km": 4.7318875494,
+        "horizontal_error_km": 30.7557482404,
+        "covered80": 0.0,
+        "area80_km2": 1844.637806651,
+        "energy_score_km": 30.7557482404
+      },
+      "source_residual_resampling": {
+        "absolute_signed_distance_error_km": 2.9699722293,
+        "horizontal_error_km": 29.7230474387,
+        "covered80": 0.0,
+        "area80_km2": 1498.2673724632,
+        "energy_score_km": 25.0526817571
+      },
+      "source_heading_aligned_flow": {
+        "absolute_signed_distance_error_km": 2.6594197883,
+        "horizontal_error_km": 32.6836540407,
+        "covered80": 0.0,
+        "area80_km2": 1832.1918236961,
+        "energy_score_km": 28.011198606
+      }
+    }
+  },
+  "age_10": {
+    "case_id": "gander_shanwick__p1__steady__E1__age10",
+    "report_age_min": 10,
+    "report_minutes": [
+      0,
+      5,
+      10
+    ],
+    "lead_from_latest_report_min": 20,
+    "methods": {
+      "two_report_constant_velocity": {
+        "absolute_signed_distance_error_km": 4.003902763,
+        "horizontal_error_km": 38.35014126,
+        "covered80": 0.0,
+        "area80_km2": 1844.637806651,
+        "energy_score_km": 38.35014126
+      },
+      "source_residual_resampling": {
+        "absolute_signed_distance_error_km": 0.5326444318,
+        "horizontal_error_km": 36.4136937292,
+        "covered80": 0.0,
+        "area80_km2": 1498.2673724632,
+        "energy_score_km": 27.1820604868
+      },
+      "source_heading_aligned_flow": {
+        "absolute_signed_distance_error_km": 0.5502040763,
+        "horizontal_error_km": 43.6580222783,
+        "covered80": 0.0,
+        "area80_km2": 1832.1918236961,
+        "energy_score_km": 33.0638587139
+      }
+    }
+  },
+  "source_type": "simulation_archive_replay",
+  "shared_scoring_endpoint": true,
+  "supports_live_validation": false,
+  "supports_population_calibration": false,
+  "flow_horizontal_error_change_km": 10.9743682376,
+  "interpretation": "In this archived simulated case, the older-report view has lower absolute boundary-distance error for all three methods, but higher horizontal error and energy score; flow horizontal error rises by 10.9744 km. Both ages score against the same simulated endpoint, and none of the nominal 80% disks covers it; this single endpoint does not establish population calibration, and no live traffic observations were provided."
+}

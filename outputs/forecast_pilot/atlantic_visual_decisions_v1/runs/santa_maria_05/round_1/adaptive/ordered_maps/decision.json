@@ -1,0 +1,60 @@
+{
+  "case_id": "santa_maria_05",
+  "round": 1,
+  "policy": "adaptive",
+  "modality": "ordered_maps",
+  "proposals_sha256": "efcb05e7ef9dc1dc63a6406a3a52cc24a52540f604f0fb3b61da17aea217e31a",
+  "request_id": "visual-decision-v1:santa_maria_05:1:adaptive:ordered_maps",
+  "receipt_sha256": "419f4e99f2fcbb4005d15ee002f977a986d2df41cb2ccae93c0cd90b43836bff",
+  "provisional_pair": [
+    "E2_steady",
+    "W1_gusts"
+  ],
+  "consultation": {
+    "question": "Which two distinct candidates would you choose to represent the eight-scenario mean signed interaction? Identify at least one relevant geometric observation from the issue-time evidence with its frame ID and candidate ID. Explain how it bears on your recommendation and what the frames leave uncertain.",
+    "recorded_tool_question": "Which two distinct candidates would you choose to represent the eight-scenario mean signed interaction? Identify at least one relevant geometric observation from the issue-time evidence with its frame ID and candidate ID. Explain how it bears on your recommendation and what the frames leave uncertain.",
+    "question_verbatim": true,
+    "provisional_pair": [
+      "E2_steady",
+      "W1_gusts"
+    ],
+    "reply": {
+      "first": "E1_steady",
+      "second": "W1_steady",
+      "rationale": "I would use this as a geometry-based, balanced pair: the selected aircraft approach the boundary from opposite sides, so the pair samples both eastbound and westbound cases rather than selecting for large interaction magnitude. This is only a cautious proxy for the sealed eight-candidate mean; the frames do not reveal the signed interaction values or establish that this pair minimizes the mean error.",
+      "claims": [
+        {
+          "feature": "boundary_side",
+          "candidate_id": "E1_steady",
+          "frame_id": "steady_1500",
+          "value": "west"
+        },
+        {
+          "feature": "boundary_side",
+          "candidate_id": "W1_steady",
+          "frame_id": "steady_1500",
+          "value": "east"
+        },
+        {
+          "feature": "distance_trend",
+          "candidate_id": "E1_steady",
+          "frame_id": "steady_1500",
+          "value": "toward"
+        }
+      ]
+    },
+    "tool_call_id": "call_b0fcfb91eac148908b452e762d350bfb"
+  },
+  "final_pair": [
+    "E2_steady",
+    "W1_gusts"
+  ],
+  "changed_mind": false,
+  "rationale": "I retain the provisional pair: both independent proposals include W1_gusts and choose an eastbound candidate to pair with it, giving opposing directions without selecting for a large interaction. The specialist\u2019s steady_1500 frame reports E1_steady west of the boundary and W1_steady east of it, which supports the value of sampling opposing boundary sides but does not establish which pair best matches the sealed interaction mean. The issue-time frames do not reveal target observations or the interaction values, so they do not justify changing the pair.",
+  "cell_provider_calls": 3,
+  "cell_elapsed_s": 11.2567,
+  "cell_estimated_cost_usd": 0.002846025,
+  "shared_proposal_call_count": 2,
+  "attributed_elapsed_s": 12.988175,
+  "attributed_estimated_cost_usd": 0.002992575
+}

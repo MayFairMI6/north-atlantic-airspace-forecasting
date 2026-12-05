@@ -1,0 +1,60 @@
+{
+  "case_id": "santa_maria_06",
+  "round": 2,
+  "policy": "adaptive",
+  "modality": "numeric",
+  "proposals_sha256": "bc4524eb3963bee5a564570570bedbebe67f69b4ca95540fdb18efdf1d54c736",
+  "request_id": "visual-decision-v1:santa_maria_06:2:adaptive:numeric",
+  "receipt_sha256": "e75422cd617942f71dadc5d7b83715e7194ece7a011efdbc512abad7b68063bd",
+  "provisional_pair": [
+    "W1_steady",
+    "E1_gusts"
+  ],
+  "consultation": {
+    "question": "Which two distinct candidates would you choose to represent the eight-scenario mean signed interaction? Identify at least one relevant geometric observation from the issue-time evidence with its frame ID and candidate ID. Explain how it bears on your recommendation and what the frames leave uncertain.",
+    "recorded_tool_question": "Which two distinct candidates would you choose to represent the eight-scenario mean signed interaction? Identify at least one relevant geometric observation from the issue-time evidence with its frame ID and candidate ID. Explain how it bears on your recommendation and what the frames leave uncertain.",
+    "question_verbatim": true,
+    "provisional_pair": [
+      "W1_steady",
+      "E1_gusts"
+    ],
+    "reply": {
+      "first": "E2_steady",
+      "second": "W1_gusts",
+      "rationale": "I would use these as a modestly balanced geometric sample: they cover opposite travel directions and different wind groups, with aircraft near the middle of their respective north\u2013south groupings. The issue-time reports show broadly similar positions and trends across the two wind groups, so this choice avoids treating one wind condition as the only evidence. This is a heuristic, not an estimate of the sealed signed interactions: the frames do not reveal the target-time turn-versus-straight penalties or establish that these two candidates\u2019 mean is especially close to the eight-candidate mean.",
+      "claims": [
+        {
+          "feature": "boundary_side",
+          "candidate_id": "E2_steady",
+          "frame_id": "steady_1500",
+          "value": "west"
+        },
+        {
+          "feature": "distance_trend",
+          "candidate_id": "E2_steady",
+          "frame_id": "steady_1500",
+          "value": "toward"
+        },
+        {
+          "feature": "boundary_side",
+          "candidate_id": "W1_gusts",
+          "frame_id": "gusts_1500",
+          "value": "east"
+        }
+      ]
+    },
+    "tool_call_id": "call_51df16263fdd4664b284e444645228dc"
+  },
+  "final_pair": [
+    "E2_steady",
+    "W1_gusts"
+  ],
+  "changed_mind": true,
+  "rationale": "I changed to the specialist\u2019s pair. It preserves a balance across eastbound/westbound candidates and steady/gusts conditions, and the issue-time frames provide some geometric context for that choice. But the interactions are sealed: those frames do not show the target-time turn-versus-straight penalties or establish which pair mean is closest to the eight-candidate mean. The choice is therefore a representative-sampling heuristic, not a claim that the selected candidates\u2019 interactions are known.",
+  "cell_provider_calls": 3,
+  "cell_elapsed_s": 10.5865,
+  "cell_estimated_cost_usd": 0.001291025,
+  "shared_proposal_call_count": 2,
+  "attributed_elapsed_s": 12.219199999999999,
+  "attributed_estimated_cost_usd": 0.0014270749999999999
+}

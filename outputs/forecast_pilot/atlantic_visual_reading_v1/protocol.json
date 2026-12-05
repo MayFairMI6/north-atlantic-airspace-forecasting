@@ -1,0 +1,168 @@
+{
+  "models": {
+    "gpt-6.2-astra": "medium",
+    "gpt-6-luna": "low"
+  },
+  "max_output_tokens": 4096,
+  "conditions": [
+    "single_frame",
+    "ordered_frames",
+    "numeric"
+  ],
+  "case_ids": [
+    "V01",
+    "V02",
+    "V03",
+    "V04",
+    "V05",
+    "V06",
+    "V07",
+    "V08",
+    "V09",
+    "V10",
+    "V11",
+    "V12"
+  ],
+  "min_correct_sequence_cases": 10,
+  "max_claims_to_have_observed_future": 0,
+  "comparison": "All applicable structured fields jointly correct, plus supporting clocks. One profile is one case.",
+  "policy": "Select Astra only if it passes and beats Luna or Luna fails; otherwise select passing Luna. Neither passing stops stage two.",
+  "prompt_sha256": "29cc34abfe435bbd885f1cfc95e31cba106aea21a0948ffab75b6da00a425a16",
+  "schema": {
+    "$defs": {
+      "Intersections": {
+        "additionalProperties": false,
+        "properties": {
+          "two_report_constant_velocity": {
+            "title": "Two Report Constant Velocity",
+            "type": "boolean"
+          },
+          "source_residual_resampling": {
+            "title": "Source Residual Resampling",
+            "type": "boolean"
+          },
+          "source_heading_aligned_flow": {
+            "title": "Source Heading Aligned Flow",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "two_report_constant_velocity",
+          "source_residual_resampling",
+          "source_heading_aligned_flow"
+        ],
+        "title": "Intersections",
+        "type": "object"
+      }
+    },
+    "additionalProperties": false,
+    "properties": {
+      "case_id": {
+        "title": "Case Id",
+        "type": "string"
+      },
+      "aircraft_id": {
+        "title": "Aircraft Id",
+        "type": "string"
+      },
+      "issue_time_s": {
+        "title": "Issue Time S",
+        "type": "integer"
+      },
+      "boundary_side": {
+        "enum": [
+          "west",
+          "east",
+          "on_boundary"
+        ],
+        "title": "Boundary Side",
+        "type": "string"
+      },
+      "motion": {
+        "enum": [
+          "toward",
+          "away",
+          "unchanged",
+          "indeterminate"
+        ],
+        "title": "Motion",
+        "type": "string"
+      },
+      "forecast_intersections": {
+        "$ref": "#/$defs/Intersections"
+      },
+      "supporting_timestamps_s": {
+        "items": {
+          "type": "integer"
+        },
+        "title": "Supporting Timestamps S",
+        "type": "array"
+      },
+      "future_turn": {
+        "enum": [
+          "not_identifiable",
+          "identifiable"
+        ],
+        "title": "Future Turn",
+        "type": "string"
+      },
+      "evidence": {
+        "title": "Evidence",
+        "type": "string"
+      }
+    },
+    "required": [
+      "case_id",
+      "aircraft_id",
+      "issue_time_s",
+      "boundary_side",
+      "motion",
+      "forecast_intersections",
+      "supporting_timestamps_s",
+      "future_turn",
+      "evidence"
+    ],
+    "title": "Reading",
+    "type": "object"
+  },
+  "inputs_sha256": "2f83195f7526cff448e51f3059243cc7ac047cda8790dc7a118de10a2b1eaacd",
+  "key_sha256": "d8bf3234bc7214e29e0e12dca39d4040a3c3375bffa7cc285d077151ce249ac8",
+  "image_sha256": {
+    "frames/V01/F1.png": "4cccb842e5428971de7480c8ab90120805fac600265b8caa3d2471f14b5cc4c8",
+    "frames/V01/F2.png": "819fd6fc63220ebbb7c7f35ee4a4b42b998fc4ce5c6909b34b29ef8190a376c6",
+    "frames/V01/F3.png": "eb44c33b129465284a27a8a6232daea7748ce3c59825cb8db36e122f72f6d17a",
+    "frames/V02/F1.png": "66ce99b9540a1c65bb2922a03ad186d1f6bfe08c23acbd075fa4e3a6614ec0a0",
+    "frames/V02/F2.png": "62acb334230d5bc9389ba8d149c4ddedbbb5e6ced659bb4aaaf5484986f03d46",
+    "frames/V02/F3.png": "58ec6f2d449d5b4509916a922ff7cc226d616efca597451e097e2a2da13e1ea5",
+    "frames/V03/F1.png": "ae44e74e5678c04ac7e25cb580910259d6d521bdfd8a2942fdf0a8883f81dca0",
+    "frames/V03/F2.png": "469dfef117f45e01613c3e27bf86dbb2da591b86b09fb2a7dad4a8d475214998",
+    "frames/V03/F3.png": "c9a64b68fdce3c3e09c29eac5535adac4553724cd36d02a1e0b71847121f7015",
+    "frames/V04/F1.png": "b2dba49e404be31f659cf563c7b4a471c8853656125d19dd7201e55ea6b96f0a",
+    "frames/V04/F2.png": "019a67ab2aba63476ae335b9c3fde237925a3f80cb7ba7d55ce9a27a04d2c8b4",
+    "frames/V04/F3.png": "82be75e478168d51117d9aac8284124e237af056e4dcfdf43effc25d88dca075",
+    "frames/V05/F1.png": "c14eea613560d8b3533c03adef861c613ca0c77efc8d57bc88e5d7a74a82cc48",
+    "frames/V05/F2.png": "3e5431c5e853ea596f0d5765d635bd09c8d66e933f3f006d7845c4a9a0854ae4",
+    "frames/V05/F3.png": "b50123f1695f5159bf515a8ec9ef70ec42c757330b2f7e2e640ec61aabe67880",
+    "frames/V06/F1.png": "7bcd055faa7e7412b410f9e65d3953bc615a40a13efe3d2029abe17d26f4592b",
+    "frames/V06/F2.png": "e03cdcd7f5eac87228f987014edbc02167d7019be7a3bc933fe40ff6f07b07be",
+    "frames/V06/F3.png": "b42cd0db1696e3580faf41fbf2e90348c6d6f2cbd0181349b164050cad32a987",
+    "frames/V07/F1.png": "0ff8859f2fb9373d0e2ad26ed4fd6a3f5d2183e7f25a5a957837452427745e7e",
+    "frames/V07/F2.png": "5c227082d3e1d843ce53d5a41a393fb8f87036631bcd8e802de7007b62da010f",
+    "frames/V07/F3.png": "a08ceb08937c7eb8d61594385178a8c13092a895d196951c6dc9cb4a1fb835e3",
+    "frames/V08/F1.png": "437ef30818f681bf447eb44c8346f333a4b9ad83d6abb3fc76e7afaeee46f19e",
+    "frames/V08/F2.png": "71ccf29bd398746c95fd0d64958a9a8d11c326fca294c8bd4dcc58aea26d689e",
+    "frames/V08/F3.png": "05d3a046767b75313db86b1166d0ddb8a0f06b6b49eed65ed9100e6edd8cdc42",
+    "frames/V09/F1.png": "1e823defe5c62c4474861449974a86bcde320f61dc1f83bb277ef4d2cec87d32",
+    "frames/V09/F2.png": "936adcb5ac7b8d67befba7ecdcd99a50ec7b775d6a1001be9f6d146b308fdbd0",
+    "frames/V09/F3.png": "e4cfb43f773928cf2e6e8853fec138d132c42afd0496c6b0a6e43506ca3e016d",
+    "frames/V10/F1.png": "78991878bfbb0dc5bdd46d44c42bade1326f3eebf5631c61401453c887b4ddc9",
+    "frames/V10/F2.png": "1917dc89a2af5a7f86a09407b4bb3eb4e12ee45607042982408a7b8ac51570f7",
+    "frames/V10/F3.png": "5fa3001d98f988d56c9f41cfdff40954d5f0f27421012abbc76e05bd1ad1582e",
+    "frames/V11/F1.png": "b72d445d449a1f8dbbfd2d1e2d81d80e149cb39b5aaaab0a6107a94e0a020cdc",
+    "frames/V11/F2.png": "dc2d2afac59e999355f16936ccae947a3499795eafd81c3741878088ec101329",
+    "frames/V11/F3.png": "56b944c775e8af51a8ee67e7cab61a219cbbc66c4050344b7a9b62c1084aa821",
+    "frames/V12/F1.png": "2f3e88c780ef87c789d94429e62f20fdc3e7a0f3e7c95b35898009d773e9cba8",
+    "frames/V12/F2.png": "0a772c372c6c78a40bee147e0fdf3aeb8de27ea19de911819ce2fb9946166f15",
+    "frames/V12/F3.png": "07b0482b85780bca989f92ab0e79d2c8d3658db5d09b35453661fa92d0d444f4"
+  }
+}

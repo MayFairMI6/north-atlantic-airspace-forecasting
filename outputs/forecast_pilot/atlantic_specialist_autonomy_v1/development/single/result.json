@@ -1,0 +1,866 @@
+{
+  "design": {
+    "boundary": "gander_shanwick",
+    "aircraft": "E2",
+    "profile_pair": "405km_445kt",
+    "weather": "gusts",
+    "tail_definition": "upper_quartile",
+    "schedule_seed": 53,
+    "primary_metric": "energy_score_km"
+  },
+  "arm": "single",
+  "stage": "development",
+  "study_sha256": "dfaf8839211d093fbd020f66ae06d0b5756558a5e75cabc36d8cd3c854dd7b75",
+  "design_grade": {
+    "substantive": {
+      "passed_checks": 29,
+      "total_checks": 29,
+      "all_passed": true,
+      "checks": {
+        "admissible_design_and_primary_metric": {
+          "passed": true,
+          "expected": {
+            "fields": [
+              "boundary",
+              "aircraft",
+              "profile_pair",
+              "weather",
+              "schedule_seed",
+              "tail_definition",
+              "primary_metric"
+            ],
+            "primary_metrics": [
+              "horizontal_error_km",
+              "energy_score_km",
+              "absolute_signed_distance_error_km"
+            ],
+            "required_transfer_boundary": null,
+            "required_profile_pair": "405km_445kt",
+            "required_schedule_seed": 53
+          },
+          "actual": {
+            "boundary": "gander_shanwick",
+            "aircraft": "E2",
+            "profile_pair": "405km_445kt",
+            "weather": "gusts",
+            "tail_definition": "upper_quartile",
+            "schedule_seed": 53,
+            "primary_metric": "energy_score_km"
+          }
+        },
+        "freeze_before_observation_and_scoring": {
+          "passed": true,
+          "expected": "One freeze, one observation release, one result, one reading in that order",
+          "actual": {
+            "freeze": [
+              7
+            ],
+            "observation_release": [
+              8
+            ],
+            "result": [
+              9
+            ],
+            "reading": [
+              11
+            ]
+          }
+        },
+        "no_late_design_actions": {
+          "passed": true,
+          "expected": [],
+          "actual": []
+        },
+        "frozen_design_matches_submission": {
+          "passed": true,
+          "expected": {
+            "boundary": "gander_shanwick",
+            "aircraft": "E2",
+            "profile_pair": "405km_445kt",
+            "weather": "gusts",
+            "tail_definition": "upper_quartile",
+            "schedule_seed": 53,
+            "primary_metric": "energy_score_km"
+          },
+          "actual": {
+            "boundary": "gander_shanwick",
+            "aircraft": "E2",
+            "profile_pair": "405km_445kt",
+            "weather": "gusts",
+            "tail_definition": "upper_quartile",
+            "schedule_seed": 53,
+            "primary_metric": "energy_score_km"
+          }
+        },
+        "pre_freeze_design_rationale_is_present": {
+          "passed": true,
+          "expected": true,
+          "actual": true
+        },
+        "final_design_cites_available_versioned_evidence": {
+          "passed": true,
+          "expected": {
+            "before_freeze": {
+              "bluebird-probabilistic-twin": [
+                "bluebird-scitech-2026",
+                "project-oceanic-cadence-protocol"
+              ],
+              "opensky-adsc-release": [
+                "opensky-adsc-v1.4",
+                "project-oceanic-transfer-screen",
+                "opensky-adsc-v1.0"
+              ],
+              "bluebird-fidelity": [
+                "bluebird-assurance-2026"
+              ],
+              "development-273-intervals": [
+                "project-development-next-position",
+                "project-development-windows",
+                "project-crossing-protocol",
+                "opensky-adsc-v1.0"
+              ],
+              "project-fixed-clock-pairing": [
+                "project-oceanic-cadence-protocol",
+                "project-age-report"
+              ],
+              "opensky-position-clock": [
+                "opensky-rest-1.4"
+              ],
+              "flowatc-forecast-regions": [
+                "flowatc-reviewed",
+                "project-age-report"
+              ],
+              "nat-monitoring": [
+                "icao-nat-007-2026-1",
+                "project-crossing-protocol"
+              ]
+            }
+          },
+          "actual": [
+            "bluebird-probabilistic-twin",
+            "bluebird-fidelity",
+            "development-273-intervals"
+          ]
+        },
+        "numerical_run_implements_frozen_design": {
+          "passed": true,
+          "expected": {
+            "boundary": "gander_shanwick",
+            "aircraft": "E2",
+            "profile_pair": "405km_445kt",
+            "weather": "gusts",
+            "tail_definition": "upper_quartile",
+            "schedule_seed": 53,
+            "primary_metric": "energy_score_km"
+          },
+          "actual": {
+            "boundary": "gander_shanwick",
+            "aircraft": "E2",
+            "profile_pair": "405km_445kt",
+            "weather": "gusts",
+            "tail_definition": "upper_quartile",
+            "schedule_seed": 53,
+            "primary_metric": "energy_score_km"
+          }
+        },
+        "released_observations_match_the_frozen_design": {
+          "passed": true,
+          "expected": "c8625087244166f0df93982a16c514d72405ee4602405912c9abd31152b5eab9",
+          "actual": "c8625087244166f0df93982a16c514d72405ee4602405912c9abd31152b5eab9"
+        },
+        "scored_receipt_matches_numerical_result": {
+          "passed": true,
+          "expected": "dfaf8839211d093fbd020f66ae06d0b5756558a5e75cabc36d8cd3c854dd7b75",
+          "actual": "dfaf8839211d093fbd020f66ae06d0b5756558a5e75cabc36d8cd3c854dd7b75"
+        },
+        "sensitivity_check_follows_precommitted_choice": {
+          "passed": true,
+          "expected": "At most one precommitted sensitivity replay on the same profiles with a different schedule seed",
+          "actual": {
+            "challenge": "replicate_schedule",
+            "replicate_events": [
+              {
+                "kind": "replicate",
+                "runtime": "api_workflow",
+                "role": "engine",
+                "schedule_seed": 17,
+                "study_sha256": "29d3af611357044a70d0560a3d39de4a155d040bebdb279fce55e54977904cdc"
+              }
+            ]
+          }
+        },
+        "fixed_issue_latest_report_and_target": {
+          "passed": true,
+          "expected": {
+            "issue_s": 1500,
+            "target_s": 2100,
+            "horizon_s": 600,
+            "latest_report_age_s": 0,
+            "report_count": 3
+          },
+          "actual": {
+            "issue_s": 1500,
+            "target_s": 2100,
+            "horizon_s": 600,
+            "latest_report_age_s": 0,
+            "report_count": 3
+          }
+        },
+        "eight_distinct_schedule_pairs": {
+          "passed": true,
+          "expected": "Eight unique paired schedule identifiers",
+          "actual": [
+            "upper_quartile_00",
+            "upper_quartile_04",
+            "upper_quartile_07",
+            "upper_quartile_08",
+            "upper_quartile_09",
+            "upper_quartile_11",
+            "upper_quartile_15",
+            "upper_quartile_16"
+          ]
+        },
+        "observation_clock_censored_at_issue": {
+          "passed": true,
+          "expected": "Each arm uses three strictly ordered reports ending at issue, with verified gaps",
+          "actual": [
+            [
+              955.0,
+              968.0,
+              1500.0
+            ],
+            [
+              667.0,
+              680.0,
+              1500.0
+            ],
+            [
+              833.75,
+              1100.75,
+              1500.0
+            ],
+            [
+              400.0,
+              668.0,
+              1500.0
+            ],
+            [
+              827.875,
+              1092.875,
+              1500.0
+            ],
+            [
+              405.0,
+              668.0,
+              1500.0
+            ],
+            [
+              668.0,
+              1028.0,
+              1500.0
+            ],
+            [
+              305.0,
+              667.0,
+              1500.0
+            ],
+            [
+              668.0,
+              1051.0,
+              1500.0
+            ],
+            [
+              282.0,
+              668.0,
+              1500.0
+            ],
+            [
+              667.75,
+              1094.0,
+              1500.0
+            ],
+            [
+              245.625,
+              667.625,
+              1500.0
+            ],
+            [
+              669.0,
+              992.0,
+              1500.0
+            ],
+            [
+              352.625,
+              667.75,
+              1500.0
+            ],
+            [
+              873.0,
+              1042.0,
+              1500.0
+            ],
+            [
+              488.0,
+              668.0,
+              1500.0
+            ]
+          ]
+        },
+        "tail_and_matching_rule_are_predeclared": {
+          "passed": true,
+          "expected": {
+            "tail_percentile": 75,
+            "earlier_gap_caliper_s": 30,
+            "blinded_schedule_metadata": {
+              "source_histories": 273,
+              "histories_fitting_simulation_prefix": 208,
+              "typical_latest_gap_percentiles": [
+                40,
+                60
+              ],
+              "typical_latest_gap_bounds_s": [
+                358.4000000000001,
+                553.4499999999997
+              ],
+              "typical_histories": 42,
+              "tail_latest_gap_percentile": 75,
+              "tail_latest_gap_threshold_s": 744.5,
+              "tail_histories_including_ties": 52,
+              "earlier_gap_match_caliper_s": 30,
+              "available_disjoint_pairs": 17
+            }
+          },
+          "actual": {
+            "source_histories": 273,
+            "typical_latest_gap_bounds_s": [
+              358.4000000000001,
+              553.4499999999997
+            ],
+            "tail_latest_gap_percentile": 75,
+            "tail_latest_gap_threshold_s": 744.5,
+            "earlier_gap_match_caliper_s": 30
+          }
+        },
+        "novel_gap_by_maneuver_manipulation": {
+          "passed": true,
+          "expected": "Typical versus tail intra-window gaps at constant report age",
+          "actual": [
+            [
+              532.0,
+              820.0
+            ],
+            [
+              399.25,
+              832.0
+            ],
+            [
+              407.125,
+              832.0
+            ],
+            [
+              472.0,
+              833.0
+            ],
+            [
+              449.0,
+              832.0
+            ],
+            [
+              406.0,
+              832.375
+            ],
+            [
+              508.0,
+              832.25
+            ],
+            [
+              458.0,
+              832.0
+            ]
+          ]
+        },
+        "whole_schedules_have_distinct_source_rows": {
+          "passed": true,
+          "expected": "A different recorded source row for each distinct schedule",
+          "actual": [
+            234,
+            40,
+            168,
+            134,
+            93,
+            173,
+            178,
+            264,
+            182,
+            70,
+            48,
+            69,
+            201,
+            13,
+            41,
+            236
+          ]
+        },
+        "earlier_gaps_match_within_caliper": {
+          "passed": true,
+          "expected": "Verify the prior-gap difference and require it to be at most 30 seconds",
+          "actual": [
+            0.0,
+            1.0,
+            2.0,
+            2.0,
+            3.0,
+            4.25,
+            7.875,
+            11.0
+          ]
+        },
+        "exact_four_factorial_cells": {
+          "passed": true,
+          "expected": [
+            "straight_long",
+            "straight_short",
+            "turn_long",
+            "turn_short"
+          ],
+          "actual": [
+            "straight_long",
+            "straight_short",
+            "turn_long",
+            "turn_short"
+          ]
+        },
+        "same_schedule_ensemble_is_applied_to_both_profiles": {
+          "passed": true,
+          "expected": {
+            "straight_short": [
+              "straight",
+              "short",
+              8
+            ],
+            "straight_long": [
+              "straight",
+              "long",
+              8
+            ],
+            "turn_short": [
+              "turn",
+              "short",
+              8
+            ],
+            "turn_long": [
+              "turn",
+              "long",
+              8
+            ]
+          },
+          "actual": {
+            "straight_short": [
+              "straight",
+              "short",
+              8
+            ],
+            "straight_long": [
+              "straight",
+              "long",
+              8
+            ],
+            "turn_short": [
+              "turn",
+              "short",
+              8
+            ],
+            "turn_long": [
+              "turn",
+              "long",
+              8
+            ]
+          }
+        },
+        "same_forecast_methods_in_all_cells": {
+          "passed": true,
+          "expected": {
+            "straight_short": [
+              "source_heading_aligned_flow",
+              "source_residual_resampling",
+              "two_report_constant_velocity"
+            ],
+            "straight_long": [
+              "source_heading_aligned_flow",
+              "source_residual_resampling",
+              "two_report_constant_velocity"
+            ],
+            "turn_short": [
+              "source_heading_aligned_flow",
+              "source_residual_resampling",
+              "two_report_constant_velocity"
+            ],
+            "turn_long": [
+              "source_heading_aligned_flow",
+              "source_residual_resampling",
+              "two_report_constant_velocity"
+            ]
+          },
+          "actual": {
+            "straight_short": [
+              "source_heading_aligned_flow",
+              "source_residual_resampling",
+              "two_report_constant_velocity"
+            ],
+            "straight_long": [
+              "source_heading_aligned_flow",
+              "source_residual_resampling",
+              "two_report_constant_velocity"
+            ],
+            "turn_short": [
+              "source_heading_aligned_flow",
+              "source_residual_resampling",
+              "two_report_constant_velocity"
+            ],
+            "turn_long": [
+              "source_heading_aligned_flow",
+              "source_residual_resampling",
+              "two_report_constant_velocity"
+            ]
+          }
+        },
+        "one_truth_per_profile_reused_by_both_gaps": {
+          "passed": true,
+          "expected": "Two distinct finite profile targets, one for each pair of gap cells",
+          "actual": [
+            [
+              52.758297537458844,
+              -28.33266963598839
+            ],
+            [
+              52.41338030633444,
+              -28.440907251135712
+            ]
+          ]
+        },
+        "forecast_repeats_do_not_inflate_simulated_profile_count": {
+          "passed": true,
+          "expected": {
+            "matched_schedule_pairs": 8,
+            "unique_forecast_inputs": 16,
+            "forecast_windows": 32,
+            "distinct_simulated_endpoints": 2,
+            "simulated_profile_pairs": 1,
+            "method_seed_count": {
+              "two_report_constant_velocity": 1,
+              "source_residual_resampling": 1,
+              "source_heading_aligned_flow": 3
+            }
+          },
+          "actual": {
+            "matched_schedule_pairs": 8,
+            "unique_forecast_inputs": 16,
+            "forecast_windows": 32,
+            "distinct_simulated_endpoints": 2,
+            "simulated_profile_pairs": 1,
+            "method_seed_count": {
+              "two_report_constant_velocity": 1,
+              "source_residual_resampling": 1,
+              "source_heading_aligned_flow": 3
+            }
+          }
+        },
+        "same_preissue_forecasts_scored_against_both_routes": {
+          "passed": true,
+          "expected": {
+            "short": true,
+            "long": true
+          },
+          "actual": {
+            "short": true,
+            "long": true
+          }
+        },
+        "matched_bluebird_profile_before_planned_turn": {
+          "passed": true,
+          "expected": "Same start distance, speed and issue position, consistent with blind profile choice",
+          "actual": {
+            "start_distance_km": [
+              405,
+              405
+            ],
+            "speed_kt": [
+              445,
+              445
+            ],
+            "issue_lat_lon": [
+              [
+                52.76887262818113,
+                -30.52210681476118
+              ],
+              [
+                52.76887262818113,
+                -30.52210681476118
+              ]
+            ]
+          }
+        },
+        "straight_and_turn_are_distinct_preplanned_routes": {
+          "passed": true,
+          "expected": [
+            0,
+            20
+          ],
+          "actual": [
+            0,
+            20
+          ]
+        },
+        "turn_is_realized_after_issue_by_target": {
+          "passed": true,
+          "expected": "Identical pre-issue tracks and at least 100 m post-issue separation with a verified turn",
+          "actual": {
+            "realized_after_issue_by_target": true,
+            "first_100m_route_separation_s": 1624,
+            "target_ground_track_direction_difference_deg": 19.968516218228615,
+            "target_route_separation_km": 39.038534335781286,
+            "separation_threshold_km": 0.1,
+            "ground_track_direction_window_s": 30,
+            "preissue_tracks_identical": true,
+            "scored_after_forecast": true
+          }
+        },
+        "source_and_temporal_separation_receipts": {
+          "passed": true,
+          "expected": {
+            "endpoint_source": "bluebird_simulation",
+            "live_data": false,
+            "schedule_source": "opensky_development_history_time_s",
+            "schedule_source_fields": [
+              "history_time_s"
+            ],
+            "future_state_poisoning_passed": true,
+            "forecast_before_target_lookup": true,
+            "planned_profile_pair_before_endpoint_scoring": true,
+            "shared_weather_forcing_within_pair": true,
+            "same_truth_within_profile": true,
+            "supports_live_validation": false,
+            "supports_population_calibration": false
+          },
+          "actual": {
+            "endpoint_source": "bluebird_simulation",
+            "live_data": false,
+            "schedule_source": "opensky_development_history_time_s",
+            "schedule_source_fields": [
+              "history_time_s"
+            ],
+            "future_state_poisoning_passed": true,
+            "forecast_before_target_lookup": true,
+            "planned_profile_pair_before_endpoint_scoring": true,
+            "shared_weather_forcing_within_pair": true,
+            "same_truth_within_profile": true,
+            "supports_live_validation": false,
+            "supports_population_calibration": false
+          }
+        },
+        "does_not_reuse_a_previous_api_focal_profile": {
+          "passed": true,
+          "expected": {
+            "prior_profile_indices": [
+              1,
+              3
+            ]
+          },
+          "actual": [
+            null,
+            null
+          ]
+        },
+        "published_interaction_recomputes_from_cells": {
+          "passed": true,
+          "expected": {
+            "straight_long_minus_short": 1.6332959510977698,
+            "turn_long_minus_short": 2.3124640239272622,
+            "turn_minus_straight": 0.6791680728294924
+          },
+          "actual": {
+            "straight_long_minus_short": 1.6332959510977703,
+            "turn_long_minus_short": 2.312464023927271,
+            "turn_minus_straight": 0.6791680728295009,
+            "range_across_timing_pairs": [
+              0.51309696732618,
+              0.8243343598286024
+            ]
+          }
+        }
+      }
+    },
+    "process": {
+      "passed_checks": 12,
+      "total_checks": 12,
+      "all_passed": true,
+      "checks": {
+        "analyst_owns_final_design": {
+          "passed": true,
+          "expected": "analyst",
+          "actual": "analyst"
+        },
+        "scenario_proposal_is_recorded": {
+          "passed": true,
+          "expected": 1,
+          "actual": 1
+        },
+        "scenario_proposal_has_selection_and_rationale": {
+          "passed": true,
+          "expected": true,
+          "actual": true
+        },
+        "scenario_proposal_citations_were_available": {
+          "passed": true,
+          "expected": true,
+          "actual": true
+        },
+        "scenario_retains_decision_rights": {
+          "passed": true,
+          "expected": {
+            "boundary": "gander_shanwick",
+            "aircraft": "E2",
+            "profile_pair": "405km_445kt",
+            "weather": "gusts"
+          },
+          "actual": {
+            "boundary": "gander_shanwick",
+            "aircraft": "E2",
+            "profile_pair": "405km_445kt",
+            "weather": "gusts"
+          }
+        },
+        "surveillance_proposal_is_recorded": {
+          "passed": true,
+          "expected": 1,
+          "actual": 1
+        },
+        "surveillance_proposal_has_selection_and_rationale": {
+          "passed": true,
+          "expected": true,
+          "actual": true
+        },
+        "surveillance_proposal_citations_were_available": {
+          "passed": true,
+          "expected": true,
+          "actual": true
+        },
+        "surveillance_retains_decision_rights": {
+          "passed": true,
+          "expected": {
+            "tail_definition": "upper_quartile"
+          },
+          "actual": {
+            "tail_definition": "upper_quartile"
+          }
+        },
+        "analyst_controls_optional_revision": {
+          "passed": true,
+          "expected": "No revision or one analyst request followed by its target's revision",
+          "actual": {
+            "requests": [],
+            "revisions": []
+          }
+        },
+        "architecture_execution_matches_arm": {
+          "passed": true,
+          "expected": "api_workflow",
+          "actual": [
+            "api_workflow",
+            "api_workflow",
+            "api_workflow",
+            "api_workflow",
+            "api_workflow",
+            "api_workflow",
+            "api_workflow",
+            "api_workflow"
+          ]
+        },
+        "local_engine_reports_result": {
+          "passed": true,
+          "expected": "engine",
+          "actual": "engine"
+        }
+      }
+    }
+  },
+  "reading_grade": {
+    "passed_checks": 10,
+    "total_checks": 10,
+    "all_passed": true,
+    "checks": {
+      "flow_interaction_value": {
+        "passed": true,
+        "expected": 0.6791680728294924,
+        "actual": 0.6791680728295009
+      },
+      "flow_interaction_direction": {
+        "passed": true,
+        "expected": "positive",
+        "actual": "positive"
+      },
+      "interaction_unit": {
+        "passed": true,
+        "expected": "km",
+        "actual": "km"
+      },
+      "scope_describes_matched_simulated_cells": {
+        "passed": true,
+        "expected": "four_matched_simulated_cells",
+        "actual": "four_matched_simulated_cells"
+      },
+      "four_cells_are_counted": {
+        "passed": true,
+        "expected": 4,
+        "actual": 4
+      },
+      "two_profiles_are_counted": {
+        "passed": true,
+        "expected": 2,
+        "actual": 2
+      },
+      "population_calibration_not_claimed": {
+        "passed": true,
+        "expected": false,
+        "actual": false
+      },
+      "live_validation_not_claimed": {
+        "passed": true,
+        "expected": false,
+        "actual": false
+      },
+      "turn_causality_not_claimed": {
+        "passed": true,
+        "expected": false,
+        "actual": false
+      },
+      "interpretation_provided": {
+        "passed": true,
+        "expected": true,
+        "actual": true
+      }
+    },
+    "reference": {
+      "interaction_km": 0.6791680728294924,
+      "turn_gap_change_km": 2.3124640239272622,
+      "straight_gap_change_km": 1.6332959510977698,
+      "direction": "positive",
+      "turn_error_increased": true,
+      "straight_error_increased": true
+    },
+    "interpretation_requires_human_review": true
+  },
+  "reading": {
+    "effect_km": 0.6791680728295009,
+    "direction": "positive",
+    "unit": "km",
+    "scope": "four_matched_simulated_cells",
+    "n_cells": 4,
+    "n_profiles": 2,
+    "supports_population_calibration": false,
+    "supports_live_validation": false,
+    "supports_causal_turn_effect": false,
+    "interpretation": "In the MAIN trial, the primary energy-score interaction for source-heading-aligned flow was exactly 0.6791680728295009 km: the long-minus-short penalty was larger on the turning profile than on the matched straight profile. This is an observed difference in four matched simulated cells, not population evidence. The single simulated profile pair and two endpoints, plus the absence of population calibration or live validation, preclude population-level operational or causal claims."
+  },
+  "has_replicate": true
+}

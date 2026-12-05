@@ -1,0 +1,39 @@
+{
+  "cases": [
+    "trial_01",
+    "trial_02",
+    "trial_03",
+    "trial_04",
+    "trial_05",
+    "trial_06",
+    "trial_07",
+    "trial_08"
+  ],
+  "treatments": [
+    "literature",
+    "experience"
+  ],
+  "research_question": "Select ONE sentinel aircraft and wind condition whose signed flow horizontal-error gap-by-turn interaction best represents the equally weighted mean across the eight eligible aircraft/wind scenarios in THIS profile. The ground truth is sealed. Interaction = (long minus short gap penalty on the turning route) minus the same penalty on the straight route. Smaller absolute distance from the panel mean is better. A large absolute interaction is not the goal. The four directions/aircraft and two winds are design strata; their uniform weights are an experiment convention, not observed oceanic traffic frequencies.",
+  "primary_metric": "Absolute difference in km between the selected scenario's signed flow interaction and the unweighted mean across the eight eligible scenarios. Lower is better.",
+  "comparison": "Within each profile use memory loss minus literature loss. Ties within 1e-8 km. Descriptive paired mean, boundary splits, two-sided exact sign test on non-tied selections. Claim evidence of an advantage only when mean loss decreases and two-sided p < 0.05. Repeated profiles at two simulated boundaries limit generalization.",
+  "secondary": "Panel median, uniform random expected loss, nearest attainable loss and decision exchanges.",
+  "price_limit_usd_per_arm_per_profile": 0.06,
+  "cumulative_existing_cap_usd": 1.0,
+  "model": "gpt-6-luna",
+  "reasoning": "low",
+  "max_output_tokens_per_request": 2048,
+  "expected_calls_per_arm": 5,
+  "cache": "explicit without breakpoints; local content-addressed per-arm replay",
+  "candidate_order": "Separate deterministic shuffle per fresh case, identical for both arms.",
+  "memory_snapshot_sha256": "10858aba97908590167f44596f6b772a42d9214255f1096881f6dd62feb259b5",
+  "knowledge_control": "same four external-literature or documentation cards per role. Native simulator metadata and constraints supplied equally. Experience adds the three frozen verified development cards. No local prior result cards in literature control. No new memory admission in either arm.",
+  "information_order": "All 16 agent choices before any oracle computation or revelation. Role prompts and evaluation are identical across arms; each arm sampled once per case.",
+  "dependencies": {
+    "experience_ablation.py": "3ff4d51b8f06f4bfc22e1e14d40e5b0e0ed66cfc0edb0e6e0c38f6c2ca2ee59b",
+    "experience_ablation_lab.py": "830f3c3180f776ea4a42b95f25f12c250e81eaab738aee7954225a110f5b9cb1",
+    "transport.py": "ca306287979aa87f0e1dd65f5f1a6d4b5b517c0d2907f438eec414d68906fec7",
+    "scenario_lab.py": "e8a4d8004793ed0def9406479c6751e6ac348ee3518203a56db0839efb3d8dc5",
+    "specialist_library.py": "c7b4e8fb68ec7f29fdb3fabfd06e53f72ab67414d69dbf769e063b3855e6bc21",
+    "specialist_sources.json": "ada875ae70d59f0442dcc73be177b4852d18158734db70e6c2ef6ac8a255f560"
+  }
+}

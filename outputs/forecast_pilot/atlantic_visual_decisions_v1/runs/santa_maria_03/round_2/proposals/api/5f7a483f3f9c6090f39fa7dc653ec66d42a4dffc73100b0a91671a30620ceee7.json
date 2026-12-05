@@ -1,0 +1,106 @@
+{
+  "version": 1,
+  "request_id": "visual-decision-v1:santa_maria_03:2:proposal:surveillance",
+  "request_sha256": "0ea4cc3c89a74c8f9fade666437e3af559d3d6bfe39b4cb397e8edd0763673d7",
+  "request": {
+    "agent_name": "surveillance proposer",
+    "model": "gpt-6-luna",
+    "reasoning_effort": "low",
+    "max_output_tokens": 2048,
+    "prompt_sha256": "25e2c8f689ca4d2540b9777cb181292f17ad6f80f2cc4716e0573d7235593aa1",
+    "instructions_sha256": "79ecea6c4451c76161ab3a8ebae62934ad16dcb94ddc8d2cb18159bc40fab8ab",
+    "output_schema_sha256": "315f57a97513ddfd4984cfe4ae20352c13c334949819d89b271887b51028408b",
+    "images": []
+  },
+  "runtime": {
+    "openai-agents": "0.26.2",
+    "openai": "3.63.0",
+    "pydantic": "2.14.4"
+  },
+  "pricing_source": "https://developers.openai.com/api/docs/pricing?latest-pricing=standard&latest-pricing-expanded=true",
+  "pricing_verified_on": "2026-12-04",
+  "endpoint": "https://api.openai.com/v1/responses",
+  "service_tier": "default",
+  "status": "completed",
+  "started_at": "2026-12-05T05:01:19.690166+00:00",
+  "provider_calls": [
+    {
+      "sequence": 1,
+      "role": "executor",
+      "status": "completed",
+      "requested_model": "gpt-6-luna",
+      "model": "gpt-6-luna",
+      "reasoning_effort": "low",
+      "max_output_tokens": 2048,
+      "service_tier": "default",
+      "wire_request_sha256": "9168a7493f477a9108057455a5da364fd47af850932dc174f088393d4b5b44f7",
+      "input_images": [],
+      "image_count": 0,
+      "client_request_id": "13004061-a520-4548-be15-d4c8e1271aea",
+      "started_at": "2026-12-05T05:01:19.693622+00:00",
+      "token_counts": {
+        "input_tokens": 584,
+        "output_tokens": 499,
+        "total_tokens": 1083,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": 396,
+        "image_input_tokens": null
+      },
+      "estimated_cost_usd": 0.0003079,
+      "elapsed_s": 3.902,
+      "http_status": 200,
+      "openai_request_id": "req_732aa7d8cef54f528bf0e8d7b87197e9",
+      "response_id": "resp_0191de40c6b946a4016b139a9fdba487d2a5f6ea6d22fc8655",
+      "cost_nanodollars": 307900,
+      "reason": null,
+      "error_code": null
+    }
+  ],
+  "advisor_calls": [],
+  "output": {
+    "first": "E1_steady",
+    "second": "W1_gusts",
+    "rationale": "This pair balances the two wind conditions and the two travel directions, giving broader coverage of the eight-candidate profile than two candidates from one wind or direction. The menu provides matched report-clock coverage, but no issue-time interaction predictions or uncertainty estimates that would justify a more finely targeted choice. This is a design-based selection, not a claim about observations at the target."
+  },
+  "executor_output": {
+    "first": "E1_steady",
+    "second": "W1_gusts",
+    "rationale": "This pair balances the two wind conditions and the two travel directions, giving broader coverage of the eight-candidate profile than two candidates from one wind or direction. The menu provides matched report-clock coverage, but no issue-time interaction predictions or uncertainty estimates that would justify a more finely targeted choice. This is a design-based selection, not a claim about observations at the target."
+  },
+  "cache_hit": false,
+  "usage": {
+    "calls": 1,
+    "priced_calls": 1,
+    "unpriced_calls": 0,
+    "input_tokens": 584,
+    "output_tokens": 499,
+    "total_tokens": 1083,
+    "cached_input_tokens": 0,
+    "cache_write_tokens": 0,
+    "reasoning_tokens": 396,
+    "image_input_tokens": null,
+    "known_estimated_cost_usd": 0.0003079,
+    "estimated_cost_usd": 0.0003079,
+    "by_model": {
+      "gpt-6-luna": {
+        "calls": 1,
+        "priced_calls": 1,
+        "unpriced_calls": 0,
+        "input_tokens": 584,
+        "output_tokens": 499,
+        "total_tokens": 1083,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": 396,
+        "image_input_tokens": null,
+        "known_estimated_cost_usd": 0.0003079,
+        "estimated_cost_usd": 0.0003079
+      }
+    }
+  },
+  "known_estimated_cost_usd": 0.0003079,
+  "estimated_cost_usd": 0.0003079,
+  "finished_at": "2026-12-05T05:01:23.598110+00:00",
+  "elapsed_s": 3.9074
+}

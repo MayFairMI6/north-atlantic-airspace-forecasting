@@ -1,0 +1,1018 @@
+{
+  "status": "Verified against independently reconstructed centers, residual draws, scores and paired accounting.",
+  "inputs_sha256": {
+    "protocol.json": "f639aabdd2660aa13787528f5b72ff503b813edafa1c1293f9a1660434c4fc2f",
+    "forecasts.npz": "2a1a803404b31f6fd52915d03d6438d46bf86f5f5663faddeddd88adb7bfd083",
+    "per_case.npz": "8fd043ba618c22491b1208856f80cfae6fd16ad759e2f6903257d1b7c0be85b8",
+    "results.json": "4db6ce87fbcbe1fc53def33a5b9f3c7783c2f9999c40dc3a96b5e1336da53441"
+  },
+  "audit_code_sha256": "3748d5ce995ac1949a548cd3cba9e516b581dec8b61311dcd070a5df9025df55",
+  "draw_and_metric_checks": {
+    "two_velocity": {
+      "reconstructed_draws_max_abs_difference_m": 1.7462298274040222e-10,
+      "independently_refit_source_scale_m": null,
+      "frozen_draws_and_radius_max_abs_difference_m": 0.0,
+      "mean_disk_area_km2": 1844.6378066510385
+    },
+    "two_empirical": {
+      "reconstructed_draws_max_abs_difference_m": 3.4924596548080444e-10,
+      "independently_refit_source_scale_m": null,
+      "frozen_draws_and_radius_max_abs_difference_m": 0.0,
+      "mean_disk_area_km2": 1498.2673724631888
+    },
+    "two_flow": {
+      "reconstructed_draws_max_abs_difference_m": 1.7462298274040222e-10,
+      "independently_refit_source_scale_m": 13529.92722685461,
+      "mean_disk_area_km2": 1700.1996246615622
+    },
+    "three_velocity": {
+      "reconstructed_draws_max_abs_difference_m": 2.3283064365386963e-10,
+      "independently_refit_source_scale_m": null,
+      "mean_disk_area_km2": 2444.3420504511387
+    },
+    "three_empirical": {
+      "reconstructed_draws_max_abs_difference_m": 4.656612873077393e-10,
+      "independently_refit_source_scale_m": null,
+      "mean_disk_area_km2": 2391.2900929420225
+    },
+    "three_flow": {
+      "reconstructed_draws_max_abs_difference_m": 2.3283064365386963e-10,
+      "independently_refit_source_scale_m": 16059.71340954771,
+      "frozen_draws_and_radius_max_abs_difference_m": 0.0,
+      "mean_disk_area_km2": 1832.1918236960614
+    }
+  },
+  "aircraft_mapping": {
+    "matching_rule": "Checksum-pinned local ADS-C archives. Exactly one ICAO address matches all four timestamps and 3D positions of each row.",
+    "source_archives_sha256": {
+      "oceanic_confirmation_2025": "bd359cbb4bcf443caa2e105f5f19b7e38e4bb6f5b732aa3ea2cf1c908042fbdf",
+      "nat_boundaries_v1": "8b1fc91687ea587a932fac025c8a19dd8baa2a684035207f44cb4caa667819b1"
+    },
+    "target_windows": 1286,
+    "target_issue_days": 74,
+    "target_aircraft": 520,
+    "target_aircraft_with_multiple_windows": 253,
+    "max_windows_per_target_aircraft": 18,
+    "target_aircraft_on_multiple_issue_days": 251,
+    "occupied_day_aircraft_pairs": 1259,
+    "development_aircraft": 199,
+    "calibration_aircraft": 64,
+    "target_aircraft_seen_in_development": 77,
+    "target_aircraft_seen_in_calibration": 20,
+    "target_windows_absent_in_development_and_calibration": 1028,
+    "target_aircraft_absent_in_development_and_calibration": 432,
+    "target_days_with_aircraft_absent_in_development_and_calibration": 68
+  },
+  "bootstrap": {
+    "replicates": 4000,
+    "day_seed": 2022,
+    "aircraft_seed": 2023,
+    "weighting": "Window-weighted paired deltas. Crossed weights multiply independently sampled cluster multiplicities.",
+    "reference": "https://doi.org/10.1214/07-AOAS122",
+    "qualification": "Retrospective sensitivity on sparse day-by-aircraft cells with fixed fitted models."
+  },
+  "all_target_windows": {
+    "two_flow_minus_empirical": {
+      "point_m": {
+        "delta": 624.8499462172374,
+        "issue_day_95_interval": [
+          436.6085405197618,
+          794.5409584338287
+        ],
+        "aircraft_95_interval": [
+          425.91285390862026,
+          830.7677032265055
+        ],
+        "day_and_aircraft_95_interval": [
+          291.589600753802,
+          969.9438311310298
+        ]
+      },
+      "energy_m": {
+        "delta": 476.58046180786204,
+        "issue_day_95_interval": [
+          344.3192339066368,
+          595.8671473465173
+        ],
+        "aircraft_95_interval": [
+          333.8801026312145,
+          626.2723591039093
+        ],
+        "day_and_aircraft_95_interval": [
+          243.49742628955838,
+          728.5738231786352
+        ]
+      },
+      "coverage": {
+        "delta": 0.0038880248833592537,
+        "issue_day_95_interval": [
+          -0.0023168606152899366,
+          0.010038382049010924
+        ],
+        "aircraft_95_interval": [
+          -0.0025104204697578196,
+          0.010793131294506507
+        ],
+        "day_and_aircraft_95_interval": [
+          -0.007184928182396095,
+          0.016092231661946805
+        ]
+      }
+    },
+    "two_flow_minus_velocity": {
+      "point_m": {
+        "delta": 354.86375963957306,
+        "issue_day_95_interval": [
+          134.83107088099928,
+          557.190249838152
+        ],
+        "aircraft_95_interval": [
+          154.78334794196633,
+          560.7927220903237
+        ],
+        "day_and_aircraft_95_interval": [
+          -6.009661074870337,
+          709.2565366095822
+        ]
+      },
+      "energy_m": {
+        "delta": -838.5667269285264,
+        "issue_day_95_interval": [
+          -1087.3090679931256,
+          -612.476478010331
+        ],
+        "aircraft_95_interval": [
+          -1058.5106062520022,
+          -631.2987672689958
+        ],
+        "day_and_aircraft_95_interval": [
+          -1250.6947250149672,
+          -471.14852584466007
+        ]
+      },
+      "coverage": {
+        "delta": -0.003110419906687403,
+        "issue_day_95_interval": [
+          -0.008474629092030814,
+          0.0028452918779222356
+        ],
+        "aircraft_95_interval": [
+          -0.010057501372951411,
+          0.003600930034304965
+        ],
+        "day_and_aircraft_95_interval": [
+          -0.014088960831699419,
+          0.008215554175841553
+        ]
+      }
+    },
+    "two_empirical_minus_velocity": {
+      "point_m": {
+        "delta": -269.98618657766417,
+        "issue_day_95_interval": [
+          -442.25335159206185,
+          -102.16838137540888
+        ],
+        "aircraft_95_interval": [
+          -378.0320216266577,
+          -162.68241319999638
+        ],
+        "day_and_aircraft_95_interval": [
+          -506.68616937726136,
+          -51.47583598921571
+        ]
+      },
+      "energy_m": {
+        "delta": -1315.1471887363882,
+        "issue_day_95_interval": [
+          -1528.1780696009837,
+          -1116.9749388997645
+        ],
+        "aircraft_95_interval": [
+          -1462.8417154062636,
+          -1171.310628565744
+        ],
+        "day_and_aircraft_95_interval": [
+          -1617.609285409494,
+          -1047.4265725275384
+        ]
+      },
+      "coverage": {
+        "delta": -0.006998444790046656,
+        "issue_day_95_interval": [
+          -0.012316508173380742,
+          -0.0018313763861709062
+        ],
+        "aircraft_95_interval": [
+          -0.012521268239593028,
+          -0.0022471489605059543
+        ],
+        "day_and_aircraft_95_interval": [
+          -0.01771449955773287,
+          0.0008811351694535657
+        ]
+      }
+    },
+    "three_flow_minus_empirical": {
+      "point_m": {
+        "delta": -448.6215087020616,
+        "issue_day_95_interval": [
+          -784.0615028865298,
+          -131.63996876336273
+        ],
+        "aircraft_95_interval": [
+          -784.0246626367817,
+          -136.31171898345136
+        ],
+        "day_and_aircraft_95_interval": [
+          -1073.270890092128,
+          76.89485722851651
+        ]
+      },
+      "energy_m": {
+        "delta": -247.06608273854684,
+        "issue_day_95_interval": [
+          -490.85201421663584,
+          -26.92167801007581
+        ],
+        "aircraft_95_interval": [
+          -513.7680570921084,
+          1.4514408211878422
+        ],
+        "day_and_aircraft_95_interval": [
+          -715.4812837180762,
+          148.49680019488451
+        ]
+      },
+      "coverage": {
+        "delta": 0.002073613271124934,
+        "issue_day_95_interval": [
+          -0.008195364480514734,
+          0.01225940924322755
+        ],
+        "aircraft_95_interval": [
+          -0.00822105827840703,
+          0.011979447691846527
+        ],
+        "day_and_aircraft_95_interval": [
+          -0.01488095238095238,
+          0.019924571703509083
+        ]
+      }
+    },
+    "three_flow_minus_velocity": {
+      "point_m": {
+        "delta": -931.8224932230063,
+        "issue_day_95_interval": [
+          -1308.1599542165088,
+          -569.3565386903094
+        ],
+        "aircraft_95_interval": [
+          -1275.6823979721244,
+          -603.4728075571122
+        ],
+        "day_and_aircraft_95_interval": [
+          -1590.622010228352,
+          -362.52253898885175
+        ]
+      },
+      "energy_m": {
+        "delta": -2453.2600537525245,
+        "issue_day_95_interval": [
+          -2870.399691344254,
+          -2047.5059775418172
+        ],
+        "aircraft_95_interval": [
+          -2825.390049024635,
+          -2105.2784393895754
+        ],
+        "day_and_aircraft_95_interval": [
+          -3151.363564848647,
+          -1862.6325129932668
+        ]
+      },
+      "coverage": {
+        "delta": -0.0010368066355624695,
+        "issue_day_95_interval": [
+          -0.00944693293517482,
+          0.007663202947470604
+        ],
+        "aircraft_95_interval": [
+          -0.01127111924632586,
+          0.008602783048703353
+        ],
+        "day_and_aircraft_95_interval": [
+          -0.016915609733721707,
+          0.015361151578907785
+        ]
+      }
+    },
+    "three_empirical_minus_velocity": {
+      "point_m": {
+        "delta": -483.20098452094584,
+        "issue_day_95_interval": [
+          -732.5350618685516,
+          -241.41313770306232
+        ],
+        "aircraft_95_interval": [
+          -612.8791356485319,
+          -351.36845082421723
+        ],
+        "day_and_aircraft_95_interval": [
+          -793.3691904362681,
+          -171.49846459533393
+        ]
+      },
+      "energy_m": {
+        "delta": -2206.193971013977,
+        "issue_day_95_interval": [
+          -2495.3913889342357,
+          -1924.7023887941264
+        ],
+        "aircraft_95_interval": [
+          -2400.1779871547233,
+          -2016.596009550202
+        ],
+        "day_and_aircraft_95_interval": [
+          -2608.647285782839,
+          -1832.2520431129478
+        ]
+      },
+      "coverage": {
+        "delta": -0.003110419906687403,
+        "issue_day_95_interval": [
+          -0.010563846039198152,
+          0.004505219181103136
+        ],
+        "aircraft_95_interval": [
+          -0.010501841777449053,
+          0.004019535510984555
+        ],
+        "day_and_aircraft_95_interval": [
+          -0.016283602905387697,
+          0.009688869068005618
+        ]
+      }
+    },
+    "three_minus_two_velocity": {
+      "point_m": {
+        "delta": 2393.302804781827,
+        "issue_day_95_interval": [
+          2120.6052084674684,
+          2686.8486185709885
+        ],
+        "aircraft_95_interval": [
+          2122.661637356336,
+          2705.9029220203097
+        ],
+        "day_and_aircraft_95_interval": [
+          1945.8077943396972,
+          2938.9695583642224
+        ]
+      },
+      "energy_m": {
+        "delta": 2393.302804781827,
+        "issue_day_95_interval": [
+          2120.6052084674684,
+          2686.8486185709885
+        ],
+        "aircraft_95_interval": [
+          2122.661637356336,
+          2705.9029220203097
+        ],
+        "day_and_aircraft_95_interval": [
+          1945.8077943396972,
+          2938.9695583642224
+        ]
+      },
+      "coverage": {
+        "delta": -0.01166407465007776,
+        "issue_day_95_interval": [
+          -0.018962161883130293,
+          -0.0048975606515999385
+        ],
+        "aircraft_95_interval": [
+          -0.02035915245577058,
+          -0.003551323953637636
+        ],
+        "day_and_aircraft_95_interval": [
+          -0.026363636363636363,
+          0.0
+        ]
+      }
+    },
+    "three_minus_two_empirical": {
+      "point_m": {
+        "delta": 2180.088006838552,
+        "issue_day_95_interval": [
+          1904.0334626153563,
+          2473.845766608321
+        ],
+        "aircraft_95_interval": [
+          1897.3006419491257,
+          2510.6531599801447
+        ],
+        "day_and_aircraft_95_interval": [
+          1727.146919330865,
+          2751.6899480490993
+        ]
+      },
+      "energy_m": {
+        "delta": 1502.256022504238,
+        "issue_day_95_interval": [
+          1297.088159893202,
+          1721.898471340253
+        ],
+        "aircraft_95_interval": [
+          1281.7827952207556,
+          1758.2441604738503
+        ],
+        "day_and_aircraft_95_interval": [
+          1164.581779435741,
+          1934.8470053071221
+        ]
+      },
+      "coverage": {
+        "delta": -0.007776049766718507,
+        "issue_day_95_interval": [
+          -0.015689602791038555,
+          0.0
+        ],
+        "aircraft_95_interval": [
+          -0.016878123237861906,
+          0.0007570166081710366
+        ],
+        "day_and_aircraft_95_interval": [
+          -0.023360744878502926,
+          0.006154004106776181
+        ]
+      }
+    },
+    "three_minus_two_flow": {
+      "point_m": {
+        "delta": 1106.6165519192489,
+        "issue_day_95_interval": [
+          969.5534617466228,
+          1255.4519751235496
+        ],
+        "aircraft_95_interval": [
+          977.4585348837304,
+          1252.386448000262
+        ],
+        "day_and_aircraft_95_interval": [
+          885.3709328889736,
+          1368.5532763179256
+        ]
+      },
+      "energy_m": {
+        "delta": 778.6094779578297,
+        "issue_day_95_interval": [
+          669.2218337766767,
+          894.4130925370074
+        ],
+        "aircraft_95_interval": [
+          679.2925481541494,
+          893.5316751604175
+        ],
+        "day_and_aircraft_95_interval": [
+          610.9993358520693,
+          983.8113753418812
+        ]
+      },
+      "coverage": {
+        "delta": -0.009590461378952829,
+        "issue_day_95_interval": [
+          -0.015369202596061057,
+          -0.00422275006598047
+        ],
+        "aircraft_95_interval": [
+          -0.015503875968992244,
+          -0.004605763608520117
+        ],
+        "day_and_aircraft_95_interval": [
+          -0.02064682120371593,
+          -0.0015092431037989286
+        ]
+      }
+    },
+    "flow_empirical_interaction": {
+      "point_m": {
+        "delta": -1073.4714549192997,
+        "issue_day_95_interval": [
+          -1359.3638103855728,
+          -797.4677765618636
+        ],
+        "aircraft_95_interval": [
+          -1384.0952227287366,
+          -800.5660457803351
+        ],
+        "day_and_aircraft_95_interval": [
+          -1648.0796020728326,
+          -639.0469356691282
+        ]
+      },
+      "energy_m": {
+        "delta": -723.6465445464077,
+        "issue_day_95_interval": [
+          -950.7962409014862,
+          -523.771753528391
+        ],
+        "aircraft_95_interval": [
+          -959.8668997359149,
+          -517.234367782247
+        ],
+        "day_and_aircraft_95_interval": [
+          -1175.3461811240259,
+          -398.48368189496955
+        ]
+      },
+      "coverage": {
+        "delta": -0.0018144116122343202,
+        "issue_day_95_interval": [
+          -0.011600993528442119,
+          0.007961458162354326
+        ],
+        "aircraft_95_interval": [
+          -0.011512749753989646,
+          0.007960986034369386
+        ],
+        "day_and_aircraft_95_interval": [
+          -0.01888996142693526,
+          0.01511716680592068
+        ]
+      }
+    }
+  },
+  "target_aircraft_absent_in_development_and_calibration": {
+    "two_flow_minus_empirical": {
+      "point_m": {
+        "delta": 703.3479728870099,
+        "issue_day_95_interval": [
+          509.52019254764775,
+          887.8102470955623
+        ],
+        "aircraft_95_interval": [
+          478.8655868183001,
+          924.2048256761467
+        ],
+        "day_and_aircraft_95_interval": [
+          339.7639091811715,
+          1071.3717553305655
+        ]
+      },
+      "energy_m": {
+        "delta": 524.5836140513762,
+        "issue_day_95_interval": [
+          379.62560582904774,
+          665.2009547688994
+        ],
+        "aircraft_95_interval": [
+          361.4419691536823,
+          689.6381887046246
+        ],
+        "day_and_aircraft_95_interval": [
+          257.551957924856,
+          795.5488185117886
+        ]
+      },
+      "coverage": {
+        "delta": 0.0019455252918287934,
+        "issue_day_95_interval": [
+          -0.003931947167454504,
+          0.008171716101014385
+        ],
+        "aircraft_95_interval": [
+          -0.0053208606261655085,
+          0.009463157300835027
+        ],
+        "day_and_aircraft_95_interval": [
+          -0.010047438696138005,
+          0.014710968625845719
+        ]
+      }
+    },
+    "two_flow_minus_velocity": {
+      "point_m": {
+        "delta": 396.5003291358946,
+        "issue_day_95_interval": [
+          172.71145951099342,
+          603.2951396648831
+        ],
+        "aircraft_95_interval": [
+          165.03633226936955,
+          625.9133227800326
+        ],
+        "day_and_aircraft_95_interval": [
+          10.137995316490848,
+          774.0752959557243
+        ]
+      },
+      "energy_m": {
+        "delta": -792.4169149730167,
+        "issue_day_95_interval": [
+          -1033.6655802624534,
+          -567.0949578650528
+        ],
+        "aircraft_95_interval": [
+          -1043.2075751479151,
+          -560.2191727637424
+        ],
+        "day_and_aircraft_95_interval": [
+          -1217.160816462452,
+          -417.94074361356115
+        ]
+      },
+      "coverage": {
+        "delta": -0.0048638132295719845,
+        "issue_day_95_interval": [
+          -0.0106356723147043,
+          0.00149514919751425
+        ],
+        "aircraft_95_interval": [
+          -0.012650617064667956,
+          0.0022787015187153794
+        ],
+        "day_and_aircraft_95_interval": [
+          -0.01794108582442072,
+          0.006707858136949964
+        ]
+      }
+    },
+    "two_empirical_minus_velocity": {
+      "point_m": {
+        "delta": -306.8476437511158,
+        "issue_day_95_interval": [
+          -482.769830502017,
+          -144.23644148886524
+        ],
+        "aircraft_95_interval": [
+          -422.5030019225155,
+          -191.81748214552465
+        ],
+        "day_and_aircraft_95_interval": [
+          -549.0025191102176,
+          -65.94915920659311
+        ]
+      },
+      "energy_m": {
+        "delta": -1317.0005290243928,
+        "issue_day_95_interval": [
+          -1519.0638485929967,
+          -1126.6714461811835
+        ],
+        "aircraft_95_interval": [
+          -1485.8185664825985,
+          -1156.1727144058063
+        ],
+        "day_and_aircraft_95_interval": [
+          -1637.1410825627936,
+          -1046.409791707643
+        ]
+      },
+      "coverage": {
+        "delta": -0.006809338521400778,
+        "issue_day_95_interval": [
+          -0.01222499225931818,
+          -0.0017479859410789028
+        ],
+        "aircraft_95_interval": [
+          -0.013513818146369996,
+          -0.0009624407714518398
+        ],
+        "day_and_aircraft_95_interval": [
+          -0.01849887155926329,
+          0.0022198792838015852
+        ]
+      }
+    },
+    "three_flow_minus_empirical": {
+      "point_m": {
+        "delta": -295.70329675994714,
+        "issue_day_95_interval": [
+          -639.3723447199621,
+          35.06682023083976
+        ],
+        "aircraft_95_interval": [
+          -655.9476687354583,
+          40.08577307554364
+        ],
+        "day_and_aircraft_95_interval": [
+          -936.1337893733547,
+          247.0009832638271
+        ]
+      },
+      "energy_m": {
+        "delta": -125.67061510127546,
+        "issue_day_95_interval": [
+          -385.0992042046429,
+          122.10676452789083
+        ],
+        "aircraft_95_interval": [
+          -411.2513071936186,
+          132.86461573627216
+        ],
+        "day_and_aircraft_95_interval": [
+          -620.805028276895,
+          297.5736187727111
+        ]
+      },
+      "coverage": {
+        "delta": -0.0009727626459143986,
+        "issue_day_95_interval": [
+          -0.012750592948453382,
+          0.011058140860333429
+        ],
+        "aircraft_95_interval": [
+          -0.012068077181239778,
+          0.010319507150604082
+        ],
+        "day_and_aircraft_95_interval": [
+          -0.02074443236277234,
+          0.019438970287782385
+        ]
+      }
+    },
+    "three_flow_minus_velocity": {
+      "point_m": {
+        "delta": -810.8055667082948,
+        "issue_day_95_interval": [
+          -1175.7892794981578,
+          -469.1834000087929
+        ],
+        "aircraft_95_interval": [
+          -1183.2638765313295,
+          -447.2833302914711
+        ],
+        "day_and_aircraft_95_interval": [
+          -1459.8911808740575,
+          -241.6755154876785
+        ]
+      },
+      "energy_m": {
+        "delta": -2314.1207767802694,
+        "issue_day_95_interval": [
+          -2690.8219489491507,
+          -1943.2602133813664
+        ],
+        "aircraft_95_interval": [
+          -2730.452790113686,
+          -1929.275130306678
+        ],
+        "day_and_aircraft_95_interval": [
+          -3003.6656745181062,
+          -1708.2364573601021
+        ]
+      },
+      "coverage": {
+        "delta": -0.0009727626459143991,
+        "issue_day_95_interval": [
+          -0.01094104735026654,
+          0.009098272805393867
+        ],
+        "aircraft_95_interval": [
+          -0.01154814217376794,
+          0.009336099585062237
+        ],
+        "day_and_aircraft_95_interval": [
+          -0.018831731840020367,
+          0.01740840932933351
+        ]
+      }
+    },
+    "three_empirical_minus_velocity": {
+      "point_m": {
+        "delta": -515.1022699483476,
+        "issue_day_95_interval": [
+          -767.3313433955475,
+          -275.0498737531581
+        ],
+        "aircraft_95_interval": [
+          -652.8016752824896,
+          -369.56165462119293
+        ],
+        "day_and_aircraft_95_interval": [
+          -835.9306414675873,
+          -196.65591681590456
+        ]
+      },
+      "energy_m": {
+        "delta": -2188.4501616789935,
+        "issue_day_95_interval": [
+          -2448.484095075351,
+          -1926.0504302766763
+        ],
+        "aircraft_95_interval": [
+          -2405.94660442582,
+          -1975.8420534379793
+        ],
+        "day_and_aircraft_95_interval": [
+          -2613.511593326832,
+          -1816.3998334319808
+        ]
+      },
+      "coverage": {
+        "delta": 0.0,
+        "issue_day_95_interval": [
+          -0.008130412330181934,
+          0.008583998425913402
+        ],
+        "aircraft_95_interval": [
+          -0.008394763991640727,
+          0.00847477595488746
+        ],
+        "day_and_aircraft_95_interval": [
+          -0.013945267879530827,
+          0.01462102207856948
+        ]
+      }
+    },
+    "three_minus_two_velocity": {
+      "point_m": {
+        "delta": 2281.5859990169247,
+        "issue_day_95_interval": [
+          2005.8629889387255,
+          2563.7507137156313
+        ],
+        "aircraft_95_interval": [
+          1999.317342295682,
+          2595.6311949095393
+        ],
+        "day_and_aircraft_95_interval": [
+          1822.436702488463,
+          2825.663237480689
+        ]
+      },
+      "energy_m": {
+        "delta": 2281.5859990169247,
+        "issue_day_95_interval": [
+          2005.8629889387255,
+          2563.7507137156313
+        ],
+        "aircraft_95_interval": [
+          1999.317342295682,
+          2595.6311949095393
+        ],
+        "day_and_aircraft_95_interval": [
+          1822.436702488463,
+          2825.663237480689
+        ]
+      },
+      "coverage": {
+        "delta": -0.011673151750972763,
+        "issue_day_95_interval": [
+          -0.019590009511267194,
+          -0.004201350697347
+        ],
+        "aircraft_95_interval": [
+          -0.020979545454545456,
+          -0.002963773600244662
+        ],
+        "day_and_aircraft_95_interval": [
+          -0.027883315569189174,
+          0.0012776360544217763
+        ]
+      }
+    },
+    "three_minus_two_empirical": {
+      "point_m": {
+        "delta": 2073.3313728196927,
+        "issue_day_95_interval": [
+          1781.0292140519518,
+          2379.4101049505102
+        ],
+        "aircraft_95_interval": [
+          1775.1539741335305,
+          2418.1505835761627
+        ],
+        "day_and_aircraft_95_interval": [
+          1604.2012887442243,
+          2665.2323998439056
+        ]
+      },
+      "energy_m": {
+        "delta": 1410.1363663623224,
+        "issue_day_95_interval": [
+          1197.8672983238243,
+          1646.8278653222883
+        ],
+        "aircraft_95_interval": [
+          1184.0192871465754,
+          1672.3865085492766
+        ],
+        "day_and_aircraft_95_interval": [
+          1060.0134653079147,
+          1868.4862368931933
+        ]
+      },
+      "coverage": {
+        "delta": -0.0048638132295719845,
+        "issue_day_95_interval": [
+          -0.015214413738192864,
+          0.005449963520495527
+        ],
+        "aircraft_95_interval": [
+          -0.014691478942213516,
+          0.005068609312365104
+        ],
+        "day_and_aircraft_95_interval": [
+          -0.023484240408105404,
+          0.012039024447569002
+        ]
+      }
+    },
+    "three_minus_two_flow": {
+      "point_m": {
+        "delta": 1074.2801031727345,
+        "issue_day_95_interval": [
+          915.6965769841895,
+          1243.2861320849559
+        ],
+        "aircraft_95_interval": [
+          929.0688336234685,
+          1226.9414590708914
+        ],
+        "day_and_aircraft_95_interval": [
+          816.7539655438886,
+          1346.1271562172371
+        ]
+      },
+      "energy_m": {
+        "delta": 759.8821372096704,
+        "issue_day_95_interval": [
+          640.6571101025887,
+          888.8428204285505
+        ],
+        "aircraft_95_interval": [
+          650.0524221453106,
+          878.305600483568
+        ],
+        "day_and_aircraft_95_interval": [
+          565.6428423197062,
+          973.3856987362225
+        ]
+      },
+      "coverage": {
+        "delta": -0.007782101167315174,
+        "issue_day_95_interval": [
+          -0.013681657501963866,
+          -0.0022500081262934353
+        ],
+        "aircraft_95_interval": [
+          -0.013275128848470577,
+          -0.002645371680025145
+        ],
+        "day_and_aircraft_95_interval": [
+          -0.018144912881233564,
+          0.0007786373058409946
+        ]
+      }
+    },
+    "flow_empirical_interaction": {
+      "point_m": {
+        "delta": -999.0512696469581,
+        "issue_day_95_interval": [
+          -1323.1283419043273,
+          -703.638491169687
+        ],
+        "aircraft_95_interval": [
+          -1349.28076813272,
+          -704.4636474177096
+        ],
+        "day_and_aircraft_95_interval": [
+          -1622.1542436340162,
+          -542.6831363532227
+        ]
+      },
+      "energy_m": {
+        "delta": -650.2542291526511,
+        "issue_day_95_interval": [
+          -906.9345389287275,
+          -435.9794192215408
+        ],
+        "aircraft_95_interval": [
+          -913.717564487414,
+          -428.0378955415432
+        ],
+        "day_and_aircraft_95_interval": [
+          -1131.9725097908724,
+          -306.65350835450784
+        ]
+      },
+      "coverage": {
+        "delta": -0.0029182879377431916,
+        "issue_day_95_interval": [
+          -0.014991227778884685,
+          0.00916321770048612
+        ],
+        "aircraft_95_interval": [
+          -0.013876792131133556,
+          0.008325528338136406
+        ],
+        "day_and_aircraft_95_interval": [
+          -0.022401572402727638,
+          0.016767807700906294
+        ]
+      }
+    }
+  }
+}

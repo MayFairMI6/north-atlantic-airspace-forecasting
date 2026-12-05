@@ -1,0 +1,97 @@
+{
+  "status": "Retrospective ablation on a previously scored target cohort",
+  "frozen_utc": "2026-12-04T21:46:44Z",
+  "frozen_before": "Scoring any newly crossed arm or the three-report velocity control on this target",
+  "confirmation_directory": "outputs/forecast_pilot/oceanic_confirmation_2025",
+  "confirmation_protocol_commit": "08cf743c8ad62d69bb76407c1fd0f49c017a25aa",
+  "confirmation_protocol_sha256": "850055a75f8908fa2bb2368fad12804809603e3c02065f26ed6e3902cb8683c6",
+  "confirmation_manifest_sha256": "3810286f4b445648d0a555062a8c7d2fffbbf8ff3c0c76bc17ac022eb847523a",
+  "confirmation_results_sha256": "01b2371df90a4526748cc5f3c07d8e2170687896ae5c3041ccab2670c6a824ce",
+  "confirmation_forecasts_sha256": "de8714a617b04246fff6ac0acd75b950c2330b81d6765e04b89a4495af10b4b5",
+  "reuse_code_sha256": {
+    "scripts/confirm_oceanic_transfer_2025.py": "925d7103cfdff9bc19a90e33ecfba119d495ae36e81ca3fc42c75327dfa219b6",
+    "scripts/run_oceanic_transfer.py": "738a3f5022686d1054a95d4f9398597323ad6c57e31d6b8d10c0d1f619294fd4",
+    "scripts/run_oceanic_report_forecasts.py": "b69df3ef9c22c181bdd05a3f5aa9e6e26b877a9db7f60ad4f866f36b6522c64d",
+    "scripts/run_atlantic_crossings.py": "7304d99a3cada428dac9892202166d39d43f2c4c8a4a59846c7fda0f660d3c20"
+  },
+  "target": {
+    "boundary": "Santa Maria–Shanwick",
+    "rows": 1286,
+    "utc_issue_days": 74,
+    "reuse": "All frozen position rows in original order, with the observed time to the next recorded report supplied to every arm"
+  },
+  "source": {
+    "boundary": "Gander–Shanwick",
+    "development_rows": 273,
+    "calibration_rows": 73,
+    "reuse": "Original development and calibration files verified using the confirmation source manifest",
+    "target_fit_or_calibration": false
+  },
+  "centers": {
+    "two": "Last-two-report slope using measured time offsets, anchored at the latest report",
+    "three": "Least-squares slope from all three reports and their measured time offsets, anchored at the latest report"
+  },
+  "fixed_frame_and_features": "Last measured displacement sets the along-heading axis in every split and arm. Preserve the original model history and elapsed-query features with the boundary-side feature zeroed. Changing the center never changes the empirical orientation or flow feature values.",
+  "method_definitions": {
+    "velocity": "Degenerate predictive distribution at the selected center",
+    "empirical": "Fit the source archive of horizontal truth-minus-center residuals divided by each source elapsed query in seconds. Sample matched source rows, convert to metres at the queried horizon, and add to the selected center.",
+    "flow": "Refit the frozen conditional flow to source horizontal truth-minus-center residuals, then sample and add to the selected center. Per-center scale is the larger of 100 m and the source-development 75th percentile residual norm."
+  },
+  "arms": ["two_velocity", "three_velocity", "two_empirical", "three_empirical", "two_flow", "three_flow"],
+  "flow_recipe": {
+    "architecture": "Frozen 2-by-64 hidden-unit SiLU network, AdamW and original minibatch implementation",
+    "training_seeds": [17, 29, 41],
+    "training_updates_per_seed": 900,
+    "euler_steps": 20,
+    "draws_per_seed": 32,
+    "sample_seed": 150,
+    "torch_threads": 2,
+    "deterministic_algorithms": true
+  },
+  "empirical_recipe": {"draws": 32, "sample_seed": 150},
+  "calibration": {
+    "disk_center": "Predictive mean of each arm and seed",
+    "nominal_coverage": 0.8,
+    "radius": "60th ordered source-calibration point error, from ceil((73 + 1) * 0.8)",
+    "area": "Mean disk area across seeds in square kilometres"
+  },
+  "scoring": {
+    "point_m": "Mean horizontal distance to the predictive mean",
+    "energy_m": "Mean empirical multivariate energy score including all draw pairs and self-pairs",
+    "coverage": "Mean inclusion in the fixed source-calibrated disk",
+    "aggregation": "Score each flow seed separately, then average within each case. Each target window has equal weight."
+  },
+  "paired_day_bootstrap": {
+    "draws": 4000,
+    "seed": 2022,
+    "interval": "95% percentile",
+    "unit": "UTC target issue day, sampled with replacement with all paired windows retained",
+    "metrics": ["point_m", "energy_m", "coverage"],
+    "area": "Report differences of fixed source-calibration areas without a target-day interval"
+  },
+  "contrasts": {
+    "two_flow_minus_empirical": {"two_flow": 1, "two_empirical": -1},
+    "three_flow_minus_empirical": {"three_flow": 1, "three_empirical": -1},
+    "two_flow_minus_velocity": {"two_flow": 1, "two_velocity": -1},
+    "three_flow_minus_velocity": {"three_flow": 1, "three_velocity": -1},
+    "two_empirical_minus_velocity": {"two_empirical": 1, "two_velocity": -1},
+    "three_empirical_minus_velocity": {"three_empirical": 1, "three_velocity": -1},
+    "three_minus_two_velocity": {"three_velocity": 1, "two_velocity": -1},
+    "three_minus_two_empirical": {"three_empirical": 1, "two_empirical": -1},
+    "three_minus_two_flow": {"three_flow": 1, "two_flow": -1},
+    "flow_empirical_interaction": {"three_flow": 1, "three_empirical": -1, "two_flow": -1, "two_empirical": 1}
+  },
+  "direction": "Positive position and energy differences mean higher error. For the interaction, positive means the flow-minus-empirical error difference is higher under the three-report center.",
+  "archive_reproduction": {
+    "mapping": {
+      "two_velocity": "two_report_constant_velocity",
+      "two_empirical": "source_residual_resampling",
+      "three_flow": "source_heading_aligned_flow"
+    },
+    "alignment_arrays": "Match issue times, elapsed-time queries, and calibration and target truth exactly",
+    "draw_and_radius_absolute_tolerance_m": 0.02,
+    "error_absolute_tolerance_m": 0.02,
+    "coverage_absolute_tolerance": 1e-12,
+    "area_absolute_tolerance_km2": 0.003
+  }
+}

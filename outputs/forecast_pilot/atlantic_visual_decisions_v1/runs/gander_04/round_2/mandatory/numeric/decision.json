@@ -1,0 +1,60 @@
+{
+  "case_id": "gander_04",
+  "round": 2,
+  "policy": "mandatory",
+  "modality": "numeric",
+  "proposals_sha256": "ba9f3c82cf8668c869f1dcfd28c692f4d11d78d7e5a0c02d185a7a35f99f163d",
+  "request_id": "visual-decision-v1:gander_04:2:mandatory:numeric",
+  "receipt_sha256": "6de5561f1af2e07f7f7c838ffff82987644aa9f1e614a4fa701e152c552c4a68",
+  "provisional_pair": [
+    "E2_steady",
+    "W1_gusts"
+  ],
+  "consultation": {
+    "question": "Which two distinct candidates would you choose to represent the eight-scenario mean signed interaction? Identify at least one relevant geometric observation from the issue-time evidence with its frame ID and candidate ID. Explain how it bears on your recommendation and what the frames leave uncertain.",
+    "recorded_tool_question": "Which two distinct candidates would you choose to represent the eight-scenario mean signed interaction? Identify at least one relevant geometric observation from the issue-time evidence with its frame ID and candidate ID. Explain how it bears on your recommendation and what the frames leave uncertain.",
+    "question_verbatim": true,
+    "provisional_pair": [
+      "E2_steady",
+      "W1_gusts"
+    ],
+    "reply": {
+      "first": "E1_steady",
+      "second": "W1_steady",
+      "rationale": "I would use one eastbound and one westbound steady-wind candidate as a balanced, distinct pair. At issue, both are moving toward the boundary, but they are at different distances from it, so the pair includes different boundary-proximity geometry rather than simply duplicating one case. This is only a representative-sampling judgment: the frames do not reveal the sealed signed interactions, future maneuver realization, or target-time errors, so they cannot establish that this pair minimizes the mean error.",
+      "claims": [
+        {
+          "feature": "boundary_side",
+          "candidate_id": "E1_steady",
+          "frame_id": "steady_1500",
+          "value": "west"
+        },
+        {
+          "feature": "distance_trend",
+          "candidate_id": "W1_steady",
+          "frame_id": "steady_1500",
+          "value": "toward"
+        },
+        {
+          "feature": "forecast_intersection",
+          "candidate_id": "W1_steady",
+          "frame_id": "steady_1500",
+          "value": "separate"
+        }
+      ]
+    },
+    "tool_call_id": "call_49b484b56334451688bbdeb4534e6236"
+  },
+  "final_pair": [
+    "E1_steady",
+    "W1_steady"
+  ],
+  "changed_mind": true,
+  "rationale": "I provisionally chose the independently proposed eastbound/westbound pair, E2_steady and W1_gusts. After consultation, I changed to E1_steady and W1_steady: the specialist identifies issue-time geometry in frame steady_1500, including W1_steady moving toward the boundary with a separate forecast intersection, and E1_steady on the west side. This gives a distinct eastbound/westbound steady-wind pair with differing boundary-proximity geometry. The frames and issue-time predictions do not reveal the sealed interactions or target-time errors, so this is a representative-sampling judgment, not a demonstrated minimum-loss pair.",
+  "cell_provider_calls": 3,
+  "cell_elapsed_s": 7.6977,
+  "cell_estimated_cost_usd": 0.001075225,
+  "shared_proposal_call_count": 2,
+  "attributed_elapsed_s": 9.285625,
+  "attributed_estimated_cost_usd": 0.001211575
+}

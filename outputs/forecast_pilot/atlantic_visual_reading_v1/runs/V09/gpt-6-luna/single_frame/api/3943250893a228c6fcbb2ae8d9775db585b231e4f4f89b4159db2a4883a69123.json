@@ -1,0 +1,150 @@
+{
+  "version": 1,
+  "request_id": "visual-v1:V09:gpt-6-luna:single_frame",
+  "request_sha256": "05487ea88bd7e0791fa98a564305d100b2859b9902680c85cc42e8ff0f7359ac",
+  "request": {
+    "agent_name": "Atlantic visual specialist",
+    "model": "gpt-6-luna",
+    "reasoning_effort": "low",
+    "max_output_tokens": 4096,
+    "prompt_sha256": "c9e4516fdbeddb68a9da3ad207fe0d08126a2a2c38a7ecc2640fefccc059bbdf",
+    "instructions_sha256": "adb197e42e2ea380721c9a4cfd2ef56ffad6b2e7105c3fa68ad98dac669177da",
+    "output_schema_sha256": "39bafe8ffda980840605bc18191164fa2eef1e5d94cb4303b773affa8f58ea3d",
+    "images": [
+      {
+        "position": 1,
+        "sha256": "e4cfb43f773928cf2e6e8853fec138d132c42afd0496c6b0a6e43506ca3e016d",
+        "bytes": 78229,
+        "mime_type": "image/png",
+        "width_px": 1716,
+        "height_px": 1161,
+        "detail": "high"
+      }
+    ]
+  },
+  "runtime": {
+    "openai-agents": "0.26.2",
+    "openai": "3.63.0",
+    "pydantic": "2.14.4"
+  },
+  "pricing_source": "https://developers.openai.com/api/docs/pricing?latest-pricing=standard&latest-pricing-expanded=true",
+  "pricing_verified_on": "2026-12-04",
+  "endpoint": "https://api.openai.com/v1/responses",
+  "service_tier": "default",
+  "status": "completed",
+  "started_at": "2026-12-05T00:48:39.756189+00:00",
+  "provider_calls": [
+    {
+      "sequence": 1,
+      "role": "executor",
+      "status": "completed",
+      "requested_model": "gpt-6-luna",
+      "model": "gpt-6-luna",
+      "reasoning_effort": "low",
+      "max_output_tokens": 4096,
+      "service_tier": "default",
+      "wire_request_sha256": "e4d555e02323e2960956f3250c6ba59ca02c2402cf75fc0fbf4eba8fb7184a2a",
+      "input_images": [
+        {
+          "position": 1,
+          "sha256": "e4cfb43f773928cf2e6e8853fec138d132c42afd0496c6b0a6e43506ca3e016d",
+          "bytes": 78229,
+          "mime_type": "image/png",
+          "width_px": 1716,
+          "height_px": 1161,
+          "detail": "high"
+        }
+      ],
+      "image_count": 1,
+      "client_request_id": "7351d0ad-b9cb-4a8e-a69d-529ecbd261a5",
+      "started_at": "2026-12-05T00:48:39.767771+00:00",
+      "token_counts": {
+        "input_tokens": 2896,
+        "output_tokens": 318,
+        "total_tokens": 3214,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 2893,
+        "reasoning_tokens": 152,
+        "image_input_tokens": null
+      },
+      "estimated_cost_usd": 0.000520925,
+      "elapsed_s": 2.241,
+      "http_status": 200,
+      "openai_request_id": "req_f1daf0b2d5154d29b70f26d5ebb6fe19",
+      "response_id": "resp_09994baf9f40e466016b135f67fe4c87d2855aab7b6101f96e",
+      "cost_nanodollars": 520925,
+      "reason": null,
+      "error_code": null
+    }
+  ],
+  "advisor_calls": [],
+  "output": {
+    "case_id": "V09",
+    "aircraft_id": "NAT7498",
+    "issue_time_s": 1200,
+    "boundary_side": "east",
+    "motion": "indeterminate",
+    "forecast_intersections": {
+      "two_report_constant_velocity": true,
+      "source_residual_resampling": true,
+      "source_heading_aligned_flow": true
+    },
+    "supporting_timestamps_s": [
+      1200
+    ],
+    "future_turn": "not_identifiable",
+    "evidence": "At 00:20:00 (1200 s), the displayed aircraft observation labeled NAT7498 is east of the dashed boundary meridian. Only this frame/report time is supplied, so its distance change cannot be compared over time. All three forecast prediction outlines touch or cross the meridian. The map does not establish whether the actual aircraft will make a planned turn after issue."
+  },
+  "executor_output": {
+    "case_id": "V09",
+    "aircraft_id": "NAT7498",
+    "issue_time_s": 1200,
+    "boundary_side": "east",
+    "motion": "indeterminate",
+    "forecast_intersections": {
+      "two_report_constant_velocity": true,
+      "source_residual_resampling": true,
+      "source_heading_aligned_flow": true
+    },
+    "supporting_timestamps_s": [
+      1200
+    ],
+    "future_turn": "not_identifiable",
+    "evidence": "At 00:20:00 (1200 s), the displayed aircraft observation labeled NAT7498 is east of the dashed boundary meridian. Only this frame/report time is supplied, so its distance change cannot be compared over time. All three forecast prediction outlines touch or cross the meridian. The map does not establish whether the actual aircraft will make a planned turn after issue."
+  },
+  "cache_hit": false,
+  "usage": {
+    "calls": 1,
+    "priced_calls": 1,
+    "unpriced_calls": 0,
+    "input_tokens": 2896,
+    "output_tokens": 318,
+    "total_tokens": 3214,
+    "cached_input_tokens": 0,
+    "cache_write_tokens": 2893,
+    "reasoning_tokens": 152,
+    "image_input_tokens": null,
+    "known_estimated_cost_usd": 0.000520925,
+    "estimated_cost_usd": 0.000520925,
+    "by_model": {
+      "gpt-6-luna": {
+        "calls": 1,
+        "priced_calls": 1,
+        "unpriced_calls": 0,
+        "input_tokens": 2896,
+        "output_tokens": 318,
+        "total_tokens": 3214,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 2893,
+        "reasoning_tokens": 152,
+        "image_input_tokens": null,
+        "known_estimated_cost_usd": 0.000520925,
+        "estimated_cost_usd": 0.000520925
+      }
+    }
+  },
+  "known_estimated_cost_usd": 0.000520925,
+  "estimated_cost_usd": 0.000520925,
+  "finished_at": "2026-12-05T00:48:42.015002+00:00",
+  "elapsed_s": 2.2554
+}

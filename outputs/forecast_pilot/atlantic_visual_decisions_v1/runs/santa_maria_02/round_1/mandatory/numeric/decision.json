@@ -1,0 +1,60 @@
+{
+  "case_id": "santa_maria_02",
+  "round": 1,
+  "policy": "mandatory",
+  "modality": "numeric",
+  "proposals_sha256": "3221005a2d1c0e87a00ed02b864cf91d3af16ea33dfad115a421af2dc70575c4",
+  "request_id": "visual-decision-v1:santa_maria_02:1:mandatory:numeric",
+  "receipt_sha256": "fa87e1a36615cb7f0ad8573b51412fd2e39b4a9917423ea38199bc8881b1f5da",
+  "provisional_pair": [
+    "E1_steady",
+    "W1_gusts"
+  ],
+  "consultation": {
+    "question": "Which two distinct candidates would you choose to represent the eight-scenario mean signed interaction? Identify at least one relevant geometric observation from the issue-time evidence with its frame ID and candidate ID. Explain how it bears on your recommendation and what the frames leave uncertain.",
+    "recorded_tool_question": "Which two distinct candidates would you choose to represent the eight-scenario mean signed interaction? Identify at least one relevant geometric observation from the issue-time evidence with its frame ID and candidate ID. Explain how it bears on your recommendation and what the frames leave uncertain.",
+    "question_verbatim": true,
+    "provisional_pair": [
+      "E1_steady",
+      "W1_gusts"
+    ],
+    "reply": {
+      "first": "E2_steady",
+      "second": "W1_gusts",
+      "rationale": "I would use this cross-wind, opposing-direction pair as a practical, balanced proxy for the eight-candidate mean, rather than selecting for large predicted interaction. At issue, E2_steady is west of the boundary and W1_gusts is east of it; both forecast regions reach across the boundary. Their near-central north positions also give some coverage of the two opposing traffic streams. This is a sampling rationale, not evidence that their sealed interactions average to the eight-candidate mean. The frames do not show post-issue maneuver realization, target-time geometry, or interaction values, so the mean match remains uncertain.",
+      "claims": [
+        {
+          "feature": "boundary_side",
+          "candidate_id": "E2_steady",
+          "frame_id": "steady_1500",
+          "value": "west"
+        },
+        {
+          "feature": "forecast_intersection",
+          "candidate_id": "W1_gusts",
+          "frame_id": "gusts_1500",
+          "value": "intersects"
+        },
+        {
+          "feature": "distance_trend",
+          "candidate_id": "E2_steady",
+          "frame_id": "steady_1500",
+          "value": "toward"
+        }
+      ]
+    },
+    "tool_call_id": "call_904cee569e6a4dcdb542d1b5b8c2a19f"
+  },
+  "final_pair": [
+    "E2_steady",
+    "W1_gusts"
+  ],
+  "changed_mind": true,
+  "rationale": "I changed the provisional pair to the specialist\u2019s recommendation, E2_steady and W1_gusts, as a practical cross-wind sample of opposing directions\u2014not because it is known to match the sealed mean. Issue-time evidence includes W1_gusts\u2019 forecast intersection in frame gusts_1500 and E2_steady\u2019s west-of-boundary position in frame steady_1500. Those frames inform the sampling rationale but leave post-issue maneuver realization, target-time geometry, and interaction values uncertain; they do not establish the pair\u2019s mean error.",
+  "cell_provider_calls": 3,
+  "cell_elapsed_s": 7.1464,
+  "cell_estimated_cost_usd": 0.00103095,
+  "shared_proposal_call_count": 2,
+  "attributed_elapsed_s": 8.821925,
+  "attributed_estimated_cost_usd": 0.001170875
+}

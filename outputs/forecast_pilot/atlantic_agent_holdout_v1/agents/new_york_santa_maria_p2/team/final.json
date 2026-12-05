@@ -1,0 +1,77 @@
+{
+  "case": "new_york_santa_maria_p2",
+  "issue_min": 20,
+  "target_min": 30,
+  "age_0": {
+    "case_id": "new_york_santa_maria__p2__steady__E1__age00",
+    "report_age_min": 0,
+    "report_minutes": [
+      10,
+      15,
+      20
+    ],
+    "lead_from_latest_report_min": 10,
+    "methods": {
+      "two_report_constant_velocity": {
+        "absolute_signed_distance_error_km": 0.04474139502946173,
+        "horizontal_error_km": 2.067554755209267,
+        "covered80": 1.0,
+        "area80_km2": 1844.637806651039,
+        "energy_score_km": 2.067554755209267
+      },
+      "source_residual_resampling": {
+        "absolute_signed_distance_error_km": 1.8278466833920106,
+        "horizontal_error_km": 2.243269469020809,
+        "covered80": 1.0,
+        "area80_km2": 1498.2673724631895,
+        "energy_score_km": 2.235113035448241
+      },
+      "source_heading_aligned_flow": {
+        "absolute_signed_distance_error_km": 2.2107328139358913,
+        "horizontal_error_km": 4.7955260187019135,
+        "covered80": 1.0,
+        "area80_km2": 1832.1918236960612,
+        "energy_score_km": 3.1075310643845078
+      }
+    }
+  },
+  "age_10": {
+    "case_id": "new_york_santa_maria__p2__steady__E1__age10",
+    "report_age_min": 10,
+    "report_minutes": [
+      0,
+      5,
+      10
+    ],
+    "lead_from_latest_report_min": 20,
+    "methods": {
+      "two_report_constant_velocity": {
+        "absolute_signed_distance_error_km": 0.3136192463714593,
+        "horizontal_error_km": 6.899701022361036,
+        "covered80": 1.0,
+        "area80_km2": 1844.637806651039,
+        "energy_score_km": 6.899701022361036
+      },
+      "source_residual_resampling": {
+        "absolute_signed_distance_error_km": 3.850915982975579,
+        "horizontal_error_km": 6.53318359791186,
+        "covered80": 1.0,
+        "area80_km2": 1498.2673724631895,
+        "energy_score_km": 5.004639960287884
+      },
+      "source_heading_aligned_flow": {
+        "absolute_signed_distance_error_km": 4.490682630746652,
+        "horizontal_error_km": 13.14028002080994,
+        "covered80": 1.0,
+        "area80_km2": 1832.1918236960612,
+        "energy_score_km": 7.602627289025464
+      }
+    }
+  },
+  "source_type": "simulation_archive_replay",
+  "shared_scoring_endpoint": true,
+  "supports_live_validation": false,
+  "supports_population_calibration": false,
+  "flow_horizontal_error_change_km": 8.344754002108028,
+  "interpretation": "In this archived simulation replay, the older-report view lengthens the latest-report-to-target lead from 10 to 20 minutes; horizontal error and energy score increase for all three methods, while each nominal 80% disk contains the shared endpoint. That single endpoint hit does not establish population calibration, and the replay does not validate performance on live flights."
+}

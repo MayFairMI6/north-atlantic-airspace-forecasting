@@ -1,0 +1,60 @@
+{
+  "case_id": "gander_01",
+  "round": 2,
+  "policy": "adaptive",
+  "modality": "numeric",
+  "proposals_sha256": "0d9b1e8585b69062f2fce5cfca93d8a07861a18e746fe43e57ccbe8a71c2dc02",
+  "request_id": "visual-decision-v1:gander_01:2:adaptive:numeric",
+  "receipt_sha256": "3763bdeba26577d529bc9f95d76507533cbf2c926ef8c1ecfa976b6196bb5d39",
+  "provisional_pair": [
+    "E1_steady",
+    "W1_gusts"
+  ],
+  "consultation": {
+    "question": "Which two distinct candidates would you choose to represent the eight-scenario mean signed interaction? Identify at least one relevant geometric observation from the issue-time evidence with its frame ID and candidate ID. Explain how it bears on your recommendation and what the frames leave uncertain.",
+    "recorded_tool_question": "Which two distinct candidates would you choose to represent the eight-scenario mean signed interaction? Identify at least one relevant geometric observation from the issue-time evidence with its frame ID and candidate ID. Explain how it bears on your recommendation and what the frames leave uncertain.",
+    "question_verbatim": true,
+    "provisional_pair": [
+      "E1_steady",
+      "W1_gusts"
+    ],
+    "reply": {
+      "first": "E1_steady",
+      "second": "W1_gusts",
+      "rationale": "I would use this as a balanced, deliberately stratified pair: one eastbound/steady and one westbound/gusts candidate, rather than selecting for large apparent effects. The issue-time markers show opposing boundary sides and both are moving toward the boundary in their respective ordered reports. Those facts help describe the sample, but they do not establish that its mean signed interaction is close to the eight-candidate mean: the interactions are sealed, and the frames do not observe target-time outcomes. The choice is therefore a representative-sampling heuristic, not a verified minimizer of the stated loss.",
+      "claims": [
+        {
+          "feature": "boundary_side",
+          "candidate_id": "E1_steady",
+          "frame_id": "steady_1500",
+          "value": "west"
+        },
+        {
+          "feature": "distance_trend",
+          "candidate_id": "E1_steady",
+          "frame_id": "steady_1500",
+          "value": "toward"
+        },
+        {
+          "feature": "boundary_side",
+          "candidate_id": "W1_gusts",
+          "frame_id": "gusts_1500",
+          "value": "east"
+        }
+      ]
+    },
+    "tool_call_id": "call_88abac32f3b8490399c8cc9743834a57"
+  },
+  "final_pair": [
+    "E1_steady",
+    "W1_gusts"
+  ],
+  "changed_mind": false,
+  "rationale": "I retain the provisional pair. It spans eastbound and westbound candidates and includes steady and gusty wind conditions, making it a reasonable stratified choice without selecting for large effects. The specialist noted that E1_steady is west of the boundary and moving toward it in frame steady_1500, while W1_gusts is on the east side in frame gusts_1500. These are issue-time geometric observations, not target-time outcomes; with all eight interactions sealed, they cannot show that this pair minimizes the mean-difference loss.",
+  "cell_provider_calls": 3,
+  "cell_elapsed_s": 8.1263,
+  "cell_estimated_cost_usd": 0.0011434,
+  "shared_proposal_call_count": 2,
+  "attributed_elapsed_s": 9.5332,
+  "attributed_estimated_cost_usd": 0.00127725
+}

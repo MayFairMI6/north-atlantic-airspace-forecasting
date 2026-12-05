@@ -1,0 +1,60 @@
+{
+  "case_id": "santa_maria_06",
+  "round": 1,
+  "policy": "adaptive",
+  "modality": "ordered_maps",
+  "proposals_sha256": "93dcb597bb3a9b03a4496d4a46a9ab57fe16cd0f5cbcbf339a19ab4fe79989c6",
+  "request_id": "visual-decision-v1:santa_maria_06:1:adaptive:ordered_maps",
+  "receipt_sha256": "b24c084a8794dbf15f39234ffa872e44aae2adda2887907f6f20149cce4ae831",
+  "provisional_pair": [
+    "W1_steady",
+    "E2_gusts"
+  ],
+  "consultation": {
+    "question": "Which two distinct candidates would you choose to represent the eight-scenario mean signed interaction? Identify at least one relevant geometric observation from the issue-time evidence with its frame ID and candidate ID. Explain how it bears on your recommendation and what the frames leave uncertain.",
+    "recorded_tool_question": "Which two distinct candidates would you choose to represent the eight-scenario mean signed interaction? Identify at least one relevant geometric observation from the issue-time evidence with its frame ID and candidate ID. Explain how it bears on your recommendation and what the frames leave uncertain.",
+    "question_verbatim": true,
+    "provisional_pair": [
+      "W1_steady",
+      "E2_gusts"
+    ],
+    "reply": {
+      "first": "E2_steady",
+      "second": "W1_gusts",
+      "rationale": "I would use one eastbound and one westbound candidate, from different wind groups, to avoid letting either direction or wind condition dominate the two-case sample. At issue, E2_steady is west of the boundary and W1_gusts is east of it; the forecasts place their regions on the opposite sides, respectively. This is a geometrically balanced selection, not a claim that either interaction is large or that the pair is known to match the eight-case mean. The signed interactions are sealed, and the frames do not show the realized turns, target-time errors, or the interactions themselves, so the mean-representativeness judgment remains uncertain.",
+      "claims": [
+        {
+          "feature": "boundary_side",
+          "candidate_id": "E2_steady",
+          "frame_id": "steady_1500",
+          "value": "west"
+        },
+        {
+          "feature": "boundary_side",
+          "candidate_id": "W1_gusts",
+          "frame_id": "gusts_1500",
+          "value": "east"
+        },
+        {
+          "feature": "forecast_intersection",
+          "candidate_id": "E2_steady",
+          "frame_id": "steady_1500",
+          "value": "separate"
+        }
+      ]
+    },
+    "tool_call_id": "call_e92dd845ca634205a2357f1d9dfd7912"
+  },
+  "final_pair": [
+    "E2_steady",
+    "W1_gusts"
+  ],
+  "changed_mind": true,
+  "rationale": "I changed the provisional pair to follow the specialist\u2019s geometrically balanced choice: E2_steady and W1_gusts span opposite directions and different wind conditions. The issue-time frames support that balance: E2_steady is west of the boundary and W1_gusts is east of it (steady_1500 and gusts_1500). This is only a design-based proxy for the eight-candidate mean. The interactions are sealed, and the frames do not provide target-time observations or establish the pair\u2019s mean interaction.",
+  "cell_provider_calls": 3,
+  "cell_elapsed_s": 9.371,
+  "cell_estimated_cost_usd": 0.002762775,
+  "shared_proposal_call_count": 2,
+  "attributed_elapsed_s": 10.8307,
+  "attributed_estimated_cost_usd": 0.0028852
+}

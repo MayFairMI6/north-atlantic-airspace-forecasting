@@ -1,0 +1,54 @@
+{
+  "case_id": "gander_04",
+  "round": 1,
+  "policy": "adaptive",
+  "modality": "numeric",
+  "proposals_sha256": "c292d493283b90a83117c477ab35fbb6eb2fde8c285abf15de735d29d05aef69",
+  "request_id": "visual-decision-v1:gander_04:1:adaptive:numeric",
+  "receipt_sha256": "e007ba367415ed8904adc2def56dc158302689521935c4bd6d6d6881eeec6aca",
+  "provisional_pair": [
+    "E1_gusts",
+    "W1_steady"
+  ],
+  "consultation": {
+    "question": "Which two distinct candidates would you choose to represent the eight-scenario mean signed interaction? Identify at least one relevant geometric observation from the issue-time evidence with its frame ID and candidate ID. Explain how it bears on your recommendation and what the frames leave uncertain.",
+    "recorded_tool_question": "Which two distinct candidates would you choose to represent the eight-scenario mean signed interaction? Identify at least one relevant geometric observation from the issue-time evidence with its frame ID and candidate ID. Explain how it bears on your recommendation and what the frames leave uncertain.",
+    "question_verbatim": true,
+    "provisional_pair": [
+      "E1_gusts",
+      "W1_steady"
+    ],
+    "reply": {
+      "first": "E2_steady",
+      "second": "W1_steady",
+      "rationale": "I would use one eastbound and one westbound candidate as a simple, direction-balanced pair. The issue-time reports show both approaching the boundary, and the steady-wind forecast regions are broadly comparable in size and placement to the gusts regions. This is a heuristic for representing the eight-candidate mean, not a way to recover it: the signed interactions are sealed, and the frames do not show the realized post-issue turns, target-time geometry, or interaction values. Thus the pair cannot be verified as minimizing the primary loss.",
+      "claims": [
+        {
+          "feature": "boundary_side",
+          "candidate_id": "E2_steady",
+          "frame_id": "steady_1500",
+          "value": "west"
+        },
+        {
+          "feature": "distance_trend",
+          "candidate_id": "W1_steady",
+          "frame_id": "steady_1500",
+          "value": "toward"
+        }
+      ]
+    },
+    "tool_call_id": "call_a3a5b9fe93514fdda59a0a2a007167d8"
+  },
+  "final_pair": [
+    "E2_steady",
+    "W1_steady"
+  ],
+  "changed_mind": true,
+  "rationale": "I changed the provisional pair after consultation to use an eastbound and a westbound candidate. In issue-time frame `steady_1500`, `W1_steady` is trending toward the boundary; `E2_steady` is on the west side. This supports a simple direction-balanced choice, but the frames do not reveal the sealed interactions or target-time outcomes, so the pair cannot be verified as closest to the eight-candidate mean.",
+  "cell_provider_calls": 3,
+  "cell_elapsed_s": 7.3161,
+  "cell_estimated_cost_usd": 0.00105215,
+  "shared_proposal_call_count": 2,
+  "attributed_elapsed_s": 9.13515,
+  "attributed_estimated_cost_usd": 0.0011995
+}

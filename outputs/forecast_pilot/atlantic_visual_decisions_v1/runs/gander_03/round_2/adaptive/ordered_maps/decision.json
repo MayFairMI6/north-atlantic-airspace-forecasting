@@ -1,0 +1,54 @@
+{
+  "case_id": "gander_03",
+  "round": 2,
+  "policy": "adaptive",
+  "modality": "ordered_maps",
+  "proposals_sha256": "93984198a64b3c076ace25fe7e9f6bf9f34afcd7fba2dbcae76f1fcc51bc7cac",
+  "request_id": "visual-decision-v1:gander_03:2:adaptive:ordered_maps",
+  "receipt_sha256": "0f0174b87cb9a38eb05cad30cd1730e560d14b7f476064a2bb42715aa12b74da",
+  "provisional_pair": [
+    "W1_gusts",
+    "E2_steady"
+  ],
+  "consultation": {
+    "question": "Which two distinct candidates would you choose to represent the eight-scenario mean signed interaction? Identify at least one relevant geometric observation from the issue-time evidence with its frame ID and candidate ID. Explain how it bears on your recommendation and what the frames leave uncertain.",
+    "recorded_tool_question": "Which two distinct candidates would you choose to represent the eight-scenario mean signed interaction? Identify at least one relevant geometric observation from the issue-time evidence with its frame ID and candidate ID. Explain how it bears on your recommendation and what the frames leave uncertain.",
+    "question_verbatim": true,
+    "provisional_pair": [
+      "W1_gusts",
+      "E2_steady"
+    ],
+    "reply": {
+      "first": "W1_steady",
+      "second": "E1_gusts",
+      "rationale": "I would use one westbound and one eastbound case, spanning both wind groups rather than selecting for large apparent effects. In the steady issue frame, W1 is east of the boundary while its forecast outline lies west of it, a geometric contrast that makes it a useful case to pair with an eastbound candidate. This is only a coverage-based choice: the sealed signed interactions cannot be inferred from these maps, so the pair is not demonstrably closest to the eight-candidate mean. The frames show issue-time markers and forecast regions, not target-time outcomes or realized turns; they do not establish the long-minus-short error penalty.",
+      "claims": [
+        {
+          "feature": "boundary_side",
+          "candidate_id": "W1_steady",
+          "frame_id": "steady_1500",
+          "value": "east"
+        },
+        {
+          "feature": "forecast_intersection",
+          "candidate_id": "W1_steady",
+          "frame_id": "steady_1500",
+          "value": "separate"
+        }
+      ]
+    },
+    "tool_call_id": "call_eb1d6f2fdbb547f1b516349c7f3dbc89"
+  },
+  "final_pair": [
+    "W1_gusts",
+    "E2_steady"
+  ],
+  "changed_mind": false,
+  "rationale": "I retain the provisional pair: it spans opposite initial bearings and one gusts and one steady case, without claiming the sealed interactions are known. The specialist noted that W1_steady is east of the boundary while its forecast outline lies west of it in frame steady_1500. That issue-time geometry may be relevant, but it does not reveal the signed interaction or the target-time outcome, and it does not establish that switching candidates would better represent the eight-case mean.",
+  "cell_provider_calls": 3,
+  "cell_elapsed_s": 10.5027,
+  "cell_estimated_cost_usd": 0.002855775,
+  "shared_proposal_call_count": 2,
+  "attributed_elapsed_s": 12.297325,
+  "attributed_estimated_cost_usd": 0.003002875
+}

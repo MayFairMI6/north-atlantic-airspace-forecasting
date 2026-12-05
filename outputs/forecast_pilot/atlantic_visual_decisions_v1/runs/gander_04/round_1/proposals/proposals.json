@@ -1,0 +1,98 @@
+{
+  "case_id": "gander_04",
+  "round": 1,
+  "proposals": {
+    "scenario": {
+      "first": "E1_gusts",
+      "second": "W1_steady",
+      "rationale": "With the eight interactions sealed, no pair can be identified as empirically closest to their mean. As a scenario-design choice, this pair balances eastbound and westbound geometry, uses nearby flight levels, and includes one candidate from each wind condition. That gives a modestly balanced cross-section, but does not establish that its mean is close to the eight-candidate mean. This is a choice based on issue-time scenario design only; it makes no claim about observations at the target."
+    },
+    "surveillance": {
+      "first": "E2_steady",
+      "second": "E2_gusts",
+      "rationale": "This pair holds aircraft, flight level, and initial bearing fixed while spanning the steady and gusty wind conditions, giving a controlled, balanced wind contrast. Both candidates have the same stated report schedule and issue/target timing, so their observation-clock coverage is matched. This is a design-based representative choice, not a claim about target-time observations or the sealed interactions; with only two candidates, uncertainty about aircraft-to-aircraft variation and the eight-candidate mean remains substantial."
+    }
+  },
+  "receipts": [
+    {
+      "request_id": "visual-decision-v1:gander_04:1:proposal:scenario",
+      "receipt_sha256": "f6d81f2bfd5710d56404e9febef566a0c42327b67e5a18e7e4397dd6fbeb1911",
+      "elapsed_s": 4.0882,
+      "estimated_cost_usd": 0.0003119,
+      "provider_calls": [
+        {
+          "sequence": 1,
+          "role": "executor",
+          "status": "completed",
+          "requested_model": "gpt-6-luna",
+          "model": "gpt-6-luna",
+          "reasoning_effort": "low",
+          "max_output_tokens": 2048,
+          "service_tier": "default",
+          "wire_request_sha256": "4bd9ec3ec66e3ece59109ff3e69a3ea44d485df7804266018a02e3e79e743963",
+          "input_images": [],
+          "image_count": 0,
+          "client_request_id": "0e5ddadf-72eb-4025-b8ed-51e82f06bad3",
+          "started_at": "2026-12-05T04:59:05.876135+00:00",
+          "token_counts": {
+            "input_tokens": 579,
+            "output_tokens": 508,
+            "total_tokens": 1087,
+            "cached_input_tokens": 0,
+            "cache_write_tokens": 0,
+            "reasoning_tokens": 382,
+            "image_input_tokens": null
+          },
+          "estimated_cost_usd": 0.0003119,
+          "elapsed_s": 3.9511,
+          "http_status": 200,
+          "openai_request_id": "req_0473425715c648fa9f9bd01fc89014d1",
+          "response_id": "resp_013c52210053bc66016b139a1a2d4087d28a9c6263153357c8",
+          "cost_nanodollars": 311900,
+          "reason": null,
+          "error_code": null
+        }
+      ]
+    },
+    {
+      "request_id": "visual-decision-v1:gander_04:1:proposal:surveillance",
+      "receipt_sha256": "a440d13fa168e5ffdf2446c94ccc798712da3904a4ea086d099a5393f297f52c",
+      "elapsed_s": 3.188,
+      "estimated_cost_usd": 0.0002775,
+      "provider_calls": [
+        {
+          "sequence": 1,
+          "role": "executor",
+          "status": "completed",
+          "requested_model": "gpt-6-luna",
+          "model": "gpt-6-luna",
+          "reasoning_effort": "low",
+          "max_output_tokens": 2048,
+          "service_tier": "default",
+          "wire_request_sha256": "8d25328310ca130a773472f6aa87ff07d9b0b8bbe62f6ddd6f8372844f0fe0a6",
+          "input_images": [],
+          "image_count": 0,
+          "client_request_id": "c8351354-dd2e-4a55-a16f-74cf39815c6e",
+          "started_at": "2026-12-05T04:59:09.836182+00:00",
+          "token_counts": {
+            "input_tokens": 580,
+            "output_tokens": 439,
+            "total_tokens": 1019,
+            "cached_input_tokens": 0,
+            "cache_write_tokens": 0,
+            "reasoning_tokens": 316,
+            "image_input_tokens": null
+          },
+          "estimated_cost_usd": 0.0002775,
+          "elapsed_s": 3.1814,
+          "http_status": 200,
+          "openai_request_id": "req_acaf0c12abd2463fb6e419e7bd143b20",
+          "response_id": "resp_0c5ab0c616d5641f016b139a1df2d487d280b4a318d161ea58",
+          "cost_nanodollars": 277500,
+          "reason": null,
+          "error_code": null
+        }
+      ]
+    }
+  ]
+}

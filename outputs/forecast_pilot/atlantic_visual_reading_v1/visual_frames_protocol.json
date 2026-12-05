@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "source_sha256": {
+    "states": "57d73a99a5d9f68697a4186f518184d13b75c04f4498facf34227b405d2efcfc",
+    "forecasts": "1ad217d730f6ff45f40acddd8ed8b0e0658bdebeb245bfde37e45877e5e06f67",
+    "protocol": "0769ccb55f0195552c21631cc746fb6db2f442cda46a37689b42516a65ba9145",
+    "manifest": "0058af0ca0deea345c1a8a998b1ab6f4b940287fa7a012b28ba9388d8a4987c7"
+  },
+  "frozen_artifact_sha256": {
+    "cases": "59c4ff07ef143260f2a6605e477dc9ad06784b00a023726e34743cdf7653f3cc",
+    "keys": "e65269bbc7dee410e1d6ac62f4cf7f9ad3b8714a8dad98b1a4501d0f3d1cdc29"
+  },
+  "conditions": [
+    "single_frame",
+    "ordered_frames",
+    "numeric"
+  ],
+  "slots_per_boundary": [
+    {
+      "profile_index": 1,
+      "weather": "gusts",
+      "aircraft_id": "E1",
+      "cadence_s": 60,
+      "horizon_s": 300,
+      "issue_choices_s": [
+        1200
+      ]
+    },
+    {
+      "profile_index": 4,
+      "weather": "steady",
+      "aircraft_id": "E2",
+      "cadence_s": 60,
+      "horizon_s": 300,
+      "issue_choices_s": [
+        1200
+      ]
+    },
+    {
+      "profile_index": 7,
+      "weather": "steady",
+      "aircraft_id": "W1",
+      "cadence_s": 60,
+      "horizon_s": 600,
+      "issue_choices_s": [
+        1200
+      ]
+    },
+    {
+      "profile_index": 2,
+      "weather": "steady",
+      "aircraft_id": "E1",
+      "cadence_s": 60,
+      "horizon_s": 300,
+      "issue_choices_s": [
+        1540
+      ]
+    },
+    {
+      "profile_index": 0,
+      "weather": "gusts",
+      "aircraft_id": "W2",
+      "cadence_s": 30,
+      "horizon_s": 300,
+      "issue_choices_s": [
+        1800
+      ]
+    },
+    {
+      "profile_index": 5,
+      "weather": "steady",
+      "aircraft_id": "W1",
+      "cadence_s": 120,
+      "horizon_s": 600,
+      "issue_choices_s": [
+        1202,
+        1204,
+        1206,
+        1208,
+        1210,
+        1212,
+        1214,
+        1216,
+        1218,
+        1220,
+        1222,
+        1224,
+        1226,
+        1228,
+        1230,
+        1232,
+        1234,
+        1236,
+        1238,
+        1240
+      ]
+    }
+  ],
+  "exposure": "Observations end at issue. Earlier frames have no regions. Maps contain no tracks or heading glyphs. Neutral display callsigns omit the source roster's directional prefix.",
+  "camera_km": [
+    -220,
+    220,
+    -135,
+    135
+  ],
+  "minimum_ring_clearance_km": 0.85,
+  "mixed_slot_rule": "On the prespecified clock grid, require approaching motion and mixed intersection outcomes. Maximize the minimum absolute distance of any ring rim to the meridian. Break ties at earlier issue.",
+  "motion_rule": "Classify monotonic changes in absolute distance to the meridian. A range of 1 km or less is unchanged. Fewer than two frames or a nonmonotonic sequence are indeterminate.",
+  "flow_seed": 17
+}

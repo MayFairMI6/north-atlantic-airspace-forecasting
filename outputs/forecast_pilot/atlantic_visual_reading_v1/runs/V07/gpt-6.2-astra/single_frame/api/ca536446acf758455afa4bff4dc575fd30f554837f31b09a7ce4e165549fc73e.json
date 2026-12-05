@@ -1,0 +1,150 @@
+{
+  "version": 1,
+  "request_id": "visual-v1:V07:gpt-6.2-astra:single_frame",
+  "request_sha256": "99e622f3db751120fd337c4979169a0bb90bfbb28fa8b8e79d7c46e8e58d7689",
+  "request": {
+    "agent_name": "Atlantic visual specialist",
+    "model": "gpt-6.2-astra",
+    "reasoning_effort": "medium",
+    "max_output_tokens": 4096,
+    "prompt_sha256": "a22a1b3c8e266ff5831e97ca655550ed93de1eb2ac136148361031a78860eb1f",
+    "instructions_sha256": "adb197e42e2ea380721c9a4cfd2ef56ffad6b2e7105c3fa68ad98dac669177da",
+    "output_schema_sha256": "39bafe8ffda980840605bc18191164fa2eef1e5d94cb4303b773affa8f58ea3d",
+    "images": [
+      {
+        "position": 1,
+        "sha256": "a08ceb08937c7eb8d61594385178a8c13092a895d196951c6dc9cb4a1fb835e3",
+        "bytes": 80914,
+        "mime_type": "image/png",
+        "width_px": 1716,
+        "height_px": 1161,
+        "detail": "high"
+      }
+    ]
+  },
+  "runtime": {
+    "openai-agents": "0.26.2",
+    "openai": "3.63.0",
+    "pydantic": "2.14.4"
+  },
+  "pricing_source": "https://developers.openai.com/api/docs/pricing?latest-pricing=standard&latest-pricing-expanded=true",
+  "pricing_verified_on": "2026-12-04",
+  "endpoint": "https://api.openai.com/v1/responses",
+  "service_tier": "default",
+  "status": "completed",
+  "started_at": "2026-12-05T00:48:25.824985+00:00",
+  "provider_calls": [
+    {
+      "sequence": 1,
+      "role": "executor",
+      "status": "completed",
+      "requested_model": "gpt-6.2-astra",
+      "model": "gpt-6.2-astra",
+      "reasoning_effort": "medium",
+      "max_output_tokens": 4096,
+      "service_tier": "default",
+      "wire_request_sha256": "501e895c345344522ebf057af151b82ae2cefc5353f97c214355a1634da6b135",
+      "input_images": [
+        {
+          "position": 1,
+          "sha256": "a08ceb08937c7eb8d61594385178a8c13092a895d196951c6dc9cb4a1fb835e3",
+          "bytes": 80914,
+          "mime_type": "image/png",
+          "width_px": 1716,
+          "height_px": 1161,
+          "detail": "high"
+        }
+      ],
+      "image_count": 1,
+      "client_request_id": "c109b3da-1eda-439f-8e78-693eb62379f7",
+      "started_at": "2026-12-05T00:48:25.834968+00:00",
+      "token_counts": {
+        "input_tokens": 2961,
+        "output_tokens": 177,
+        "total_tokens": 3138,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 2896,
+        "reasoning_tokens": 0,
+        "image_input_tokens": null
+      },
+      "estimated_cost_usd": 0.03656,
+      "elapsed_s": 4.2125,
+      "http_status": 200,
+      "openai_request_id": "req_d3ed3238477041368afc0c1be370dea7",
+      "response_id": "resp_08e07d595d9a83cc016b135f5a078887d2865563903972c229",
+      "cost_nanodollars": 36560000,
+      "reason": null,
+      "error_code": null
+    }
+  ],
+  "advisor_calls": [],
+  "output": {
+    "case_id": "V07",
+    "aircraft_id": "NAT0888",
+    "issue_time_s": 1540,
+    "boundary_side": "east",
+    "motion": "indeterminate",
+    "forecast_intersections": {
+      "two_report_constant_velocity": false,
+      "source_residual_resampling": false,
+      "source_heading_aligned_flow": false
+    },
+    "supporting_timestamps_s": [
+      1540
+    ],
+    "future_turn": "not_identifiable",
+    "evidence": "The map shows one NAT0888 report about 38 km east of the boundary, so no change in distance can be measured. All three forecast disks lie entirely east of the boundary. They are predictions, and no later report shows whether the aircraft takes the planned turn."
+  },
+  "executor_output": {
+    "case_id": "V07",
+    "aircraft_id": "NAT0888",
+    "issue_time_s": 1540,
+    "boundary_side": "east",
+    "motion": "indeterminate",
+    "forecast_intersections": {
+      "two_report_constant_velocity": false,
+      "source_residual_resampling": false,
+      "source_heading_aligned_flow": false
+    },
+    "supporting_timestamps_s": [
+      1540
+    ],
+    "future_turn": "not_identifiable",
+    "evidence": "The map shows one NAT0888 report about 38 km east of the boundary, so no change in distance can be measured. All three forecast disks lie entirely east of the boundary. They are predictions, and no later report shows whether the aircraft takes the planned turn."
+  },
+  "cache_hit": false,
+  "usage": {
+    "calls": 1,
+    "priced_calls": 1,
+    "unpriced_calls": 0,
+    "input_tokens": 2961,
+    "output_tokens": 177,
+    "total_tokens": 3138,
+    "cached_input_tokens": 0,
+    "cache_write_tokens": 2896,
+    "reasoning_tokens": 0,
+    "image_input_tokens": null,
+    "known_estimated_cost_usd": 0.03656,
+    "estimated_cost_usd": 0.03656,
+    "by_model": {
+      "gpt-6.2-astra": {
+        "calls": 1,
+        "priced_calls": 1,
+        "unpriced_calls": 0,
+        "input_tokens": 2961,
+        "output_tokens": 177,
+        "total_tokens": 3138,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 2896,
+        "reasoning_tokens": 0,
+        "image_input_tokens": null,
+        "known_estimated_cost_usd": 0.03656,
+        "estimated_cost_usd": 0.03656
+      }
+    }
+  },
+  "known_estimated_cost_usd": 0.03656,
+  "estimated_cost_usd": 0.03656,
+  "finished_at": "2026-12-05T00:48:30.053462+00:00",
+  "elapsed_s": 4.227
+}

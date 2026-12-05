@@ -1,0 +1,60 @@
+{
+  "case_id": "gander_01",
+  "round": 1,
+  "policy": "adaptive",
+  "modality": "numeric",
+  "proposals_sha256": "8809fcdbdadef3de45548616e46d7296fed324115dccad74d45928532a006a43",
+  "request_id": "visual-decision-v1:gander_01:1:adaptive:numeric",
+  "receipt_sha256": "988e589fa4bdf31b1e3b962bc64d4c063e55a40394a2a1f2aee78cbb4b876c3b",
+  "provisional_pair": [
+    "E1_steady",
+    "W1_gusts"
+  ],
+  "consultation": {
+    "question": "Which two distinct candidates would you choose to represent the eight-scenario mean signed interaction? Identify at least one relevant geometric observation from the issue-time evidence with its frame ID and candidate ID. Explain how it bears on your recommendation and what the frames leave uncertain.",
+    "recorded_tool_question": "Which two distinct candidates would you choose to represent the eight-scenario mean signed interaction? Identify at least one relevant geometric observation from the issue-time evidence with its frame ID and candidate ID. Explain how it bears on your recommendation and what the frames leave uncertain.",
+    "question_verbatim": true,
+    "provisional_pair": [
+      "E1_steady",
+      "W1_gusts"
+    ],
+    "reply": {
+      "first": "E2_steady",
+      "second": "W2_gusts",
+      "rationale": "I would use one eastbound and one westbound candidate, with one steady and one gusts case, as a modestly balanced two-candidate sample of the eight scenarios. At issue, both are approaching the boundary in their respective wind groups. That geometry supports the direction-and-wind balance, but it does not establish either candidate\u2019s signed interaction or show that their mean is close to the sealed eight-candidate mean. The frames stop at issue; target-time geometry and realized turn-versus-straight penalties are not observed.",
+      "claims": [
+        {
+          "feature": "boundary_side",
+          "candidate_id": "E2_steady",
+          "frame_id": "steady_1500",
+          "value": "west"
+        },
+        {
+          "feature": "distance_trend",
+          "candidate_id": "E2_steady",
+          "frame_id": "steady_1500",
+          "value": "toward"
+        },
+        {
+          "feature": "boundary_side",
+          "candidate_id": "W2_gusts",
+          "frame_id": "gusts_1500",
+          "value": "east"
+        }
+      ]
+    },
+    "tool_call_id": "call_b313813a99e74e909552010165ad3469"
+  },
+  "final_pair": [
+    "E1_steady",
+    "W1_gusts"
+  ],
+  "changed_mind": false,
+  "rationale": "I retain the provisional pair. It covers both directions and both wind conditions, with nearby flight levels. The specialist\u2019s issue-time frames add useful geometry for E2_steady and W2_gusts, but do not establish that those candidates\u2019 signed interactions better represent the eight-candidate mean. Target-time observations and the sealed interactions are unavailable, so no pair can be justified as closer to that mean from the evidence provided.",
+  "cell_provider_calls": 3,
+  "cell_elapsed_s": 8.0098,
+  "cell_estimated_cost_usd": 0.001106525,
+  "shared_proposal_call_count": 2,
+  "attributed_elapsed_s": 9.833725000000001,
+  "attributed_estimated_cost_usd": 0.001245625
+}

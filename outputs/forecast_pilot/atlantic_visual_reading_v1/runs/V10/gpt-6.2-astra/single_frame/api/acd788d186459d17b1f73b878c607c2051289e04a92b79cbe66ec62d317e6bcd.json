@@ -1,0 +1,150 @@
+{
+  "version": 1,
+  "request_id": "visual-v1:V10:gpt-6.2-astra:single_frame",
+  "request_sha256": "d3767fd9650915ee4aa79adf4a86db4d5e241a107a23e5ce48fc81a636bd6c5c",
+  "request": {
+    "agent_name": "Atlantic visual specialist",
+    "model": "gpt-6.2-astra",
+    "reasoning_effort": "medium",
+    "max_output_tokens": 4096,
+    "prompt_sha256": "05c71dae0afd742c8b579f11728442b4ba748bc69fc9bd214ef09119a001c60f",
+    "instructions_sha256": "adb197e42e2ea380721c9a4cfd2ef56ffad6b2e7105c3fa68ad98dac669177da",
+    "output_schema_sha256": "39bafe8ffda980840605bc18191164fa2eef1e5d94cb4303b773affa8f58ea3d",
+    "images": [
+      {
+        "position": 1,
+        "sha256": "5fa3001d98f988d56c9f41cfdff40954d5f0f27421012abbc76e05bd1ad1582e",
+        "bytes": 83101,
+        "mime_type": "image/png",
+        "width_px": 1716,
+        "height_px": 1161,
+        "detail": "high"
+      }
+    ]
+  },
+  "runtime": {
+    "openai-agents": "0.26.2",
+    "openai": "3.63.0",
+    "pydantic": "2.14.4"
+  },
+  "pricing_source": "https://developers.openai.com/api/docs/pricing?latest-pricing=standard&latest-pricing-expanded=true",
+  "pricing_verified_on": "2026-12-04",
+  "endpoint": "https://api.openai.com/v1/responses",
+  "service_tier": "default",
+  "status": "completed",
+  "started_at": "2026-12-05T00:48:44.171989+00:00",
+  "provider_calls": [
+    {
+      "sequence": 1,
+      "role": "executor",
+      "status": "completed",
+      "requested_model": "gpt-6.2-astra",
+      "model": "gpt-6.2-astra",
+      "reasoning_effort": "medium",
+      "max_output_tokens": 4096,
+      "service_tier": "default",
+      "wire_request_sha256": "b9661a126eb5255d41b3008cc041d4006f98d7ccde768f703b35db0c6d72083a",
+      "input_images": [
+        {
+          "position": 1,
+          "sha256": "5fa3001d98f988d56c9f41cfdff40954d5f0f27421012abbc76e05bd1ad1582e",
+          "bytes": 83101,
+          "mime_type": "image/png",
+          "width_px": 1716,
+          "height_px": 1161,
+          "detail": "high"
+        }
+      ],
+      "image_count": 1,
+      "client_request_id": "4688e5cf-e469-4661-8b6c-3e5048f5ddb7",
+      "started_at": "2026-12-05T00:48:44.181367+00:00",
+      "token_counts": {
+        "input_tokens": 2961,
+        "output_tokens": 186,
+        "total_tokens": 3147,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 2896,
+        "reasoning_tokens": 0,
+        "image_input_tokens": null
+      },
+      "estimated_cost_usd": 0.03692,
+      "elapsed_s": 4.4351,
+      "http_status": 200,
+      "openai_request_id": "req_f3de830e0a7c413ea83a67bf227028b8",
+      "response_id": "resp_07c2d3d417328351016b135f6c699087d2aea3d26e4e71b7ce",
+      "cost_nanodollars": 36920000,
+      "reason": null,
+      "error_code": null
+    }
+  ],
+  "advisor_calls": [],
+  "output": {
+    "case_id": "V10",
+    "aircraft_id": "NAT2909",
+    "issue_time_s": 1200,
+    "boundary_side": "east",
+    "motion": "indeterminate",
+    "forecast_intersections": {
+      "two_report_constant_velocity": true,
+      "source_residual_resampling": true,
+      "source_heading_aligned_flow": true
+    },
+    "supporting_timestamps_s": [
+      1200
+    ],
+    "future_turn": "not_identifiable",
+    "evidence": "The sole NAT2909 report is about 133 km east of the boundary on the Santa Maria side. No earlier report shows how that distance changed. All three forecast disks cross the boundary at 0 km easting, but they are predictions; no post-issue report shows whether the aircraft takes the planned turn."
+  },
+  "executor_output": {
+    "case_id": "V10",
+    "aircraft_id": "NAT2909",
+    "issue_time_s": 1200,
+    "boundary_side": "east",
+    "motion": "indeterminate",
+    "forecast_intersections": {
+      "two_report_constant_velocity": true,
+      "source_residual_resampling": true,
+      "source_heading_aligned_flow": true
+    },
+    "supporting_timestamps_s": [
+      1200
+    ],
+    "future_turn": "not_identifiable",
+    "evidence": "The sole NAT2909 report is about 133 km east of the boundary on the Santa Maria side. No earlier report shows how that distance changed. All three forecast disks cross the boundary at 0 km easting, but they are predictions; no post-issue report shows whether the aircraft takes the planned turn."
+  },
+  "cache_hit": false,
+  "usage": {
+    "calls": 1,
+    "priced_calls": 1,
+    "unpriced_calls": 0,
+    "input_tokens": 2961,
+    "output_tokens": 186,
+    "total_tokens": 3147,
+    "cached_input_tokens": 0,
+    "cache_write_tokens": 2896,
+    "reasoning_tokens": 0,
+    "image_input_tokens": null,
+    "known_estimated_cost_usd": 0.03692,
+    "estimated_cost_usd": 0.03692,
+    "by_model": {
+      "gpt-6.2-astra": {
+        "calls": 1,
+        "priced_calls": 1,
+        "unpriced_calls": 0,
+        "input_tokens": 2961,
+        "output_tokens": 186,
+        "total_tokens": 3147,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 2896,
+        "reasoning_tokens": 0,
+        "image_input_tokens": null,
+        "known_estimated_cost_usd": 0.03692,
+        "estimated_cost_usd": 0.03692
+      }
+    }
+  },
+  "known_estimated_cost_usd": 0.03692,
+  "estimated_cost_usd": 0.03692,
+  "finished_at": "2026-12-05T00:48:48.622384+00:00",
+  "elapsed_s": 4.4482
+}

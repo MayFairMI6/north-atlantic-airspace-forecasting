@@ -1,0 +1,735 @@
+[
+  {
+    "kind": "retrieval",
+    "runtime": "api_workflow",
+    "role": "scenario",
+    "query": "Bluebird research simulation transfer evidence New York Santa Maria E1 E2 W1 W2 aircraft wind steady gusts boundary eligibility 405km 460kt simulated paired paths observation schedules timestamps; operational grounding and prior validation evidence",
+    "cards": [
+      {
+        "claim": "Bluebird's assurance framework pairs defined use cases with evidence, assumptions and limitations about the simulator's accuracy and functionality.",
+        "forecast_use": "Keep the requested use and evidence scope together when interpreting an experiment based on Bluebird.",
+        "id": "bluebird-fidelity",
+        "kind": "primary_research",
+        "limitations": "A fidelity argument for one use does not validate a new geographic domain, an unknown reporting process or an operational deployment.",
+        "roles": [
+          "experiment",
+          "analyst"
+        ],
+        "source_ids": [
+          "bluebird-assurance-2026"
+        ],
+        "sources": [
+          {
+            "doi": "10.2514/6.2026-1793",
+            "id": "bluebird-assurance-2026",
+            "locator": "Abstract, assurance evidence and target use cases",
+            "title": "A framework for assuring the accuracy and fidelity of an AI-enabled Digital Twin of en route UK airspace",
+            "url": "https://arxiv.org/abs/2601.03120v1",
+            "version": "AIAA SciTech 2026, arXiv:2601.03120v1"
+          }
+        ],
+        "title": "Simulator fidelity depends on the intended use",
+        "topics": [
+          "bluebird fidelity assurance",
+          "simulation versus live",
+          "validation evidence",
+          "regulatory operational claims"
+        ]
+      },
+      {
+        "claim": "The project's prior cadence protocol fixes an issue time and explicit target horizons and pairs aircraft and weather across reporting schedules. Its separate report-age protocol keeps the gaps between the three input reports fixed while moving the latest visible report relative to issue.",
+        "forecast_use": "Keep observation cadence and age distinct. Record the scheduled, available and used report times, and report both issue-to-target and newest-report-to-target lead. Compare only matched endpoints across schedule and model arms.",
+        "id": "project-fixed-clock-pairing",
+        "kind": "project_evidence",
+        "limitations": "These are archived simulated treatments. Moving the issue-relative observation cutoff and changing interval cadence answer different questions, even if the newest report has the same age.",
+        "roles": [
+          "experiment",
+          "observer",
+          "analyst"
+        ],
+        "source_ids": [
+          "project-oceanic-cadence-protocol",
+          "project-age-report"
+        ],
+        "sources": [
+          {
+            "id": "project-oceanic-cadence-protocol",
+            "locator": "clock, profile, comparators, paired_uncertainty and scope",
+            "path": "outputs/forecast_pilot/oceanic_twin_cadence_v1/protocol.json",
+            "sha256": "0769ccb55f0195552c21631cc746fb6db2f442cda46a37689b42516a65ba9145",
+            "title": "Fixed-horizon forecasting under simulated oceanic reporting gaps",
+            "version": "oceanic_twin_cadence_v1 frozen protocol"
+          },
+          {
+            "id": "project-age-report",
+            "locator": "Opening protocol and definitions of errors and disk coverage",
+            "path": "outputs/forecast_pilot/boundary_age_v1/REPORT.md",
+            "sha256": "df526e29775017d10905d357917a680db75babea583cc0098ac07fda61f43cea",
+            "title": "Report age and fixed-time North Atlantic boundary forecasts",
+            "version": "boundary_age_v1"
+          }
+        ],
+        "title": "Previously verified report-age and cadence controls",
+        "topics": [
+          "report age cadence gap observation schedule",
+          "issue target clock fixed horizon",
+          "matched endpoints paired profiles gusts",
+          "newest report effective lead",
+          "bluebird forecast verification"
+        ]
+      },
+      {
+        "claim": "OpenSky's version 1.4 decoded ADS-C archive is the checksum-matched source for the later authority transfer screen. The project screen covers 7 July 2023 through 31 December 2024, with July and September 2024 split boundaries.",
+        "forecast_use": "Cite the recorded ADS-C archive by release and retain both its checksum and the screened cohort definition. Keep historical recordings distinct from the simulator and prospective live feeds.",
+        "id": "opensky-adsc-release",
+        "kind": "data_documentation",
+        "limitations": "A data release is not a claim of continuous surveillance. The original 273 development windows use its own earlier archive and protocol. REST state-vector field definitions do not specify the ADS-C archive format.",
+        "roles": [
+          "experiment",
+          "observer"
+        ],
+        "source_ids": [
+          "opensky-adsc-v1.4",
+          "project-oceanic-transfer-screen",
+          "opensky-adsc-v1.0"
+        ],
+        "sources": [
+          {
+            "doi": "10.5281/zenodo.14659997",
+            "file_md5": "f7abe4cf168e8ff3b24623c44d895833",
+            "id": "opensky-adsc-v1.4",
+            "locator": "Dataset description and checksum for adsc_decoded.txt",
+            "title": "ADS-C Air Traffic Data Collected by the OpenSky Network",
+            "url": "https://zenodo.org/records/14659997",
+            "version": "Zenodo release 1.4, 15 January 2025"
+          },
+          {
+            "id": "project-oceanic-transfer-screen",
+            "locator": "source, source_md5, report_date_range, split_dates_utc and selected boundary counts",
+            "path": "outputs/forecast_pilot/oceanic_transfer_v1/coverage.json",
+            "sha256": "a6bba6f055eabecffad05d7d8de103a1a67142fb9ecab03fcc7242e177e0fa5a",
+            "title": "North Atlantic authority transfer cohort screen",
+            "version": "oceanic_transfer_v1"
+          },
+          {
+            "doi": "10.5281/zenodo.10041840",
+            "file_md5": "4bd719de1c59b46c2c4732ed181986d8",
+            "id": "opensky-adsc-v1.0",
+            "locator": "Dataset description and adsc_decoded.txt",
+            "title": "ADS-C Air Traffic Data Collected by the OpenSky Network",
+            "url": "https://zenodo.org/records/10041840",
+            "version": "Zenodo release 1, 25 October 2023"
+          }
+        ],
+        "title": "OpenSky archived ADS-C data release 1.4",
+        "topics": [
+          "opensky v1.4 archive satellite ads-c",
+          "data release checksum provenance",
+          "oceanic transfer cohort",
+          "santa maria shanwick september december 2024"
+        ]
+      },
+      {
+        "claim": "Bluebird combines operational data and a probabilistic physics-informed model to represent London-area en route traffic in an environment for evaluating agents. The North Atlantic project uses scripted scenario replays.",
+        "forecast_use": "Use simulator profiles as a controlled way to vary observation timing while retaining an exact matched endpoint. Keep the simulator, scenario profile, weather and clock visible in the evidence.",
+        "id": "bluebird-probabilistic-twin",
+        "kind": "primary_research",
+        "limitations": "The North Atlantic scenarios remain simulated endpoints. The London-area paper and local replays do not give prospective North Atlantic flight accuracy or authorize controller actions.",
+        "roles": [
+          "experiment",
+          "observer"
+        ],
+        "source_ids": [
+          "bluebird-scitech-2026",
+          "project-oceanic-cadence-protocol"
+        ],
+        "sources": [
+          {
+            "doi": "10.2514/6.2026-1794",
+            "id": "bluebird-scitech-2026",
+            "locator": "Abstract, simulator purpose and evaluation setting",
+            "title": "A Probabilistic Digital Twin of UK En Route Airspace for Training and Evaluating AI Agents for Air Traffic Control",
+            "url": "https://arxiv.org/abs/2601.03113v1",
+            "version": "AIAA SciTech 2026, arXiv:2601.03113v1"
+          },
+          {
+            "id": "project-oceanic-cadence-protocol",
+            "locator": "clock, profile, comparators, paired_uncertainty and scope",
+            "path": "outputs/forecast_pilot/oceanic_twin_cadence_v1/protocol.json",
+            "sha256": "0769ccb55f0195552c21631cc746fb6db2f442cda46a37689b42516a65ba9145",
+            "title": "Fixed-horizon forecasting under simulated oceanic reporting gaps",
+            "version": "oceanic_twin_cadence_v1 frozen protocol"
+          }
+        ],
+        "title": "Bluebird simulator provenance",
+        "topics": [
+          "bluebird simulator digital twin",
+          "simulation archive provenance",
+          "matched profiles and weather",
+          "north atlantic synthetic replay"
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "proposal",
+    "runtime": "api_workflow",
+    "role": "scenario",
+    "visible_roles": [],
+    "decision": {
+      "selection": {
+        "boundary": "new_york_santa_maria",
+        "aircraft": "E1",
+        "profile_pair": "405km_460kt",
+        "weather": "steady"
+      },
+      "citations": [
+        "project-fixed-clock-pairing",
+        "bluebird-probabilistic-twin",
+        "bluebird-fidelity"
+      ],
+      "rationale": "Falsifiable hypothesis: under the same issue time, target horizon, aircraft and steady-weather setting, the longer-gap schedule will increase ten-minute-ahead horizontal forecast error more for the turning profile than for its matched straight profile. Compare paired simulated paths using the fixed-clock cadence design; steady weather helps isolate the reporting-gap and profile contrast. The supplied schedule screen supports a matched tail-versus-typical comparison, though the more extreme tail has fewer disjoint pairs. Bluebird\u2019s North Atlantic replays are simulated: this tests that simulation use case, not real-flight accuracy or operational outcomes."
+    }
+  },
+  {
+    "kind": "retrieval",
+    "runtime": "api_workflow",
+    "role": "surveillance",
+    "query": "oceanic surveillance report history sampling eligibility representativeness; long-gap latest report interval versus report age at forecast issue; archive gaps attribution; matched turning versus straight simulated profiles near New York Santa Maria boundary; schedule seed 17; tail threshold upper decile versus quartile, disjoint pairs earlier-gap matching, full three-report histories",
+    "cards": [
+      {
+        "claim": "The project's prior cadence protocol fixes an issue time and explicit target horizons and pairs aircraft and weather across reporting schedules. Its separate report-age protocol keeps the gaps between the three input reports fixed while moving the latest visible report relative to issue.",
+        "forecast_use": "Keep observation cadence and age distinct. Record the scheduled, available and used report times, and report both issue-to-target and newest-report-to-target lead. Compare only matched endpoints across schedule and model arms.",
+        "id": "project-fixed-clock-pairing",
+        "kind": "project_evidence",
+        "limitations": "These are archived simulated treatments. Moving the issue-relative observation cutoff and changing interval cadence answer different questions, even if the newest report has the same age.",
+        "roles": [
+          "experiment",
+          "observer",
+          "analyst"
+        ],
+        "source_ids": [
+          "project-oceanic-cadence-protocol",
+          "project-age-report"
+        ],
+        "sources": [
+          {
+            "id": "project-oceanic-cadence-protocol",
+            "locator": "clock, profile, comparators, paired_uncertainty and scope",
+            "path": "outputs/forecast_pilot/oceanic_twin_cadence_v1/protocol.json",
+            "sha256": "0769ccb55f0195552c21631cc746fb6db2f442cda46a37689b42516a65ba9145",
+            "title": "Fixed-horizon forecasting under simulated oceanic reporting gaps",
+            "version": "oceanic_twin_cadence_v1 frozen protocol"
+          },
+          {
+            "id": "project-age-report",
+            "locator": "Opening protocol and definitions of errors and disk coverage",
+            "path": "outputs/forecast_pilot/boundary_age_v1/REPORT.md",
+            "sha256": "df526e29775017d10905d357917a680db75babea583cc0098ac07fda61f43cea",
+            "title": "Report age and fixed-time North Atlantic boundary forecasts",
+            "version": "boundary_age_v1"
+          }
+        ],
+        "title": "Previously verified report-age and cadence controls",
+        "topics": [
+          "report age cadence gap observation schedule",
+          "issue target clock fixed horizon",
+          "matched endpoints paired profiles gusts",
+          "newest report effective lead",
+          "bluebird forecast verification"
+        ]
+      },
+      {
+        "claim": "OpenSky's version 1.4 decoded ADS-C archive is the checksum-matched source for the later authority transfer screen. The project screen covers 7 July 2023 through 31 December 2024, with July and September 2024 split boundaries.",
+        "forecast_use": "Cite the recorded ADS-C archive by release and retain both its checksum and the screened cohort definition. Keep historical recordings distinct from the simulator and prospective live feeds.",
+        "id": "opensky-adsc-release",
+        "kind": "data_documentation",
+        "limitations": "A data release is not a claim of continuous surveillance. The original 273 development windows use its own earlier archive and protocol. REST state-vector field definitions do not specify the ADS-C archive format.",
+        "roles": [
+          "experiment",
+          "observer"
+        ],
+        "source_ids": [
+          "opensky-adsc-v1.4",
+          "project-oceanic-transfer-screen",
+          "opensky-adsc-v1.0"
+        ],
+        "sources": [
+          {
+            "doi": "10.5281/zenodo.14659997",
+            "file_md5": "f7abe4cf168e8ff3b24623c44d895833",
+            "id": "opensky-adsc-v1.4",
+            "locator": "Dataset description and checksum for adsc_decoded.txt",
+            "title": "ADS-C Air Traffic Data Collected by the OpenSky Network",
+            "url": "https://zenodo.org/records/14659997",
+            "version": "Zenodo release 1.4, 15 January 2025"
+          },
+          {
+            "id": "project-oceanic-transfer-screen",
+            "locator": "source, source_md5, report_date_range, split_dates_utc and selected boundary counts",
+            "path": "outputs/forecast_pilot/oceanic_transfer_v1/coverage.json",
+            "sha256": "a6bba6f055eabecffad05d7d8de103a1a67142fb9ecab03fcc7242e177e0fa5a",
+            "title": "North Atlantic authority transfer cohort screen",
+            "version": "oceanic_transfer_v1"
+          },
+          {
+            "doi": "10.5281/zenodo.10041840",
+            "file_md5": "4bd719de1c59b46c2c4732ed181986d8",
+            "id": "opensky-adsc-v1.0",
+            "locator": "Dataset description and adsc_decoded.txt",
+            "title": "ADS-C Air Traffic Data Collected by the OpenSky Network",
+            "url": "https://zenodo.org/records/10041840",
+            "version": "Zenodo release 1, 25 October 2023"
+          }
+        ],
+        "title": "OpenSky archived ADS-C data release 1.4",
+        "topics": [
+          "opensky v1.4 archive satellite ads-c",
+          "data release checksum provenance",
+          "oceanic transfer cohort",
+          "santa maria shanwick september december 2024"
+        ]
+      },
+      {
+        "claim": "The original recorded Gander\u2013Shanwick source contains 273 development next-position windows, each with three timestamped input positions and a later target at the first subsequent contiguous report. The project independently retained 73 calibration positions. The 273 position windows are distinct from the geometric crossing-bracket cohort.",
+        "forecast_use": "Treat the source development reports as a basis for empirical residuals or training. If using actual development timing, obtain the observed gaps from the immutable windows and keep future target values out of the issue-time payload.",
+        "id": "development-273-intervals",
+        "kind": "project_evidence",
+        "limitations": "The retrospective next-position query supplies the elapsed time to the next report. It does not predict report arrival, certify fixed-horizon or live performance, or represent the later OpenSky v1.4 cohort.",
+        "roles": [
+          "experiment",
+          "observer",
+          "analyst"
+        ],
+        "source_ids": [
+          "project-development-next-position",
+          "project-development-windows",
+          "project-crossing-protocol",
+          "opensky-adsc-v1.0"
+        ],
+        "sources": [
+          {
+            "id": "project-development-next-position",
+            "locator": "settings.report_position_counts, settings.target and settings.input_sha256",
+            "path": "outputs/forecast_pilot/nat_boundaries_v1/report_forecast_results.json",
+            "sha256": "34acb2049ce9cd11101f6d0f10c6da37ceb92236ec75f20f47f052ef4edc0f7f",
+            "title": "Gander\u2013Shanwick archived next-report position forecast results",
+            "version": "nat_boundaries_v1"
+          },
+          {
+            "id": "project-development-windows",
+            "locator": "history_time_s and positions_m arrays, 273 rows with three context observations; horizon_s and target_m arrays, one query/target per row",
+            "path": "outputs/forecast_pilot/nat_boundaries_v1/development_positions.npz",
+            "sha256": "5712a19b873814c2c7c808cd4e559146a9583d2ce9f8fe273ba342a1e8705a19",
+            "title": "Gander\u2013Shanwick development next-report windows",
+            "version": "nat_boundaries_v1"
+          },
+          {
+            "id": "project-crossing-protocol",
+            "locator": "Date-split trigger and crossing counts and protocol",
+            "path": "outputs/forecast_pilot/nat_boundaries_v1/results.json",
+            "sha256": "d3a6ca854ddd9ba80a4505f5c20f1323a64d4802d03d67d0bb941309c96b18cd",
+            "title": "Gander\u2013Shanwick crossing protocol and scores",
+            "version": "nat_boundaries_v1"
+          },
+          {
+            "doi": "10.5281/zenodo.10041840",
+            "file_md5": "4bd719de1c59b46c2c4732ed181986d8",
+            "id": "opensky-adsc-v1.0",
+            "locator": "Dataset description and adsc_decoded.txt",
+            "title": "ADS-C Air Traffic Data Collected by the OpenSky Network",
+            "url": "https://zenodo.org/records/10041840",
+            "version": "Zenodo release 1, 25 October 2023"
+          }
+        ],
+        "title": "273 observed development windows for the original oceanic forecasters",
+        "topics": [
+          "273 development intervals windows observed irregular reports",
+          "gander shanwick source training",
+          "next report position retrospective query",
+          "three report history and target",
+          "reference residual resampling"
+        ]
+      },
+      {
+        "claim": "Bluebird combines operational data and a probabilistic physics-informed model to represent London-area en route traffic in an environment for evaluating agents. The North Atlantic project uses scripted scenario replays.",
+        "forecast_use": "Use simulator profiles as a controlled way to vary observation timing while retaining an exact matched endpoint. Keep the simulator, scenario profile, weather and clock visible in the evidence.",
+        "id": "bluebird-probabilistic-twin",
+        "kind": "primary_research",
+        "limitations": "The North Atlantic scenarios remain simulated endpoints. The London-area paper and local replays do not give prospective North Atlantic flight accuracy or authorize controller actions.",
+        "roles": [
+          "experiment",
+          "observer"
+        ],
+        "source_ids": [
+          "bluebird-scitech-2026",
+          "project-oceanic-cadence-protocol"
+        ],
+        "sources": [
+          {
+            "doi": "10.2514/6.2026-1794",
+            "id": "bluebird-scitech-2026",
+            "locator": "Abstract, simulator purpose and evaluation setting",
+            "title": "A Probabilistic Digital Twin of UK En Route Airspace for Training and Evaluating AI Agents for Air Traffic Control",
+            "url": "https://arxiv.org/abs/2601.03113v1",
+            "version": "AIAA SciTech 2026, arXiv:2601.03113v1"
+          },
+          {
+            "id": "project-oceanic-cadence-protocol",
+            "locator": "clock, profile, comparators, paired_uncertainty and scope",
+            "path": "outputs/forecast_pilot/oceanic_twin_cadence_v1/protocol.json",
+            "sha256": "0769ccb55f0195552c21631cc746fb6db2f442cda46a37689b42516a65ba9145",
+            "title": "Fixed-horizon forecasting under simulated oceanic reporting gaps",
+            "version": "oceanic_twin_cadence_v1 frozen protocol"
+          }
+        ],
+        "title": "Bluebird simulator provenance",
+        "topics": [
+          "bluebird simulator digital twin",
+          "simulation archive provenance",
+          "matched profiles and weather",
+          "north atlantic synthetic replay"
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "proposal",
+    "runtime": "api_workflow",
+    "role": "surveillance",
+    "visible_roles": [],
+    "decision": {
+      "selection": {
+        "tail_definition": "upper_quartile"
+      },
+      "citations": [
+        "project-fixed-clock-pairing",
+        "opensky-adsc-release",
+        "bluebird-probabilistic-twin"
+      ],
+      "rationale": "Use the upper-quartile latest inter-report gap as the long-gap stratum, paired to typical histories with the earlier gap matched within 30 seconds. It retains more disjoint pairs (17 versus 16 for the upper decile), while still contrasting long intervals with typical ones. Keep issue time and the ten-minute forecast horizon fixed; report interval is the time between reports, not report age at issue. The strongest limitation is that recorded timestamps provide schedules, but the paired flight paths and outcomes are simulated, so this cannot establish operational forecasting performance. An archive gap alone is not evidence of a surveillance fault."
+    }
+  },
+  {
+    "kind": "handoff",
+    "runtime": "api_workflow",
+    "sender": "scenario",
+    "recipient": "analyst",
+    "decision": {
+      "selection": {
+        "boundary": "new_york_santa_maria",
+        "aircraft": "E1",
+        "profile_pair": "405km_460kt",
+        "weather": "steady"
+      },
+      "citations": [
+        "project-fixed-clock-pairing",
+        "bluebird-probabilistic-twin",
+        "bluebird-fidelity"
+      ],
+      "rationale": "Falsifiable hypothesis: under the same issue time, target horizon, aircraft and steady-weather setting, the longer-gap schedule will increase ten-minute-ahead horizontal forecast error more for the turning profile than for its matched straight profile. Compare paired simulated paths using the fixed-clock cadence design; steady weather helps isolate the reporting-gap and profile contrast. The supplied schedule screen supports a matched tail-versus-typical comparison, though the more extreme tail has fewer disjoint pairs. Bluebird\u2019s North Atlantic replays are simulated: this tests that simulation use case, not real-flight accuracy or operational outcomes."
+    }
+  },
+  {
+    "kind": "handoff",
+    "runtime": "api_workflow",
+    "sender": "surveillance",
+    "recipient": "analyst",
+    "decision": {
+      "selection": {
+        "tail_definition": "upper_quartile"
+      },
+      "citations": [
+        "project-fixed-clock-pairing",
+        "opensky-adsc-release",
+        "bluebird-probabilistic-twin"
+      ],
+      "rationale": "Use the upper-quartile latest inter-report gap as the long-gap stratum, paired to typical histories with the earlier gap matched within 30 seconds. It retains more disjoint pairs (17 versus 16 for the upper decile), while still contrasting long intervals with typical ones. Keep issue time and the ten-minute forecast horizon fixed; report interval is the time between reports, not report age at issue. The strongest limitation is that recorded timestamps provide schedules, but the paired flight paths and outcomes are simulated, so this cannot establish operational forecasting performance. An archive gap alone is not evidence of a surveillance fault."
+    }
+  },
+  {
+    "kind": "retrieval",
+    "runtime": "api_workflow",
+    "role": "analyst",
+    "query": "fixed horizon horizontal forecast primary error metric Euclidean position error great circle; paired schedule history replication uncertainty signed interaction turning versus straight",
+    "cards": [
+      {
+        "id": "experience-2597ff212bce6274",
+        "title": "Reproduced development experiment on horizontal error",
+        "kind": "verified_experience",
+        "roles": [
+          "experiment",
+          "analyst"
+        ],
+        "topics": [
+          "verified development experience",
+          "report gap schedule matched profile turn interaction",
+          "horizontal error",
+          "synthetic design sensitivity baseline comparison"
+        ],
+        "claim": "One Gander\u2013Shanwick development design reproduced across 8 matched timing pairs and 2 distinct simulated endpoints. Its turn-minus-straight gap penalty on horizontal error was two-report constant velocity -2.106 km, source residual resampling -2.080 km, source heading-aligned flow +0.696 km.",
+        "forecast_use": "Prespecify the primary metric and match short and long schedules on each trajectory. Measure both gap contrasts before interpreting their difference and repeat them on the new boundary.",
+        "limitations": "Repeated reporting schedules reuse the same simulated endpoints. These development values cannot serve as transfer outcomes, live evidence or coverage calibration.",
+        "source_ids": [
+          "development-receipt-102f8c3b35a7a906"
+        ],
+        "sources": [
+          {
+            "id": "development-receipt-102f8c3b35a7a906",
+            "locator": "Deterministic numerical development result and matched-cell values",
+            "path": "outputs/forecast_pilot/atlantic_specialist_autonomy_v1/development/team/study.json",
+            "sha256": "102f8c3b35a7a906d82e09186599ff7b58253e9def4e3ca4be814367a80d244c",
+            "title": "study.json",
+            "version": "Reproduced development trial"
+          }
+        ],
+        "provenance": {
+          "split": "development",
+          "source_boundary": "gander_shanwick",
+          "source_profile_pair": "405km_445kt",
+          "design_sha256": "2597ff212bce6274f67052b4ef77df0526b3a5426987e99ffade8d74f813f39f",
+          "observed_result_sha256": "e1284f1a10b41f4903e79d3ba3e8d90d4ceef5a2125d4578d6618912cfde67d3",
+          "repeated_result_sha256": "e1284f1a10b41f4903e79d3ba3e8d90d4ceef5a2125d4578d6618912cfde67d3"
+        },
+        "numerical_summary": {
+          "counts": {
+            "distinct_simulated_endpoints": 2,
+            "forecast_windows": 32,
+            "matched_schedule_pairs": 8,
+            "simulated_profile_pairs": 1
+          },
+          "metric": "horizontal_error_km",
+          "penalties_km": {
+            "source_heading_aligned_flow": {
+              "straight_long_minus_short": -0.08267051044147067,
+              "turn_long_minus_short": 0.6136722166757149,
+              "turn_minus_straight": 0.6963427271171856
+            },
+            "source_residual_resampling": {
+              "straight_long_minus_short": 1.0469107328892608,
+              "turn_long_minus_short": -1.0330034703696995,
+              "turn_minus_straight": -2.0799142032589604
+            },
+            "two_report_constant_velocity": {
+              "straight_long_minus_short": 1.0340408590405685,
+              "turn_long_minus_short": -1.0719919786222203,
+              "turn_minus_straight": -2.106032837662789
+            }
+          }
+        }
+      },
+      {
+        "id": "experience-8de61c6fd61ff200",
+        "title": "Reproduced development experiment on horizontal error",
+        "kind": "verified_experience",
+        "roles": [
+          "experiment",
+          "analyst"
+        ],
+        "topics": [
+          "verified development experience",
+          "report gap schedule matched profile turn interaction",
+          "horizontal error",
+          "synthetic design sensitivity baseline comparison"
+        ],
+        "claim": "One Gander\u2013Shanwick development design reproduced across 8 matched timing pairs and 2 distinct simulated endpoints. Its turn-minus-straight gap penalty on horizontal error was two-report constant velocity -0.075 km, source residual resampling -0.010 km, source heading-aligned flow -0.127 km.",
+        "forecast_use": "Prespecify the primary metric and match short and long schedules on each trajectory. Measure both gap contrasts before interpreting their difference and repeat them on the new boundary.",
+        "limitations": "Repeated reporting schedules reuse the same simulated endpoints. These development values cannot serve as transfer outcomes, live evidence or coverage calibration.",
+        "source_ids": [
+          "development-receipt-5826e36f44a565bf"
+        ],
+        "sources": [
+          {
+            "id": "development-receipt-5826e36f44a565bf",
+            "locator": "Deterministic numerical development result and matched-cell values",
+            "path": "outputs/forecast_pilot/atlantic_specialist_autonomy_v1/development/fixed/study.json",
+            "sha256": "5826e36f44a565bf1bb89e4f940dbe279db0e1dced0c2a039969048d455b6950",
+            "title": "study.json",
+            "version": "Reproduced development trial"
+          }
+        ],
+        "provenance": {
+          "split": "development",
+          "source_boundary": "gander_shanwick",
+          "source_profile_pair": "405km_445kt",
+          "design_sha256": "8de61c6fd61ff200f15b1e084e359019bd0111d5034cfd0b158ffc0a6c5bae77",
+          "observed_result_sha256": "7da265fcc941fc74cbcd055c8ff60490f6e52ae705544d2c41d3d79e5b6b4e57",
+          "repeated_result_sha256": "7da265fcc941fc74cbcd055c8ff60490f6e52ae705544d2c41d3d79e5b6b4e57"
+        },
+        "numerical_summary": {
+          "counts": {
+            "distinct_simulated_endpoints": 2,
+            "forecast_windows": 32,
+            "matched_schedule_pairs": 8,
+            "simulated_profile_pairs": 1
+          },
+          "metric": "horizontal_error_km",
+          "penalties_km": {
+            "source_heading_aligned_flow": {
+              "straight_long_minus_short": 2.198747523446581,
+              "turn_long_minus_short": 2.071835995097665,
+              "turn_minus_straight": -0.1269115283489164
+            },
+            "source_residual_resampling": {
+              "straight_long_minus_short": 1.3304365880978173,
+              "turn_long_minus_short": 1.3204446683382969,
+              "turn_minus_straight": -0.009991919759520407
+            },
+            "two_report_constant_velocity": {
+              "straight_long_minus_short": 1.392957871551996,
+              "turn_long_minus_short": 1.3178214057279618,
+              "turn_minus_straight": -0.0751364658240341
+            }
+          }
+        }
+      },
+      {
+        "claim": "The project's prior cadence protocol fixes an issue time and explicit target horizons and pairs aircraft and weather across reporting schedules. Its separate report-age protocol keeps the gaps between the three input reports fixed while moving the latest visible report relative to issue.",
+        "forecast_use": "Keep observation cadence and age distinct. Record the scheduled, available and used report times, and report both issue-to-target and newest-report-to-target lead. Compare only matched endpoints across schedule and model arms.",
+        "id": "project-fixed-clock-pairing",
+        "kind": "project_evidence",
+        "limitations": "These are archived simulated treatments. Moving the issue-relative observation cutoff and changing interval cadence answer different questions, even if the newest report has the same age.",
+        "roles": [
+          "experiment",
+          "observer",
+          "analyst"
+        ],
+        "source_ids": [
+          "project-oceanic-cadence-protocol",
+          "project-age-report"
+        ],
+        "sources": [
+          {
+            "id": "project-oceanic-cadence-protocol",
+            "locator": "clock, profile, comparators, paired_uncertainty and scope",
+            "path": "outputs/forecast_pilot/oceanic_twin_cadence_v1/protocol.json",
+            "sha256": "0769ccb55f0195552c21631cc746fb6db2f442cda46a37689b42516a65ba9145",
+            "title": "Fixed-horizon forecasting under simulated oceanic reporting gaps",
+            "version": "oceanic_twin_cadence_v1 frozen protocol"
+          },
+          {
+            "id": "project-age-report",
+            "locator": "Opening protocol and definitions of errors and disk coverage",
+            "path": "outputs/forecast_pilot/boundary_age_v1/REPORT.md",
+            "sha256": "df526e29775017d10905d357917a680db75babea583cc0098ac07fda61f43cea",
+            "title": "Report age and fixed-time North Atlantic boundary forecasts",
+            "version": "boundary_age_v1"
+          }
+        ],
+        "title": "Previously verified report-age and cadence controls",
+        "topics": [
+          "report age cadence gap observation schedule",
+          "issue target clock fixed horizon",
+          "matched endpoints paired profiles gusts",
+          "newest report effective lead",
+          "bluebird forecast verification"
+        ]
+      },
+      {
+        "claim": "The reviewed airport study measures both forecast-region coverage and footprint area and uses energy score for sampled trajectories. The paired oceanic replay uses position error and source-calibrated horizontal disks.",
+        "forecast_use": "Report point error, energy score, observed disk hits and area separately. Keep the coverage target and the sample denominator visible. For a point mass, energy score equals distance to the observed endpoint.",
+        "id": "flowatc-forecast-regions",
+        "kind": "project_evidence",
+        "limitations": "A single hit reveals neither a per-flight probability nor population calibration. A different horizon, forecast footprint or surveillance domain requires its own evaluation.",
+        "roles": [
+          "analyst"
+        ],
+        "source_ids": [
+          "flowatc-reviewed",
+          "project-age-report"
+        ],
+        "sources": [
+          {
+            "id": "flowatc-reviewed",
+            "locator": "Experiment design, energy score and calibration for horizontal regions",
+            "path": "../FlowATC_Reviewed_Edition/Venkatesan_report.pdf",
+            "sha256": "49f37f3b89b5fa60886d1eed269dce6772424e3e25a8cd0a8752114e1f718f44",
+            "title": "Do Aircraft Forecast Regions Transfer Across Airports? A 30-Second Departure Study at JFK, Heathrow, and Sydney",
+            "version": "Project reviewed edition"
+          },
+          {
+            "id": "project-age-report",
+            "locator": "Opening protocol and definitions of errors and disk coverage",
+            "path": "outputs/forecast_pilot/boundary_age_v1/REPORT.md",
+            "sha256": "df526e29775017d10905d357917a680db75babea583cc0098ac07fda61f43cea",
+            "title": "Report age and fixed-time North Atlantic boundary forecasts",
+            "version": "boundary_age_v1"
+          }
+        ],
+        "title": "Point errors, distribution scores and calibrated regions",
+        "topics": [
+          "flowatc forecast region",
+          "energy score",
+          "nominal coverage calibration hit",
+          "coverage area disk sharpness",
+          "horizontal point error endpoint"
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "experience_decision",
+    "runtime": "api_workflow",
+    "role": "analyst",
+    "memory_id": "experience-2597ff212bce6274",
+    "use": "challenge",
+    "reason": "The two development receipts show materially different turn-minus-straight horizontal-error interactions, including opposite signs for some forecasters. They reuse simulated endpoints and cannot establish transfer outcomes, so they motivate caution and independent schedule replication rather than selecting the metric or predicting the result."
+  },
+  {
+    "kind": "freeze",
+    "runtime": "api_workflow",
+    "role": "analyst",
+    "design": {
+      "boundary": "new_york_santa_maria",
+      "aircraft": "E1",
+      "profile_pair": "405km_460kt",
+      "weather": "steady",
+      "tail_definition": "upper_quartile",
+      "schedule_seed": 17,
+      "primary_metric": "horizontal_error_km"
+    },
+    "citations": [
+      "project-fixed-clock-pairing",
+      "bluebird-probabilistic-twin",
+      "bluebird-fidelity"
+    ],
+    "rationale": "Horizontal error directly matches the question about ten-minute-ahead horizontal forecasting and yields a readily interpretable signed interaction. Energy score would assess the full predictive distribution, but is less direct for this specified point-error question. Keep the owners\u2019 scenario and upper-quartile choice intact. A second independently sampled set of report histories is worthwhile as a prespecified robustness check: there are only 17 available disjoint matched pairs, and resampling schedules on reused simulated endpoints does not provide independent endpoint evidence. Report simulated results as evidence about this replay use case, not operational accuracy; recorded timestamps provide schedules, not proof of continuous surveillance.",
+    "challenge": "replicate_schedule"
+  },
+  {
+    "kind": "observation_release",
+    "runtime": "api_workflow",
+    "role": "engine",
+    "design_sha256": "43af28777e7a59d94c6c4bba54a5d22c6719c033a554ad1adb85bba368374e7a"
+  },
+  {
+    "kind": "result",
+    "runtime": "api_workflow",
+    "role": "engine",
+    "study_sha256": "0f80d468f2a99230024d6f40162cb52397225ef051898b97f6276b714f02425d"
+  },
+  {
+    "kind": "replicate",
+    "runtime": "api_workflow",
+    "role": "engine",
+    "schedule_seed": 29,
+    "study_sha256": "9756871fe7f56783f8eb3d15dde0bfa4d7f330b99aa2517bdf215101d7d96641"
+  },
+  {
+    "kind": "reading",
+    "runtime": "api_workflow",
+    "role": "analyst",
+    "reading": {
+      "effect_km": -0.04408945754842675,
+      "direction": "negative",
+      "unit": "km",
+      "scope": "four_matched_simulated_cells",
+      "n_cells": 4,
+      "n_profiles": 2,
+      "supports_population_calibration": false,
+      "supports_live_validation": false,
+      "supports_causal_turn_effect": false,
+      "interpretation": "In the MAIN trial, the primary source-heading-aligned-flow horizontal-error interaction was \u22120.04408945754842675 km: the long-minus-short reporting-gap penalty was about 0.044 km smaller on the turning profile than on the straight profile. This is an observed contrast in four matched simulated cells, based on one simulated profile pair and two endpoints\u2014not population evidence or live validation. The independent schedule replicate was a sensitivity check and showed the same negative direction (\u22120.03955658049479216 km); it does not establish a population-level operational causal effect."
+    }
+  }
+]

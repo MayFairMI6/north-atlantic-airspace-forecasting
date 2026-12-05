@@ -1,0 +1,60 @@
+{
+  "case_id": "gander_01",
+  "round": 1,
+  "policy": "mandatory",
+  "modality": "ordered_maps",
+  "proposals_sha256": "8809fcdbdadef3de45548616e46d7296fed324115dccad74d45928532a006a43",
+  "request_id": "visual-decision-v1:gander_01:1:mandatory:ordered_maps",
+  "receipt_sha256": "ba3b6456d6cfcedaa8f51e553eebd454f74d11da5f04d3e6de0c4002c9318d28",
+  "provisional_pair": [
+    "E1_steady",
+    "W1_gusts"
+  ],
+  "consultation": {
+    "question": "Which two distinct candidates would you choose to represent the eight-scenario mean signed interaction? Identify at least one relevant geometric observation from the issue-time evidence with its frame ID and candidate ID. Explain how it bears on your recommendation and what the frames leave uncertain.",
+    "recorded_tool_question": "Which two distinct candidates would you choose to represent the eight-scenario mean signed interaction? Identify at least one relevant geometric observation from the issue-time evidence with its frame ID and candidate ID. Explain how it bears on your recommendation and what the frames leave uncertain.",
+    "question_verbatim": true,
+    "provisional_pair": [
+      "E1_steady",
+      "W1_gusts"
+    ],
+    "reply": {
+      "first": "E1_steady",
+      "second": "W1_steady",
+      "rationale": "I would use this opposing-direction, same-wind pair as a provisional geometric balance rather than infer that either has a large interaction. The issue-time frames show forecast regions and current markers, not realized turns or target-time errors; they do not establish which pair best matches the sealed eight-candidate mean.",
+      "claims": [
+        {
+          "feature": "boundary_side",
+          "candidate_id": "E1_steady",
+          "frame_id": "steady_1500",
+          "value": "west"
+        },
+        {
+          "feature": "distance_trend",
+          "candidate_id": "E1_steady",
+          "frame_id": "steady_1500",
+          "value": "toward"
+        },
+        {
+          "feature": "boundary_side",
+          "candidate_id": "W1_steady",
+          "frame_id": "steady_1500",
+          "value": "east"
+        }
+      ]
+    },
+    "tool_call_id": "call_b94edba5882947aab1c6b4e426a45fad"
+  },
+  "final_pair": [
+    "E1_steady",
+    "W1_steady"
+  ],
+  "changed_mind": true,
+  "rationale": "I changed the second candidate to W1_steady, following the specialist\u2019s recommendation for an opposing-direction pair under the same wind condition. In issue-time frame steady_1500, E1_steady is on the west side and trending toward the boundary; W1_steady is on the east side. This provides a geometric basis for balancing the pair, but the frame does not reveal realized turn effects or target-time errors, so it cannot establish which pair best represents the sealed eight-candidate mean.",
+  "cell_provider_calls": 3,
+  "cell_elapsed_s": 8.1204,
+  "cell_estimated_cost_usd": 0.002677325,
+  "shared_proposal_call_count": 2,
+  "attributed_elapsed_s": 9.944325,
+  "attributed_estimated_cost_usd": 0.002816425
+}

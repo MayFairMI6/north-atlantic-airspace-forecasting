@@ -1,0 +1,60 @@
+{
+  "case_id": "santa_maria_03",
+  "round": 2,
+  "policy": "adaptive",
+  "modality": "ordered_maps",
+  "proposals_sha256": "b177bd18942a133cd9285261a5446ccaab7b2841ac49bcd97bc0a9bb6517ded2",
+  "request_id": "visual-decision-v1:santa_maria_03:2:adaptive:ordered_maps",
+  "receipt_sha256": "5e73a0490bd0ca56e7f4ca4c6c5d29ef4c6009181a4ab7ce8866a04bd6825f16",
+  "provisional_pair": [
+    "E1_steady",
+    "W1_gusts"
+  ],
+  "consultation": {
+    "question": "Which two distinct candidates would you choose to represent the eight-scenario mean signed interaction? Identify at least one relevant geometric observation from the issue-time evidence with its frame ID and candidate ID. Explain how it bears on your recommendation and what the frames leave uncertain.",
+    "recorded_tool_question": "Which two distinct candidates would you choose to represent the eight-scenario mean signed interaction? Identify at least one relevant geometric observation from the issue-time evidence with its frame ID and candidate ID. Explain how it bears on your recommendation and what the frames leave uncertain.",
+    "question_verbatim": true,
+    "provisional_pair": [
+      "E1_steady",
+      "W1_gusts"
+    ],
+    "reply": {
+      "first": "E2_steady",
+      "second": "W1_gusts",
+      "rationale": "I would use one eastbound and one westbound candidate, with different winds, as a provisional balanced pair. At issue, E2_steady is west of the boundary and moving toward it in the steady reports; the issue forecast also shows a geometric contact between forecast regions for westbound candidates. These are useful geometric cues, not measurements of the signed interaction. The frames do not reveal the sealed long-minus-short penalty differences, post-issue maneuver realization, or target-time outcomes, so this pair cannot be verified as minimizing the mean error.",
+      "claims": [
+        {
+          "feature": "boundary_side",
+          "candidate_id": "E2_steady",
+          "frame_id": "steady_1500",
+          "value": "west"
+        },
+        {
+          "feature": "distance_trend",
+          "candidate_id": "E2_steady",
+          "frame_id": "steady_1500",
+          "value": "toward"
+        },
+        {
+          "feature": "forecast_intersection",
+          "candidate_id": "W1_gusts",
+          "frame_id": "gusts_1500",
+          "value": "intersects"
+        }
+      ]
+    },
+    "tool_call_id": "call_f0e3c8e1e98647b1925cb835a142109f"
+  },
+  "final_pair": [
+    "E2_steady",
+    "W1_gusts"
+  ],
+  "changed_mind": true,
+  "rationale": "The independent proposals agreed on E1_steady and W1_gusts, a balanced pair across wind regimes and travel directions. I change the first candidate to E2_steady based on the specialist\u2019s issue-time evidence: in frame steady_1500, E2_steady is west of the boundary and moving toward it. That is a relevant geometric cue for a turn-related interaction, though it does not measure or predict the sealed interaction itself. The frames leave the signed penalties and target-time outcomes unknown, so this remains a design-based choice rather than a verified minimum-error pair.",
+  "cell_provider_calls": 3,
+  "cell_elapsed_s": 16.7459,
+  "cell_estimated_cost_usd": 0.0027384,
+  "shared_proposal_call_count": 2,
+  "attributed_elapsed_s": 18.551575,
+  "attributed_estimated_cost_usd": 0.0028824500000000004
+}

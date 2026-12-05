@@ -1,0 +1,60 @@
+{
+  "case_id": "santa_maria_04",
+  "round": 2,
+  "policy": "adaptive",
+  "modality": "numeric",
+  "proposals_sha256": "cdce5f47cf42eaf2021c732bf5024d15c842382504b9aa7a3291f9d01bb61fd5",
+  "request_id": "visual-decision-v1:santa_maria_04:2:adaptive:numeric",
+  "receipt_sha256": "10845eba50d0d1d94a0b045b08bd40dc4f250c0e9f34f7da552ca1cddb365936",
+  "provisional_pair": [
+    "E2_gusts",
+    "W2_steady"
+  ],
+  "consultation": {
+    "question": "Which two distinct candidates would you choose to represent the eight-scenario mean signed interaction? Identify at least one relevant geometric observation from the issue-time evidence with its frame ID and candidate ID. Explain how it bears on your recommendation and what the frames leave uncertain.",
+    "recorded_tool_question": "Which two distinct candidates would you choose to represent the eight-scenario mean signed interaction? Identify at least one relevant geometric observation from the issue-time evidence with its frame ID and candidate ID. Explain how it bears on your recommendation and what the frames leave uncertain.",
+    "question_verbatim": true,
+    "provisional_pair": [
+      "E2_gusts",
+      "W2_steady"
+    ],
+    "reply": {
+      "first": "E1_steady",
+      "second": "W1_gusts",
+      "rationale": "I would use one eastbound and one westbound candidate, with one from each wind group, as a balanced proxy rather than selecting for extreme geometry. At issue, both selected aircraft are still approaching the boundary from opposite sides, but the frames do not reveal their signed turn-versus-straight interaction at the target. The pair is therefore a judgment under substantial uncertainty, not a demonstrated estimate of the eight-candidate mean.",
+      "claims": [
+        {
+          "feature": "boundary_side",
+          "candidate_id": "E1_steady",
+          "frame_id": "steady_1500",
+          "value": "west"
+        },
+        {
+          "feature": "distance_trend",
+          "candidate_id": "E1_steady",
+          "frame_id": "steady_1500",
+          "value": "toward"
+        },
+        {
+          "feature": "boundary_side",
+          "candidate_id": "W1_gusts",
+          "frame_id": "gusts_1500",
+          "value": "east"
+        }
+      ]
+    },
+    "tool_call_id": "call_fb7d63ee2e8b401a9dc9f6f4c4a1005d"
+  },
+  "final_pair": [
+    "E2_gusts",
+    "W2_steady"
+  ],
+  "changed_mind": false,
+  "rationale": "I retain the provisional pair. It covers opposite initial bearings, nearby flight levels, and both wind conditions, making it a reasonable design-based proxy for the eight-candidate mean. The specialist noted opposite boundary sides at issue time for E1_steady (frame steady_1500) and W1_gusts (frame gusts_1500), but that observation does not establish their target-time signed interactions or show that their pair better represents the mean. With the interactions sealed, there is no consequential evidence to justify changing the provisional pair.",
+  "cell_provider_calls": 3,
+  "cell_elapsed_s": 20.9144,
+  "cell_estimated_cost_usd": 0.00119815,
+  "shared_proposal_call_count": 2,
+  "attributed_elapsed_s": 22.3063,
+  "attributed_estimated_cost_usd": 0.001306075
+}

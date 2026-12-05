@@ -1,0 +1,150 @@
+{
+  "version": 1,
+  "request_id": "visual-v1:V04:gpt-6.2-astra:single_frame",
+  "request_sha256": "4e2556694ddf965c29bb586d6fc5b44d033ddf8128953b2d7b4d47045b36ce21",
+  "request": {
+    "agent_name": "Atlantic visual specialist",
+    "model": "gpt-6.2-astra",
+    "reasoning_effort": "medium",
+    "max_output_tokens": 4096,
+    "prompt_sha256": "195eea45df7c296e00f4ff3ec0fd25806a6a2182c5e000454cd45c74c80df070",
+    "instructions_sha256": "adb197e42e2ea380721c9a4cfd2ef56ffad6b2e7105c3fa68ad98dac669177da",
+    "output_schema_sha256": "39bafe8ffda980840605bc18191164fa2eef1e5d94cb4303b773affa8f58ea3d",
+    "images": [
+      {
+        "position": 1,
+        "sha256": "82be75e478168d51117d9aac8284124e237af056e4dcfdf43effc25d88dca075",
+        "bytes": 80962,
+        "mime_type": "image/png",
+        "width_px": 1716,
+        "height_px": 1161,
+        "detail": "high"
+      }
+    ]
+  },
+  "runtime": {
+    "openai-agents": "0.26.2",
+    "openai": "3.63.0",
+    "pydantic": "2.14.4"
+  },
+  "pricing_source": "https://developers.openai.com/api/docs/pricing?latest-pricing=standard&latest-pricing-expanded=true",
+  "pricing_verified_on": "2026-12-04",
+  "endpoint": "https://api.openai.com/v1/responses",
+  "service_tier": "default",
+  "status": "completed",
+  "started_at": "2026-12-05T00:47:58.857195+00:00",
+  "provider_calls": [
+    {
+      "sequence": 1,
+      "role": "executor",
+      "status": "completed",
+      "requested_model": "gpt-6.2-astra",
+      "model": "gpt-6.2-astra",
+      "reasoning_effort": "medium",
+      "max_output_tokens": 4096,
+      "service_tier": "default",
+      "wire_request_sha256": "613140cc7976a23f2e270eb425981dd583c3b702db58773c51679ced7637cebd",
+      "input_images": [
+        {
+          "position": 1,
+          "sha256": "82be75e478168d51117d9aac8284124e237af056e4dcfdf43effc25d88dca075",
+          "bytes": 80962,
+          "mime_type": "image/png",
+          "width_px": 1716,
+          "height_px": 1161,
+          "detail": "high"
+        }
+      ],
+      "image_count": 1,
+      "client_request_id": "5e05cee9-9b35-44c7-ba12-c32f9b185aba",
+      "started_at": "2026-12-05T00:47:58.867899+00:00",
+      "token_counts": {
+        "input_tokens": 2961,
+        "output_tokens": 195,
+        "total_tokens": 3156,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 2896,
+        "reasoning_tokens": 0,
+        "image_input_tokens": null
+      },
+      "estimated_cost_usd": 0.03728,
+      "elapsed_s": 4.7566,
+      "http_status": 200,
+      "openai_request_id": "req_e192e9ec14a347b69ab95c5866b811d7",
+      "response_id": "resp_0256e1ad61e1e7a4016b135f3f84b887d2aa5709759ee5501f",
+      "cost_nanodollars": 37280000,
+      "reason": null,
+      "error_code": null
+    }
+  ],
+  "advisor_calls": [],
+  "output": {
+    "case_id": "V04",
+    "aircraft_id": "NAT3204",
+    "issue_time_s": 1212,
+    "boundary_side": "east",
+    "motion": "indeterminate",
+    "forecast_intersections": {
+      "two_report_constant_velocity": true,
+      "source_residual_resampling": false,
+      "source_heading_aligned_flow": false
+    },
+    "supporting_timestamps_s": [
+      1212
+    ],
+    "future_turn": "not_identifiable",
+    "evidence": "The only displayed report places NAT3204 about 150 km east of the meridian, so no change in distance can be measured. The dashed constant-velocity disk crosses the meridian; the dotted residual-resampling and solid heading-aligned disks remain east. These disks are predictions, and no post-issue report shows whether the aircraft takes the planned turn."
+  },
+  "executor_output": {
+    "case_id": "V04",
+    "aircraft_id": "NAT3204",
+    "issue_time_s": 1212,
+    "boundary_side": "east",
+    "motion": "indeterminate",
+    "forecast_intersections": {
+      "two_report_constant_velocity": true,
+      "source_residual_resampling": false,
+      "source_heading_aligned_flow": false
+    },
+    "supporting_timestamps_s": [
+      1212
+    ],
+    "future_turn": "not_identifiable",
+    "evidence": "The only displayed report places NAT3204 about 150 km east of the meridian, so no change in distance can be measured. The dashed constant-velocity disk crosses the meridian; the dotted residual-resampling and solid heading-aligned disks remain east. These disks are predictions, and no post-issue report shows whether the aircraft takes the planned turn."
+  },
+  "cache_hit": false,
+  "usage": {
+    "calls": 1,
+    "priced_calls": 1,
+    "unpriced_calls": 0,
+    "input_tokens": 2961,
+    "output_tokens": 195,
+    "total_tokens": 3156,
+    "cached_input_tokens": 0,
+    "cache_write_tokens": 2896,
+    "reasoning_tokens": 0,
+    "image_input_tokens": null,
+    "known_estimated_cost_usd": 0.03728,
+    "estimated_cost_usd": 0.03728,
+    "by_model": {
+      "gpt-6.2-astra": {
+        "calls": 1,
+        "priced_calls": 1,
+        "unpriced_calls": 0,
+        "input_tokens": 2961,
+        "output_tokens": 195,
+        "total_tokens": 3156,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 2896,
+        "reasoning_tokens": 0,
+        "image_input_tokens": null,
+        "known_estimated_cost_usd": 0.03728,
+        "estimated_cost_usd": 0.03728
+      }
+    }
+  },
+  "known_estimated_cost_usd": 0.03728,
+  "estimated_cost_usd": 0.03728,
+  "finished_at": "2026-12-05T00:48:03.627168+00:00",
+  "elapsed_s": 4.767
+}

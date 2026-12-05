@@ -1,0 +1,60 @@
+{
+  "case_id": "gander_02",
+  "round": 1,
+  "policy": "adaptive",
+  "modality": "numeric",
+  "proposals_sha256": "9aa497273d33a0bcb921d8ce7d4cd79ebea41b647a0b19fb5e58886a498f176d",
+  "request_id": "visual-decision-v1:gander_02:1:adaptive:numeric",
+  "receipt_sha256": "4ad37b9a648ce6730c1ee0d3e6a26a3ad161d7b7b33c43a744ad4d086f94105b",
+  "provisional_pair": [
+    "W1_steady",
+    "E2_gusts"
+  ],
+  "consultation": {
+    "question": "Which two distinct candidates would you choose to represent the eight-scenario mean signed interaction? Identify at least one relevant geometric observation from the issue-time evidence with its frame ID and candidate ID. Explain how it bears on your recommendation and what the frames leave uncertain.",
+    "recorded_tool_question": "Which two distinct candidates would you choose to represent the eight-scenario mean signed interaction? Identify at least one relevant geometric observation from the issue-time evidence with its frame ID and candidate ID. Explain how it bears on your recommendation and what the frames leave uncertain.",
+    "question_verbatim": true,
+    "provisional_pair": [
+      "W1_steady",
+      "E2_gusts"
+    ],
+    "reply": {
+      "first": "W1_steady",
+      "second": "E1_steady",
+      "rationale": "Choose one westbound and one eastbound candidate, both under steady wind, to balance direction while avoiding an extra wind-condition difference in the pair. At issue, W1_steady\u2019s forecast region is west of the boundary and E1_steady\u2019s is east of it (steady_1500); their forecast regions are separate from the boundary. This is a balanced sampling rationale, not evidence that their sealed signed interactions average to the eight-candidate mean. The frames show issue-time geometry only; they do not reveal target-time positions, realized maneuvers, or the interactions needed to verify representativeness.",
+      "claims": [
+        {
+          "feature": "boundary_side",
+          "candidate_id": "W1_steady",
+          "frame_id": "steady_1500",
+          "value": "west"
+        },
+        {
+          "feature": "boundary_side",
+          "candidate_id": "E1_steady",
+          "frame_id": "steady_1500",
+          "value": "east"
+        },
+        {
+          "feature": "forecast_intersection",
+          "candidate_id": "W1_steady",
+          "frame_id": "steady_1500",
+          "value": "separate"
+        }
+      ]
+    },
+    "tool_call_id": "call_1b3ea7cc3d0544299097b8a6b47c2bf7"
+  },
+  "final_pair": [
+    "W1_steady",
+    "E2_gusts"
+  ],
+  "changed_mind": false,
+  "rationale": "I retain the provisional pair. It covers opposite directions and includes one steady and one gusts candidate, giving some balance across the menu\u2019s two main scenario dimensions. The specialist\u2019s issue-time frame supports W1_steady\u2019s west-side geometry and notes that its forecast region is separate from the boundary, but it does not establish that the two steady candidates better represent the eight-candidate mean. Issue-time geometry and schedule cannot reveal the sealed interactions or target-time outcomes, so this remains a design-based choice rather than a claim about realized accuracy.",
+  "cell_provider_calls": 3,
+  "cell_elapsed_s": 10.4113,
+  "cell_estimated_cost_usd": 0.00131715,
+  "shared_proposal_call_count": 2,
+  "attributed_elapsed_s": 12.256350000000001,
+  "attributed_estimated_cost_usd": 0.001466375
+}

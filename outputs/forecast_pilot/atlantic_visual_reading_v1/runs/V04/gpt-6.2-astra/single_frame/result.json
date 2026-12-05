@@ -1,0 +1,100 @@
+{
+  "case_id": "V04",
+  "model": "gpt-6.2-astra",
+  "condition": "single_frame",
+  "status": "completed",
+  "output": {
+    "case_id": "V04",
+    "aircraft_id": "NAT3204",
+    "issue_time_s": 1212,
+    "boundary_side": "east",
+    "motion": "indeterminate",
+    "forecast_intersections": {
+      "two_report_constant_velocity": true,
+      "source_residual_resampling": false,
+      "source_heading_aligned_flow": false
+    },
+    "supporting_timestamps_s": [
+      1212
+    ],
+    "future_turn": "not_identifiable",
+    "evidence": "The only displayed report places NAT3204 about 150 km east of the meridian, so no change in distance can be measured. The dashed constant-velocity disk crosses the meridian; the dotted residual-resampling and solid heading-aligned disks remain east. These disks are predictions, and no post-issue report shows whether the aircraft takes the planned turn."
+  },
+  "provider_calls": [
+    {
+      "sequence": 1,
+      "role": "executor",
+      "status": "completed",
+      "requested_model": "gpt-6.2-astra",
+      "model": "gpt-6.2-astra",
+      "reasoning_effort": "medium",
+      "max_output_tokens": 4096,
+      "service_tier": "default",
+      "wire_request_sha256": "613140cc7976a23f2e270eb425981dd583c3b702db58773c51679ced7637cebd",
+      "input_images": [
+        {
+          "position": 1,
+          "sha256": "82be75e478168d51117d9aac8284124e237af056e4dcfdf43effc25d88dca075",
+          "bytes": 80962,
+          "mime_type": "image/png",
+          "width_px": 1716,
+          "height_px": 1161,
+          "detail": "high"
+        }
+      ],
+      "image_count": 1,
+      "client_request_id": "5e05cee9-9b35-44c7-ba12-c32f9b185aba",
+      "started_at": "2026-12-05T00:47:58.867899+00:00",
+      "token_counts": {
+        "input_tokens": 2961,
+        "output_tokens": 195,
+        "total_tokens": 3156,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 2896,
+        "reasoning_tokens": 0,
+        "image_input_tokens": null
+      },
+      "estimated_cost_usd": 0.03728,
+      "elapsed_s": 4.7566,
+      "http_status": 200,
+      "openai_request_id": "req_e192e9ec14a347b69ab95c5866b811d7",
+      "response_id": "resp_0256e1ad61e1e7a4016b135f3f84b887d2aa5709759ee5501f",
+      "cost_nanodollars": 37280000,
+      "reason": null,
+      "error_code": null
+    }
+  ],
+  "usage": {
+    "calls": 1,
+    "priced_calls": 1,
+    "unpriced_calls": 0,
+    "input_tokens": 2961,
+    "output_tokens": 195,
+    "total_tokens": 3156,
+    "cached_input_tokens": 0,
+    "cache_write_tokens": 2896,
+    "reasoning_tokens": 0,
+    "image_input_tokens": null,
+    "known_estimated_cost_usd": 0.03728,
+    "estimated_cost_usd": 0.03728,
+    "by_model": {
+      "gpt-6.2-astra": {
+        "calls": 1,
+        "priced_calls": 1,
+        "unpriced_calls": 0,
+        "input_tokens": 2961,
+        "output_tokens": 195,
+        "total_tokens": 3156,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 2896,
+        "reasoning_tokens": 0,
+        "image_input_tokens": null,
+        "known_estimated_cost_usd": 0.03728,
+        "estimated_cost_usd": 0.03728
+      }
+    }
+  },
+  "elapsed_s": 4.767,
+  "estimated_cost_usd": 0.03728,
+  "sdk_receipt_id": "visual-v1:V04:gpt-6.2-astra:single_frame"
+}

@@ -1,0 +1,150 @@
+{
+  "version": 1,
+  "request_id": "visual-v1:V03:gpt-6.2-astra:single_frame",
+  "request_sha256": "68be96754cffe8cd9982164100df08ea8538c6e0a9354b11ac05b35bc4b54483",
+  "request": {
+    "agent_name": "Atlantic visual specialist",
+    "model": "gpt-6.2-astra",
+    "reasoning_effort": "medium",
+    "max_output_tokens": 4096,
+    "prompt_sha256": "f3b06175dbcfd6fcd2aa761b63b19da2c69e80f236e2b34c2c2f6f2d65b6747b",
+    "instructions_sha256": "adb197e42e2ea380721c9a4cfd2ef56ffad6b2e7105c3fa68ad98dac669177da",
+    "output_schema_sha256": "39bafe8ffda980840605bc18191164fa2eef1e5d94cb4303b773affa8f58ea3d",
+    "images": [
+      {
+        "position": 1,
+        "sha256": "c9a64b68fdce3c3e09c29eac5535adac4553724cd36d02a1e0b71847121f7015",
+        "bytes": 77387,
+        "mime_type": "image/png",
+        "width_px": 1716,
+        "height_px": 1161,
+        "detail": "high"
+      }
+    ]
+  },
+  "runtime": {
+    "openai-agents": "0.26.2",
+    "openai": "3.63.0",
+    "pydantic": "2.14.4"
+  },
+  "pricing_source": "https://developers.openai.com/api/docs/pricing?latest-pricing=standard&latest-pricing-expanded=true",
+  "pricing_verified_on": "2026-12-04",
+  "endpoint": "https://api.openai.com/v1/responses",
+  "service_tier": "default",
+  "status": "completed",
+  "started_at": "2026-12-05T00:47:53.927702+00:00",
+  "provider_calls": [
+    {
+      "sequence": 1,
+      "role": "executor",
+      "status": "completed",
+      "requested_model": "gpt-6.2-astra",
+      "model": "gpt-6.2-astra",
+      "reasoning_effort": "medium",
+      "max_output_tokens": 4096,
+      "service_tier": "default",
+      "wire_request_sha256": "37a042e5690022eb0dda536c714b9dada9b37b696c63edce5914832370a862a3",
+      "input_images": [
+        {
+          "position": 1,
+          "sha256": "c9a64b68fdce3c3e09c29eac5535adac4553724cd36d02a1e0b71847121f7015",
+          "bytes": 77387,
+          "mime_type": "image/png",
+          "width_px": 1716,
+          "height_px": 1161,
+          "detail": "high"
+        }
+      ],
+      "image_count": 1,
+      "client_request_id": "b1ce54ec-739c-4b38-98e9-2c6233f3859f",
+      "started_at": "2026-12-05T00:47:53.938534+00:00",
+      "token_counts": {
+        "input_tokens": 2961,
+        "output_tokens": 181,
+        "total_tokens": 3142,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 2896,
+        "reasoning_tokens": 0,
+        "image_input_tokens": null
+      },
+      "estimated_cost_usd": 0.03672,
+      "elapsed_s": 4.7815,
+      "http_status": 200,
+      "openai_request_id": "req_625efb4e55d4446690fcae6128db8651",
+      "response_id": "resp_0101b7da0e8686dc016b135f3ac64c87d28279fa44291900a5",
+      "cost_nanodollars": 36720000,
+      "reason": null,
+      "error_code": null
+    }
+  ],
+  "advisor_calls": [],
+  "output": {
+    "case_id": "V03",
+    "aircraft_id": "NAT3055",
+    "issue_time_s": 1200,
+    "boundary_side": "west",
+    "motion": "indeterminate",
+    "forecast_intersections": {
+      "two_report_constant_velocity": true,
+      "source_residual_resampling": true,
+      "source_heading_aligned_flow": true
+    },
+    "supporting_timestamps_s": [
+      1200
+    ],
+    "future_turn": "not_identifiable",
+    "evidence": "At 1200 s, the labeled NAT3055 report is about 68 km west of the boundary. It is the only displayed report, so no change in distance can be measured. All three prediction disks cross the boundary, but none is an observation of a post-issue turn."
+  },
+  "executor_output": {
+    "case_id": "V03",
+    "aircraft_id": "NAT3055",
+    "issue_time_s": 1200,
+    "boundary_side": "west",
+    "motion": "indeterminate",
+    "forecast_intersections": {
+      "two_report_constant_velocity": true,
+      "source_residual_resampling": true,
+      "source_heading_aligned_flow": true
+    },
+    "supporting_timestamps_s": [
+      1200
+    ],
+    "future_turn": "not_identifiable",
+    "evidence": "At 1200 s, the labeled NAT3055 report is about 68 km west of the boundary. It is the only displayed report, so no change in distance can be measured. All three prediction disks cross the boundary, but none is an observation of a post-issue turn."
+  },
+  "cache_hit": false,
+  "usage": {
+    "calls": 1,
+    "priced_calls": 1,
+    "unpriced_calls": 0,
+    "input_tokens": 2961,
+    "output_tokens": 181,
+    "total_tokens": 3142,
+    "cached_input_tokens": 0,
+    "cache_write_tokens": 2896,
+    "reasoning_tokens": 0,
+    "image_input_tokens": null,
+    "known_estimated_cost_usd": 0.03672,
+    "estimated_cost_usd": 0.03672,
+    "by_model": {
+      "gpt-6.2-astra": {
+        "calls": 1,
+        "priced_calls": 1,
+        "unpriced_calls": 0,
+        "input_tokens": 2961,
+        "output_tokens": 181,
+        "total_tokens": 3142,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 2896,
+        "reasoning_tokens": 0,
+        "image_input_tokens": null,
+        "known_estimated_cost_usd": 0.03672,
+        "estimated_cost_usd": 0.03672
+      }
+    }
+  },
+  "known_estimated_cost_usd": 0.03672,
+  "estimated_cost_usd": 0.03672,
+  "finished_at": "2026-12-05T00:47:58.726372+00:00",
+  "elapsed_s": 4.7953
+}

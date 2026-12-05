@@ -1,0 +1,60 @@
+{
+  "case_id": "gander_06",
+  "round": 1,
+  "policy": "mandatory",
+  "modality": "numeric",
+  "proposals_sha256": "37f5a5beeafc06825552c448fe3c2303fa2a09158c2f576fa22f26fe41b5b8c6",
+  "request_id": "visual-decision-v1:gander_06:1:mandatory:numeric",
+  "receipt_sha256": "c1539294c3fd3a3afc13bc75d65ce9221d48fd30437f410deff350ecce134800",
+  "provisional_pair": [
+    "E1_steady",
+    "W2_gusts"
+  ],
+  "consultation": {
+    "question": "Which two distinct candidates would you choose to represent the eight-scenario mean signed interaction? Identify at least one relevant geometric observation from the issue-time evidence with its frame ID and candidate ID. Explain how it bears on your recommendation and what the frames leave uncertain.",
+    "recorded_tool_question": "Which two distinct candidates would you choose to represent the eight-scenario mean signed interaction? Identify at least one relevant geometric observation from the issue-time evidence with its frame ID and candidate ID. Explain how it bears on your recommendation and what the frames leave uncertain.",
+    "question_verbatim": true,
+    "provisional_pair": [
+      "E1_steady",
+      "W2_gusts"
+    ],
+    "reply": {
+      "first": "E2_steady",
+      "second": "W1_steady",
+      "rationale": "I would use one eastbound and one westbound candidate with nearly mirrored issue-time north positions as a practical, geometry-based pair for the equally weighted mean. Their issue-time forecast regions are also close to the corresponding gusts regions, so the pair is not relying on an obvious wind-specific geometric outlier. This is a selection heuristic, not an estimate of the sealed interactions: the frames do not reveal target-time errors or turn-versus-straight penalties.",
+      "claims": [
+        {
+          "feature": "boundary_side",
+          "candidate_id": "E2_steady",
+          "frame_id": "steady_1500",
+          "value": "west"
+        },
+        {
+          "feature": "distance_trend",
+          "candidate_id": "W1_steady",
+          "frame_id": "steady_1500",
+          "value": "toward"
+        },
+        {
+          "feature": "forecast_intersection",
+          "candidate_id": "E2_steady",
+          "frame_id": "steady_1500",
+          "value": "separate"
+        }
+      ]
+    },
+    "tool_call_id": "call_084ce8892ce74d00a1ac2e95c8725c7b"
+  },
+  "final_pair": [
+    "E2_steady",
+    "W1_steady"
+  ],
+  "changed_mind": true,
+  "rationale": "I changed the provisional pair to the specialist\u2019s geometry-based choice, E2_steady and W1_steady, which spans eastbound and westbound candidates. The issue-time frame steady_1500 places E2_steady on the west side of the boundary; it also shows its forecast intersection as \u201cseparate.\u201d These are issue-time geometric clues, not evidence of the signed interaction values. The frames do not reveal target-time errors or the turn-versus-straight penalties, so the pair is a practical representation heuristic rather than a claim that it minimizes the actual mean difference.",
+  "cell_provider_calls": 3,
+  "cell_elapsed_s": 6.8842,
+  "cell_estimated_cost_usd": 0.001053875,
+  "shared_proposal_call_count": 2,
+  "attributed_elapsed_s": 8.83665,
+  "attributed_estimated_cost_usd": 0.0012166
+}

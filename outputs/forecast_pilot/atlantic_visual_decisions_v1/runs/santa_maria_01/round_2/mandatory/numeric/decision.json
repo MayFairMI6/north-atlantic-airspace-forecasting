@@ -1,0 +1,60 @@
+{
+  "case_id": "santa_maria_01",
+  "round": 2,
+  "policy": "mandatory",
+  "modality": "numeric",
+  "proposals_sha256": "fa46c2203ef5333f1481b91fa1dcf3073eb5c8a9b7c5376e2009e2e5f39f82d9",
+  "request_id": "visual-decision-v1:santa_maria_01:2:mandatory:numeric",
+  "receipt_sha256": "1f5370f5f26189ad96dadcd4245f116c26bc87a4bb58f897da64218a61fb835b",
+  "provisional_pair": [
+    "E1_steady",
+    "E1_gusts"
+  ],
+  "consultation": {
+    "question": "Which two distinct candidates would you choose to represent the eight-scenario mean signed interaction? Identify at least one relevant geometric observation from the issue-time evidence with its frame ID and candidate ID. Explain how it bears on your recommendation and what the frames leave uncertain.",
+    "recorded_tool_question": "Which two distinct candidates would you choose to represent the eight-scenario mean signed interaction? Identify at least one relevant geometric observation from the issue-time evidence with its frame ID and candidate ID. Explain how it bears on your recommendation and what the frames leave uncertain.",
+    "question_verbatim": true,
+    "provisional_pair": [
+      "E1_steady",
+      "E1_gusts"
+    ],
+    "reply": {
+      "first": "E1_steady",
+      "second": "W2_gusts",
+      "rationale": "I would use one candidate from each wind group and opposite travel directions as a modestly diversified two-scenario proxy, not because the frames establish that their signed interactions average to the eight-candidate mean. At issue, E1_steady is west of the boundary and W2_gusts is east of it; their issue-time forecast regions are predictions, not target-time observations. The supplied frames do not reveal the sealed long-minus-short interaction values, so this choice cannot be verified or optimized for the stated mean-error loss.",
+      "claims": [
+        {
+          "feature": "boundary_side",
+          "candidate_id": "E1_steady",
+          "frame_id": "steady_1500",
+          "value": "west"
+        },
+        {
+          "feature": "boundary_side",
+          "candidate_id": "W2_gusts",
+          "frame_id": "gusts_1500",
+          "value": "east"
+        },
+        {
+          "feature": "forecast_intersection",
+          "candidate_id": "E1_steady",
+          "frame_id": "steady_1500",
+          "value": "separate"
+        }
+      ]
+    },
+    "tool_call_id": "call_87b720ea13ba48199a861153276f47e4"
+  },
+  "final_pair": [
+    "E1_steady",
+    "W2_gusts"
+  ],
+  "changed_mind": true,
+  "rationale": "I changed the provisional pair after consultation. E1_steady and W2_gusts give modest coverage across both wind regimes and opposite travel directions. The issue-time frames place E1_steady west of the boundary (steady_1500) and W2_gusts east of it (gusts_1500), but those frames show issue-time geometry and forecast information\u2014not target-time observations or the sealed signed interactions. Thus this is a diversified proxy, not a claim that the pair minimizes the mean-error loss.",
+  "cell_provider_calls": 3,
+  "cell_elapsed_s": 9.7512,
+  "cell_estimated_cost_usd": 0.001200675,
+  "shared_proposal_call_count": 2,
+  "attributed_elapsed_s": 11.514325000000001,
+  "attributed_estimated_cost_usd": 0.00133985
+}

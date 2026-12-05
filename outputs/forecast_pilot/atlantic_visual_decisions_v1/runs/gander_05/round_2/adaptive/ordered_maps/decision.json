@@ -1,0 +1,60 @@
+{
+  "case_id": "gander_05",
+  "round": 2,
+  "policy": "adaptive",
+  "modality": "ordered_maps",
+  "proposals_sha256": "e5e606727335a6294d8631bebe66555f72f7e38fc6e35551f30a4ec51d354e48",
+  "request_id": "visual-decision-v1:gander_05:2:adaptive:ordered_maps",
+  "receipt_sha256": "56b9d2d5b1dd74f159af1eda6b761031b34219d415d662d8288d2afb4bd98cfa",
+  "provisional_pair": [
+    "E1_steady",
+    "W2_gusts"
+  ],
+  "consultation": {
+    "question": "Which two distinct candidates would you choose to represent the eight-scenario mean signed interaction? Identify at least one relevant geometric observation from the issue-time evidence with its frame ID and candidate ID. Explain how it bears on your recommendation and what the frames leave uncertain.",
+    "recorded_tool_question": "Which two distinct candidates would you choose to represent the eight-scenario mean signed interaction? Identify at least one relevant geometric observation from the issue-time evidence with its frame ID and candidate ID. Explain how it bears on your recommendation and what the frames leave uncertain.",
+    "question_verbatim": true,
+    "provisional_pair": [
+      "E1_steady",
+      "W2_gusts"
+    ],
+    "reply": {
+      "first": "E2_steady",
+      "second": "W1_gusts",
+      "rationale": "I recommend a cross-direction pair to cover both eastbound and westbound scenarios rather than selecting for large predicted effects. The issue-time frames show broadly corresponding eastbound and westbound geometries, but do not reveal the sealed signed interactions, so this is a balanced, geometry-informed choice\u2014not a claim that these two are known to match the eight-candidate mean. The target-time interaction is a prediction, not an observed value.",
+      "claims": [
+        {
+          "feature": "boundary_side",
+          "candidate_id": "E2_steady",
+          "frame_id": "steady_1500",
+          "value": "west"
+        },
+        {
+          "feature": "boundary_side",
+          "candidate_id": "W1_gusts",
+          "frame_id": "gusts_1500",
+          "value": "east"
+        },
+        {
+          "feature": "distance_trend",
+          "candidate_id": "E2_steady",
+          "frame_id": "steady_1500",
+          "value": "toward"
+        }
+      ]
+    },
+    "tool_call_id": "call_fddf333887624a93982255ac11b89967"
+  },
+  "final_pair": [
+    "E2_steady",
+    "W1_gusts"
+  ],
+  "changed_mind": true,
+  "rationale": "I changed the pair after consultation. The issue-time frames show E2_steady on the west side and moving toward the boundary (steady_1500), while W1_gusts is on the east side (gusts_1500). That supports choosing candidates across opposing headings, but it does not establish which pair best matches the eight-candidate mean: the signed interactions are sealed, and target-time outcomes are not observations available in those frames.",
+  "cell_provider_calls": 3,
+  "cell_elapsed_s": 8.1326,
+  "cell_estimated_cost_usd": 0.002766025,
+  "shared_proposal_call_count": 2,
+  "attributed_elapsed_s": 9.8413,
+  "attributed_estimated_cost_usd": 0.00291875
+}

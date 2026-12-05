@@ -1,0 +1,60 @@
+{
+  "case_id": "gander_06",
+  "round": 2,
+  "policy": "adaptive",
+  "modality": "numeric",
+  "proposals_sha256": "fe07fc45f8eee6995b96876e3967feefaf99bcfda52cd6135f49d9c8cecb7673",
+  "request_id": "visual-decision-v1:gander_06:2:adaptive:numeric",
+  "receipt_sha256": "887dd0c34873de4831461f176a11796eba3a62701a37a2080de3677ef7dac5a4",
+  "provisional_pair": [
+    "E1_gusts",
+    "W1_steady"
+  ],
+  "consultation": {
+    "question": "Which two distinct candidates would you choose to represent the eight-scenario mean signed interaction? Identify at least one relevant geometric observation from the issue-time evidence with its frame ID and candidate ID. Explain how it bears on your recommendation and what the frames leave uncertain.",
+    "recorded_tool_question": "Which two distinct candidates would you choose to represent the eight-scenario mean signed interaction? Identify at least one relevant geometric observation from the issue-time evidence with its frame ID and candidate ID. Explain how it bears on your recommendation and what the frames leave uncertain.",
+    "question_verbatim": true,
+    "provisional_pair": [
+      "E1_gusts",
+      "W1_steady"
+    ],
+    "reply": {
+      "first": "E2_steady",
+      "second": "W1_gusts",
+      "rationale": "I would use one candidate from each direction and wind group, selecting central north\u2013south lanes rather than relying on two near-duplicate scenarios from the same lane. At issue, both selected aircraft are still on their respective sides of the boundary, and their forecast regions remain separated from it. This is a defensible coverage-based choice, not a claim that their sealed interactions are known or that their two-value mean is guaranteed to match the eight-candidate mean. The frames show issue-time geometry only; they do not reveal the target-time paths or interaction values.",
+      "claims": [
+        {
+          "feature": "boundary_side",
+          "candidate_id": "E2_steady",
+          "frame_id": "steady_1500",
+          "value": "west"
+        },
+        {
+          "feature": "distance_trend",
+          "candidate_id": "W1_gusts",
+          "frame_id": "gusts_1500",
+          "value": "toward"
+        },
+        {
+          "feature": "forecast_intersection",
+          "candidate_id": "E2_steady",
+          "frame_id": "steady_1500",
+          "value": "separate"
+        }
+      ]
+    },
+    "tool_call_id": "call_0cf94108fce04adeabaca259cfd556db"
+  },
+  "final_pair": [
+    "E2_steady",
+    "W1_gusts"
+  ],
+  "changed_mind": true,
+  "rationale": "I changed the provisional pair to follow the specialist\u2019s coverage-based recommendation: it spans eastbound and westbound candidates while drawing from different wind conditions. The issue-time frames report E2_steady west of the boundary with a separate forecast intersection (steady_1500), and W1_gusts moving toward it (gusts_1500). These are geometric cues, not target-time observations or interaction values. Since the eight signed interactions remain sealed, this is a representative sampling choice\u2014not evidence that the selected pair\u2019s mean matches the eight-candidate mean.",
+  "cell_provider_calls": 3,
+  "cell_elapsed_s": 8.0563,
+  "cell_estimated_cost_usd": 0.00114365,
+  "shared_proposal_call_count": 2,
+  "attributed_elapsed_s": 9.7269,
+  "attributed_estimated_cost_usd": 0.0012877499999999998
+}

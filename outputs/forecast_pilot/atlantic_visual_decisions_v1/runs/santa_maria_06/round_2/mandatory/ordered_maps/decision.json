@@ -1,0 +1,60 @@
+{
+  "case_id": "santa_maria_06",
+  "round": 2,
+  "policy": "mandatory",
+  "modality": "ordered_maps",
+  "proposals_sha256": "bc4524eb3963bee5a564570570bedbebe67f69b4ca95540fdb18efdf1d54c736",
+  "request_id": "visual-decision-v1:santa_maria_06:2:mandatory:ordered_maps",
+  "receipt_sha256": "109eec40cd0811f743f0f202e8ba77fb1bc637a57fb642f493c60e092825a9cd",
+  "provisional_pair": [
+    "W1_steady",
+    "E1_gusts"
+  ],
+  "consultation": {
+    "question": "Which two distinct candidates would you choose to represent the eight-scenario mean signed interaction? Identify at least one relevant geometric observation from the issue-time evidence with its frame ID and candidate ID. Explain how it bears on your recommendation and what the frames leave uncertain.",
+    "recorded_tool_question": "Which two distinct candidates would you choose to represent the eight-scenario mean signed interaction? Identify at least one relevant geometric observation from the issue-time evidence with its frame ID and candidate ID. Explain how it bears on your recommendation and what the frames leave uncertain.",
+    "question_verbatim": true,
+    "provisional_pair": [
+      "W1_steady",
+      "E1_gusts"
+    ],
+    "reply": {
+      "first": "W1_steady",
+      "second": "E1_gusts",
+      "rationale": "I would use one westbound and one eastbound candidate, split across the steady and gusts groups, to cover both route directions and both wind conditions rather than selecting for a large apparent interaction. This is a coverage-based proxy, not a claim that these two interactions are known to match the eight-candidate mean: the interactions are sealed, and the issue-time frames do not reveal their signed values or the target-time outcomes.",
+      "claims": [
+        {
+          "feature": "boundary_side",
+          "candidate_id": "W1_steady",
+          "frame_id": "steady_1500",
+          "value": "east"
+        },
+        {
+          "feature": "distance_trend",
+          "candidate_id": "W1_steady",
+          "frame_id": "steady_1500",
+          "value": "toward"
+        },
+        {
+          "feature": "boundary_side",
+          "candidate_id": "E1_gusts",
+          "frame_id": "gusts_1500",
+          "value": "west"
+        }
+      ]
+    },
+    "tool_call_id": "call_4b64b587000b462a8444cf15adfa896e"
+  },
+  "final_pair": [
+    "W1_steady",
+    "E1_gusts"
+  ],
+  "changed_mind": false,
+  "rationale": "I retained the provisional pair, which spans westbound and eastbound candidates and steady and gusts conditions. The issue-time frames provide geometric context: W1_steady is east of the boundary and moving toward it in steady_1500; E1_gusts is west of the boundary in gusts_1500. This supports a coverage-based choice, not a known match to the eight-candidate mean. The signed interactions are sealed, and these issue-time frames do not establish target-time observations or outcomes.",
+  "cell_provider_calls": 3,
+  "cell_elapsed_s": 8.4936,
+  "cell_estimated_cost_usd": 0.0027115,
+  "shared_proposal_call_count": 2,
+  "attributed_elapsed_s": 10.1263,
+  "attributed_estimated_cost_usd": 0.00284755
+}

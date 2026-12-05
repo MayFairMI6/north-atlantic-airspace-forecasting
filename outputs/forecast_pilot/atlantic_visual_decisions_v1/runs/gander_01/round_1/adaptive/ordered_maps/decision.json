@@ -1,0 +1,60 @@
+{
+  "case_id": "gander_01",
+  "round": 1,
+  "policy": "adaptive",
+  "modality": "ordered_maps",
+  "proposals_sha256": "8809fcdbdadef3de45548616e46d7296fed324115dccad74d45928532a006a43",
+  "request_id": "visual-decision-v1:gander_01:1:adaptive:ordered_maps",
+  "receipt_sha256": "7a620551961ae9bfe46ce3eb07a8339bb77429261ba0ba7f672d203d7d17339c",
+  "provisional_pair": [
+    "E1_steady",
+    "W1_gusts"
+  ],
+  "consultation": {
+    "question": "Which two distinct candidates would you choose to represent the eight-scenario mean signed interaction? Identify at least one relevant geometric observation from the issue-time evidence with its frame ID and candidate ID. Explain how it bears on your recommendation and what the frames leave uncertain.",
+    "recorded_tool_question": "Which two distinct candidates would you choose to represent the eight-scenario mean signed interaction? Identify at least one relevant geometric observation from the issue-time evidence with its frame ID and candidate ID. Explain how it bears on your recommendation and what the frames leave uncertain.",
+    "question_verbatim": true,
+    "provisional_pair": [
+      "E1_steady",
+      "W1_gusts"
+    ],
+    "reply": {
+      "first": "E2_steady",
+      "second": "W1_gusts",
+      "rationale": "I would use one eastbound and one westbound candidate, with different wind groups, as a modestly balanced sample rather than select for extreme-looking geometry. The issue frames support that distinction, but they do not reveal the sealed signed interactions, so this is a representativeness judgment\u2014not a claim that the pair\u2019s mean is known to match the eight-candidate mean. The issue forecast outlines are predictions, not observations at the target; future geometry, turn realization, interaction values, and representativeness remain uncertain.",
+      "claims": [
+        {
+          "feature": "boundary_side",
+          "candidate_id": "E2_steady",
+          "frame_id": "steady_1500",
+          "value": "west"
+        },
+        {
+          "feature": "distance_trend",
+          "candidate_id": "E2_steady",
+          "frame_id": "steady_1500",
+          "value": "toward"
+        },
+        {
+          "feature": "forecast_intersection",
+          "candidate_id": "W1_steady",
+          "frame_id": "steady_1500",
+          "value": "intersects"
+        }
+      ]
+    },
+    "tool_call_id": "call_b1a4612c8ee245a1beb4b98aca7c7dd3"
+  },
+  "final_pair": [
+    "E1_steady",
+    "W1_gusts"
+  ],
+  "changed_mind": false,
+  "rationale": "I retain the provisional pair. It samples reciprocal eastbound and westbound routes and includes both wind conditions, a reasonable coverage-based choice when the eight signed interactions are sealed. The specialist\u2019s issue-time observation for E2_steady does not establish that E2_steady better represents the mean interaction than E1_steady. Issue-time frames and forecasts are not target-time observations, and neither they nor the available evidence establish which pair minimizes the mean difference.",
+  "cell_provider_calls": 3,
+  "cell_elapsed_s": 10.4512,
+  "cell_estimated_cost_usd": 0.002906025,
+  "shared_proposal_call_count": 2,
+  "attributed_elapsed_s": 12.275125,
+  "attributed_estimated_cost_usd": 0.003045125
+}

@@ -1,0 +1,54 @@
+{
+  "case_id": "santa_maria_03",
+  "round": 1,
+  "policy": "adaptive",
+  "modality": "numeric",
+  "proposals_sha256": "7327c0da441cb136621887563bda5641774125302eaada59b69d0fd8381a1693",
+  "request_id": "visual-decision-v1:santa_maria_03:1:adaptive:numeric",
+  "receipt_sha256": "51bba4c082d6900eb017e3d24291eb95824385e53337afd8cf70eb5510ccac1b",
+  "provisional_pair": [
+    "E2_steady",
+    "W1_gusts"
+  ],
+  "consultation": {
+    "question": "Which two distinct candidates would you choose to represent the eight-scenario mean signed interaction? Identify at least one relevant geometric observation from the issue-time evidence with its frame ID and candidate ID. Explain how it bears on your recommendation and what the frames leave uncertain.",
+    "recorded_tool_question": "Which two distinct candidates would you choose to represent the eight-scenario mean signed interaction? Identify at least one relevant geometric observation from the issue-time evidence with its frame ID and candidate ID. Explain how it bears on your recommendation and what the frames leave uncertain.",
+    "question_verbatim": true,
+    "provisional_pair": [
+      "E2_steady",
+      "W1_gusts"
+    ],
+    "reply": {
+      "first": "E2_steady",
+      "second": "W1_gusts",
+      "rationale": "I would use one eastbound and one westbound candidate, split across the two wind groups, as a balanced pair rather than selecting for large interaction magnitude. Their issue-time positions and the broadly similar steady/gusts geometry support that choice, but do not establish that their sealed signed interactions bracket or equal the eight-candidate mean. The frames stop at issue; they cannot show target-time positions, realized maneuvers, interaction values, or how representative either candidate is.",
+      "claims": [
+        {
+          "feature": "boundary_side",
+          "candidate_id": "E2_steady",
+          "frame_id": "steady_1500",
+          "value": "west"
+        },
+        {
+          "feature": "distance_trend",
+          "candidate_id": "W1_gusts",
+          "frame_id": "gusts_1500",
+          "value": "toward"
+        }
+      ]
+    },
+    "tool_call_id": "call_fe641335079d495fba80c8485ff03754"
+  },
+  "final_pair": [
+    "E2_steady",
+    "W1_gusts"
+  ],
+  "changed_mind": false,
+  "rationale": "Retain the provisional pair. It spans both wind regimes and opposite directions, giving a reasonable coverage-based sample without selecting for large interaction magnitude. The specialist noted E2_steady west of the boundary in issue-time frame steady_1500 and W1_gusts trending toward it in gusts_1500. Those issue-time geometries support the cross-section choice but do not reveal target-time conditions or whether the sealed interactions make this pair representative of the eight-candidate mean.",
+  "cell_provider_calls": 3,
+  "cell_elapsed_s": 8.6002,
+  "cell_estimated_cost_usd": 0.0010374,
+  "shared_proposal_call_count": 2,
+  "attributed_elapsed_s": 10.529224999999999,
+  "attributed_estimated_cost_usd": 0.0011792
+}

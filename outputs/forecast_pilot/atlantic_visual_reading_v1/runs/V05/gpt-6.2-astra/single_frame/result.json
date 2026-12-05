@@ -1,0 +1,100 @@
+{
+  "case_id": "V05",
+  "model": "gpt-6.2-astra",
+  "condition": "single_frame",
+  "status": "completed",
+  "output": {
+    "case_id": "V05",
+    "aircraft_id": "NAT5997",
+    "issue_time_s": 1200,
+    "boundary_side": "west",
+    "motion": "indeterminate",
+    "forecast_intersections": {
+      "two_report_constant_velocity": false,
+      "source_residual_resampling": false,
+      "source_heading_aligned_flow": false
+    },
+    "supporting_timestamps_s": [
+      1200
+    ],
+    "future_turn": "not_identifiable",
+    "evidence": "The only displayed report places NAT5997 about 108 km west of the boundary at 1200 s, so no change in distance can be measured. All three forecast disks lie entirely west of the boundary. They are predictions, and no later report shows whether the aircraft takes the planned turn."
+  },
+  "provider_calls": [
+    {
+      "sequence": 1,
+      "role": "executor",
+      "status": "completed",
+      "requested_model": "gpt-6.2-astra",
+      "model": "gpt-6.2-astra",
+      "reasoning_effort": "medium",
+      "max_output_tokens": 4096,
+      "service_tier": "default",
+      "wire_request_sha256": "221beed2b3fe0a09f30b5628274256a4e070da900ae567e3c0de23877d2914c5",
+      "input_images": [
+        {
+          "position": 1,
+          "sha256": "b50123f1695f5159bf515a8ec9ef70ec42c757330b2f7e2e640ec61aabe67880",
+          "bytes": 81874,
+          "mime_type": "image/png",
+          "width_px": 1716,
+          "height_px": 1161,
+          "detail": "high"
+        }
+      ],
+      "image_count": 1,
+      "client_request_id": "352ef90d-c00b-4fe2-878d-ac7a8e22e317",
+      "started_at": "2026-12-05T00:48:08.595716+00:00",
+      "token_counts": {
+        "input_tokens": 2961,
+        "output_tokens": 182,
+        "total_tokens": 3143,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 2896,
+        "reasoning_tokens": 0,
+        "image_input_tokens": null
+      },
+      "estimated_cost_usd": 0.03676,
+      "elapsed_s": 4.3393,
+      "http_status": 200,
+      "openai_request_id": "req_cda1dc626ac04be6acbce2b9d54f4e01",
+      "response_id": "resp_0a5c9686c260f55b016b135f48d65087d28b4a9605a693915d",
+      "cost_nanodollars": 36760000,
+      "reason": null,
+      "error_code": null
+    }
+  ],
+  "usage": {
+    "calls": 1,
+    "priced_calls": 1,
+    "unpriced_calls": 0,
+    "input_tokens": 2961,
+    "output_tokens": 182,
+    "total_tokens": 3143,
+    "cached_input_tokens": 0,
+    "cache_write_tokens": 2896,
+    "reasoning_tokens": 0,
+    "image_input_tokens": null,
+    "known_estimated_cost_usd": 0.03676,
+    "estimated_cost_usd": 0.03676,
+    "by_model": {
+      "gpt-6.2-astra": {
+        "calls": 1,
+        "priced_calls": 1,
+        "unpriced_calls": 0,
+        "input_tokens": 2961,
+        "output_tokens": 182,
+        "total_tokens": 3143,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 2896,
+        "reasoning_tokens": 0,
+        "image_input_tokens": null,
+        "known_estimated_cost_usd": 0.03676,
+        "estimated_cost_usd": 0.03676
+      }
+    }
+  },
+  "elapsed_s": 4.3533,
+  "estimated_cost_usd": 0.03676,
+  "sdk_receipt_id": "visual-v1:V05:gpt-6.2-astra:single_frame"
+}

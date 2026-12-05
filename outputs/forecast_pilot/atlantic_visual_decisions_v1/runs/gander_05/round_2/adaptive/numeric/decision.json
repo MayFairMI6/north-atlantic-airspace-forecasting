@@ -1,0 +1,60 @@
+{
+  "case_id": "gander_05",
+  "round": 2,
+  "policy": "adaptive",
+  "modality": "numeric",
+  "proposals_sha256": "e5e606727335a6294d8631bebe66555f72f7e38fc6e35551f30a4ec51d354e48",
+  "request_id": "visual-decision-v1:gander_05:2:adaptive:numeric",
+  "receipt_sha256": "61b76a4622391252105f7d1d2fb5665186b19b3b675a6fdd83d861cddda3f544",
+  "provisional_pair": [
+    "E2_steady",
+    "W1_gusts"
+  ],
+  "consultation": {
+    "question": "Which two distinct candidates would you choose to represent the eight-scenario mean signed interaction? Identify at least one relevant geometric observation from the issue-time evidence with its frame ID and candidate ID. Explain how it bears on your recommendation and what the frames leave uncertain.",
+    "recorded_tool_question": "Which two distinct candidates would you choose to represent the eight-scenario mean signed interaction? Identify at least one relevant geometric observation from the issue-time evidence with its frame ID and candidate ID. Explain how it bears on your recommendation and what the frames leave uncertain.",
+    "question_verbatim": true,
+    "provisional_pair": [
+      "E2_steady",
+      "W1_gusts"
+    ],
+    "reply": {
+      "first": "E2_steady",
+      "second": "W1_gusts",
+      "rationale": "I would use this as a balanced, deliberately mixed-direction and mixed-wind sample rather than infer that either candidate has a known interaction value. At issue, E2_steady is west of the boundary and closing toward it, while W1_gusts is east of the boundary and moving away from it. That gives the pair different issue-time geometries without selecting on an assumed large interaction. The frames do not reveal either candidate\u2019s realized turn, target-time geometry, or signed interaction, so this is a representative-sampling judgment, not a measured estimate of the eight-candidate mean.",
+      "claims": [
+        {
+          "feature": "boundary_side",
+          "candidate_id": "E2_steady",
+          "frame_id": "steady_1500",
+          "value": "west"
+        },
+        {
+          "feature": "distance_trend",
+          "candidate_id": "E2_steady",
+          "frame_id": "steady_1500",
+          "value": "toward"
+        },
+        {
+          "feature": "distance_trend",
+          "candidate_id": "W1_gusts",
+          "frame_id": "gusts_1500",
+          "value": "away"
+        }
+      ]
+    },
+    "tool_call_id": "call_563b3733652d41bb9a2b8873ee4b6f74"
+  },
+  "final_pair": [
+    "E2_steady",
+    "W1_gusts"
+  ],
+  "changed_mind": false,
+  "rationale": "Retain the provisional pair. It samples opposite headings and different wind regimes, while the issue-time frames show distinct geometries: E2_steady is west of the boundary and moving toward it (steady_1500), whereas W1_gusts is moving away from it (gusts_1500). These are issue-time observations only; they do not reveal target-time outcomes or the sealed interactions. The choice is therefore a balanced sampling judgment, not a claim that this pair is known to match the eight-candidate mean.",
+  "cell_provider_calls": 3,
+  "cell_elapsed_s": 9.1521,
+  "cell_estimated_cost_usd": 0.0011959,
+  "shared_proposal_call_count": 2,
+  "attributed_elapsed_s": 10.860800000000001,
+  "attributed_estimated_cost_usd": 0.001348625
+}

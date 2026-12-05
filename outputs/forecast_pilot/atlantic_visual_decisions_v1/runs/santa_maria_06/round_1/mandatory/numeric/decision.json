@@ -1,0 +1,60 @@
+{
+  "case_id": "santa_maria_06",
+  "round": 1,
+  "policy": "mandatory",
+  "modality": "numeric",
+  "proposals_sha256": "93dcb597bb3a9b03a4496d4a46a9ab57fe16cd0f5cbcbf339a19ab4fe79989c6",
+  "request_id": "visual-decision-v1:santa_maria_06:1:mandatory:numeric",
+  "receipt_sha256": "190a582ddbf0e5fb5be13d1e9cc69e875944294c4bd7539548ba2280718fb5b4",
+  "provisional_pair": [
+    "W1_steady",
+    "E2_gusts"
+  ],
+  "consultation": {
+    "question": "Which two distinct candidates would you choose to represent the eight-scenario mean signed interaction? Identify at least one relevant geometric observation from the issue-time evidence with its frame ID and candidate ID. Explain how it bears on your recommendation and what the frames leave uncertain.",
+    "recorded_tool_question": "Which two distinct candidates would you choose to represent the eight-scenario mean signed interaction? Identify at least one relevant geometric observation from the issue-time evidence with its frame ID and candidate ID. Explain how it bears on your recommendation and what the frames leave uncertain.",
+    "question_verbatim": true,
+    "provisional_pair": [
+      "W1_steady",
+      "E2_gusts"
+    ],
+    "reply": {
+      "first": "E1_steady",
+      "second": "W1_gusts",
+      "rationale": "I would use one candidate from each travel direction and wind group as a balanced, low-information-bias sample, rather than selecting for a large apparent effect. The issue forecasts put the eastbound E1 and westbound W1 well on opposite sides of the boundary, while their reported markers are approaching it. This geometry does not reveal the signed interaction or establish that these two candidates\u2019 mean is close to the eight-candidate mean. The interactions are sealed, and future maneuver realization and target-time geometry are unobserved, so this is a coverage-based choice, not a validated estimate.",
+      "claims": [
+        {
+          "feature": "boundary_side",
+          "candidate_id": "E1_steady",
+          "frame_id": "steady_1500",
+          "value": "west"
+        },
+        {
+          "feature": "distance_trend",
+          "candidate_id": "W1_gusts",
+          "frame_id": "gusts_1500",
+          "value": "toward"
+        },
+        {
+          "feature": "forecast_intersection",
+          "candidate_id": "E1_steady",
+          "frame_id": "steady_1500",
+          "value": "separate"
+        }
+      ]
+    },
+    "tool_call_id": "call_e58d36e97b18485083f9ecec64adbddd"
+  },
+  "final_pair": [
+    "E1_steady",
+    "W1_gusts"
+  ],
+  "changed_mind": true,
+  "rationale": "I change the provisional pair following the consultation. E1_steady and W1_gusts cover opposite travel directions and different wind conditions. The issue-time evidence reports E1_steady on the west side of the boundary and W1_gusts moving toward it (frames steady_1500 and gusts_1500, respectively), supporting a coverage-based choice rather than selection for a large effect. These frames do not reveal the sealed signed interactions or establish that the pair mean matches the eight-candidate mean; target-time geometry and outcomes are also unknown. Thus this is an issue-time estimate under uncertainty, not an observation-based result.",
+  "cell_provider_calls": 3,
+  "cell_elapsed_s": 8.0444,
+  "cell_estimated_cost_usd": 0.001088925,
+  "shared_proposal_call_count": 2,
+  "attributed_elapsed_s": 9.5041,
+  "attributed_estimated_cost_usd": 0.00121135
+}

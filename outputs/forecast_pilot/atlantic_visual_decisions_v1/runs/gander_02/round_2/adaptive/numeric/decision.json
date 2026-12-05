@@ -1,0 +1,60 @@
+{
+  "case_id": "gander_02",
+  "round": 2,
+  "policy": "adaptive",
+  "modality": "numeric",
+  "proposals_sha256": "a27ada271dc7170695e1d6d930220c21aedd596eb16854c493553941a8825f7e",
+  "request_id": "visual-decision-v1:gander_02:2:adaptive:numeric",
+  "receipt_sha256": "134049f2ad24376d164f3fe6ac077f2ca910a697572f93aa9a5edb63ab381057",
+  "provisional_pair": [
+    "W1_steady",
+    "E2_gusts"
+  ],
+  "consultation": {
+    "question": "Which two distinct candidates would you choose to represent the eight-scenario mean signed interaction? Identify at least one relevant geometric observation from the issue-time evidence with its frame ID and candidate ID. Explain how it bears on your recommendation and what the frames leave uncertain.",
+    "recorded_tool_question": "Which two distinct candidates would you choose to represent the eight-scenario mean signed interaction? Identify at least one relevant geometric observation from the issue-time evidence with its frame ID and candidate ID. Explain how it bears on your recommendation and what the frames leave uncertain.",
+    "question_verbatim": true,
+    "provisional_pair": [
+      "W1_steady",
+      "E2_gusts"
+    ],
+    "reply": {
+      "first": "W1_steady",
+      "second": "E2_gusts",
+      "rationale": "I would use one westbound and one eastbound candidate, and one from each wind group, rather than select two near-duplicate scenarios. The issue reports show both aircraft still approaching the boundary, while their forecast regions lie on opposite sides of it and do not reach the boundary. That gives a balanced, modest-geometry sample; it is a reasoned proxy, not evidence that these candidates\u2019 sealed interactions equal the eight-candidate mean. The frames contain neither realized post-issue turns nor target-time errors, so the mean signed interaction cannot be checked directly.",
+      "claims": [
+        {
+          "feature": "distance_trend",
+          "candidate_id": "W1_steady",
+          "frame_id": "steady_1500",
+          "value": "toward"
+        },
+        {
+          "feature": "boundary_side",
+          "candidate_id": "E2_gusts",
+          "frame_id": "gusts_1500",
+          "value": "west"
+        },
+        {
+          "feature": "forecast_intersection",
+          "candidate_id": "E2_gusts",
+          "frame_id": "gusts_1500",
+          "value": "separate"
+        }
+      ]
+    },
+    "tool_call_id": "call_675e743e3e7f46cbb344b1847c702ea3"
+  },
+  "final_pair": [
+    "W1_steady",
+    "E2_gusts"
+  ],
+  "changed_mind": false,
+  "rationale": "I retain the provisional pair. It spans westbound and eastbound geometries and includes steady and gusty conditions. The issue-time evidence notes W1_steady trending toward the boundary (steady_1500) and E2_gusts on the west side with a forecast region separate from the boundary (gusts_1500). These features support a balanced design-based proxy, but do not establish which pair best matches the sealed mean. The frames provide no realized post-issue turns or target-time errors, so the signed interactions and their mean remain unknown.",
+  "cell_provider_calls": 3,
+  "cell_elapsed_s": 6.8464,
+  "cell_estimated_cost_usd": 0.001084275,
+  "shared_proposal_call_count": 2,
+  "attributed_elapsed_s": 8.43305,
+  "attributed_estimated_cost_usd": 0.0012205
+}

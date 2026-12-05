@@ -1,0 +1,379 @@
+{
+  "tie_threshold_km": 1e-08,
+  "primary": {
+    "pairs": 8,
+    "pairs_with_different_choices": 3,
+    "experience_wins": 1,
+    "literature_wins": 2,
+    "ties": 5,
+    "mean_loss_km": {
+      "literature": 0.3037782554846485,
+      "experience": 0.30540710515006386
+    },
+    "mean_paired_delta_km": 0.001628849665415405,
+    "median_paired_delta_km": 0.0,
+    "paired_loss_correlation": 0.9799582340793337,
+    "sign_test_non_ties": 3,
+    "two_sided_exact_sign_p": 1.0
+  },
+  "median_target_sensitivity": {
+    "pairs": 8,
+    "pairs_with_different_choices": 3,
+    "experience_wins": 1,
+    "literature_wins": 2,
+    "ties": 5,
+    "mean_loss_km": {
+      "literature": 0.30017675910752073,
+      "experience": 0.30021619737444594
+    },
+    "mean_paired_delta_km": 3.9438266925179155e-05,
+    "median_paired_delta_km": 0.0,
+    "paired_loss_correlation": 0.9274373368900286,
+    "sign_test_non_ties": 3,
+    "two_sided_exact_sign_p": 1.0
+  },
+  "by_boundary": {
+    "gander_shanwick": {
+      "pairs": 4,
+      "pairs_with_different_choices": 1,
+      "experience_wins": 1,
+      "literature_wins": 0,
+      "ties": 3,
+      "mean_loss_km": {
+        "literature": 0.33166323629480765,
+        "experience": 0.3293076803440585
+      },
+      "mean_paired_delta_km": -0.002355555950749183,
+      "median_paired_delta_km": 0.0,
+      "paired_loss_correlation": 0.9940490200590696,
+      "sign_test_non_ties": 1,
+      "two_sided_exact_sign_p": 1.0
+    },
+    "new_york_santa_maria": {
+      "pairs": 4,
+      "pairs_with_different_choices": 2,
+      "experience_wins": 0,
+      "literature_wins": 2,
+      "ties": 2,
+      "mean_loss_km": {
+        "literature": 0.2758932746744893,
+        "experience": 0.2815065299560693
+      },
+      "mean_paired_delta_km": 0.005613255281579993,
+      "median_paired_delta_km": 0.0005356570938555572,
+      "paired_loss_correlation": 0.7637429549064267,
+      "sign_test_non_ties": 2,
+      "two_sided_exact_sign_p": 0.5
+    }
+  },
+  "uniform_random_expected_loss_km": 0.3023568894632372,
+  "nearest_candidate_mean_loss_km": 0.2604528108439956,
+  "mean_oracle_regret_km": {
+    "literature": 0.0433254446406529,
+    "experience": 0.04495429430606831
+  },
+  "pairs": [
+    {
+      "case_id": "trial_01",
+      "boundary": "gander_shanwick",
+      "profile_pair": "395km_446kt",
+      "target_mean_km": 0.27850713823437645,
+      "target_median_km": 0.265687721968188,
+      "uniform_random_expected_loss_km": 0.3518943482797666,
+      "nearest_candidate_ids": [
+        "W2_gusts"
+      ],
+      "nearest_candidate_loss_km": 0.30923459894634364,
+      "paired_delta_km": -0.009422223802996732,
+      "arms": {
+        "literature": {
+          "candidate_id": "W1_steady",
+          "interaction_km": 0.6410052809687687,
+          "loss_km": 0.3624981427343923,
+          "median_target_loss_km": 0.3753175590005807,
+          "oracle_regret_km": 0.05326354378804865
+        },
+        "experience": {
+          "candidate_id": "E2_steady",
+          "interaction_km": -0.07456878069701911,
+          "loss_km": 0.35307591893139556,
+          "median_target_loss_km": 0.34025650266520713,
+          "oracle_regret_km": 0.04384131998505192
+        }
+      }
+    },
+    {
+      "case_id": "trial_02",
+      "boundary": "gander_shanwick",
+      "profile_pair": "400km_452kt",
+      "target_mean_km": 0.25454231855022746,
+      "target_median_km": 0.22234842338749794,
+      "uniform_random_expected_loss_km": 0.3329615325165931,
+      "nearest_candidate_ids": [
+        "W1_gusts"
+      ],
+      "nearest_candidate_loss_km": 0.23149515511371266,
+      "paired_delta_km": 0.0,
+      "arms": {
+        "literature": {
+          "candidate_id": "E2_steady",
+          "interaction_km": -0.07828472944799081,
+          "loss_km": 0.3328270479982183,
+          "median_target_loss_km": 0.30063315283548875,
+          "oracle_regret_km": 0.10133189288450561
+        },
+        "experience": {
+          "candidate_id": "E2_steady",
+          "interaction_km": -0.07828472944799081,
+          "loss_km": 0.3328270479982183,
+          "median_target_loss_km": 0.30063315283548875,
+          "oracle_regret_km": 0.10133189288450561
+        }
+      }
+    },
+    {
+      "case_id": "trial_03",
+      "boundary": "gander_shanwick",
+      "profile_pair": "407km_460kt",
+      "target_mean_km": 0.23701831531249012,
+      "target_median_km": 0.2371827664090047,
+      "uniform_random_expected_loss_km": 0.32405961698197666,
+      "nearest_candidate_ids": [
+        "E1_gusts"
+      ],
+      "nearest_candidate_loss_km": 0.30565644307901413,
+      "paired_delta_km": 0.0,
+      "arms": {
+        "literature": {
+          "candidate_id": "E1_steady",
+          "interaction_km": -0.0854613733934233,
+          "loss_km": 0.3224796887059134,
+          "median_target_loss_km": 0.322644139802428,
+          "oracle_regret_km": 0.016823245626899297
+        },
+        "experience": {
+          "candidate_id": "E1_steady",
+          "interaction_km": -0.0854613733934233,
+          "loss_km": 0.3224796887059134,
+          "median_target_loss_km": 0.322644139802428,
+          "oracle_regret_km": 0.016823245626899297
+        }
+      }
+    },
+    {
+      "case_id": "trial_04",
+      "boundary": "gander_shanwick",
+      "profile_pair": "410km_468kt",
+      "target_mean_km": 0.20867977965496376,
+      "target_median_km": 0.20117245366808506,
+      "uniform_random_expected_loss_km": 0.29146109541634413,
+      "nearest_candidate_ids": [
+        "W1_gusts"
+      ],
+      "nearest_candidate_loss_km": 0.24817068580142077,
+      "paired_delta_km": 0.0,
+      "arms": {
+        "literature": {
+          "candidate_id": "W1_steady",
+          "interaction_km": 0.5175278453956704,
+          "loss_km": 0.30884806574070667,
+          "median_target_loss_km": 0.31635539172758537,
+          "oracle_regret_km": 0.0606773799392859
+        },
+        "experience": {
+          "candidate_id": "W1_steady",
+          "interaction_km": 0.5175278453956704,
+          "loss_km": 0.30884806574070667,
+          "median_target_loss_km": 0.31635539172758537,
+          "oracle_regret_km": 0.0606773799392859
+        }
+      }
+    },
+    {
+      "case_id": "trial_05",
+      "boundary": "new_york_santa_maria",
+      "profile_pair": "397km_449kt",
+      "target_mean_km": 0.22707385497559873,
+      "target_median_km": 0.22061208430337118,
+      "uniform_random_expected_loss_km": 0.2655836947384011,
+      "nearest_candidate_ids": [
+        "W1_gusts"
+      ],
+      "nearest_candidate_loss_km": 0.24380197622095617,
+      "paired_delta_km": 0.021381706938608858,
+      "arms": {
+        "literature": {
+          "candidate_id": "E1_steady",
+          "interaction_km": -0.029651662589812555,
+          "loss_km": 0.2567255175654113,
+          "median_target_loss_km": 0.25026374689318376,
+          "oracle_regret_km": 0.012923541344455114
+        },
+        "experience": {
+          "candidate_id": "W1_steady",
+          "interaction_km": 0.5051810794796189,
+          "loss_km": 0.27810722450402015,
+          "median_target_loss_km": 0.2845689951762477,
+          "oracle_regret_km": 0.03430524828306397
+        }
+      }
+    },
+    {
+      "case_id": "trial_06",
+      "boundary": "new_york_santa_maria",
+      "profile_pair": "403km_454kt",
+      "target_mean_km": 0.24504726508323177,
+      "target_median_km": 0.2267020775954094,
+      "uniform_random_expected_loss_km": 0.2948538238973633,
+      "nearest_candidate_ids": [
+        "W2_gusts"
+      ],
+      "nearest_candidate_loss_km": 0.24683881831057414,
+      "paired_delta_km": 0.0010713141877111143,
+      "arms": {
+        "literature": {
+          "candidate_id": "E1_steady",
+          "interaction_km": -0.038481928202987126,
+          "loss_km": 0.2835291932862189,
+          "median_target_loss_km": 0.2651840057983965,
+          "oracle_regret_km": 0.03669037497564476
+        },
+        "experience": {
+          "candidate_id": "E2_steady",
+          "interaction_km": -0.03955324239069824,
+          "loss_km": 0.28460050747393,
+          "median_target_loss_km": 0.26625531998610763,
+          "oracle_regret_km": 0.03776168916335587
+        }
+      }
+    },
+    {
+      "case_id": "trial_07",
+      "boundary": "new_york_santa_maria",
+      "profile_pair": "407km_465kt",
+      "target_mean_km": 0.22703215842669455,
+      "target_median_km": 0.23597137054181028,
+      "uniform_random_expected_loss_km": 0.2588073501623275,
+      "nearest_candidate_ids": [
+        "E1_gusts"
+      ],
+      "nearest_candidate_loss_km": 0.23065142363163837,
+      "paired_delta_km": 0.0,
+      "arms": {
+        "literature": {
+          "candidate_id": "E1_steady",
+          "interaction_km": -0.05152890643756591,
+          "loss_km": 0.27856106486426047,
+          "median_target_loss_km": 0.2875002769793762,
+          "oracle_regret_km": 0.04790964123262209
+        },
+        "experience": {
+          "candidate_id": "E1_steady",
+          "interaction_km": -0.05152890643756591,
+          "loss_km": 0.27856106486426047,
+          "median_target_loss_km": 0.2875002769793762,
+          "oracle_regret_km": 0.04790964123262209
+        }
+      }
+    },
+    {
+      "case_id": "trial_08",
+      "boundary": "new_york_santa_maria",
+      "profile_pair": "410km_462kt",
+      "target_mean_km": 0.23419437357969525,
+      "target_median_km": 0.23295285042075542,
+      "uniform_random_expected_loss_km": 0.29923365371312527,
+      "nearest_candidate_ids": [
+        "W1_steady"
+      ],
+      "nearest_candidate_loss_km": 0.2677733856483047,
+      "paired_delta_km": 0.0,
+      "arms": {
+        "literature": {
+          "candidate_id": "E2_steady",
+          "interaction_km": -0.05056294940237127,
+          "loss_km": 0.2847573229820665,
+          "median_target_loss_km": 0.2835157998231267,
+          "oracle_regret_km": 0.0169839373337618
+        },
+        "experience": {
+          "candidate_id": "E2_steady",
+          "interaction_km": -0.05056294940237127,
+          "loss_km": 0.2847573229820665,
+          "median_target_loss_km": 0.2835157998231267,
+          "oracle_regret_km": 0.0169839373337618
+        }
+      }
+    }
+  ],
+  "prespecified_advantage_criterion_met": false,
+  "process": {
+    "literature": {
+      "event_counts": {
+        "challenge": 8,
+        "freeze": 8,
+        "handoff": 16,
+        "proposal": 16,
+        "reply": 8,
+        "retrieval": 24
+      },
+      "retrieved_experience_ids": [],
+      "freezes_citing_experience": 0,
+      "usage": {
+        "calls": 40,
+        "estimated_cost_usd": 0.017941699999999998,
+        "reserved_usd": 0.0,
+        "input_tokens": 115282,
+        "output_tokens": 12827,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 0
+      }
+    },
+    "experience": {
+      "event_counts": {
+        "challenge": 8,
+        "freeze": 8,
+        "handoff": 16,
+        "proposal": 16,
+        "reply": 8,
+        "retrieval": 24
+      },
+      "retrieved_experience_ids": [
+        "experience-2597ff212bce6274",
+        "experience-8de61c6fd61ff200",
+        "experience-c8625087244166f0"
+      ],
+      "freezes_citing_experience": 8,
+      "usage": {
+        "calls": 40,
+        "estimated_cost_usd": 0.0205017,
+        "reserved_usd": 0.0,
+        "input_tokens": 144587,
+        "output_tokens": 12086,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 0
+      }
+    }
+  },
+  "historical_development_api": {
+    "single": {
+      "receipt": "../atlantic_specialist_autonomy_v1/development/single/usage.json",
+      "calls": 7,
+      "estimated_cost_usd": 0.003907475
+    },
+    "team": {
+      "receipt": "../atlantic_specialist_autonomy_v1/development/team/usage.json",
+      "calls": 7,
+      "estimated_cost_usd": 0.003504
+    }
+  },
+  "total_new_api_usage": {
+    "calls": 80,
+    "estimated_cost_usd": 0.0384434,
+    "reserved_usd": 0.0,
+    "input_tokens": 259869,
+    "output_tokens": 24913,
+    "cached_input_tokens": 0,
+    "cache_write_tokens": 0
+  }
+}

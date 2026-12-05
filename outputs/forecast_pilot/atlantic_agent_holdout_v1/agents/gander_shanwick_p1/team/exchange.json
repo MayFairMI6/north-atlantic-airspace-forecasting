@@ -1,0 +1,763 @@
+[
+  {
+    "role": "experiment",
+    "tool": "load_scenario",
+    "arguments": {},
+    "result": {
+      "case": "gander_shanwick_p1",
+      "boundary": "Gander\u2013Shanwick",
+      "boundary_id": "gander_shanwick",
+      "role": "held_out_profile",
+      "flight_id": "gander_shanwick__p1__steady__E1",
+      "profile_index": 1,
+      "profile_seed": 29,
+      "weather": "steady",
+      "aircraft": "E1",
+      "direction": "eastbound",
+      "age_minutes": [
+        0,
+        10
+      ],
+      "issue_min": 20,
+      "target_min": 30,
+      "boundary_lon_deg": -30,
+      "boundary_lat_deg": 53,
+      "provenance": "simulation_archive_replay",
+      "live_data": false
+    }
+  },
+  {
+    "role": "experiment",
+    "tool": "handoff",
+    "arguments": {
+      "message": "Case gander_shanwick_p1: archived paired crossing is flight gander_shanwick__p1__steady__E1 (E1, eastbound, steady), issue minute 20, target minute 30; paired report ages are 0 and 10 minutes. Same flight is specified for both views. Please provide traffic-observation evidence for this flight specifically at/around issue minute 20 and target minute 30 (and report timestamps/ages relevant to those times), keeping it separate from simulated forecast evidence."
+    },
+    "result": {
+      "from": "experiment",
+      "to": "observer",
+      "message": "Case gander_shanwick_p1: archived paired crossing is flight gander_shanwick__p1__steady__E1 (E1, eastbound, steady), issue minute 20, target minute 30; paired report ages are 0 and 10 minutes. Same flight is specified for both views. Please provide traffic-observation evidence for this flight specifically at/around issue minute 20 and target minute 30 (and report timestamps/ages relevant to those times), keeping it separate from simulated forecast evidence."
+    }
+  },
+  {
+    "role": "observer",
+    "tool": "observe",
+    "arguments": {
+      "age": 0
+    },
+    "result": {
+      "case": "gander_shanwick_p1",
+      "case_id": "gander_shanwick__p1__steady__E1__age00",
+      "age_min": 0,
+      "issue_min": 20,
+      "target_min": 30,
+      "report_minutes": [
+        10,
+        15,
+        20
+      ],
+      "latest_report_min": 20,
+      "reports": [
+        {
+          "minute": 10,
+          "lat_lon": [
+            52.30713641477249,
+            -33.183066378314685
+          ],
+          "flight_level": 350.0,
+          "position_east_north_km": [
+            -147.45833,
+            -4.28932
+          ]
+        },
+        {
+          "minute": 15,
+          "lat_lon": [
+            52.3314158516235,
+            -32.098306065597434
+          ],
+          "flight_level": 350.0,
+          "position_east_north_km": [
+            -73.7722,
+            -1.58957
+          ]
+        },
+        {
+          "minute": 20,
+          "lat_lon": [
+            52.34571120279764,
+            -31.012278722155973
+          ],
+          "flight_level": 350.0,
+          "position_east_north_km": [
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "origin_lat_lon": [
+        52.34571120279764,
+        -31.012278722155973
+      ],
+      "constant_velocity_east_north_km": [
+        147.5444,
+        3.17914
+      ],
+      "forecast_frame": "Latest-report east and north in kilometres",
+      "provenance": "simulation_archive_replay"
+    }
+  },
+  {
+    "role": "observer",
+    "tool": "observe",
+    "arguments": {
+      "age": 10
+    },
+    "result": {
+      "case": "gander_shanwick_p1",
+      "case_id": "gander_shanwick__p1__steady__E1__age10",
+      "age_min": 10,
+      "issue_min": 20,
+      "target_min": 30,
+      "report_minutes": [
+        0,
+        5,
+        10
+      ],
+      "latest_report_min": 10,
+      "reports": [
+        {
+          "minute": 0,
+          "lat_lon": [
+            52.2287965473115,
+            -35.3467862010842
+          ],
+          "flight_level": 350.0,
+          "position_east_north_km": [
+            -147.10643,
+            -8.711
+          ]
+        },
+        {
+          "minute": 5,
+          "lat_lon": [
+            52.27290847131227,
+            -34.266057305949225
+          ],
+          "flight_level": 350.0,
+          "position_east_north_km": [
+            -73.63011,
+            -3.80597
+          ]
+        },
+        {
+          "minute": 10,
+          "lat_lon": [
+            52.30713641477249,
+            -33.183066378314685
+          ],
+          "flight_level": 350.0,
+          "position_east_north_km": [
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "origin_lat_lon": [
+        52.30713641477249,
+        -33.183066378314685
+      ],
+      "constant_velocity_east_north_km": [
+        294.52045,
+        15.22389
+      ],
+      "forecast_frame": "Latest-report east and north in kilometres",
+      "provenance": "simulation_archive_replay"
+    }
+  },
+  {
+    "role": "observer",
+    "tool": "handoff",
+    "arguments": {
+      "message": "Forecast analyst: For archived simulated E1 steady eastbound, issue 20 target 30, observe age 0 gives latest report minute 20 and constant-velocity east/north [147.5444, 3.17914] km (latest-report-relative); age 10 gives latest report minute 10 and [294.52045, 15.22389] km. Need supply the three numerical forecasts for each lead/age from forecast tools, keeping future outcome sealed. Traffic observations have not been provided; report that limitation and do not infer calibration from endpoint hit."
+    },
+    "result": {
+      "from": "observer",
+      "to": "analyst",
+      "message": "Forecast analyst: For archived simulated E1 steady eastbound, issue 20 target 30, observe age 0 gives latest report minute 20 and constant-velocity east/north [147.5444, 3.17914] km (latest-report-relative); age 10 gives latest report minute 10 and [294.52045, 15.22389] km. Need supply the three numerical forecasts for each lead/age from forecast tools, keeping future outcome sealed. Traffic observations have not been provided; report that limitation and do not infer calibration from endpoint hit."
+    }
+  },
+  {
+    "role": "analyst",
+    "tool": "forecast",
+    "arguments": {
+      "age": 0
+    },
+    "result": {
+      "case": "gander_shanwick_p1",
+      "case_id": "gander_shanwick__p1__steady__E1__age00",
+      "age_min": 0,
+      "issue_min": 20,
+      "target_min": 30,
+      "methods": {
+        "two_report_constant_velocity": {
+          "valid": true,
+          "predictions": [
+            {
+              "seed": null,
+              "draw_count": 1,
+              "center_east_north_km": [
+                147.54439789256517,
+                3.179141050333639
+              ],
+              "center_boundary_xy_km": [
+                77.61078956290669,
+                -69.57445375893958
+              ],
+              "predicted_signed_distance_km": 77.61078956290669,
+              "radius80_km": 24.23151770495215,
+              "area80_km2": 1844.637806651039
+            }
+          ]
+        },
+        "source_residual_resampling": {
+          "valid": true,
+          "predictions": [
+            {
+              "seed": 150,
+              "draw_count": 32,
+              "center_east_north_km": [
+                145.7558976505798,
+                2.3705438080898302
+              ],
+              "center_boundary_xy_km": [
+                75.84887424275782,
+                -70.38305100118353
+              ],
+              "predicted_signed_distance_km": 75.84887424275782,
+              "radius80_km": 21.83834510217395,
+              "area80_km2": 1498.2673724631895
+            }
+          ]
+        },
+        "source_heading_aligned_flow": {
+          "valid": true,
+          "predictions": [
+            {
+              "seed": 17,
+              "draw_count": 32,
+              "center_east_north_km": [
+                146.10701995591774,
+                3.385068315153607
+              ],
+              "center_boundary_xy_km": [
+                76.19477733770754,
+                -69.36852649411968
+              ],
+              "predicted_signed_distance_km": 76.19477733770754,
+              "radius80_km": 22.805140524047562,
+              "area80_km2": 1633.8620221844685
+            },
+            {
+              "seed": 29,
+              "draw_count": 32,
+              "center_east_north_km": [
+                144.57406578072138,
+                5.761823171990744
+              ],
+              "center_boundary_xy_km": [
+                74.68460955413124,
+                -66.99177163728284
+              ],
+              "predicted_signed_distance_km": 74.68460955413124,
+              "radius80_km": 23.206234017518916,
+              "area80_km2": 1691.839684064691
+            },
+            {
+              "seed": 41,
+              "draw_count": 32,
+              "center_east_north_km": [
+                145.64089244189145,
+                6.94793968804083
+              ],
+              "center_boundary_xy_km": [
+                75.73557851356075,
+                -65.80565512123229
+              ],
+              "predicted_signed_distance_km": 75.73557851356075,
+              "radius80_km": 26.287080115624992,
+              "area80_km2": 2170.873764839024
+            }
+          ]
+        }
+      },
+      "provenance": "simulation_archive_replay"
+    }
+  },
+  {
+    "role": "analyst",
+    "tool": "forecast",
+    "arguments": {
+      "age": 10
+    },
+    "result": {
+      "case": "gander_shanwick_p1",
+      "case_id": "gander_shanwick__p1__steady__E1__age10",
+      "age_min": 10,
+      "issue_min": 20,
+      "target_min": 30,
+      "methods": {
+        "two_report_constant_velocity": {
+          "valid": true,
+          "predictions": [
+            {
+              "seed": null,
+              "draw_count": 1,
+              "center_east_north_km": [
+                294.5204466429638,
+                15.223894649014532
+              ],
+              "center_boundary_xy_km": [
+                76.88280477650179,
+                -61.81902088504402
+              ],
+              "predicted_signed_distance_km": 76.88280477650179,
+              "radius80_km": 24.23151770495215,
+              "area80_km2": 1844.637806651039
+            }
+          ]
+        },
+        "source_residual_resampling": {
+          "valid": true,
+          "predictions": [
+            {
+              "seed": 150,
+              "draw_count": 32,
+              "center_east_north_km": [
+                290.9937380325212,
+                13.499778400029356
+              ],
+              "center_boundary_xy_km": [
+                73.41154644524795,
+                -63.5431371340293
+              ],
+              "predicted_signed_distance_km": 73.41154644524795,
+              "radius80_km": 21.83834510217395,
+              "area80_km2": 1498.2673724631895
+            }
+          ]
+        },
+        "source_heading_aligned_flow": {
+          "valid": true,
+          "predictions": [
+            {
+              "seed": 17,
+              "draw_count": 32,
+              "center_east_north_km": [
+                290.95121842539794,
+                17.940833822941627
+              ],
+              "center_boundary_xy_km": [
+                73.36969537197487,
+                -59.102081711116746
+              ],
+              "predicted_signed_distance_km": 73.36969537197487,
+              "radius80_km": 22.805140524047562,
+              "area80_km2": 1633.8620221844685
+            },
+            {
+              "seed": 29,
+              "draw_count": 32,
+              "center_east_north_km": [
+                289.30551455935284,
+                21.44949159259088
+              ],
+              "center_boundary_xy_km": [
+                71.74986683301636,
+                -55.593423941467954
+              ],
+              "predicted_signed_distance_km": 71.74986683301636,
+              "radius80_km": 23.206234017518916,
+              "area80_km2": 1691.839684064691
+            },
+            {
+              "seed": 41,
+              "draw_count": 32,
+              "center_east_north_km": [
+                290.4213096451386,
+                22.8361772902715
+              ],
+              "center_boundary_xy_km": [
+                72.84811832338251,
+                -54.206738243787164
+              ],
+              "predicted_signed_distance_km": 72.84811832338251,
+              "radius80_km": 26.287080115624992,
+              "area80_km2": 2170.873764839024
+            }
+          ]
+        }
+      },
+      "provenance": "simulation_archive_replay"
+    }
+  },
+  {
+    "role": "analyst",
+    "tool": "reveal_outcome",
+    "arguments": {},
+    "result": {
+      "case": "gander_shanwick_p1",
+      "flight_id": "gander_shanwick__p1__steady__E1",
+      "issue_min": 20,
+      "target_min": 30,
+      "truth_lat_lon": [
+        52.101102788112044,
+        -28.91093494387923
+      ],
+      "truth_signed_distance_km": 72.87890201346238,
+      "crossing_min": 24.659387209636986,
+      "provenance": "simulation_archive_replay"
+    }
+  },
+  {
+    "role": "analyst",
+    "tool": "score",
+    "arguments": {
+      "age": 0
+    },
+    "result": {
+      "case": "gander_shanwick_p1",
+      "case_id": "gander_shanwick__p1__steady__E1__age00",
+      "age_min": 0,
+      "issue_min": 20,
+      "target_min": 30,
+      "methods": {
+        "two_report_constant_velocity": {
+          "valid": true,
+          "predictions": [
+            {
+              "seed": null,
+              "draw_count": 1,
+              "center_east_north_km": [
+                147.54439789256517,
+                3.179141050333639
+              ],
+              "center_boundary_xy_km": [
+                77.61078956290669,
+                -69.57445375893958
+              ],
+              "predicted_signed_distance_km": 77.61078956290669,
+              "radius80_km": 24.23151770495215,
+              "area80_km2": 1844.637806651039,
+              "horizontal_error_km": 30.75574824039533,
+              "signed_distance_error_km": 4.731887549444309,
+              "absolute_signed_distance_error_km": 4.731887549444309,
+              "covered80": false,
+              "correct_side": true,
+              "energy_score_km": 30.75574824039533
+            }
+          ],
+          "metrics": {
+            "absolute_signed_distance_error_km": 4.731887549444309,
+            "horizontal_error_km": 30.75574824039533,
+            "covered80": 0,
+            "area80_km2": 1844.637806651039,
+            "signed_distance_error_km": 4.731887549444309,
+            "correct_side": 1,
+            "energy_score_km": 30.75574824039533
+          }
+        },
+        "source_residual_resampling": {
+          "valid": true,
+          "predictions": [
+            {
+              "seed": 150,
+              "draw_count": 32,
+              "center_east_north_km": [
+                145.7558976505798,
+                2.3705438080898302
+              ],
+              "center_boundary_xy_km": [
+                75.84887424275782,
+                -70.38305100118353
+              ],
+              "predicted_signed_distance_km": 75.84887424275782,
+              "radius80_km": 21.83834510217395,
+              "area80_km2": 1498.2673724631895,
+              "horizontal_error_km": 29.72304743873595,
+              "signed_distance_error_km": 2.9699722292954363,
+              "absolute_signed_distance_error_km": 2.9699722292954363,
+              "covered80": false,
+              "correct_side": true,
+              "energy_score_km": 25.052681757082343
+            }
+          ],
+          "metrics": {
+            "absolute_signed_distance_error_km": 2.9699722292954363,
+            "horizontal_error_km": 29.72304743873595,
+            "covered80": 0,
+            "area80_km2": 1498.2673724631895,
+            "signed_distance_error_km": 2.9699722292954363,
+            "correct_side": 1,
+            "energy_score_km": 25.052681757082343
+          }
+        },
+        "source_heading_aligned_flow": {
+          "valid": true,
+          "predictions": [
+            {
+              "seed": 17,
+              "draw_count": 32,
+              "center_east_north_km": [
+                146.10701995591774,
+                3.385068315153607
+              ],
+              "center_boundary_xy_km": [
+                76.19477733770754,
+                -69.36852649411968
+              ],
+              "predicted_signed_distance_km": 76.19477733770754,
+              "radius80_km": 22.805140524047562,
+              "area80_km2": 1633.8620221844685,
+              "horizontal_error_km": 30.768940538897542,
+              "signed_distance_error_km": 3.3158753242451553,
+              "absolute_signed_distance_error_km": 3.3158753242451553,
+              "covered80": false,
+              "correct_side": true,
+              "energy_score_km": 25.88025130952007
+            },
+            {
+              "seed": 29,
+              "draw_count": 32,
+              "center_east_north_km": [
+                144.57406578072138,
+                5.761823171990744
+              ],
+              "center_boundary_xy_km": [
+                74.68460955413124,
+                -66.99177163728284
+              ],
+              "predicted_signed_distance_km": 74.68460955413124,
+              "radius80_km": 23.206234017518916,
+              "area80_km2": 1691.839684064691,
+              "horizontal_error_km": 33.01196354285113,
+              "signed_distance_error_km": 1.8057075406688625,
+              "absolute_signed_distance_error_km": 1.8057075406688625,
+              "covered80": false,
+              "correct_side": true,
+              "energy_score_km": 28.322157501765247
+            },
+            {
+              "seed": 41,
+              "draw_count": 32,
+              "center_east_north_km": [
+                145.64089244189145,
+                6.94793968804083
+              ],
+              "center_boundary_xy_km": [
+                75.73557851356075,
+                -65.80565512123229
+              ],
+              "predicted_signed_distance_km": 75.73557851356075,
+              "radius80_km": 26.287080115624992,
+              "area80_km2": 2170.873764839024,
+              "horizontal_error_km": 34.270058040385656,
+              "signed_distance_error_km": 2.8566765000983736,
+              "absolute_signed_distance_error_km": 2.8566765000983736,
+              "covered80": false,
+              "correct_side": true,
+              "energy_score_km": 29.831187006699672
+            }
+          ],
+          "metrics": {
+            "absolute_signed_distance_error_km": 2.659419788337464,
+            "horizontal_error_km": 32.683654040711446,
+            "covered80": 0,
+            "area80_km2": 1832.1918236960612,
+            "signed_distance_error_km": 2.659419788337464,
+            "correct_side": 1,
+            "energy_score_km": 28.011198605994995
+          }
+        }
+      },
+      "truth_signed_distance_km": 72.87890201346238,
+      "energy_score_km": {
+        "two_report_constant_velocity": 30.75574824039533,
+        "source_residual_resampling": 25.052681757082343,
+        "source_heading_aligned_flow": 28.011198605994995
+      },
+      "energy_score_reason": "Empirical energy score from saved endpoint draws. Constant velocity is a point mass.",
+      "provenance": "simulation_archive_replay"
+    }
+  },
+  {
+    "role": "analyst",
+    "tool": "score",
+    "arguments": {
+      "age": 10
+    },
+    "result": {
+      "case": "gander_shanwick_p1",
+      "case_id": "gander_shanwick__p1__steady__E1__age10",
+      "age_min": 10,
+      "issue_min": 20,
+      "target_min": 30,
+      "methods": {
+        "two_report_constant_velocity": {
+          "valid": true,
+          "predictions": [
+            {
+              "seed": null,
+              "draw_count": 1,
+              "center_east_north_km": [
+                294.5204466429638,
+                15.223894649014532
+              ],
+              "center_boundary_xy_km": [
+                76.88280477650179,
+                -61.81902088504402
+              ],
+              "predicted_signed_distance_km": 76.88280477650179,
+              "radius80_km": 24.23151770495215,
+              "area80_km2": 1844.637806651039,
+              "horizontal_error_km": 38.35014125996546,
+              "signed_distance_error_km": 4.003902763039406,
+              "absolute_signed_distance_error_km": 4.003902763039406,
+              "covered80": false,
+              "correct_side": true,
+              "energy_score_km": 38.35014125996546
+            }
+          ],
+          "metrics": {
+            "absolute_signed_distance_error_km": 4.003902763039406,
+            "horizontal_error_km": 38.35014125996546,
+            "covered80": 0,
+            "area80_km2": 1844.637806651039,
+            "signed_distance_error_km": 4.003902763039406,
+            "correct_side": 1,
+            "energy_score_km": 38.35014125996546
+          }
+        },
+        "source_residual_resampling": {
+          "valid": true,
+          "predictions": [
+            {
+              "seed": 150,
+              "draw_count": 32,
+              "center_east_north_km": [
+                290.9937380325212,
+                13.499778400029356
+              ],
+              "center_boundary_xy_km": [
+                73.41154644524795,
+                -63.5431371340293
+              ],
+              "predicted_signed_distance_km": 73.41154644524795,
+              "radius80_km": 21.83834510217395,
+              "area80_km2": 1498.2673724631895,
+              "horizontal_error_km": 36.413693729196225,
+              "signed_distance_error_km": 0.5326444317855703,
+              "absolute_signed_distance_error_km": 0.5326444317855703,
+              "covered80": false,
+              "correct_side": true,
+              "energy_score_km": 27.182060486822255
+            }
+          ],
+          "metrics": {
+            "absolute_signed_distance_error_km": 0.5326444317855703,
+            "horizontal_error_km": 36.413693729196225,
+            "covered80": 0,
+            "area80_km2": 1498.2673724631895,
+            "signed_distance_error_km": 0.5326444317855703,
+            "correct_side": 1,
+            "energy_score_km": 27.182060486822255
+          }
+        },
+        "source_heading_aligned_flow": {
+          "valid": true,
+          "predictions": [
+            {
+              "seed": 17,
+              "draw_count": 32,
+              "center_east_north_km": [
+                290.95121842539794,
+                17.940833822941627
+              ],
+              "center_boundary_xy_km": [
+                73.36969537197487,
+                -59.102081711116746
+              ],
+              "predicted_signed_distance_km": 73.36969537197487,
+              "radius80_km": 22.805140524047562,
+              "area80_km2": 1633.8620221844685,
+              "horizontal_error_km": 40.85377092889052,
+              "signed_distance_error_km": 0.49079335851249084,
+              "absolute_signed_distance_error_km": 0.49079335851249084,
+              "covered80": false,
+              "correct_side": true,
+              "energy_score_km": 29.4760296015007
+            },
+            {
+              "seed": 29,
+              "draw_count": 32,
+              "center_east_north_km": [
+                289.30551455935284,
+                21.44949159259088
+              ],
+              "center_boundary_xy_km": [
+                71.74986683301636,
+                -55.593423941467954
+              ],
+              "predicted_signed_distance_km": 71.74986683301636,
+              "radius80_km": 23.206234017518916,
+              "area80_km2": 1691.839684064691,
+              "horizontal_error_km": 44.374213921779585,
+              "signed_distance_error_km": -1.1290351804460244,
+              "absolute_signed_distance_error_km": 1.1290351804460244,
+              "covered80": false,
+              "correct_side": true,
+              "energy_score_km": 33.724250960371776
+            },
+            {
+              "seed": 41,
+              "draw_count": 32,
+              "center_east_north_km": [
+                290.4213096451386,
+                22.8361772902715
+              ],
+              "center_boundary_xy_km": [
+                72.84811832338251,
+                -54.206738243787164
+              ],
+              "predicted_signed_distance_km": 72.84811832338251,
+              "radius80_km": 26.287080115624992,
+              "area80_km2": 2170.873764839024,
+              "horizontal_error_km": 45.74608198420247,
+              "signed_distance_error_km": -0.030783690079871917,
+              "absolute_signed_distance_error_km": 0.030783690079871917,
+              "covered80": false,
+              "correct_side": true,
+              "energy_score_km": 35.99129557984522
+            }
+          ],
+          "metrics": {
+            "absolute_signed_distance_error_km": 0.550204076346129,
+            "horizontal_error_km": 43.65802227829086,
+            "covered80": 0,
+            "area80_km2": 1832.1918236960612,
+            "signed_distance_error_km": -0.22300850400446848,
+            "correct_side": 1,
+            "energy_score_km": 33.0638587139059
+          }
+        }
+      },
+      "truth_signed_distance_km": 72.87890201346238,
+      "energy_score_km": {
+        "two_report_constant_velocity": 38.35014125996546,
+        "source_residual_resampling": 27.182060486822255,
+        "source_heading_aligned_flow": 33.0638587139059
+      },
+      "energy_score_reason": "Empirical energy score from saved endpoint draws. Constant velocity is a point mass.",
+      "provenance": "simulation_archive_replay"
+    }
+  }
+]

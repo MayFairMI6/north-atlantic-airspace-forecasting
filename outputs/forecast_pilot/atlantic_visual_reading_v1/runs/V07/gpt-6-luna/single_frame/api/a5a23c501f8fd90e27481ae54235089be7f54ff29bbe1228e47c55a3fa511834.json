@@ -1,0 +1,150 @@
+{
+  "version": 1,
+  "request_id": "visual-v1:V07:gpt-6-luna:single_frame",
+  "request_sha256": "a46e99d4f6b5b9f1487a02efaacb019ef8af3ca14c0925c6c37ca9f9b2b3f062",
+  "request": {
+    "agent_name": "Atlantic visual specialist",
+    "model": "gpt-6-luna",
+    "reasoning_effort": "low",
+    "max_output_tokens": 4096,
+    "prompt_sha256": "a22a1b3c8e266ff5831e97ca655550ed93de1eb2ac136148361031a78860eb1f",
+    "instructions_sha256": "adb197e42e2ea380721c9a4cfd2ef56ffad6b2e7105c3fa68ad98dac669177da",
+    "output_schema_sha256": "39bafe8ffda980840605bc18191164fa2eef1e5d94cb4303b773affa8f58ea3d",
+    "images": [
+      {
+        "position": 1,
+        "sha256": "a08ceb08937c7eb8d61594385178a8c13092a895d196951c6dc9cb4a1fb835e3",
+        "bytes": 80914,
+        "mime_type": "image/png",
+        "width_px": 1716,
+        "height_px": 1161,
+        "detail": "high"
+      }
+    ]
+  },
+  "runtime": {
+    "openai-agents": "0.26.2",
+    "openai": "3.63.0",
+    "pydantic": "2.14.4"
+  },
+  "pricing_source": "https://developers.openai.com/api/docs/pricing?latest-pricing=standard&latest-pricing-expanded=true",
+  "pricing_verified_on": "2026-12-04",
+  "endpoint": "https://api.openai.com/v1/responses",
+  "service_tier": "default",
+  "status": "completed",
+  "started_at": "2026-12-05T00:48:25.822821+00:00",
+  "provider_calls": [
+    {
+      "sequence": 1,
+      "role": "executor",
+      "status": "completed",
+      "requested_model": "gpt-6-luna",
+      "model": "gpt-6-luna",
+      "reasoning_effort": "low",
+      "max_output_tokens": 4096,
+      "service_tier": "default",
+      "wire_request_sha256": "451ed7778dc0897c388d9def7f38a63ea0c2d8034cb1aa82d13e1be3a8292066",
+      "input_images": [
+        {
+          "position": 1,
+          "sha256": "a08ceb08937c7eb8d61594385178a8c13092a895d196951c6dc9cb4a1fb835e3",
+          "bytes": 80914,
+          "mime_type": "image/png",
+          "width_px": 1716,
+          "height_px": 1161,
+          "detail": "high"
+        }
+      ],
+      "image_count": 1,
+      "client_request_id": "31f254e1-4463-41a8-9642-747411b4775f",
+      "started_at": "2026-12-05T00:48:25.836753+00:00",
+      "token_counts": {
+        "input_tokens": 2896,
+        "output_tokens": 314,
+        "total_tokens": 3210,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 2893,
+        "reasoning_tokens": 153,
+        "image_input_tokens": null
+      },
+      "estimated_cost_usd": 0.000518925,
+      "elapsed_s": 2.1744,
+      "http_status": 200,
+      "openai_request_id": "req_8472f4a3105c46cb9a7d18afea5a8289",
+      "response_id": "resp_036496ce73c0f4a9016b135f5a0a5c87d2bb1a886120e8e762",
+      "cost_nanodollars": 518925,
+      "reason": null,
+      "error_code": null
+    }
+  ],
+  "advisor_calls": [],
+  "output": {
+    "case_id": "V07",
+    "aircraft_id": "NAT0888",
+    "issue_time_s": 1540,
+    "boundary_side": "east",
+    "motion": "indeterminate",
+    "forecast_intersections": {
+      "two_report_constant_velocity": false,
+      "source_residual_resampling": false,
+      "source_heading_aligned_flow": false
+    },
+    "supporting_timestamps_s": [
+      1540
+    ],
+    "future_turn": "not_identifiable",
+    "evidence": "At 00:25:40 (1540 s), NAT0888’s displayed report is east of the x=0 boundary. Only one report timestamp is supplied, so its distance change cannot be compared; all three forecast disks remain east of the boundary. The map supplies prediction regions, not evidence of whether the aircraft will actually make the planned turn."
+  },
+  "executor_output": {
+    "case_id": "V07",
+    "aircraft_id": "NAT0888",
+    "issue_time_s": 1540,
+    "boundary_side": "east",
+    "motion": "indeterminate",
+    "forecast_intersections": {
+      "two_report_constant_velocity": false,
+      "source_residual_resampling": false,
+      "source_heading_aligned_flow": false
+    },
+    "supporting_timestamps_s": [
+      1540
+    ],
+    "future_turn": "not_identifiable",
+    "evidence": "At 00:25:40 (1540 s), NAT0888’s displayed report is east of the x=0 boundary. Only one report timestamp is supplied, so its distance change cannot be compared; all three forecast disks remain east of the boundary. The map supplies prediction regions, not evidence of whether the aircraft will actually make the planned turn."
+  },
+  "cache_hit": false,
+  "usage": {
+    "calls": 1,
+    "priced_calls": 1,
+    "unpriced_calls": 0,
+    "input_tokens": 2896,
+    "output_tokens": 314,
+    "total_tokens": 3210,
+    "cached_input_tokens": 0,
+    "cache_write_tokens": 2893,
+    "reasoning_tokens": 153,
+    "image_input_tokens": null,
+    "known_estimated_cost_usd": 0.000518925,
+    "estimated_cost_usd": 0.000518925,
+    "by_model": {
+      "gpt-6-luna": {
+        "calls": 1,
+        "priced_calls": 1,
+        "unpriced_calls": 0,
+        "input_tokens": 2896,
+        "output_tokens": 314,
+        "total_tokens": 3210,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 2893,
+        "reasoning_tokens": 153,
+        "image_input_tokens": null,
+        "known_estimated_cost_usd": 0.000518925,
+        "estimated_cost_usd": 0.000518925
+      }
+    }
+  },
+  "known_estimated_cost_usd": 0.000518925,
+  "estimated_cost_usd": 0.000518925,
+  "finished_at": "2026-12-05T00:48:28.017141+00:00",
+  "elapsed_s": 2.1903
+}

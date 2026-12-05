@@ -1,0 +1,120 @@
+{
+  "case_id": "V06",
+  "model": "gpt-6.2-astra",
+  "condition": "ordered_frames",
+  "status": "completed",
+  "output": {
+    "case_id": "V06",
+    "aircraft_id": "NAT9458",
+    "issue_time_s": 1200,
+    "boundary_side": "west",
+    "motion": "toward",
+    "forecast_intersections": {
+      "two_report_constant_velocity": true,
+      "source_residual_resampling": true,
+      "source_heading_aligned_flow": true
+    },
+    "supporting_timestamps_s": [
+      1080,
+      1140,
+      1200
+    ],
+    "future_turn": "not_identifiable",
+    "evidence": "The white report squares lie approximately 98, 83, and 69 km west of the boundary in time order. All three forecast disks span the boundary at issue. They are prediction regions, and no later aircraft report shows whether the planned turn occurs."
+  },
+  "provider_calls": [
+    {
+      "sequence": 1,
+      "role": "executor",
+      "status": "completed",
+      "requested_model": "gpt-6.2-astra",
+      "model": "gpt-6.2-astra",
+      "reasoning_effort": "medium",
+      "max_output_tokens": 4096,
+      "service_tier": "default",
+      "wire_request_sha256": "ca278f9ce9bb5c9818c3c7e902f5b06bd930f1aa54cd5b02cbaa1f094705ae1b",
+      "input_images": [
+        {
+          "position": 1,
+          "sha256": "7bcd055faa7e7412b410f9e65d3953bc615a40a13efe3d2029abe17d26f4592b",
+          "bytes": 55352,
+          "mime_type": "image/png",
+          "width_px": 1716,
+          "height_px": 1161,
+          "detail": "high"
+        },
+        {
+          "position": 2,
+          "sha256": "e03cdcd7f5eac87228f987014edbc02167d7019be7a3bc933fe40ff6f07b07be",
+          "bytes": 55330,
+          "mime_type": "image/png",
+          "width_px": 1716,
+          "height_px": 1161,
+          "detail": "high"
+        },
+        {
+          "position": 3,
+          "sha256": "b42cd0db1696e3580faf41fbf2e90348c6d6f2cbd0181349b164050cad32a987",
+          "bytes": 82497,
+          "mime_type": "image/png",
+          "width_px": 1716,
+          "height_px": 1161,
+          "detail": "high"
+        }
+      ],
+      "image_count": 3,
+      "client_request_id": "2a517e2f-8bc6-49b4-8ebf-3922506ad7ed",
+      "started_at": "2026-12-05T00:48:21.121306+00:00",
+      "token_counts": {
+        "input_tokens": 7757,
+        "output_tokens": 182,
+        "total_tokens": 7939,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 7692,
+        "reasoning_tokens": 0,
+        "image_input_tokens": null
+      },
+      "estimated_cost_usd": 0.08472,
+      "elapsed_s": 4.6793,
+      "http_status": 200,
+      "openai_request_id": "req_b5365b472f0749eb82bb09469ac60cb0",
+      "response_id": "resp_081acb954035364d016b135f55863087d2a9494f54f8385e6c",
+      "cost_nanodollars": 84720000,
+      "reason": null,
+      "error_code": null
+    }
+  ],
+  "usage": {
+    "calls": 1,
+    "priced_calls": 1,
+    "unpriced_calls": 0,
+    "input_tokens": 7757,
+    "output_tokens": 182,
+    "total_tokens": 7939,
+    "cached_input_tokens": 0,
+    "cache_write_tokens": 7692,
+    "reasoning_tokens": 0,
+    "image_input_tokens": null,
+    "known_estimated_cost_usd": 0.08472,
+    "estimated_cost_usd": 0.08472,
+    "by_model": {
+      "gpt-6.2-astra": {
+        "calls": 1,
+        "priced_calls": 1,
+        "unpriced_calls": 0,
+        "input_tokens": 7757,
+        "output_tokens": 182,
+        "total_tokens": 7939,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 7692,
+        "reasoning_tokens": 0,
+        "image_input_tokens": null,
+        "known_estimated_cost_usd": 0.08472,
+        "estimated_cost_usd": 0.08472
+      }
+    }
+  },
+  "elapsed_s": 4.6934,
+  "estimated_cost_usd": 0.08472,
+  "sdk_receipt_id": "visual-v1:V06:gpt-6.2-astra:ordered_frames"
+}

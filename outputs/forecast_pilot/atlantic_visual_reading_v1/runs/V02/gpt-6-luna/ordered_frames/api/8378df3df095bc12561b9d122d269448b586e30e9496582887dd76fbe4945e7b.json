@@ -1,0 +1,190 @@
+{
+  "version": 1,
+  "request_id": "visual-v1:V02:gpt-6-luna:ordered_frames",
+  "request_sha256": "057fab6fd10acbb2b26b0cadb1bf9d53b1051131e9b6b723b7f2dc20b407dcba",
+  "request": {
+    "agent_name": "Atlantic visual specialist",
+    "model": "gpt-6-luna",
+    "reasoning_effort": "low",
+    "max_output_tokens": 4096,
+    "prompt_sha256": "2f30c1100010ecb5f13ca9f982a7cb5b8e29437d6c8dff1679e5a18fc159e48d",
+    "instructions_sha256": "adb197e42e2ea380721c9a4cfd2ef56ffad6b2e7105c3fa68ad98dac669177da",
+    "output_schema_sha256": "39bafe8ffda980840605bc18191164fa2eef1e5d94cb4303b773affa8f58ea3d",
+    "images": [
+      {
+        "position": 1,
+        "sha256": "66ce99b9540a1c65bb2922a03ad186d1f6bfe08c23acbd075fa4e3a6614ec0a0",
+        "bytes": 50011,
+        "mime_type": "image/png",
+        "width_px": 1716,
+        "height_px": 1161,
+        "detail": "high"
+      },
+      {
+        "position": 2,
+        "sha256": "62acb334230d5bc9389ba8d149c4ddedbbb5e6ced659bb4aaaf5484986f03d46",
+        "bytes": 50008,
+        "mime_type": "image/png",
+        "width_px": 1716,
+        "height_px": 1161,
+        "detail": "high"
+      },
+      {
+        "position": 3,
+        "sha256": "58ec6f2d449d5b4509916a922ff7cc226d616efca597451e097e2a2da13e1ea5",
+        "bytes": 76343,
+        "mime_type": "image/png",
+        "width_px": 1716,
+        "height_px": 1161,
+        "detail": "high"
+      }
+    ]
+  },
+  "runtime": {
+    "openai-agents": "0.26.2",
+    "openai": "3.63.0",
+    "pydantic": "2.14.4"
+  },
+  "pricing_source": "https://developers.openai.com/api/docs/pricing?latest-pricing=standard&latest-pricing-expanded=true",
+  "pricing_verified_on": "2026-12-04",
+  "endpoint": "https://api.openai.com/v1/responses",
+  "service_tier": "default",
+  "status": "completed",
+  "started_at": "2026-12-05T00:47:48.632697+00:00",
+  "provider_calls": [
+    {
+      "sequence": 1,
+      "role": "executor",
+      "status": "completed",
+      "requested_model": "gpt-6-luna",
+      "model": "gpt-6-luna",
+      "reasoning_effort": "low",
+      "max_output_tokens": 4096,
+      "service_tier": "default",
+      "wire_request_sha256": "da45af07ba9868bfdd778e25a5030b956aa01da897585788313dd1e00f877f1b",
+      "input_images": [
+        {
+          "position": 1,
+          "sha256": "66ce99b9540a1c65bb2922a03ad186d1f6bfe08c23acbd075fa4e3a6614ec0a0",
+          "bytes": 50011,
+          "mime_type": "image/png",
+          "width_px": 1716,
+          "height_px": 1161,
+          "detail": "high"
+        },
+        {
+          "position": 2,
+          "sha256": "62acb334230d5bc9389ba8d149c4ddedbbb5e6ced659bb4aaaf5484986f03d46",
+          "bytes": 50008,
+          "mime_type": "image/png",
+          "width_px": 1716,
+          "height_px": 1161,
+          "detail": "high"
+        },
+        {
+          "position": 3,
+          "sha256": "58ec6f2d449d5b4509916a922ff7cc226d616efca597451e097e2a2da13e1ea5",
+          "bytes": 76343,
+          "mime_type": "image/png",
+          "width_px": 1716,
+          "height_px": 1161,
+          "detail": "high"
+        }
+      ],
+      "image_count": 3,
+      "client_request_id": "cf674e7d-8484-4c83-a0c9-d5811f0b10df",
+      "started_at": "2026-12-05T00:47:48.641769+00:00",
+      "token_counts": {
+        "input_tokens": 7692,
+        "output_tokens": 315,
+        "total_tokens": 8007,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 7689,
+        "reasoning_tokens": 145,
+        "image_input_tokens": null
+      },
+      "estimated_cost_usd": 0.001118925,
+      "elapsed_s": 2.9517,
+      "http_status": 200,
+      "openai_request_id": "req_e9ac0854d41940168ffbbdc01ad6efac",
+      "response_id": "resp_03751cbe8516feef016b135f34e2c887d2a4d59279b9cf3089",
+      "cost_nanodollars": 1118925,
+      "reason": null,
+      "error_code": null
+    }
+  ],
+  "advisor_calls": [],
+  "output": {
+    "case_id": "V02",
+    "aircraft_id": "NAT7096",
+    "issue_time_s": 1800,
+    "boundary_side": "west",
+    "motion": "away",
+    "forecast_intersections": {
+      "two_report_constant_velocity": false,
+      "source_residual_resampling": false,
+      "source_heading_aligned_flow": false
+    },
+    "supporting_timestamps_s": [
+      1740,
+      1770,
+      1800
+    ],
+    "future_turn": "not_identifiable",
+    "evidence": "Displayed reports place NAT7096 progressively farther west of the boundary at 1740, 1770, and 1800 seconds; its latest report is west of the boundary. At issue, all three forecast outlines remain west of and do not touch the boundary; they are predictions, not reports. The supplied evidence does not establish whether the aircraft will make the planned turn."
+  },
+  "executor_output": {
+    "case_id": "V02",
+    "aircraft_id": "NAT7096",
+    "issue_time_s": 1800,
+    "boundary_side": "west",
+    "motion": "away",
+    "forecast_intersections": {
+      "two_report_constant_velocity": false,
+      "source_residual_resampling": false,
+      "source_heading_aligned_flow": false
+    },
+    "supporting_timestamps_s": [
+      1740,
+      1770,
+      1800
+    ],
+    "future_turn": "not_identifiable",
+    "evidence": "Displayed reports place NAT7096 progressively farther west of the boundary at 1740, 1770, and 1800 seconds; its latest report is west of the boundary. At issue, all three forecast outlines remain west of and do not touch the boundary; they are predictions, not reports. The supplied evidence does not establish whether the aircraft will make the planned turn."
+  },
+  "cache_hit": false,
+  "usage": {
+    "calls": 1,
+    "priced_calls": 1,
+    "unpriced_calls": 0,
+    "input_tokens": 7692,
+    "output_tokens": 315,
+    "total_tokens": 8007,
+    "cached_input_tokens": 0,
+    "cache_write_tokens": 7689,
+    "reasoning_tokens": 145,
+    "image_input_tokens": null,
+    "known_estimated_cost_usd": 0.001118925,
+    "estimated_cost_usd": 0.001118925,
+    "by_model": {
+      "gpt-6-luna": {
+        "calls": 1,
+        "priced_calls": 1,
+        "unpriced_calls": 0,
+        "input_tokens": 7692,
+        "output_tokens": 315,
+        "total_tokens": 8007,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 7689,
+        "reasoning_tokens": 145,
+        "image_input_tokens": null,
+        "known_estimated_cost_usd": 0.001118925,
+        "estimated_cost_usd": 0.001118925
+      }
+    }
+  },
+  "known_estimated_cost_usd": 0.001118925,
+  "estimated_cost_usd": 0.001118925,
+  "finished_at": "2026-12-05T00:47:51.600149+00:00",
+  "elapsed_s": 2.9658
+}

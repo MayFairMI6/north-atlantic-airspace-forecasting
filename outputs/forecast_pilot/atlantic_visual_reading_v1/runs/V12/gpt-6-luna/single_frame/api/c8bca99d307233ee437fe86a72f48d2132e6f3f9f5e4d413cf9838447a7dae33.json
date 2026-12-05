@@ -1,0 +1,150 @@
+{
+  "version": 1,
+  "request_id": "visual-v1:V12:gpt-6-luna:single_frame",
+  "request_sha256": "5f373939d07c855a9a67f92ba10e848fa2bd5de205455248a1588a01c2e2e1a8",
+  "request": {
+    "agent_name": "Atlantic visual specialist",
+    "model": "gpt-6-luna",
+    "reasoning_effort": "low",
+    "max_output_tokens": 4096,
+    "prompt_sha256": "45993b8dad55cd32c5b3708ba404d16073b9b1cf6d34a9edf2ac6bf13aa0df6e",
+    "instructions_sha256": "adb197e42e2ea380721c9a4cfd2ef56ffad6b2e7105c3fa68ad98dac669177da",
+    "output_schema_sha256": "39bafe8ffda980840605bc18191164fa2eef1e5d94cb4303b773affa8f58ea3d",
+    "images": [
+      {
+        "position": 1,
+        "sha256": "07b0482b85780bca989f92ab0e79d2c8d3658db5d09b35453661fa92d0d444f4",
+        "bytes": 81651,
+        "mime_type": "image/png",
+        "width_px": 1716,
+        "height_px": 1161,
+        "detail": "high"
+      }
+    ]
+  },
+  "runtime": {
+    "openai-agents": "0.26.2",
+    "openai": "3.63.0",
+    "pydantic": "2.14.4"
+  },
+  "pricing_source": "https://developers.openai.com/api/docs/pricing?latest-pricing=standard&latest-pricing-expanded=true",
+  "pricing_verified_on": "2026-12-04",
+  "endpoint": "https://api.openai.com/v1/responses",
+  "service_tier": "default",
+  "status": "completed",
+  "started_at": "2026-12-05T00:48:59.827220+00:00",
+  "provider_calls": [
+    {
+      "sequence": 1,
+      "role": "executor",
+      "status": "completed",
+      "requested_model": "gpt-6-luna",
+      "model": "gpt-6-luna",
+      "reasoning_effort": "low",
+      "max_output_tokens": 4096,
+      "service_tier": "default",
+      "wire_request_sha256": "9819b07c98bf6eae859bac51f64d06f151a3352bec5801019906eff40390f37d",
+      "input_images": [
+        {
+          "position": 1,
+          "sha256": "07b0482b85780bca989f92ab0e79d2c8d3658db5d09b35453661fa92d0d444f4",
+          "bytes": 81651,
+          "mime_type": "image/png",
+          "width_px": 1716,
+          "height_px": 1161,
+          "detail": "high"
+        }
+      ],
+      "image_count": 1,
+      "client_request_id": "c82e9382-e518-4cfe-9829-d08143d22bf1",
+      "started_at": "2026-12-05T00:48:59.860034+00:00",
+      "token_counts": {
+        "input_tokens": 2896,
+        "output_tokens": 317,
+        "total_tokens": 3213,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 2893,
+        "reasoning_tokens": 158,
+        "image_input_tokens": null
+      },
+      "estimated_cost_usd": 0.000520425,
+      "elapsed_s": 2.3706,
+      "http_status": 200,
+      "openai_request_id": "req_befabc88b63f46b5bed4e17ffeadad95",
+      "response_id": "resp_01025684093c0ec8016b135f7c184887d280b57bc76aeafd49",
+      "cost_nanodollars": 520425,
+      "reason": null,
+      "error_code": null
+    }
+  ],
+  "advisor_calls": [],
+  "output": {
+    "case_id": "V12",
+    "aircraft_id": "NAT9823",
+    "issue_time_s": 1800,
+    "boundary_side": "west",
+    "motion": "indeterminate",
+    "forecast_intersections": {
+      "two_report_constant_velocity": false,
+      "source_residual_resampling": false,
+      "source_heading_aligned_flow": false
+    },
+    "supporting_timestamps_s": [
+      1800
+    ],
+    "future_turn": "not_identifiable",
+    "evidence": "At 1800 s, the displayed NAT9823 report is west of the dashed boundary; no earlier report is supplied for comparing distance. All three forecast disks remain west of and do not touch the boundary. The map gives predictions, but no evidence of the aircraft’s actual post-issue path, so whether it will turn is not identifiable."
+  },
+  "executor_output": {
+    "case_id": "V12",
+    "aircraft_id": "NAT9823",
+    "issue_time_s": 1800,
+    "boundary_side": "west",
+    "motion": "indeterminate",
+    "forecast_intersections": {
+      "two_report_constant_velocity": false,
+      "source_residual_resampling": false,
+      "source_heading_aligned_flow": false
+    },
+    "supporting_timestamps_s": [
+      1800
+    ],
+    "future_turn": "not_identifiable",
+    "evidence": "At 1800 s, the displayed NAT9823 report is west of the dashed boundary; no earlier report is supplied for comparing distance. All three forecast disks remain west of and do not touch the boundary. The map gives predictions, but no evidence of the aircraft’s actual post-issue path, so whether it will turn is not identifiable."
+  },
+  "cache_hit": false,
+  "usage": {
+    "calls": 1,
+    "priced_calls": 1,
+    "unpriced_calls": 0,
+    "input_tokens": 2896,
+    "output_tokens": 317,
+    "total_tokens": 3213,
+    "cached_input_tokens": 0,
+    "cache_write_tokens": 2893,
+    "reasoning_tokens": 158,
+    "image_input_tokens": null,
+    "known_estimated_cost_usd": 0.000520425,
+    "estimated_cost_usd": 0.000520425,
+    "by_model": {
+      "gpt-6-luna": {
+        "calls": 1,
+        "priced_calls": 1,
+        "unpriced_calls": 0,
+        "input_tokens": 2896,
+        "output_tokens": 317,
+        "total_tokens": 3213,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 2893,
+        "reasoning_tokens": 158,
+        "image_input_tokens": null,
+        "known_estimated_cost_usd": 0.000520425,
+        "estimated_cost_usd": 0.000520425
+      }
+    }
+  },
+  "known_estimated_cost_usd": 0.000520425,
+  "estimated_cost_usd": 0.000520425,
+  "finished_at": "2026-12-05T00:49:02.235337+00:00",
+  "elapsed_s": 2.4041
+}

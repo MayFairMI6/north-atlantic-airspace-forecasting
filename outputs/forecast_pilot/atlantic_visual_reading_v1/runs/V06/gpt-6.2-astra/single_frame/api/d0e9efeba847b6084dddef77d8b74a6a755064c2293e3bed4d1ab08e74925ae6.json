@@ -1,0 +1,150 @@
+{
+  "version": 1,
+  "request_id": "visual-v1:V06:gpt-6.2-astra:single_frame",
+  "request_sha256": "d086ee0ebdf7b3e02dc0145fbcb4c968e91d555dae8bb98e19ebbe99b837a994",
+  "request": {
+    "agent_name": "Atlantic visual specialist",
+    "model": "gpt-6.2-astra",
+    "reasoning_effort": "medium",
+    "max_output_tokens": 4096,
+    "prompt_sha256": "48b499223b2562bb4a8a34224426bec4f5bf6e3c46e9a62737a1c61fa15e9a60",
+    "instructions_sha256": "adb197e42e2ea380721c9a4cfd2ef56ffad6b2e7105c3fa68ad98dac669177da",
+    "output_schema_sha256": "39bafe8ffda980840605bc18191164fa2eef1e5d94cb4303b773affa8f58ea3d",
+    "images": [
+      {
+        "position": 1,
+        "sha256": "b42cd0db1696e3580faf41fbf2e90348c6d6f2cbd0181349b164050cad32a987",
+        "bytes": 82497,
+        "mime_type": "image/png",
+        "width_px": 1716,
+        "height_px": 1161,
+        "detail": "high"
+      }
+    ]
+  },
+  "runtime": {
+    "openai-agents": "0.26.2",
+    "openai": "3.63.0",
+    "pydantic": "2.14.4"
+  },
+  "pricing_source": "https://developers.openai.com/api/docs/pricing?latest-pricing=standard&latest-pricing-expanded=true",
+  "pricing_verified_on": "2026-12-04",
+  "endpoint": "https://api.openai.com/v1/responses",
+  "service_tier": "default",
+  "status": "completed",
+  "started_at": "2026-12-05T00:48:13.382018+00:00",
+  "provider_calls": [
+    {
+      "sequence": 1,
+      "role": "executor",
+      "status": "completed",
+      "requested_model": "gpt-6.2-astra",
+      "model": "gpt-6.2-astra",
+      "reasoning_effort": "medium",
+      "max_output_tokens": 4096,
+      "service_tier": "default",
+      "wire_request_sha256": "b222e42740526d7b113342f3df80e830dce25a516418c72c6bc36d7e5be3b597",
+      "input_images": [
+        {
+          "position": 1,
+          "sha256": "b42cd0db1696e3580faf41fbf2e90348c6d6f2cbd0181349b164050cad32a987",
+          "bytes": 82497,
+          "mime_type": "image/png",
+          "width_px": 1716,
+          "height_px": 1161,
+          "detail": "high"
+        }
+      ],
+      "image_count": 1,
+      "client_request_id": "a48dc1de-8d5f-41ea-9059-ee2ea258ecb3",
+      "started_at": "2026-12-05T00:48:13.391164+00:00",
+      "token_counts": {
+        "input_tokens": 2961,
+        "output_tokens": 194,
+        "total_tokens": 3155,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 2896,
+        "reasoning_tokens": 0,
+        "image_input_tokens": null
+      },
+      "estimated_cost_usd": 0.03724,
+      "elapsed_s": 5.007,
+      "http_status": 200,
+      "openai_request_id": "req_fd92f7b066ce4f31959aa1a7bd34ea24",
+      "response_id": "resp_097d2f803978df3d016b135f4de20487d2a4a55641cb83a7a3",
+      "cost_nanodollars": 37240000,
+      "reason": null,
+      "error_code": null
+    }
+  ],
+  "advisor_calls": [],
+  "output": {
+    "case_id": "V06",
+    "aircraft_id": "NAT9458",
+    "issue_time_s": 1200,
+    "boundary_side": "west",
+    "motion": "indeterminate",
+    "forecast_intersections": {
+      "two_report_constant_velocity": true,
+      "source_residual_resampling": true,
+      "source_heading_aligned_flow": true
+    },
+    "supporting_timestamps_s": [
+      1200
+    ],
+    "future_turn": "not_identifiable",
+    "evidence": "At 1200 s, the square labeled NAT9458 is about 69 km west of the boundary meridian. It is the only displayed report, so no change in distance can be measured. All three forecast disks extend across the meridian. They are predictions, not later reports, so they cannot establish whether the aircraft will take the planned turn."
+  },
+  "executor_output": {
+    "case_id": "V06",
+    "aircraft_id": "NAT9458",
+    "issue_time_s": 1200,
+    "boundary_side": "west",
+    "motion": "indeterminate",
+    "forecast_intersections": {
+      "two_report_constant_velocity": true,
+      "source_residual_resampling": true,
+      "source_heading_aligned_flow": true
+    },
+    "supporting_timestamps_s": [
+      1200
+    ],
+    "future_turn": "not_identifiable",
+    "evidence": "At 1200 s, the square labeled NAT9458 is about 69 km west of the boundary meridian. It is the only displayed report, so no change in distance can be measured. All three forecast disks extend across the meridian. They are predictions, not later reports, so they cannot establish whether the aircraft will take the planned turn."
+  },
+  "cache_hit": false,
+  "usage": {
+    "calls": 1,
+    "priced_calls": 1,
+    "unpriced_calls": 0,
+    "input_tokens": 2961,
+    "output_tokens": 194,
+    "total_tokens": 3155,
+    "cached_input_tokens": 0,
+    "cache_write_tokens": 2896,
+    "reasoning_tokens": 0,
+    "image_input_tokens": null,
+    "known_estimated_cost_usd": 0.03724,
+    "estimated_cost_usd": 0.03724,
+    "by_model": {
+      "gpt-6.2-astra": {
+        "calls": 1,
+        "priced_calls": 1,
+        "unpriced_calls": 0,
+        "input_tokens": 2961,
+        "output_tokens": 194,
+        "total_tokens": 3155,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 2896,
+        "reasoning_tokens": 0,
+        "image_input_tokens": null,
+        "known_estimated_cost_usd": 0.03724,
+        "estimated_cost_usd": 0.03724
+      }
+    }
+  },
+  "known_estimated_cost_usd": 0.03724,
+  "estimated_cost_usd": 0.03724,
+  "finished_at": "2026-12-05T00:48:18.403959+00:00",
+  "elapsed_s": 5.0203
+}

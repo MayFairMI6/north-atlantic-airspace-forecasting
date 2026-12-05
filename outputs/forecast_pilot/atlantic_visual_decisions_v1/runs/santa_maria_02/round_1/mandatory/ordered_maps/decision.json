@@ -1,0 +1,60 @@
+{
+  "case_id": "santa_maria_02",
+  "round": 1,
+  "policy": "mandatory",
+  "modality": "ordered_maps",
+  "proposals_sha256": "3221005a2d1c0e87a00ed02b864cf91d3af16ea33dfad115a421af2dc70575c4",
+  "request_id": "visual-decision-v1:santa_maria_02:1:mandatory:ordered_maps",
+  "receipt_sha256": "cb496cf9c8246753c054ed83e1e06a169457ee38719437d9f0a5a9f27d522e43",
+  "provisional_pair": [
+    "E1_steady",
+    "W1_gusts"
+  ],
+  "consultation": {
+    "question": "Which two distinct candidates would you choose to represent the eight-scenario mean signed interaction? Identify at least one relevant geometric observation from the issue-time evidence with its frame ID and candidate ID. Explain how it bears on your recommendation and what the frames leave uncertain.",
+    "recorded_tool_question": "Which two distinct candidates would you choose to represent the eight-scenario mean signed interaction? Identify at least one relevant geometric observation from the issue-time evidence with its frame ID and candidate ID. Explain how it bears on your recommendation and what the frames leave uncertain.",
+    "question_verbatim": true,
+    "provisional_pair": [
+      "E1_steady",
+      "W1_gusts"
+    ],
+    "reply": {
+      "first": "W1_steady",
+      "second": "E2_gusts",
+      "rationale": "I would use this cross-wind, opposing-direction pair as a cautious, geometrically diverse proxy for the eight-candidate mean, rather than selecting for a large predicted effect. At issue, the forecast outlines appear separate from the boundary; the frames therefore do not indicate an obvious boundary-crossing distinction between these choices. The signed interactions are sealed, so this is a representative-sampling judgment, not a claim that this pair minimizes the actual mean error. Issue-time evidence cannot establish target-time positions or realized maneuver and interaction outcomes.",
+      "claims": [
+        {
+          "feature": "boundary_side",
+          "candidate_id": "W1_steady",
+          "frame_id": "steady_1500",
+          "value": "east"
+        },
+        {
+          "feature": "forecast_intersection",
+          "candidate_id": "W1_steady",
+          "frame_id": "steady_1500",
+          "value": "separate"
+        },
+        {
+          "feature": "forecast_intersection",
+          "candidate_id": "E2_gusts",
+          "frame_id": "gusts_1500",
+          "value": "separate"
+        }
+      ]
+    },
+    "tool_call_id": "call_a80b65f93c974aa68bd9d706f8f03abc"
+  },
+  "final_pair": [
+    "W1_steady",
+    "E2_gusts"
+  ],
+  "changed_mind": true,
+  "rationale": "I retain the aim of choosing a geometrically diverse, cross-wind pair, but change both IDs following the specialist\u2019s issue-time evidence: W1_steady is east of the boundary with a forecast intersection marked separate in steady_1500, and E2_gusts also has a separate forecast intersection in gusts_1500. This supports a cautious representative-sampling choice, not a claim about the sealed interactions or which pair minimizes the actual loss. Issue-time frames do not establish target-time positions or realized outcomes.",
+  "cell_provider_calls": 3,
+  "cell_elapsed_s": 7.2354,
+  "cell_estimated_cost_usd": 0.002579825,
+  "shared_proposal_call_count": 2,
+  "attributed_elapsed_s": 8.910925,
+  "attributed_estimated_cost_usd": 0.00271975
+}

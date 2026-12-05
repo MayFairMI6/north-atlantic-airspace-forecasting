@@ -1,0 +1,77 @@
+{
+  "case": "new_york_santa_maria",
+  "issue_min": 20,
+  "target_min": 30,
+  "age_0": {
+    "case_id": "new_york_santa_maria__p7__steady__E1__age00",
+    "report_age_min": 0,
+    "report_minutes": [
+      10,
+      15,
+      20
+    ],
+    "lead_from_latest_report_min": 10,
+    "methods": {
+      "two_report_constant_velocity": {
+        "absolute_signed_distance_error_km": 3.8479209198062634,
+        "horizontal_error_km": 25.39441144508538,
+        "covered80": 0,
+        "area80_km2": 1844.637806651039,
+        "energy_score_km": 25.39441144508539
+      },
+      "source_residual_resampling": {
+        "absolute_signed_distance_error_km": 2.0683909311798843,
+        "horizontal_error_km": 24.389701249341595,
+        "covered80": 0,
+        "area80_km2": 1498.2673724631895,
+        "energy_score_km": 19.73640593646796
+      },
+      "source_heading_aligned_flow": {
+        "absolute_signed_distance_error_km": 1.6695425110476165,
+        "horizontal_error_km": 27.271441176318994,
+        "covered80": 0,
+        "area80_km2": 1832.1918236960612,
+        "energy_score_km": 22.62129987085322
+      }
+    }
+  },
+  "age_10": {
+    "case_id": "new_york_santa_maria__p7__steady__E1__age10",
+    "report_age_min": 10,
+    "report_minutes": [
+      0,
+      5,
+      10
+    ],
+    "lead_from_latest_report_min": 20,
+    "methods": {
+      "two_report_constant_velocity": {
+        "absolute_signed_distance_error_km": 3.53545344458076,
+        "horizontal_error_km": 30.128193286514392,
+        "covered80": 0,
+        "area80_km2": 1844.637806651039,
+        "energy_score_km": 30.128193286514396
+      },
+      "source_residual_resampling": {
+        "absolute_signed_distance_error_km": 0.005835464157925685,
+        "horizontal_error_km": 28.261806272904863,
+        "covered80": 0,
+        "area80_km2": 1498.2673724631895,
+        "energy_score_km": 19.167522162364023
+      },
+      "source_heading_aligned_flow": {
+        "absolute_signed_distance_error_km": 0.6969563691914425,
+        "horizontal_error_km": 35.33248573491037,
+        "covered80": 0,
+        "area80_km2": 1832.1918236960612,
+        "energy_score_km": 24.821731322548647
+      }
+    }
+  },
+  "source_type": "simulation_archive_replay",
+  "shared_scoring_endpoint": true,
+  "supports_live_validation": false,
+  "supports_population_calibration": false,
+  "flow_horizontal_error_change_km": 8.061044558591377,
+  "interpretation": "In this simulated replay, the age-10 view uses reports 0, 5, and 10 and forecasts 20 minutes from its latest report, versus reports 10, 15, and 20 and a 10-minute lead for age 0. The flow method's horizontal error increased by 8.0610 km; the two views score against the same endpoint, and this single endpoint does not establish population calibration or live-flight performance."
+}

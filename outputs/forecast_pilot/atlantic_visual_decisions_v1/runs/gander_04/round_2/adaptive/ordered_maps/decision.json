@@ -1,0 +1,54 @@
+{
+  "case_id": "gander_04",
+  "round": 2,
+  "policy": "adaptive",
+  "modality": "ordered_maps",
+  "proposals_sha256": "ba9f3c82cf8668c869f1dcfd28c692f4d11d78d7e5a0c02d185a7a35f99f163d",
+  "request_id": "visual-decision-v1:gander_04:2:adaptive:ordered_maps",
+  "receipt_sha256": "b75bcd1cdbdb4209a7f6ffb7ee74cc93a7948e4ec74095cd50d4520e9b87eacb",
+  "provisional_pair": [
+    "E2_steady",
+    "W1_gusts"
+  ],
+  "consultation": {
+    "question": "Which two distinct candidates would you choose to represent the eight-scenario mean signed interaction? Identify at least one relevant geometric observation from the issue-time evidence with its frame ID and candidate ID. Explain how it bears on your recommendation and what the frames leave uncertain.",
+    "recorded_tool_question": "Which two distinct candidates would you choose to represent the eight-scenario mean signed interaction? Identify at least one relevant geometric observation from the issue-time evidence with its frame ID and candidate ID. Explain how it bears on your recommendation and what the frames leave uncertain.",
+    "question_verbatim": true,
+    "provisional_pair": [
+      "E2_steady",
+      "W1_gusts"
+    ],
+    "reply": {
+      "first": "E1_steady",
+      "second": "W1_steady",
+      "rationale": "I recommend this pair as a deliberately balanced, not extremal, sample: it includes opposing eastbound and westbound cases under the same wind. That is a reasonable hedge for representing a signed mean, but the frames do not reveal the sealed interactions, so they cannot establish that this pair minimizes mean error.",
+      "claims": [
+        {
+          "feature": "boundary_side",
+          "candidate_id": "E1_steady",
+          "frame_id": "steady_1500",
+          "value": "west"
+        },
+        {
+          "feature": "distance_trend",
+          "candidate_id": "W1_steady",
+          "frame_id": "steady_1500",
+          "value": "toward"
+        }
+      ]
+    },
+    "tool_call_id": "call_9df69a9979814d7fbe75ff57e67e4dca"
+  },
+  "final_pair": [
+    "E1_steady",
+    "W1_steady"
+  ],
+  "changed_mind": true,
+  "rationale": "I provisionally chose an eastbound/westbound pair spanning wind conditions. After consultation, I changed to E1_steady and W1_steady: they preserve opposing headings while matching the wind condition, a defensible hedge for representing a signed mean. The issue-time evidence includes W1_steady moving toward the boundary in frame steady_1500; E1_steady is identified as west of the boundary in that frame. These geometric cues do not reveal the sealed interactions or establish which pair minimizes the mean error. Issue-time evidence and predictions are not observations at the target.",
+  "cell_provider_calls": 3,
+  "cell_elapsed_s": 8.1364,
+  "cell_estimated_cost_usd": 0.002748025,
+  "shared_proposal_call_count": 2,
+  "attributed_elapsed_s": 9.724325,
+  "attributed_estimated_cost_usd": 0.002884375
+}

@@ -1,0 +1,54 @@
+{
+  "case_id": "santa_maria_03",
+  "round": 2,
+  "policy": "mandatory",
+  "modality": "numeric",
+  "proposals_sha256": "b177bd18942a133cd9285261a5446ccaab7b2841ac49bcd97bc0a9bb6517ded2",
+  "request_id": "visual-decision-v1:santa_maria_03:2:mandatory:numeric",
+  "receipt_sha256": "9971358ba0cca6358a81a42e8a9de014d80b5354e4bdd8b427abe49d3b7df27d",
+  "provisional_pair": [
+    "E1_steady",
+    "W1_gusts"
+  ],
+  "consultation": {
+    "question": "Which two distinct candidates would you choose to represent the eight-scenario mean signed interaction? Identify at least one relevant geometric observation from the issue-time evidence with its frame ID and candidate ID. Explain how it bears on your recommendation and what the frames leave uncertain.",
+    "recorded_tool_question": "Which two distinct candidates would you choose to represent the eight-scenario mean signed interaction? Identify at least one relevant geometric observation from the issue-time evidence with its frame ID and candidate ID. Explain how it bears on your recommendation and what the frames leave uncertain.",
+    "question_verbatim": true,
+    "provisional_pair": [
+      "E1_steady",
+      "W1_gusts"
+    ],
+    "reply": {
+      "first": "E2_steady",
+      "second": "W2_gusts",
+      "rationale": "I would choose one candidate from each wind group and opposite travel directions as a pragmatic, geometrically varied pair\u2014not because the issue-time frames establish that their sealed interactions average to the eight-candidate mean. For example, E2_steady\u2019s marker moves toward the boundary in the steady reports, while W2_gusts\u2019 marker moves toward it in the gusts reports. The issue forecasts place these eastbound and westbound candidates on opposite sides of the boundary, respectively. These are issue-time observations and forecast geometry only; they do not reveal the realized post-issue turns, target-time errors, or signed interactions, so representativeness of the mean remains uncertain.",
+      "claims": [
+        {
+          "feature": "distance_trend",
+          "candidate_id": "E2_steady",
+          "frame_id": "steady_1500",
+          "value": "toward"
+        },
+        {
+          "feature": "boundary_side",
+          "candidate_id": "W2_gusts",
+          "frame_id": "gusts_1500",
+          "value": "east"
+        }
+      ]
+    },
+    "tool_call_id": "call_0ae0ffd0edac46b780373b8474c51a8b"
+  },
+  "final_pair": [
+    "E2_steady",
+    "W2_gusts"
+  ],
+  "changed_mind": true,
+  "rationale": "I changed the provisional pair to the specialist\u2019s recommendation, retaining one candidate from each wind regime and opposite travel directions. Issue-time evidence notes E2_steady moving toward the boundary in frame steady_1500 and W2_gusts on the east side in frame gusts_1500. This provides geometric variety, but the frames show issue-time geometry and forecasts\u2014not target-time observations or the sealed signed interactions\u2014so they cannot establish how closely this pair\u2019s mean matches the eight-candidate mean.",
+  "cell_provider_calls": 3,
+  "cell_elapsed_s": 8.5394,
+  "cell_estimated_cost_usd": 0.001126,
+  "shared_proposal_call_count": 2,
+  "attributed_elapsed_s": 10.345075000000001,
+  "attributed_estimated_cost_usd": 0.00127005
+}

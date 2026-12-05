@@ -1,0 +1,134 @@
+{
+  "version": 1,
+  "request_id": "visual-v1:V01:gpt-6-luna:numeric",
+  "request_sha256": "4499d4358b7c2f668ea47aab22b8db7afc508d49fe93515da3dafe8d4077d666",
+  "request": {
+    "agent_name": "Atlantic visual specialist",
+    "model": "gpt-6-luna",
+    "reasoning_effort": "low",
+    "max_output_tokens": 4096,
+    "prompt_sha256": "0424c09ccc1dc3ae5c4ca1cdb649278360b86b80555b5e4023979ae654699b04",
+    "instructions_sha256": "adb197e42e2ea380721c9a4cfd2ef56ffad6b2e7105c3fa68ad98dac669177da",
+    "output_schema_sha256": "39bafe8ffda980840605bc18191164fa2eef1e5d94cb4303b773affa8f58ea3d",
+    "images": []
+  },
+  "runtime": {
+    "openai-agents": "0.26.2",
+    "openai": "3.63.0",
+    "pydantic": "2.14.4"
+  },
+  "pricing_source": "https://developers.openai.com/api/docs/pricing?latest-pricing=standard&latest-pricing-expanded=true",
+  "pricing_verified_on": "2026-12-04",
+  "endpoint": "https://api.openai.com/v1/responses",
+  "service_tier": "default",
+  "status": "completed",
+  "started_at": "2026-12-05T00:47:44.085929+00:00",
+  "provider_calls": [
+    {
+      "sequence": 1,
+      "role": "executor",
+      "status": "completed",
+      "requested_model": "gpt-6-luna",
+      "model": "gpt-6-luna",
+      "reasoning_effort": "low",
+      "max_output_tokens": 4096,
+      "service_tier": "default",
+      "wire_request_sha256": "1179744e30420b7f92ca828f714e5b3b0e06785f84a41693c70708e2740df8de",
+      "input_images": [],
+      "image_count": 0,
+      "client_request_id": "3b95b9ce-8d09-4a0b-a48e-1b8221b3f6eb",
+      "started_at": "2026-12-05T00:47:44.095918+00:00",
+      "token_counts": {
+        "input_tokens": 895,
+        "output_tokens": 312,
+        "total_tokens": 1207,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": 132,
+        "image_input_tokens": null
+      },
+      "estimated_cost_usd": 0.0002455,
+      "elapsed_s": 2.5027,
+      "http_status": 200,
+      "openai_request_id": "req_a13ecee282334b18b42190e8751ac1a7",
+      "response_id": "resp_0c8ffbd1f6660e31016b135f306e2c87d28316455481720618",
+      "cost_nanodollars": 245500,
+      "reason": null,
+      "error_code": null
+    }
+  ],
+  "advisor_calls": [],
+  "output": {
+    "case_id": "V01",
+    "aircraft_id": "NAT0519",
+    "issue_time_s": 1200,
+    "boundary_side": "west",
+    "motion": "toward",
+    "forecast_intersections": {
+      "two_report_constant_velocity": false,
+      "source_residual_resampling": false,
+      "source_heading_aligned_flow": false
+    },
+    "supporting_timestamps_s": [
+      1080,
+      1140,
+      1200
+    ],
+    "future_turn": "not_identifiable",
+    "evidence": "NAT0519’s displayed reports are west of the boundary at −137.4, −122.8, and −108.1 km east, so its absolute distance decreases monotonically through the reports. At issue, each forecast disk’s eastern extent remains west of the boundary; these are predictions, not aircraft reports. The supplied evidence contains no post-issue observation establishing whether the aircraft will take the planned turn."
+  },
+  "executor_output": {
+    "case_id": "V01",
+    "aircraft_id": "NAT0519",
+    "issue_time_s": 1200,
+    "boundary_side": "west",
+    "motion": "toward",
+    "forecast_intersections": {
+      "two_report_constant_velocity": false,
+      "source_residual_resampling": false,
+      "source_heading_aligned_flow": false
+    },
+    "supporting_timestamps_s": [
+      1080,
+      1140,
+      1200
+    ],
+    "future_turn": "not_identifiable",
+    "evidence": "NAT0519’s displayed reports are west of the boundary at −137.4, −122.8, and −108.1 km east, so its absolute distance decreases monotonically through the reports. At issue, each forecast disk’s eastern extent remains west of the boundary; these are predictions, not aircraft reports. The supplied evidence contains no post-issue observation establishing whether the aircraft will take the planned turn."
+  },
+  "cache_hit": false,
+  "usage": {
+    "calls": 1,
+    "priced_calls": 1,
+    "unpriced_calls": 0,
+    "input_tokens": 895,
+    "output_tokens": 312,
+    "total_tokens": 1207,
+    "cached_input_tokens": 0,
+    "cache_write_tokens": 0,
+    "reasoning_tokens": 132,
+    "image_input_tokens": null,
+    "known_estimated_cost_usd": 0.0002455,
+    "estimated_cost_usd": 0.0002455,
+    "by_model": {
+      "gpt-6-luna": {
+        "calls": 1,
+        "priced_calls": 1,
+        "unpriced_calls": 0,
+        "input_tokens": 895,
+        "output_tokens": 312,
+        "total_tokens": 1207,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": 132,
+        "image_input_tokens": null,
+        "known_estimated_cost_usd": 0.0002455,
+        "estimated_cost_usd": 0.0002455
+      }
+    }
+  },
+  "known_estimated_cost_usd": 0.0002455,
+  "estimated_cost_usd": 0.0002455,
+  "finished_at": "2026-12-05T00:47:46.604075+00:00",
+  "elapsed_s": 2.516
+}

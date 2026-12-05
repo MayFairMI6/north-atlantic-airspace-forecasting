@@ -1,0 +1,504 @@
+[
+  {
+    "role": "single",
+    "tool": "load_scenario",
+    "arguments": {},
+    "result": {
+      "case": "new_york_santa_maria",
+      "boundary": "New York Oceanic East\u2013Santa Maria",
+      "role": "focal",
+      "flight_id": "new_york_santa_maria__p7__steady__E1",
+      "profile_index": 7,
+      "profile_seed": 113,
+      "weather": "steady",
+      "aircraft": "E1",
+      "direction": "eastbound",
+      "age_minutes": [
+        0,
+        10
+      ],
+      "issue_min": 20,
+      "target_min": 30,
+      "boundary_lon_deg": -40,
+      "boundary_lat_deg": 36,
+      "provenance": "simulation_archive_replay",
+      "live_data": false
+    }
+  },
+  {
+    "role": "single",
+    "tool": "observe",
+    "arguments": {
+      "age": 0
+    },
+    "result": {
+      "case": "new_york_santa_maria",
+      "case_id": "new_york_santa_maria__p7__steady__E1__age00",
+      "age_min": 0,
+      "issue_min": 20,
+      "target_min": 30,
+      "report_minutes": [
+        10,
+        15,
+        20
+      ],
+      "latest_report_min": 20,
+      "reports": [
+        {
+          "minute": 10,
+          "lat_lon": [
+            35.319309671087716,
+            -42.72439833557947
+          ],
+          "flight_level": 350.0,
+          "position_east_north_km": [
+            -156.94273,
+            -2.96153
+          ]
+        },
+        {
+          "minute": 15,
+          "lat_lon": [
+            35.33572643448642,
+            -41.85942124391771
+          ],
+          "flight_level": 350.0,
+          "position_east_north_km": [
+            -78.49034,
+            -1.13607
+          ]
+        },
+        {
+          "minute": 20,
+          "lat_lon": [
+            35.34594337941208,
+            -40.994025706875476
+          ],
+          "flight_level": 350.0,
+          "position_east_north_km": [
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "origin_lat_lon": [
+        35.34594337941208,
+        -40.994025706875476
+      ],
+      "constant_velocity_east_north_km": [
+        156.98069,
+        2.27214
+      ],
+      "forecast_frame": "Latest-report latitude and longitude, with heading columns forward and left",
+      "provenance": "simulation_archive_replay"
+    }
+  },
+  {
+    "role": "single",
+    "tool": "observe",
+    "arguments": {
+      "age": 10
+    },
+    "result": {
+      "case": "new_york_santa_maria",
+      "case_id": "new_york_santa_maria__p7__steady__E1__age10",
+      "age_min": 10,
+      "issue_min": 20,
+      "target_min": 30,
+      "report_minutes": [
+        0,
+        5,
+        10
+      ],
+      "latest_report_min": 10,
+      "reports": [
+        {
+          "minute": 0,
+          "lat_lon": [
+            35.26794942300098,
+            -44.45255528142982
+          ],
+          "flight_level": 350.0,
+          "position_east_north_km": [
+            -156.79343,
+            -5.711
+          ]
+        },
+        {
+          "minute": 5,
+          "lat_lon": [
+            35.296705651429754,
+            -43.58882089647841
+          ],
+          "flight_level": 350.0,
+          "position_east_north_km": [
+            -78.42793,
+            -2.51345
+          ]
+        },
+        {
+          "minute": 10,
+          "lat_lon": [
+            35.319309671087716,
+            -42.72439833557947
+          ],
+          "flight_level": 350.0,
+          "position_east_north_km": [
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "origin_lat_lon": [
+        35.319309671087716,
+        -42.72439833557947
+      ],
+      "constant_velocity_east_north_km": [
+        313.71174,
+        10.05381
+      ],
+      "forecast_frame": "Latest-report latitude and longitude, with heading columns forward and left",
+      "provenance": "simulation_archive_replay"
+    }
+  },
+  {
+    "role": "single",
+    "tool": "forecast",
+    "arguments": {
+      "age": 0
+    },
+    "result": {
+      "case": "new_york_santa_maria",
+      "case_id": "new_york_santa_maria__p7__steady__E1__age00",
+      "age_min": 0,
+      "issue_min": 20,
+      "target_min": 30,
+      "methods": {
+        "two_report_constant_velocity": {
+          "valid": true,
+          "predictions": [
+            {
+              "seed": null,
+              "center_east_north_km": [
+                156.98068506593515,
+                2.2721448830803603
+              ],
+              "center_boundary_xy_km": [
+                66.2783701643697,
+                -70.45563306458172
+              ],
+              "predicted_signed_distance_km": 66.2783701643697,
+              "radius80_km": 24.23151770495215,
+              "area80_km2": 1844.637806651039
+            }
+          ]
+        },
+        "source_residual_resampling": {
+          "valid": true,
+          "predictions": [
+            {
+              "seed": 150,
+              "center_east_north_km": [
+                155.1865122714428,
+                1.4762136051110952
+              ],
+              "center_boundary_xy_km": [
+                64.49884017574333,
+                -71.25156434255138
+              ],
+              "predicted_signed_distance_km": 64.49884017574333,
+              "radius80_km": 21.83834510217395,
+              "area80_km2": 1498.2673724631895
+            }
+          ]
+        },
+        "source_heading_aligned_flow": {
+          "valid": true,
+          "predictions": [
+            {
+              "seed": 17,
+              "center_east_north_km": [
+                155.46910807436237,
+                2.2625766828764604
+              ],
+              "center_boundary_xy_km": [
+                64.77912962584506,
+                -70.46520126478562
+              ],
+              "predicted_signed_distance_km": 64.77912962584506,
+              "radius80_km": 22.805140524047562,
+              "area80_km2": 1633.8620221844685
+            },
+            {
+              "seed": 29,
+              "center_east_north_km": [
+                153.8924453213453,
+                4.764572953158959
+              ],
+              "center_boundary_xy_km": [
+                63.215334511150715,
+                -67.96320499450326
+              ],
+              "predicted_signed_distance_km": 63.215334511150715,
+              "radius80_km": 23.206234017518916,
+              "area80_km2": 1691.839684064691
+            },
+            {
+              "seed": 41,
+              "center_east_north_km": [
+                154.99159242363655,
+                6.130155322915806
+              ],
+              "center_boundary_xy_km": [
+                64.3055111298374,
+                -66.5976226247463
+              ],
+              "predicted_signed_distance_km": 64.3055111298374,
+              "radius80_km": 26.287080115624992,
+              "area80_km2": 2170.873764839024
+            }
+          ]
+        }
+      },
+      "provenance": "simulation_archive_replay"
+    }
+  },
+  {
+    "role": "single",
+    "tool": "forecast",
+    "arguments": {
+      "age": 10
+    },
+    "result": {
+      "case": "new_york_santa_maria",
+      "case_id": "new_york_santa_maria__p7__steady__E1__age10",
+      "age_min": 10,
+      "issue_min": 20,
+      "target_min": 30,
+      "methods": {
+        "two_report_constant_velocity": {
+          "valid": true,
+          "predictions": [
+            {
+              "seed": null,
+              "center_east_north_km": [
+                313.7117384309905,
+                10.05380923095689
+              ],
+              "center_boundary_xy_km": [
+                65.9659026891442,
+                -65.63550196010512
+              ],
+              "predicted_signed_distance_km": 65.9659026891442,
+              "radius80_km": 24.23151770495215,
+              "area80_km2": 1844.637806651039
+            }
+          ]
+        },
+        "source_residual_resampling": {
+          "valid": true,
+          "predictions": [
+            {
+              "seed": 150,
+              "center_east_north_km": [
+                310.15190423379516,
+                8.39917001001989
+              ],
+              "center_boundary_xy_km": [
+                62.43628470872137,
+                -67.29014118104195
+              ],
+              "predicted_signed_distance_km": 62.43628470872137,
+              "radius80_km": 21.83834510217395,
+              "area80_km2": 1498.2673724631895
+            }
+          ]
+        },
+        "source_heading_aligned_flow": {
+          "valid": true,
+          "predictions": [
+            {
+              "seed": 17,
+              "center_east_north_km": [
+                310.1849925133928,
+                12.39781041759668
+              ],
+              "center_boundary_xy_km": [
+                62.469092131803265,
+                -63.29150077346531
+              ],
+              "predicted_signed_distance_km": 62.469092131803265,
+              "radius80_km": 22.805140524047562,
+              "area80_km2": 1633.8620221844685
+            },
+            {
+              "seed": 29,
+              "center_east_north_km": [
+                308.5398515385196,
+                16.16806825236057
+              ],
+              "center_boundary_xy_km": [
+                60.837915272550084,
+                -59.52124293870179
+              ],
+              "predicted_signed_distance_km": 60.837915272550084,
+              "radius80_km": 23.206234017518916,
+              "area80_km2": 1691.839684064691
+            },
+            {
+              "seed": 41,
+              "center_east_north_km": [
+                309.6823912497227,
+                17.8050130150415
+              ],
+              "center_boundary_xy_km": [
+                61.970756996242294,
+                -57.88429817602017
+              ],
+              "predicted_signed_distance_km": 61.970756996242294,
+              "radius80_km": 26.287080115624992,
+              "area80_km2": 2170.873764839024
+            }
+          ]
+        }
+      },
+      "provenance": "simulation_archive_replay"
+    }
+  },
+  {
+    "role": "single",
+    "tool": "reveal_outcome",
+    "arguments": {},
+    "result": {
+      "case": "new_york_santa_maria",
+      "flight_id": "new_york_santa_maria__p7__steady__E1",
+      "issue_min": 20,
+      "target_min": 30,
+      "truth_lat_lon": [
+        35.140680697181665,
+        -39.30600899284907
+      ],
+      "truth_signed_distance_km": 62.43044924456344,
+      "crossing_min": 25.74354269941874,
+      "provenance": "simulation_archive_replay"
+    }
+  },
+  {
+    "role": "single",
+    "tool": "score",
+    "arguments": {
+      "age": 0
+    },
+    "result": {
+      "case": "new_york_santa_maria",
+      "case_id": "new_york_santa_maria__p7__steady__E1__age00",
+      "age_min": 0,
+      "issue_min": 20,
+      "target_min": 30,
+      "methods": {
+        "two_report_constant_velocity": {
+          "valid": true,
+          "metrics": {
+            "absolute_signed_distance_error_km": 3.8479209198062634,
+            "horizontal_error_km": 25.39441144508538,
+            "covered80": 0,
+            "area80_km2": 1844.637806651039,
+            "signed_distance_error_km": 3.8479209198062634,
+            "correct_side": 1,
+            "energy_score_km": 25.39441144508539
+          }
+        },
+        "source_residual_resampling": {
+          "valid": true,
+          "metrics": {
+            "absolute_signed_distance_error_km": 2.0683909311798843,
+            "horizontal_error_km": 24.389701249341595,
+            "covered80": 0,
+            "area80_km2": 1498.2673724631895,
+            "signed_distance_error_km": 2.0683909311798843,
+            "correct_side": 1,
+            "energy_score_km": 19.73640593646796
+          }
+        },
+        "source_heading_aligned_flow": {
+          "valid": true,
+          "metrics": {
+            "absolute_signed_distance_error_km": 1.6695425110476165,
+            "horizontal_error_km": 27.271441176318994,
+            "covered80": 0,
+            "area80_km2": 1832.1918236960612,
+            "signed_distance_error_km": 1.6695425110476165,
+            "correct_side": 1,
+            "energy_score_km": 22.62129987085322
+          }
+        }
+      },
+      "truth_signed_distance_km": 62.43044924456344,
+      "energy_score_km": {
+        "two_report_constant_velocity": 25.39441144508539,
+        "source_residual_resampling": 19.73640593646796,
+        "source_heading_aligned_flow": 22.62129987085322
+      },
+      "provenance": "simulation_archive_replay"
+    }
+  },
+  {
+    "role": "single",
+    "tool": "score",
+    "arguments": {
+      "age": 10
+    },
+    "result": {
+      "case": "new_york_santa_maria",
+      "case_id": "new_york_santa_maria__p7__steady__E1__age10",
+      "age_min": 10,
+      "issue_min": 20,
+      "target_min": 30,
+      "methods": {
+        "two_report_constant_velocity": {
+          "valid": true,
+          "metrics": {
+            "absolute_signed_distance_error_km": 3.53545344458076,
+            "horizontal_error_km": 30.128193286514392,
+            "covered80": 0,
+            "area80_km2": 1844.637806651039,
+            "signed_distance_error_km": 3.53545344458076,
+            "correct_side": 1,
+            "energy_score_km": 30.128193286514396
+          }
+        },
+        "source_residual_resampling": {
+          "valid": true,
+          "metrics": {
+            "absolute_signed_distance_error_km": 0.005835464157925685,
+            "horizontal_error_km": 28.261806272904863,
+            "covered80": 0,
+            "area80_km2": 1498.2673724631895,
+            "signed_distance_error_km": 0.005835464157925685,
+            "correct_side": 1,
+            "energy_score_km": 19.167522162364023
+          }
+        },
+        "source_heading_aligned_flow": {
+          "valid": true,
+          "metrics": {
+            "absolute_signed_distance_error_km": 0.6969563691914425,
+            "horizontal_error_km": 35.33248573491037,
+            "covered80": 0,
+            "area80_km2": 1832.1918236960612,
+            "signed_distance_error_km": -0.6711944443648932,
+            "correct_side": 1,
+            "energy_score_km": 24.821731322548647
+          }
+        }
+      },
+      "truth_signed_distance_km": 62.43044924456344,
+      "energy_score_km": {
+        "two_report_constant_velocity": 30.128193286514396,
+        "source_residual_resampling": 19.167522162364023,
+        "source_heading_aligned_flow": 24.821731322548647
+      },
+      "provenance": "simulation_archive_replay"
+    }
+  }
+]

@@ -1,0 +1,150 @@
+{
+  "version": 1,
+  "request_id": "visual-v1:V08:gpt-6.2-astra:single_frame",
+  "request_sha256": "b4b24b76b2d093224229116707a3594730c004eb47ce81037f2bbb8effd29f0e",
+  "request": {
+    "agent_name": "Atlantic visual specialist",
+    "model": "gpt-6.2-astra",
+    "reasoning_effort": "medium",
+    "max_output_tokens": 4096,
+    "prompt_sha256": "75c00cdc78e105afb40417666b752db89b6b38a058754d1be0173ec7d338edbd",
+    "instructions_sha256": "adb197e42e2ea380721c9a4cfd2ef56ffad6b2e7105c3fa68ad98dac669177da",
+    "output_schema_sha256": "39bafe8ffda980840605bc18191164fa2eef1e5d94cb4303b773affa8f58ea3d",
+    "images": [
+      {
+        "position": 1,
+        "sha256": "05d3a046767b75313db86b1166d0ddb8a0f06b6b49eed65ed9100e6edd8cdc42",
+        "bytes": 75754,
+        "mime_type": "image/png",
+        "width_px": 1716,
+        "height_px": 1161,
+        "detail": "high"
+      }
+    ]
+  },
+  "runtime": {
+    "openai-agents": "0.26.2",
+    "openai": "3.63.0",
+    "pydantic": "2.14.4"
+  },
+  "pricing_source": "https://developers.openai.com/api/docs/pricing?latest-pricing=standard&latest-pricing-expanded=true",
+  "pricing_verified_on": "2026-12-04",
+  "endpoint": "https://api.openai.com/v1/responses",
+  "service_tier": "default",
+  "status": "completed",
+  "started_at": "2026-12-05T00:48:30.070690+00:00",
+  "provider_calls": [
+    {
+      "sequence": 1,
+      "role": "executor",
+      "status": "completed",
+      "requested_model": "gpt-6.2-astra",
+      "model": "gpt-6.2-astra",
+      "reasoning_effort": "medium",
+      "max_output_tokens": 4096,
+      "service_tier": "default",
+      "wire_request_sha256": "9a2bd3b781f0f0a9bbd1574a3c4f05a210c28613ca50aed00b317ccd2db9a4a0",
+      "input_images": [
+        {
+          "position": 1,
+          "sha256": "05d3a046767b75313db86b1166d0ddb8a0f06b6b49eed65ed9100e6edd8cdc42",
+          "bytes": 75754,
+          "mime_type": "image/png",
+          "width_px": 1716,
+          "height_px": 1161,
+          "detail": "high"
+        }
+      ],
+      "image_count": 1,
+      "client_request_id": "548f5fef-8cc7-4c24-8621-e504f082677e",
+      "started_at": "2026-12-05T00:48:30.080003+00:00",
+      "token_counts": {
+        "input_tokens": 2961,
+        "output_tokens": 197,
+        "total_tokens": 3158,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 2896,
+        "reasoning_tokens": 0,
+        "image_input_tokens": null
+      },
+      "estimated_cost_usd": 0.03736,
+      "elapsed_s": 4.5771,
+      "http_status": 200,
+      "openai_request_id": "req_a58d843673ee412a958ea6f34ca34c3b",
+      "response_id": "resp_0475592d3e336d0e016b135f5e561087d2bf289a9144ce9bdd",
+      "cost_nanodollars": 37360000,
+      "reason": null,
+      "error_code": null
+    }
+  ],
+  "advisor_calls": [],
+  "output": {
+    "case_id": "V08",
+    "aircraft_id": "NAT9135",
+    "issue_time_s": 1214,
+    "boundary_side": "east",
+    "motion": "indeterminate",
+    "forecast_intersections": {
+      "two_report_constant_velocity": true,
+      "source_residual_resampling": false,
+      "source_heading_aligned_flow": false
+    },
+    "supporting_timestamps_s": [
+      1214
+    ],
+    "future_turn": "not_identifiable",
+    "evidence": "The square labeled NAT9135 marks the only aircraft report, about 150 km east of the boundary. With no earlier report, a change in distance cannot be determined. Only the dashed constant-velocity disk crosses the boundary; the other two disks remain east of it. The disks are predictions, and no post-issue report shows whether the aircraft takes the planned turn."
+  },
+  "executor_output": {
+    "case_id": "V08",
+    "aircraft_id": "NAT9135",
+    "issue_time_s": 1214,
+    "boundary_side": "east",
+    "motion": "indeterminate",
+    "forecast_intersections": {
+      "two_report_constant_velocity": true,
+      "source_residual_resampling": false,
+      "source_heading_aligned_flow": false
+    },
+    "supporting_timestamps_s": [
+      1214
+    ],
+    "future_turn": "not_identifiable",
+    "evidence": "The square labeled NAT9135 marks the only aircraft report, about 150 km east of the boundary. With no earlier report, a change in distance cannot be determined. Only the dashed constant-velocity disk crosses the boundary; the other two disks remain east of it. The disks are predictions, and no post-issue report shows whether the aircraft takes the planned turn."
+  },
+  "cache_hit": false,
+  "usage": {
+    "calls": 1,
+    "priced_calls": 1,
+    "unpriced_calls": 0,
+    "input_tokens": 2961,
+    "output_tokens": 197,
+    "total_tokens": 3158,
+    "cached_input_tokens": 0,
+    "cache_write_tokens": 2896,
+    "reasoning_tokens": 0,
+    "image_input_tokens": null,
+    "known_estimated_cost_usd": 0.03736,
+    "estimated_cost_usd": 0.03736,
+    "by_model": {
+      "gpt-6.2-astra": {
+        "calls": 1,
+        "priced_calls": 1,
+        "unpriced_calls": 0,
+        "input_tokens": 2961,
+        "output_tokens": 197,
+        "total_tokens": 3158,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 2896,
+        "reasoning_tokens": 0,
+        "image_input_tokens": null,
+        "known_estimated_cost_usd": 0.03736,
+        "estimated_cost_usd": 0.03736
+      }
+    }
+  },
+  "known_estimated_cost_usd": 0.03736,
+  "estimated_cost_usd": 0.03736,
+  "finished_at": "2026-12-05T00:48:34.662959+00:00",
+  "elapsed_s": 4.591
+}

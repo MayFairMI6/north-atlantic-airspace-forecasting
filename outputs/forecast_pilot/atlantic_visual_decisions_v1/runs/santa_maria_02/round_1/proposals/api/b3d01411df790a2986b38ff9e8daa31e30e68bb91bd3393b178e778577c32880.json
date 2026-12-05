@@ -1,0 +1,106 @@
+{
+  "version": 1,
+  "request_id": "visual-decision-v1:santa_maria_02:1:proposal:scenario",
+  "request_sha256": "482d149b2c43ab0222e98b3f2827b0a2b5453044771146ec437ef766711af562",
+  "request": {
+    "agent_name": "scenario proposer",
+    "model": "gpt-6-luna",
+    "reasoning_effort": "low",
+    "max_output_tokens": 2048,
+    "prompt_sha256": "9f9ae593a1fe594673b2b26eaa152f917c34a0932b49c02f547c02a198823ec4",
+    "instructions_sha256": "de2ac8c7415d773aff88ce9a01a478ccf8c5ceca51dd5212a723293d90336e1e",
+    "output_schema_sha256": "315f57a97513ddfd4984cfe4ae20352c13c334949819d89b271887b51028408b",
+    "images": []
+  },
+  "runtime": {
+    "openai-agents": "0.26.2",
+    "openai": "3.63.0",
+    "pydantic": "2.14.4"
+  },
+  "pricing_source": "https://developers.openai.com/api/docs/pricing?latest-pricing=standard&latest-pricing-expanded=true",
+  "pricing_verified_on": "2026-12-04",
+  "endpoint": "https://api.openai.com/v1/responses",
+  "service_tier": "default",
+  "status": "completed",
+  "started_at": "2026-12-05T05:00:35.439804+00:00",
+  "provider_calls": [
+    {
+      "sequence": 1,
+      "role": "executor",
+      "status": "completed",
+      "requested_model": "gpt-6-luna",
+      "model": "gpt-6-luna",
+      "reasoning_effort": "low",
+      "max_output_tokens": 2048,
+      "service_tier": "default",
+      "wire_request_sha256": "8ed87a23688153e8271b50c63fda62f0dd8af16df6988698826aa63a2f8447e7",
+      "input_images": [],
+      "image_count": 0,
+      "client_request_id": "03e17e29-d26a-47bf-a7bd-4c49fc6afb10",
+      "started_at": "2026-12-05T05:00:35.450341+00:00",
+      "token_counts": {
+        "input_tokens": 583,
+        "output_tokens": 412,
+        "total_tokens": 995,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": 327,
+        "image_input_tokens": null
+      },
+      "estimated_cost_usd": 0.0002643,
+      "elapsed_s": 2.9594,
+      "http_status": 200,
+      "openai_request_id": "req_fb92952927fe434289b1967a530de866",
+      "response_id": "resp_00a613bdcbed2e7f016b139a738e0487d29c51f6743c07831f",
+      "cost_nanodollars": 264300,
+      "reason": null,
+      "error_code": null
+    }
+  ],
+  "advisor_calls": [],
+  "output": {
+    "first": "E1_steady",
+    "second": "W1_gusts",
+    "rationale": "This pair samples opposing eastbound and westbound geometries at nearby flight levels, while including both steady and gusty wind regimes. That gives a compact, balanced scenario-design sample across direction and wind; it does not establish what the sealed interactions are or use target-time observations."
+  },
+  "executor_output": {
+    "first": "E1_steady",
+    "second": "W1_gusts",
+    "rationale": "This pair samples opposing eastbound and westbound geometries at nearby flight levels, while including both steady and gusty wind regimes. That gives a compact, balanced scenario-design sample across direction and wind; it does not establish what the sealed interactions are or use target-time observations."
+  },
+  "cache_hit": false,
+  "usage": {
+    "calls": 1,
+    "priced_calls": 1,
+    "unpriced_calls": 0,
+    "input_tokens": 583,
+    "output_tokens": 412,
+    "total_tokens": 995,
+    "cached_input_tokens": 0,
+    "cache_write_tokens": 0,
+    "reasoning_tokens": 327,
+    "image_input_tokens": null,
+    "known_estimated_cost_usd": 0.0002643,
+    "estimated_cost_usd": 0.0002643,
+    "by_model": {
+      "gpt-6-luna": {
+        "calls": 1,
+        "priced_calls": 1,
+        "unpriced_calls": 0,
+        "input_tokens": 583,
+        "output_tokens": 412,
+        "total_tokens": 995,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": 327,
+        "image_input_tokens": null,
+        "known_estimated_cost_usd": 0.0002643,
+        "estimated_cost_usd": 0.0002643
+      }
+    }
+  },
+  "known_estimated_cost_usd": 0.0002643,
+  "estimated_cost_usd": 0.0002643,
+  "finished_at": "2026-12-05T05:00:38.414281+00:00",
+  "elapsed_s": 2.9719
+}

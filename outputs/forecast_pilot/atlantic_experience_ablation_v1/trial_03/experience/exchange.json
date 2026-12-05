@@ -1,0 +1,529 @@
+[
+  {
+    "kind": "retrieval",
+    "role": "scenario",
+    "query": "Bluebird airspace scenario selection simulation fidelity flight direction uncertainty",
+    "cards": [
+      {
+        "id": "bluebird-fidelity",
+        "title": "Simulator fidelity depends on the intended use",
+        "kind": "primary_research",
+        "claim": "Bluebird's assurance framework pairs defined use cases with evidence, assumptions and limitations about the simulator's accuracy and functionality.",
+        "limitations": "A fidelity argument for one use does not validate a new geographic domain, an unknown reporting process or an operational deployment.",
+        "sources": [
+          {
+            "doi": "10.2514/6.2026-1793",
+            "id": "bluebird-assurance-2026",
+            "locator": "Abstract, assurance evidence and target use cases",
+            "title": "A framework for assuring the accuracy and fidelity of an AI-enabled Digital Twin of en route UK airspace",
+            "url": "https://arxiv.org/abs/2601.03120v1",
+            "version": "AIAA SciTech 2026, arXiv:2601.03120v1"
+          }
+        ]
+      },
+      {
+        "id": "bluebird-probabilistic-twin",
+        "title": "Bluebird simulator provenance",
+        "kind": "primary_research",
+        "claim": "Bluebird combines operational data and a probabilistic physics-informed model to represent London-area en route traffic in an environment for evaluating agents. The North Atlantic project uses scripted scenario replays.",
+        "limitations": "The North Atlantic scenarios remain simulated endpoints. The London-area paper and local replays do not give prospective North Atlantic flight accuracy or authorize controller actions.",
+        "sources": [
+          {
+            "doi": "10.2514/6.2026-1794",
+            "id": "bluebird-scitech-2026",
+            "locator": "Abstract, simulator purpose and evaluation setting",
+            "title": "A Probabilistic Digital Twin of UK En Route Airspace for Training and Evaluating AI Agents for Air Traffic Control",
+            "url": "https://arxiv.org/abs/2601.03113v1",
+            "version": "AIAA SciTech 2026, arXiv:2601.03113v1"
+          },
+          {
+            "id": "project-oceanic-cadence-protocol",
+            "locator": "clock, profile, comparators, paired_uncertainty and scope",
+            "path": "outputs/forecast_pilot/oceanic_twin_cadence_v1/protocol.json",
+            "sha256": "0769ccb55f0195552c21631cc746fb6db2f442cda46a37689b42516a65ba9145",
+            "title": "Fixed-horizon forecasting under simulated oceanic reporting gaps",
+            "version": "oceanic_twin_cadence_v1 frozen protocol"
+          }
+        ]
+      },
+      {
+        "id": "sesar-experience-library",
+        "title": "SESAR experience retrieval and its limits",
+        "kind": "primary_research",
+        "claim": "The SESAR study indexed anonymized lessons from simulated BlueSky conflict resolution and retrieved similar cases after filtering on formation and aircraft count. Its strongest configuration resolved 119 of 120 cases; its multi-agent configurations showed no gain in the resolved count from retrieval in table II.",
+        "limitations": "The paper tested BlueSky conflict resolution, a different simulator and task. The reported failures include agents following retrieved advice without adequately checking the current case.",
+        "sources": [
+          {
+            "id": "sesar-sids-2024-047",
+            "locator": "Section II.D and figures 4\u20135, experience construction/retrieval; sections III.C\u2013IV.C and table II, results and failures",
+            "title": "Automatic Control With Human-Like Reasoning: Exploring Language Model Embodied Air Traffic Agents",
+            "url": "https://sesar.eu/sites/default/files/documents/sid/2024/papers/SIDs_2024_paper_047%20final.pdf",
+            "version": "SESAR Innovation Days 2024, conference paper 047"
+          }
+        ]
+      },
+      {
+        "id": "nat-monitoring",
+        "title": "ICAO North Atlantic operational monitoring",
+        "kind": "official_documentation",
+        "claim": "ICAO NAT Doc 007 separates regional monitoring of horizontal navigation from technical height keeping and operational deviations from cleared levels. The NAT Central Monitoring Agency assesses vertical navigation performance in NAT RVSM airspace against the applicable safety standard.",
+        "limitations": "A geometric boundary crossing, altitude observation or horizontal forecast hit does not supply a handover time, clearance record or region-wide safety conclusion.",
+        "sources": [
+          {
+            "id": "icao-nat-007-2026-1",
+            "locator": "Chapter 13, sections 13.1\u201313.3, regional monitoring, horizontal navigation and height keeping",
+            "title": "North Atlantic Operations and Airspace Manual (NAT Doc 007)",
+            "url": "https://www.icao.int/sites/default/files/EURNAT/Documents/EUR%20and%20Nat%20Docs/NAT%20Documents/NAT%20Documents/NAT%20Doc%20007/NAT-Doc-007-EN-Edition-V.2026-1-Amd-0.pdf#page=122",
+            "version": "2026-1 Amendment 0, applicable from 19 March 2026"
+          },
+          {
+            "id": "project-crossing-protocol",
+            "locator": "Date-split trigger and crossing counts and protocol",
+            "path": "outputs/forecast_pilot/nat_boundaries_v1/results.json",
+            "sha256": "d3a6ca854ddd9ba80a4505f5c20f1323a64d4802d03d67d0bb941309c96b18cd",
+            "title": "Gander\u2013Shanwick crossing protocol and scores",
+            "version": "nat_boundaries_v1"
+          }
+        ]
+      },
+      {
+        "id": "experience-2597ff212bce6274",
+        "title": "Reproduced development experiment on horizontal error",
+        "kind": "verified_experience",
+        "claim": "One Gander\u2013Shanwick development design reproduced across 8 matched timing pairs and 2 distinct simulated endpoints. Its turn-minus-straight gap penalty on horizontal error was two-report constant velocity -2.106 km, source residual resampling -2.080 km, source heading-aligned flow +0.696 km.",
+        "limitations": "Repeated reporting schedules reuse the same simulated endpoints. These development values cannot serve as transfer outcomes, live evidence or coverage calibration.",
+        "sources": [
+          {
+            "id": "development-receipt-102f8c3b35a7a906",
+            "locator": "Deterministic numerical development result and matched-cell values",
+            "path": "outputs/forecast_pilot/atlantic_specialist_autonomy_v1/development/team/study.json",
+            "sha256": "102f8c3b35a7a906d82e09186599ff7b58253e9def4e3ca4be814367a80d244c",
+            "title": "study.json",
+            "version": "Reproduced development trial"
+          }
+        ]
+      },
+      {
+        "id": "experience-8de61c6fd61ff200",
+        "title": "Reproduced development experiment on horizontal error",
+        "kind": "verified_experience",
+        "claim": "One Gander\u2013Shanwick development design reproduced across 8 matched timing pairs and 2 distinct simulated endpoints. Its turn-minus-straight gap penalty on horizontal error was two-report constant velocity -0.075 km, source residual resampling -0.010 km, source heading-aligned flow -0.127 km.",
+        "limitations": "Repeated reporting schedules reuse the same simulated endpoints. These development values cannot serve as transfer outcomes, live evidence or coverage calibration.",
+        "sources": [
+          {
+            "id": "development-receipt-5826e36f44a565bf",
+            "locator": "Deterministic numerical development result and matched-cell values",
+            "path": "outputs/forecast_pilot/atlantic_specialist_autonomy_v1/development/fixed/study.json",
+            "sha256": "5826e36f44a565bf1bb89e4f940dbe279db0e1dced0c2a039969048d455b6950",
+            "title": "study.json",
+            "version": "Reproduced development trial"
+          }
+        ]
+      },
+      {
+        "id": "experience-c8625087244166f0",
+        "title": "Reproduced development experiment on endpoint energy score",
+        "kind": "verified_experience",
+        "claim": "One Gander\u2013Shanwick development design reproduced across 8 matched timing pairs and 2 distinct simulated endpoints. Its turn-minus-straight gap penalty on endpoint energy score was two-report constant velocity -0.060 km, source residual resampling +0.798 km, source heading-aligned flow +0.679 km.",
+        "limitations": "Repeated reporting schedules reuse the same simulated endpoints. These development values cannot serve as transfer outcomes, live evidence or coverage calibration.",
+        "sources": [
+          {
+            "id": "development-receipt-29891429272354d1",
+            "locator": "Deterministic numerical development result and matched-cell values",
+            "path": "outputs/forecast_pilot/atlantic_specialist_autonomy_v1/development/single/study.json",
+            "sha256": "29891429272354d129164ccdecd278a1877043d18e3bfbf3324bc730e41ddd15",
+            "title": "study.json",
+            "version": "Reproduced development trial"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "retrieval",
+    "role": "surveillance",
+    "query": "OpenSky oceanic report timing irregularity neutral surveillance sampling limitations",
+    "cards": [
+      {
+        "id": "opensky-adsc-release",
+        "title": "OpenSky archived ADS-C data release 1.4",
+        "kind": "data_documentation",
+        "claim": "OpenSky's version 1.4 decoded ADS-C archive is the checksum-matched source for the later authority transfer screen. The project screen covers 7 July 2023 through 31 December 2024, with July and September 2024 split boundaries.",
+        "limitations": "A data release is not a claim of continuous surveillance. The original 273 development windows use its own earlier archive and protocol. REST state-vector field definitions do not specify the ADS-C archive format.",
+        "sources": [
+          {
+            "doi": "10.5281/zenodo.14659997",
+            "file_md5": "f7abe4cf168e8ff3b24623c44d895833",
+            "id": "opensky-adsc-v1.4",
+            "locator": "Dataset description and checksum for adsc_decoded.txt",
+            "title": "ADS-C Air Traffic Data Collected by the OpenSky Network",
+            "url": "https://zenodo.org/records/14659997",
+            "version": "Zenodo release 1.4, 15 January 2025"
+          },
+          {
+            "id": "project-oceanic-transfer-screen",
+            "locator": "source, source_md5, report_date_range, split_dates_utc and selected boundary counts",
+            "path": "outputs/forecast_pilot/oceanic_transfer_v1/coverage.json",
+            "sha256": "a6bba6f055eabecffad05d7d8de103a1a67142fb9ecab03fcc7242e177e0fa5a",
+            "title": "North Atlantic authority transfer cohort screen",
+            "version": "oceanic_transfer_v1"
+          },
+          {
+            "doi": "10.5281/zenodo.10041840",
+            "file_md5": "4bd719de1c59b46c2c4732ed181986d8",
+            "id": "opensky-adsc-v1.0",
+            "locator": "Dataset description and adsc_decoded.txt",
+            "title": "ADS-C Air Traffic Data Collected by the OpenSky Network",
+            "url": "https://zenodo.org/records/10041840",
+            "version": "Zenodo release 1, 25 October 2023"
+          }
+        ]
+      },
+      {
+        "id": "opensky-position-clock",
+        "title": "OpenSky REST position timestamp and message contact",
+        "kind": "data_documentation",
+        "claim": "In OpenSky REST state vectors, time_position represents the last position update and last_contact represents the last valid message of any kind. Missing position fields are possible even when an aircraft is present in the response.",
+        "limitations": "This rule describes OpenSky REST state vectors. It does not identify the timestamp field in a decoded satellite ADS-C file or another provider's feed.",
+        "sources": [
+          {
+            "id": "opensky-rest-1.4",
+            "locator": "All State Vectors response and service limitations",
+            "title": "The OpenSky Network REST API documentation",
+            "url": "https://openskynetwork.github.io/opensky-api/rest.html#all-state-vectors",
+            "version": "API documentation 1.4.0, checked 4 December 2026"
+          }
+        ]
+      },
+      {
+        "id": "opensky-altitude-fields",
+        "title": "OpenSky altitude reference and units",
+        "kind": "data_documentation",
+        "claim": "OpenSky REST provides distinct nullable barometric and geometric altitude fields, both in metres. Vertical rate is in metres per second.",
+        "limitations": "These fields are independent estimates. Converting units alone cannot replace a missing barometric measurement with a geometric measurement or establish an operationally cleared level.",
+        "sources": [
+          {
+            "id": "opensky-rest-1.4",
+            "locator": "All State Vectors response and service limitations",
+            "title": "The OpenSky Network REST API documentation",
+            "url": "https://openskynetwork.github.io/opensky-api/rest.html#all-state-vectors",
+            "version": "API documentation 1.4.0, checked 4 December 2026"
+          }
+        ]
+      },
+      {
+        "id": "nat-monitoring",
+        "title": "ICAO North Atlantic operational monitoring",
+        "kind": "official_documentation",
+        "claim": "ICAO NAT Doc 007 separates regional monitoring of horizontal navigation from technical height keeping and operational deviations from cleared levels. The NAT Central Monitoring Agency assesses vertical navigation performance in NAT RVSM airspace against the applicable safety standard.",
+        "limitations": "A geometric boundary crossing, altitude observation or horizontal forecast hit does not supply a handover time, clearance record or region-wide safety conclusion.",
+        "sources": [
+          {
+            "id": "icao-nat-007-2026-1",
+            "locator": "Chapter 13, sections 13.1\u201313.3, regional monitoring, horizontal navigation and height keeping",
+            "title": "North Atlantic Operations and Airspace Manual (NAT Doc 007)",
+            "url": "https://www.icao.int/sites/default/files/EURNAT/Documents/EUR%20and%20Nat%20Docs/NAT%20Documents/NAT%20Documents/NAT%20Doc%20007/NAT-Doc-007-EN-Edition-V.2026-1-Amd-0.pdf#page=122",
+            "version": "2026-1 Amendment 0, applicable from 19 March 2026"
+          },
+          {
+            "id": "project-crossing-protocol",
+            "locator": "Date-split trigger and crossing counts and protocol",
+            "path": "outputs/forecast_pilot/nat_boundaries_v1/results.json",
+            "sha256": "d3a6ca854ddd9ba80a4505f5c20f1323a64d4802d03d67d0bb941309c96b18cd",
+            "title": "Gander\u2013Shanwick crossing protocol and scores",
+            "version": "nat_boundaries_v1"
+          }
+        ]
+      },
+      {
+        "id": "experience-2597ff212bce6274",
+        "title": "Reproduced development experiment on horizontal error",
+        "kind": "verified_experience",
+        "claim": "One Gander\u2013Shanwick development design reproduced across 8 matched timing pairs and 2 distinct simulated endpoints. Its turn-minus-straight gap penalty on horizontal error was two-report constant velocity -2.106 km, source residual resampling -2.080 km, source heading-aligned flow +0.696 km.",
+        "limitations": "Repeated reporting schedules reuse the same simulated endpoints. These development values cannot serve as transfer outcomes, live evidence or coverage calibration.",
+        "sources": [
+          {
+            "id": "development-receipt-102f8c3b35a7a906",
+            "locator": "Deterministic numerical development result and matched-cell values",
+            "path": "outputs/forecast_pilot/atlantic_specialist_autonomy_v1/development/team/study.json",
+            "sha256": "102f8c3b35a7a906d82e09186599ff7b58253e9def4e3ca4be814367a80d244c",
+            "title": "study.json",
+            "version": "Reproduced development trial"
+          }
+        ]
+      },
+      {
+        "id": "experience-8de61c6fd61ff200",
+        "title": "Reproduced development experiment on horizontal error",
+        "kind": "verified_experience",
+        "claim": "One Gander\u2013Shanwick development design reproduced across 8 matched timing pairs and 2 distinct simulated endpoints. Its turn-minus-straight gap penalty on horizontal error was two-report constant velocity -0.075 km, source residual resampling -0.010 km, source heading-aligned flow -0.127 km.",
+        "limitations": "Repeated reporting schedules reuse the same simulated endpoints. These development values cannot serve as transfer outcomes, live evidence or coverage calibration.",
+        "sources": [
+          {
+            "id": "development-receipt-5826e36f44a565bf",
+            "locator": "Deterministic numerical development result and matched-cell values",
+            "path": "outputs/forecast_pilot/atlantic_specialist_autonomy_v1/development/fixed/study.json",
+            "sha256": "5826e36f44a565bf1bb89e4f940dbe279db0e1dced0c2a039969048d455b6950",
+            "title": "study.json",
+            "version": "Reproduced development trial"
+          }
+        ]
+      },
+      {
+        "id": "experience-c8625087244166f0",
+        "title": "Reproduced development experiment on endpoint energy score",
+        "kind": "verified_experience",
+        "claim": "One Gander\u2013Shanwick development design reproduced across 8 matched timing pairs and 2 distinct simulated endpoints. Its turn-minus-straight gap penalty on endpoint energy score was two-report constant velocity -0.060 km, source residual resampling +0.798 km, source heading-aligned flow +0.679 km.",
+        "limitations": "Repeated reporting schedules reuse the same simulated endpoints. These development values cannot serve as transfer outcomes, live evidence or coverage calibration.",
+        "sources": [
+          {
+            "id": "development-receipt-29891429272354d1",
+            "locator": "Deterministic numerical development result and matched-cell values",
+            "path": "outputs/forecast_pilot/atlantic_specialist_autonomy_v1/development/single/study.json",
+            "sha256": "29891429272354d129164ccdecd278a1877043d18e3bfbf3324bc730e41ddd15",
+            "title": "study.json",
+            "version": "Reproduced development trial"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "retrieval",
+    "role": "analyst",
+    "query": "FlowATC probabilistic forecasting baseline transfer verification simulation generalisation",
+    "cards": [
+      {
+        "id": "flowatc-method",
+        "title": "FlowATC and native irregular trajectory observations",
+        "kind": "primary_research",
+        "claim": "FlowATC conditions a block-causal generative Transformer on irregularly sampled historical ADS-B trajectory observations and samples future trajectories. The reported training corpus is from the San Francisco Bay Area.",
+        "limitations": "The public preprint's architecture, region and metrics differ from the local oceanic experiment. Its evidence does not establish North Atlantic transfer.",
+        "sources": [
+          {
+            "doi": "10.48550/arXiv.2609.16528",
+            "id": "flowatc-arxiv-2026",
+            "locator": "Abstract, irregular ADS-B input, sequence inpainting and model comparisons",
+            "title": "FlowATC: Aircraft Trajectory Prediction via Flow Matching",
+            "url": "https://arxiv.org/abs/2609.16528v1",
+            "version": "arXiv:2609.16528v1, September 2026"
+          },
+          {
+            "id": "project-oceanic-cadence-protocol",
+            "locator": "clock, profile, comparators, paired_uncertainty and scope",
+            "path": "outputs/forecast_pilot/oceanic_twin_cadence_v1/protocol.json",
+            "sha256": "0769ccb55f0195552c21631cc746fb6db2f442cda46a37689b42516a65ba9145",
+            "title": "Fixed-horizon forecasting under simulated oceanic reporting gaps",
+            "version": "oceanic_twin_cadence_v1 frozen protocol"
+          }
+        ]
+      },
+      {
+        "id": "bluebird-fidelity",
+        "title": "Simulator fidelity depends on the intended use",
+        "kind": "primary_research",
+        "claim": "Bluebird's assurance framework pairs defined use cases with evidence, assumptions and limitations about the simulator's accuracy and functionality.",
+        "limitations": "A fidelity argument for one use does not validate a new geographic domain, an unknown reporting process or an operational deployment.",
+        "sources": [
+          {
+            "doi": "10.2514/6.2026-1793",
+            "id": "bluebird-assurance-2026",
+            "locator": "Abstract, assurance evidence and target use cases",
+            "title": "A framework for assuring the accuracy and fidelity of an AI-enabled Digital Twin of en route UK airspace",
+            "url": "https://arxiv.org/abs/2601.03120v1",
+            "version": "AIAA SciTech 2026, arXiv:2601.03120v1"
+          }
+        ]
+      },
+      {
+        "id": "sesar-experience-library",
+        "title": "SESAR experience retrieval and its limits",
+        "kind": "primary_research",
+        "claim": "The SESAR study indexed anonymized lessons from simulated BlueSky conflict resolution and retrieved similar cases after filtering on formation and aircraft count. Its strongest configuration resolved 119 of 120 cases; its multi-agent configurations showed no gain in the resolved count from retrieval in table II.",
+        "limitations": "The paper tested BlueSky conflict resolution, a different simulator and task. The reported failures include agents following retrieved advice without adequately checking the current case.",
+        "sources": [
+          {
+            "id": "sesar-sids-2024-047",
+            "locator": "Section II.D and figures 4\u20135, experience construction/retrieval; sections III.C\u2013IV.C and table II, results and failures",
+            "title": "Automatic Control With Human-Like Reasoning: Exploring Language Model Embodied Air Traffic Agents",
+            "url": "https://sesar.eu/sites/default/files/documents/sid/2024/papers/SIDs_2024_paper_047%20final.pdf",
+            "version": "SESAR Innovation Days 2024, conference paper 047"
+          }
+        ]
+      },
+      {
+        "id": "nat-monitoring",
+        "title": "ICAO North Atlantic operational monitoring",
+        "kind": "official_documentation",
+        "claim": "ICAO NAT Doc 007 separates regional monitoring of horizontal navigation from technical height keeping and operational deviations from cleared levels. The NAT Central Monitoring Agency assesses vertical navigation performance in NAT RVSM airspace against the applicable safety standard.",
+        "limitations": "A geometric boundary crossing, altitude observation or horizontal forecast hit does not supply a handover time, clearance record or region-wide safety conclusion.",
+        "sources": [
+          {
+            "id": "icao-nat-007-2026-1",
+            "locator": "Chapter 13, sections 13.1\u201313.3, regional monitoring, horizontal navigation and height keeping",
+            "title": "North Atlantic Operations and Airspace Manual (NAT Doc 007)",
+            "url": "https://www.icao.int/sites/default/files/EURNAT/Documents/EUR%20and%20Nat%20Docs/NAT%20Documents/NAT%20Documents/NAT%20Doc%20007/NAT-Doc-007-EN-Edition-V.2026-1-Amd-0.pdf#page=122",
+            "version": "2026-1 Amendment 0, applicable from 19 March 2026"
+          },
+          {
+            "id": "project-crossing-protocol",
+            "locator": "Date-split trigger and crossing counts and protocol",
+            "path": "outputs/forecast_pilot/nat_boundaries_v1/results.json",
+            "sha256": "d3a6ca854ddd9ba80a4505f5c20f1323a64d4802d03d67d0bb941309c96b18cd",
+            "title": "Gander\u2013Shanwick crossing protocol and scores",
+            "version": "nat_boundaries_v1"
+          }
+        ]
+      },
+      {
+        "id": "experience-2597ff212bce6274",
+        "title": "Reproduced development experiment on horizontal error",
+        "kind": "verified_experience",
+        "claim": "One Gander\u2013Shanwick development design reproduced across 8 matched timing pairs and 2 distinct simulated endpoints. Its turn-minus-straight gap penalty on horizontal error was two-report constant velocity -2.106 km, source residual resampling -2.080 km, source heading-aligned flow +0.696 km.",
+        "limitations": "Repeated reporting schedules reuse the same simulated endpoints. These development values cannot serve as transfer outcomes, live evidence or coverage calibration.",
+        "sources": [
+          {
+            "id": "development-receipt-102f8c3b35a7a906",
+            "locator": "Deterministic numerical development result and matched-cell values",
+            "path": "outputs/forecast_pilot/atlantic_specialist_autonomy_v1/development/team/study.json",
+            "sha256": "102f8c3b35a7a906d82e09186599ff7b58253e9def4e3ca4be814367a80d244c",
+            "title": "study.json",
+            "version": "Reproduced development trial"
+          }
+        ]
+      },
+      {
+        "id": "experience-8de61c6fd61ff200",
+        "title": "Reproduced development experiment on horizontal error",
+        "kind": "verified_experience",
+        "claim": "One Gander\u2013Shanwick development design reproduced across 8 matched timing pairs and 2 distinct simulated endpoints. Its turn-minus-straight gap penalty on horizontal error was two-report constant velocity -0.075 km, source residual resampling -0.010 km, source heading-aligned flow -0.127 km.",
+        "limitations": "Repeated reporting schedules reuse the same simulated endpoints. These development values cannot serve as transfer outcomes, live evidence or coverage calibration.",
+        "sources": [
+          {
+            "id": "development-receipt-5826e36f44a565bf",
+            "locator": "Deterministic numerical development result and matched-cell values",
+            "path": "outputs/forecast_pilot/atlantic_specialist_autonomy_v1/development/fixed/study.json",
+            "sha256": "5826e36f44a565bf1bb89e4f940dbe279db0e1dced0c2a039969048d455b6950",
+            "title": "study.json",
+            "version": "Reproduced development trial"
+          }
+        ]
+      },
+      {
+        "id": "experience-c8625087244166f0",
+        "title": "Reproduced development experiment on endpoint energy score",
+        "kind": "verified_experience",
+        "claim": "One Gander\u2013Shanwick development design reproduced across 8 matched timing pairs and 2 distinct simulated endpoints. Its turn-minus-straight gap penalty on endpoint energy score was two-report constant velocity -0.060 km, source residual resampling +0.798 km, source heading-aligned flow +0.679 km.",
+        "limitations": "Repeated reporting schedules reuse the same simulated endpoints. These development values cannot serve as transfer outcomes, live evidence or coverage calibration.",
+        "sources": [
+          {
+            "id": "development-receipt-29891429272354d1",
+            "locator": "Deterministic numerical development result and matched-cell values",
+            "path": "outputs/forecast_pilot/atlantic_specialist_autonomy_v1/development/single/study.json",
+            "sha256": "29891429272354d129164ccdecd278a1877043d18e3bfbf3324bc730e41ddd15",
+            "title": "study.json",
+            "version": "Reproduced development trial"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "proposal",
+    "role": "scenario",
+    "decision": {
+      "candidate_id": "E1_steady",
+      "rationale": "E1_steady is a restrained sentinel: steady forcing avoids making the choice depend on gust variability, while the eastbound 90\u00b0 course and 407 km/460 kt profile provide a clear source-heading-aligned geometry for the 20\u00b0 turn contrast. The cited development results are aggregate simulated evidence, not candidate-specific estimates, so the target panel mean remains uncertain.",
+      "tradeoff": "This choice may miss direction-, aircraft-, or gust-specific interactions; without scenario-level evidence, there is no basis to claim it is closest to the sealed mean.",
+      "citations": [
+        "bluebird-probabilistic-twin",
+        "bluebird-fidelity",
+        "experience-2597ff212bce6274"
+      ]
+    },
+    "visible_peer_proposals": []
+  },
+  {
+    "kind": "proposal",
+    "role": "surveillance",
+    "decision": {
+      "candidate_id": "E1_steady",
+      "rationale": "I would use E1_steady as a provisional sentinel, not because it is known to match the panel mean: the available horizontal-error result is from a different development experiment and does not identify any candidate\u2019s interaction in this fresh simulation. The evidence for choosing among these eight scenarios is therefore sparse. [experience-8de61c6fd61ff200]",
+      "tradeoff": "A single sentinel cannot represent the equal-weight design without validation against the other seven; archive coverage and observation timing also do not establish continuous or operationally representative monitoring. [opensky-adsc-release] [nat-monitoring]",
+      "citations": [
+        "experience-8de61c6fd61ff200",
+        "opensky-adsc-release",
+        "nat-monitoring"
+      ]
+    },
+    "visible_peer_proposals": []
+  },
+  {
+    "kind": "handoff",
+    "role": "scenario",
+    "sender": "scenario",
+    "recipient": "analyst",
+    "decision": {
+      "candidate_id": "E1_steady",
+      "rationale": "E1_steady is a restrained sentinel: steady forcing avoids making the choice depend on gust variability, while the eastbound 90\u00b0 course and 407 km/460 kt profile provide a clear source-heading-aligned geometry for the 20\u00b0 turn contrast. The cited development results are aggregate simulated evidence, not candidate-specific estimates, so the target panel mean remains uncertain.",
+      "tradeoff": "This choice may miss direction-, aircraft-, or gust-specific interactions; without scenario-level evidence, there is no basis to claim it is closest to the sealed mean.",
+      "citations": [
+        "bluebird-probabilistic-twin",
+        "bluebird-fidelity",
+        "experience-2597ff212bce6274"
+      ]
+    }
+  },
+  {
+    "kind": "handoff",
+    "role": "surveillance",
+    "sender": "surveillance",
+    "recipient": "analyst",
+    "decision": {
+      "candidate_id": "E1_steady",
+      "rationale": "I would use E1_steady as a provisional sentinel, not because it is known to match the panel mean: the available horizontal-error result is from a different development experiment and does not identify any candidate\u2019s interaction in this fresh simulation. The evidence for choosing among these eight scenarios is therefore sparse. [experience-8de61c6fd61ff200]",
+      "tradeoff": "A single sentinel cannot represent the equal-weight design without validation against the other seven; archive coverage and observation timing also do not establish continuous or operationally representative monitoring. [opensky-adsc-release] [nat-monitoring]",
+      "citations": [
+        "experience-8de61c6fd61ff200",
+        "opensky-adsc-release",
+        "nat-monitoring"
+      ]
+    }
+  },
+  {
+    "kind": "challenge",
+    "role": "analyst",
+    "decision": {
+      "target": "scenario",
+      "question": "Select E1_steady as a provisional single sentinel, integrating the proposals\u2019 restrained steady-weather choice and their caution that no candidate-specific evidence identifies the closest interaction to the sealed panel mean. Challenge the assumption that steady forcing or clear eastbound geometry makes it representative: the supplied development results are simulated, disagree across studies, and do not measure this fresh target; the eight scenarios\u2019 equal weights are an experiment convention, not traffic frequencies."
+    }
+  },
+  {
+    "kind": "reply",
+    "role": "scenario",
+    "decision": {
+      "candidate_id": "E1_steady",
+      "rationale": "I select E1_steady provisionally, but steady forcing and clear eastbound geometry do not establish that it is closest to the equally weighted panel mean. The supplied development results are simulated, disagree across studies, and do not measure this fresh target; candidate-specific evidence is sparse. [experience-2597ff212bce6274] [experience-8de61c6fd61ff200]",
+      "tradeoff": "This sentinel may miss direction-, aircraft-, or gust-specific interactions, and choosing it cannot substitute for comparing all eight scenarios. The equal weights are an experiment convention, not evidence about traffic frequencies. [bluebird-probabilistic-twin]",
+      "citations": [
+        "experience-2597ff212bce6274",
+        "experience-8de61c6fd61ff200",
+        "bluebird-probabilistic-twin"
+      ]
+    }
+  },
+  {
+    "kind": "freeze",
+    "role": "analyst",
+    "decision": {
+      "candidate_id": "E1_steady",
+      "rationale": "I select E1_steady provisionally, but steady forcing and clear eastbound geometry do not establish that it is closest to the equally weighted panel mean. The development results are simulated, disagree across studies, and do not measure this fresh target; candidate-specific evidence is sparse. [experience-2597ff212bce6274] [experience-8de61c6fd61ff200]",
+      "tradeoff": "This sentinel may miss direction-, aircraft-, or gust-specific interactions, and choosing it cannot substitute for comparing all eight scenarios. Equal weights are an experiment convention, not evidence about traffic frequencies. [bluebird-probabilistic-twin]",
+      "citations": [
+        "experience-2597ff212bce6274",
+        "experience-8de61c6fd61ff200",
+        "bluebird-probabilistic-twin"
+      ]
+    }
+  }
+]

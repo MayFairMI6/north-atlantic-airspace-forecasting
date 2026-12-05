@@ -1,0 +1,60 @@
+{
+  "case_id": "santa_maria_04",
+  "round": 1,
+  "policy": "adaptive",
+  "modality": "ordered_maps",
+  "proposals_sha256": "ce9dae52d4c1ae3829703f88ccb93e1464748ea21cb17d3988eb586bada5bdb4",
+  "request_id": "visual-decision-v1:santa_maria_04:1:adaptive:ordered_maps",
+  "receipt_sha256": "f5f3b9487d04bf992a9a0045454e04332219039b6ec97d193958b497326b139d",
+  "provisional_pair": [
+    "E2_gusts",
+    "W1_steady"
+  ],
+  "consultation": {
+    "question": "Which two distinct candidates would you choose to represent the eight-scenario mean signed interaction? Identify at least one relevant geometric observation from the issue-time evidence with its frame ID and candidate ID. Explain how it bears on your recommendation and what the frames leave uncertain.",
+    "recorded_tool_question": "Which two distinct candidates would you choose to represent the eight-scenario mean signed interaction? Identify at least one relevant geometric observation from the issue-time evidence with its frame ID and candidate ID. Explain how it bears on your recommendation and what the frames leave uncertain.",
+    "question_verbatim": true,
+    "provisional_pair": [
+      "E2_gusts",
+      "W1_steady"
+    ],
+    "reply": {
+      "first": "W1_steady",
+      "second": "E2_gusts",
+      "rationale": "I would use one westbound and one eastbound case, with different aircraft/flight-level identities and wind groups, as a compact cross-section of the eight scenarios rather than selecting for large predicted effects. This is only a geometry-informed sampling choice: the signed interactions are sealed, and the issue frames do not establish which pair minimizes the mean-error loss.",
+      "claims": [
+        {
+          "feature": "boundary_side",
+          "candidate_id": "W1_steady",
+          "frame_id": "steady_1500",
+          "value": "east"
+        },
+        {
+          "feature": "forecast_intersection",
+          "candidate_id": "W1_steady",
+          "frame_id": "steady_1500",
+          "value": "intersects"
+        },
+        {
+          "feature": "forecast_intersection",
+          "candidate_id": "E2_gusts",
+          "frame_id": "gusts_1500",
+          "value": "intersects"
+        }
+      ]
+    },
+    "tool_call_id": "call_0cc4944282a54d7b9f701d64514074fe"
+  },
+  "final_pair": [
+    "E2_gusts",
+    "W1_steady"
+  ],
+  "changed_mind": false,
+  "rationale": "Retain the provisional pair. It samples opposite bearings and different wind groups, providing a reasonable cross-section without assuming that a large interaction is representative. The specialist noted that W1_steady\u2019s issue-time frame steady_1500 shows an east-side boundary and a forecast intersection, while gusts_1500 shows a forecast intersection for E2_gusts. Those issue-time forecasts inform the sampling choice, but they do not reveal the sealed interactions or target-time outcomes, so they cannot establish that this pair minimizes mean absolute error.",
+  "cell_provider_calls": 3,
+  "cell_elapsed_s": 7.5003,
+  "cell_estimated_cost_usd": 0.00264915,
+  "shared_proposal_call_count": 2,
+  "attributed_elapsed_s": 9.213025,
+  "attributed_estimated_cost_usd": 0.0027903249999999997
+}

@@ -1,0 +1,60 @@
+{
+  "case_id": "santa_maria_02",
+  "round": 1,
+  "policy": "adaptive",
+  "modality": "numeric",
+  "proposals_sha256": "3221005a2d1c0e87a00ed02b864cf91d3af16ea33dfad115a421af2dc70575c4",
+  "request_id": "visual-decision-v1:santa_maria_02:1:adaptive:numeric",
+  "receipt_sha256": "1f3c72a65ba104e04ba8297c8d89480723ceeeb85a023a04ed0de1e1dff678bd",
+  "provisional_pair": [
+    "E1_steady",
+    "W1_gusts"
+  ],
+  "consultation": {
+    "question": "Which two distinct candidates would you choose to represent the eight-scenario mean signed interaction? Identify at least one relevant geometric observation from the issue-time evidence with its frame ID and candidate ID. Explain how it bears on your recommendation and what the frames leave uncertain.",
+    "recorded_tool_question": "Which two distinct candidates would you choose to represent the eight-scenario mean signed interaction? Identify at least one relevant geometric observation from the issue-time evidence with its frame ID and candidate ID. Explain how it bears on your recommendation and what the frames leave uncertain.",
+    "question_verbatim": true,
+    "provisional_pair": [
+      "E1_steady",
+      "W1_gusts"
+    ],
+    "reply": {
+      "first": "E1_steady",
+      "second": "W2_gusts",
+      "rationale": "Choose one eastbound and one westbound candidate, with one from each wind group, as a simple balanced two-scenario proxy for the eight-candidate mean. At issue, both are moving toward the boundary, while their forecast regions remain on opposite sides and separate from it. This supports the geometric balance, not a numerical estimate of signed interaction: the interaction values are sealed, and the frames do not show post-issue maneuver outcomes or target-time observations.",
+      "claims": [
+        {
+          "feature": "boundary_side",
+          "candidate_id": "E1_steady",
+          "frame_id": "steady_1500",
+          "value": "west"
+        },
+        {
+          "feature": "distance_trend",
+          "candidate_id": "W2_gusts",
+          "frame_id": "gusts_1500",
+          "value": "toward"
+        },
+        {
+          "feature": "forecast_intersection",
+          "candidate_id": "E1_steady",
+          "frame_id": "steady_1500",
+          "value": "separate"
+        }
+      ]
+    },
+    "tool_call_id": "call_35c104db5a344e94ab565f63558d43a2"
+  },
+  "final_pair": [
+    "E1_steady",
+    "W1_gusts"
+  ],
+  "changed_mind": false,
+  "rationale": "I retain the provisional pair: both independent proposals chose it, and the consultation did not provide evidence that distinguishes its expected mean-representation error from the alternative. The issue-time evidence cited for E1_steady and W2_gusts supports a geometric observation about those candidates, but does not estimate the sealed signed interactions or establish that substituting W2_gusts would better represent the eight-candidate mean. The pair is therefore a balanced design choice, not a claim about target-time observations.",
+  "cell_provider_calls": 3,
+  "cell_elapsed_s": 9.5679,
+  "cell_estimated_cost_usd": 0.0012139,
+  "shared_proposal_call_count": 2,
+  "attributed_elapsed_s": 11.243425,
+  "attributed_estimated_cost_usd": 0.001353825
+}

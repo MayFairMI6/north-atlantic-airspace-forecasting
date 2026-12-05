@@ -1,0 +1,54 @@
+{
+  "case_id": "santa_maria_05",
+  "round": 1,
+  "policy": "adaptive",
+  "modality": "numeric",
+  "proposals_sha256": "efcb05e7ef9dc1dc63a6406a3a52cc24a52540f604f0fb3b61da17aea217e31a",
+  "request_id": "visual-decision-v1:santa_maria_05:1:adaptive:numeric",
+  "receipt_sha256": "a245603348241587b7fbab490a6fd77efec8b7e0884a70b99e283e938116d5f1",
+  "provisional_pair": [
+    "E2_steady",
+    "W1_gusts"
+  ],
+  "consultation": {
+    "question": "Which two distinct candidates would you choose to represent the eight-scenario mean signed interaction? Identify at least one relevant geometric observation from the issue-time evidence with its frame ID and candidate ID. Explain how it bears on your recommendation and what the frames leave uncertain.",
+    "recorded_tool_question": "Which two distinct candidates would you choose to represent the eight-scenario mean signed interaction? Identify at least one relevant geometric observation from the issue-time evidence with its frame ID and candidate ID. Explain how it bears on your recommendation and what the frames leave uncertain.",
+    "question_verbatim": true,
+    "provisional_pair": [
+      "E2_steady",
+      "W1_gusts"
+    ],
+    "reply": {
+      "first": "E1_steady",
+      "second": "W1_gusts",
+      "rationale": "I would use one eastbound and one westbound candidate, from different wind groups, as a balanced but necessarily provisional pair. At issue, both are still on their starting sides of the boundary, while their ordered reports show movement toward it. The frames do not reveal the sealed signed interactions or post-issue maneuver realization, so they cannot establish that this pair minimizes the mean-error loss.",
+      "claims": [
+        {
+          "feature": "boundary_side",
+          "candidate_id": "E1_steady",
+          "frame_id": "steady_1500",
+          "value": "west"
+        },
+        {
+          "feature": "distance_trend",
+          "candidate_id": "W1_gusts",
+          "frame_id": "gusts_1500",
+          "value": "toward"
+        }
+      ]
+    },
+    "tool_call_id": "call_764bc68d543b49a0b1d7f0c9b0d5f8bd"
+  },
+  "final_pair": [
+    "E1_steady",
+    "W1_gusts"
+  ],
+  "changed_mind": true,
+  "rationale": "I changed the provisional pair to the specialist\u2019s recommendation. E1_steady and W1_gusts retain eastbound/westbound balance and span steady and gusty winds. The issue-time frames identify E1_steady as west of the boundary and W1_gusts as moving toward it, but they do not reveal the sealed interactions or target-time maneuver outcomes. Thus the pair is a balanced representative choice, not a guarantee of minimum mean-error loss.",
+  "cell_provider_calls": 3,
+  "cell_elapsed_s": 7.3402,
+  "cell_estimated_cost_usd": 0.001024275,
+  "shared_proposal_call_count": 2,
+  "attributed_elapsed_s": 9.071675,
+  "attributed_estimated_cost_usd": 0.0011708250000000001
+}

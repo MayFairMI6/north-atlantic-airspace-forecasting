@@ -1,0 +1,379 @@
+{
+  "source": {
+    "position_windows": "outputs/forecast_pilot/oceanic_confirmation_2025/target_positions.npz",
+    "position_windows_sha256": "839c13051cb29e1f48580e772d80a5fbfc48d450c9d94627b808507a684da22a",
+    "archive_doi": "10.5281/zenodo.15272131",
+    "boundary": "santa_maria_shanwick",
+    "date_block_utc": [
+      "2025-01-16",
+      "2025-04-24"
+    ],
+    "pressure_altitude_filter_ft": [
+      28500,
+      42000
+    ]
+  },
+  "settings": {
+    "target": "Pressure altitude at first subsequent eligible report, conditional on its observed elapsed time.",
+    "vertical_rate": "Extend the last two recorded pressure altitudes using their actual separation in seconds.",
+    "subgroup": "Retrospective absolute next-minus-last reported altitude change of at least 500 ft.",
+    "bootstrap": {
+      "unit": "UTC issue day",
+      "draws": 4000,
+      "seed": 2022,
+      "interval": "95% percentile",
+      "group_days": "Dates contributing windows to each group"
+    },
+    "horizon_min_percentiles": {
+      "p0": 0.016666666666666666,
+      "p10": 1.2333333333333334,
+      "p50": 6.56875,
+      "p90": 13.866666666666667,
+      "p100": 29.89375
+    },
+    "last_two_report_gap_min_percentiles": {
+      "p0": 0.010416666666666666,
+      "p10": 1.9666666666666666,
+      "p50": 8.934375,
+      "p90": 14.083333333333334,
+      "p100": 29.775
+    }
+  },
+  "overall": {
+    "windows": 1286,
+    "utc_issue_days": 74,
+    "last_altitude": {
+      "mean_absolute_error_ft": 75.59875583203733,
+      "median_absolute_error_ft": 4.0,
+      "p90_absolute_error_ft": 12.0,
+      "p95_absolute_error_ft": 108.0,
+      "max_absolute_error_ft": 3860.0
+    },
+    "last_two_report_vertical_rate": {
+      "mean_absolute_error_ft": 167.02185751586228,
+      "median_absolute_error_ft": 4.5965843857634905,
+      "p90_absolute_error_ft": 298.05088167816746,
+      "p95_absolute_error_ft": 1010.8953249133705,
+      "max_absolute_error_ft": 28880.0
+    },
+    "paired_vertical_rate_minus_last_altitude": {
+      "mean_absolute_error_difference_ft": 91.42310168382494,
+      "percentile_95_interval_ft": [
+        54.55781871652149,
+        153.07283557711452
+      ],
+      "last_altitude_lower_error_windows": 696,
+      "vertical_rate_lower_error_windows": 76,
+      "tied_windows": 514
+    }
+  },
+  "by_observed_change": {
+    "change_ge_500_ft": {
+      "windows": 58,
+      "utc_issue_days": 30,
+      "last_altitude": {
+        "mean_absolute_error_ft": 1563.3103448275863,
+        "median_absolute_error_ft": 1370.0,
+        "p90_absolute_error_ft": 2499.2000000000007,
+        "p95_absolute_error_ft": 3010.0,
+        "max_absolute_error_ft": 3860.0
+      },
+      "last_two_report_vertical_rate": {
+        "mean_absolute_error_ft": 1564.866310723701,
+        "median_absolute_error_ft": 1256.2934362934361,
+        "p90_absolute_error_ft": 2014.7038619232142,
+        "p95_absolute_error_ft": 3004.104854368932,
+        "max_absolute_error_ft": 8984.995475113123
+      },
+      "paired_vertical_rate_minus_last_altitude": {
+        "mean_absolute_error_difference_ft": 1.5559658961146636,
+        "percentile_95_interval_ft": [
+          -166.84146243080647,
+          264.52969544015315
+        ],
+        "last_altitude_lower_error_windows": 22,
+        "vertical_rate_lower_error_windows": 17,
+        "tied_windows": 19
+      }
+    },
+    "change_lt_500_ft": {
+      "windows": 1228,
+      "utc_issue_days": 74,
+      "last_altitude": {
+        "mean_absolute_error_ft": 5.3322475570032575,
+        "median_absolute_error_ft": 4.0,
+        "p90_absolute_error_ft": 8.0,
+        "p95_absolute_error_ft": 12.0,
+        "max_absolute_error_ft": 488.0
+      },
+      "last_two_report_vertical_rate": {
+        "mean_absolute_error_ft": 100.99988822754416,
+        "median_absolute_error_ft": 4.141820259234285,
+        "p90_absolute_error_ft": 55.38029097963141,
+        "p95_absolute_error_ft": 422.20859618717475,
+        "max_absolute_error_ft": 28880.0
+      },
+      "paired_vertical_rate_minus_last_altitude": {
+        "mean_absolute_error_difference_ft": 95.66764067054089,
+        "percentile_95_interval_ft": [
+          58.454074782061,
+          158.69090894195037
+        ],
+        "last_altitude_lower_error_windows": 674,
+        "vertical_rate_lower_error_windows": 59,
+        "tied_windows": 495
+      }
+    }
+  },
+  "by_horizon": [
+    {
+      "lower_s_exclusive": 0,
+      "upper_s_inclusive": 300,
+      "all": {
+        "windows": 526,
+        "utc_issue_days": 48,
+        "last_altitude": {
+          "mean_absolute_error_ft": 32.638783269961976,
+          "median_absolute_error_ft": 4.0,
+          "p90_absolute_error_ft": 8.0,
+          "p95_absolute_error_ft": 12.0,
+          "max_absolute_error_ft": 2444.0
+        },
+        "last_two_report_vertical_rate": {
+          "mean_absolute_error_ft": 57.16223821464786,
+          "median_absolute_error_ft": 4.0,
+          "p90_absolute_error_ft": 25.11290871934605,
+          "p95_absolute_error_ft": 335.85427948255114,
+          "max_absolute_error_ft": 2006.5086705202311
+        },
+        "paired_vertical_rate_minus_last_altitude": {
+          "mean_absolute_error_difference_ft": 24.523454944685874,
+          "percentile_95_interval_ft": [
+            15.234785626619766,
+            34.213873480329255
+          ],
+          "last_altitude_lower_error_windows": 274,
+          "vertical_rate_lower_error_windows": 37,
+          "tied_windows": 215
+        }
+      },
+      "change_ge_500_ft": {
+        "windows": 10,
+        "utc_issue_days": 10,
+        "last_altitude": {
+          "mean_absolute_error_ft": 1465.2,
+          "median_absolute_error_ft": 1644.0,
+          "p90_absolute_error_ft": 1993.9999999999998,
+          "p95_absolute_error_ft": 2218.9999999999995,
+          "max_absolute_error_ft": 2444.0
+        },
+        "last_two_report_vertical_rate": {
+          "mean_absolute_error_ft": 1364.3902225571308,
+          "median_absolute_error_ft": 1549.5470967603928,
+          "p90_absolute_error_ft": 1955.3534549750489,
+          "p95_absolute_error_ft": 1980.93106274764,
+          "max_absolute_error_ft": 2006.5086705202311
+        },
+        "paired_vertical_rate_minus_last_altitude": {
+          "mean_absolute_error_difference_ft": -100.80977744286902,
+          "percentile_95_interval_ft": [
+            -204.77142288680682,
+            -15.538445946870706
+          ],
+          "last_altitude_lower_error_windows": 3,
+          "vertical_rate_lower_error_windows": 5,
+          "tied_windows": 2
+        }
+      }
+    },
+    {
+      "lower_s_exclusive": 300,
+      "upper_s_inclusive": 600,
+      "all": {
+        "windows": 467,
+        "utc_issue_days": 57,
+        "last_altitude": {
+          "mean_absolute_error_ft": 90.16702355460386,
+          "median_absolute_error_ft": 4.0,
+          "p90_absolute_error_ft": 12.0,
+          "p95_absolute_error_ft": 587.199999999998,
+          "max_absolute_error_ft": 3044.0
+        },
+        "last_two_report_vertical_rate": {
+          "mean_absolute_error_ft": 154.53425538665468,
+          "median_absolute_error_ft": 6.980392156862744,
+          "p90_absolute_error_ft": 361.23983221997906,
+          "p95_absolute_error_ft": 1010.6752579516001,
+          "max_absolute_error_ft": 5997.205990883438
+        },
+        "paired_vertical_rate_minus_last_altitude": {
+          "mean_absolute_error_difference_ft": 64.36723183205085,
+          "percentile_95_interval_ft": [
+            32.68851381141534,
+            108.00242980225399
+          ],
+          "last_altitude_lower_error_windows": 268,
+          "vertical_rate_lower_error_windows": 22,
+          "tied_windows": 177
+        }
+      },
+      "change_ge_500_ft": {
+        "windows": 24,
+        "utc_issue_days": 19,
+        "last_altitude": {
+          "mean_absolute_error_ft": 1644.8333333333333,
+          "median_absolute_error_ft": 1848.0,
+          "p90_absolute_error_ft": 2863.2,
+          "p95_absolute_error_ft": 2998.0,
+          "max_absolute_error_ft": 3044.0
+        },
+        "last_two_report_vertical_rate": {
+          "mean_absolute_error_ft": 1442.4144869278734,
+          "median_absolute_error_ft": 1398.5154769199344,
+          "p90_absolute_error_ft": 2444.503021082373,
+          "p95_absolute_error_ft": 2947.599999999999,
+          "max_absolute_error_ft": 3004.6990291262136
+        },
+        "paired_vertical_rate_minus_last_altitude": {
+          "mean_absolute_error_difference_ft": -202.4188464054599,
+          "percentile_95_interval_ft": [
+            -494.9838685127424,
+            -14.161704410143177
+          ],
+          "last_altitude_lower_error_windows": 7,
+          "vertical_rate_lower_error_windows": 9,
+          "tied_windows": 8
+        }
+      }
+    },
+    {
+      "lower_s_exclusive": 600,
+      "upper_s_inclusive": 900,
+      "all": {
+        "windows": 206,
+        "utc_issue_days": 57,
+        "last_altitude": {
+          "mean_absolute_error_ft": 121.35922330097087,
+          "median_absolute_error_ft": 4.0,
+          "p90_absolute_error_ft": 14.0,
+          "p95_absolute_error_ft": 978.0,
+          "max_absolute_error_ft": 3820.0
+        },
+        "last_two_report_vertical_rate": {
+          "mean_absolute_error_ft": 253.6290591468867,
+          "median_absolute_error_ft": 8.0,
+          "p90_absolute_error_ft": 999.9112531061412,
+          "p95_absolute_error_ft": 1999.0,
+          "max_absolute_error_ft": 3826.5
+        },
+        "paired_vertical_rate_minus_last_altitude": {
+          "mean_absolute_error_difference_ft": 132.26983584591582,
+          "percentile_95_interval_ft": [
+            80.3486690172557,
+            187.95691424174456
+          ],
+          "last_altitude_lower_error_windows": 102,
+          "vertical_rate_lower_error_windows": 14,
+          "tied_windows": 90
+        }
+      },
+      "change_ge_500_ft": {
+        "windows": 14,
+        "utc_issue_days": 10,
+        "last_altitude": {
+          "mean_absolute_error_ft": 1733.4285714285713,
+          "median_absolute_error_ft": 1996.0,
+          "p90_absolute_error_ft": 2138.0,
+          "p95_absolute_error_ft": 2761.7999999999993,
+          "max_absolute_error_ft": 3820.0
+        },
+        "last_two_report_vertical_rate": {
+          "mean_absolute_error_ft": 1731.954455247275,
+          "median_absolute_error_ft": 1991.9951923076924,
+          "p90_absolute_error_ft": 2012.202283148533,
+          "p95_absolute_error_ft": 2648.37578078078,
+          "max_absolute_error_ft": 3826.5
+        },
+        "paired_vertical_rate_minus_last_altitude": {
+          "mean_absolute_error_difference_ft": -1.4741161812964134,
+          "percentile_95_interval_ft": [
+            -93.03766233211736,
+            84.19298356721042
+          ],
+          "last_altitude_lower_error_windows": 7,
+          "vertical_rate_lower_error_windows": 2,
+          "tied_windows": 5
+        }
+      }
+    },
+    {
+      "lower_s_exclusive": 900,
+      "upper_s_inclusive": 1800,
+      "all": {
+        "windows": 87,
+        "utc_issue_days": 41,
+        "last_altitude": {
+          "mean_absolute_error_ft": 148.7816091954023,
+          "median_absolute_error_ft": 4.0,
+          "p90_absolute_error_ft": 664.0000000000023,
+          "p95_absolute_error_ft": 1000.0,
+          "max_absolute_error_ft": 3860.0
+        },
+        "last_two_report_vertical_rate": {
+          "mean_absolute_error_ft": 693.1918162605484,
+          "median_absolute_error_ft": 14.87673611111111,
+          "p90_absolute_error_ft": 1100.9611791482776,
+          "p95_absolute_error_ft": 1715.6038581714442,
+          "max_absolute_error_ft": 28880.0
+        },
+        "paired_vertical_rate_minus_last_altitude": {
+          "mean_absolute_error_difference_ft": 544.4102070651461,
+          "percentile_95_interval_ft": [
+            114.98142550709488,
+            1449.0769796881252
+          ],
+          "last_altitude_lower_error_windows": 52,
+          "vertical_rate_lower_error_windows": 3,
+          "tied_windows": 32
+        }
+      },
+      "change_ge_500_ft": {
+        "windows": 10,
+        "utc_issue_days": 10,
+        "last_altitude": {
+          "mean_absolute_error_ft": 1227.6,
+          "median_absolute_error_ft": 1000.0,
+          "p90_absolute_error_ft": 1289.599999999999,
+          "p95_absolute_error_ft": 2574.799999999997,
+          "max_absolute_error_ft": 3860.0
+        },
+        "last_two_report_vertical_rate": {
+          "mean_absolute_error_ft": 1825.3033736672528,
+          "median_absolute_error_ft": 1004.0,
+          "p90_absolute_error_ft": 2458.146606334839,
+          "p95_absolute_error_ft": 5721.571040723975,
+          "max_absolute_error_ft": 8984.995475113123
+        },
+        "paired_vertical_rate_minus_last_altitude": {
+          "mean_absolute_error_difference_ft": 597.7033736672531,
+          "percentile_95_interval_ft": [
+            0.45935953078917463,
+            1626.064530321703
+          ],
+          "last_altitude_lower_error_windows": 5,
+          "vertical_rate_lower_error_windows": 1,
+          "tied_windows": 4
+        }
+      }
+    }
+  ],
+  "largest_vertical_rate_error_window": {
+    "horizon_s": 1304.25,
+    "history_gap_s": 222.0,
+    "latest_ft": 31060.0,
+    "next_report_ft": 30988.0,
+    "extrapolated_ft": 2108.0,
+    "last_altitude_error_ft": 72.0,
+    "vertical_rate_error_ft": 28880.0
+  }
+}

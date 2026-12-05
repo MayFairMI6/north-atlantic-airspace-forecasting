@@ -1,0 +1,60 @@
+{
+  "case_id": "gander_01",
+  "round": 2,
+  "policy": "adaptive",
+  "modality": "ordered_maps",
+  "proposals_sha256": "0d9b1e8585b69062f2fce5cfca93d8a07861a18e746fe43e57ccbe8a71c2dc02",
+  "request_id": "visual-decision-v1:gander_01:2:adaptive:ordered_maps",
+  "receipt_sha256": "c7e328082e46e35c8702a8d45718927d617a924b427d55ff09658d0f4226e4f7",
+  "provisional_pair": [
+    "E1_steady",
+    "W1_gusts"
+  ],
+  "consultation": {
+    "question": "Which two distinct candidates would you choose to represent the eight-scenario mean signed interaction? Identify at least one relevant geometric observation from the issue-time evidence with its frame ID and candidate ID. Explain how it bears on your recommendation and what the frames leave uncertain.",
+    "recorded_tool_question": "Which two distinct candidates would you choose to represent the eight-scenario mean signed interaction? Identify at least one relevant geometric observation from the issue-time evidence with its frame ID and candidate ID. Explain how it bears on your recommendation and what the frames leave uncertain.",
+    "question_verbatim": true,
+    "provisional_pair": [
+      "E1_steady",
+      "W1_gusts"
+    ],
+    "reply": {
+      "first": "E1_steady",
+      "second": "W2_gusts",
+      "rationale": "I would use one eastbound and one westbound candidate, with different wind groups, as a simple spread across the menu rather than selecting for a large presumed interaction. This is only a sampling judgment: the issue-time frames show position and forecast geometry, not the sealed signed interactions or their mean, so they cannot establish that this pair minimizes the mean error.",
+      "claims": [
+        {
+          "feature": "boundary_side",
+          "candidate_id": "E1_steady",
+          "frame_id": "steady_1500",
+          "value": "west"
+        },
+        {
+          "feature": "distance_trend",
+          "candidate_id": "W2_gusts",
+          "frame_id": "gusts_1500",
+          "value": "toward"
+        },
+        {
+          "feature": "boundary_side",
+          "candidate_id": "W2_gusts",
+          "frame_id": "gusts_1500",
+          "value": "east"
+        }
+      ]
+    },
+    "tool_call_id": "call_a71d92f4289344b2b839c35fba87ae7d"
+  },
+  "final_pair": [
+    "E1_steady",
+    "W1_gusts"
+  ],
+  "changed_mind": false,
+  "rationale": "I retain the provisional pair. Both independent proposals include W1_gusts, and E1_steady is also supported by the specialist\u2019s broad east/west sampling rationale. The specialist noted W2_gusts was moving toward the boundary in frame gusts_1500, but that issue-time geometry does not reveal its sealed interaction or show that it would better represent the eight-candidate mean. No target-time observations are available, so the pair remains a sampling judgment rather than a demonstrated closest match.",
+  "cell_provider_calls": 3,
+  "cell_elapsed_s": 9.7853,
+  "cell_estimated_cost_usd": 0.002856775,
+  "shared_proposal_call_count": 2,
+  "attributed_elapsed_s": 11.1922,
+  "attributed_estimated_cost_usd": 0.0029906250000000002
+}

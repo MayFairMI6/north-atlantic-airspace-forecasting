@@ -1,0 +1,150 @@
+{
+  "version": 1,
+  "request_id": "visual-v1:V11:gpt-6-luna:single_frame",
+  "request_sha256": "fd568e1378be83e94a4543b1833bef313a9488924b648659bc28b46d55fd13b7",
+  "request": {
+    "agent_name": "Atlantic visual specialist",
+    "model": "gpt-6-luna",
+    "reasoning_effort": "low",
+    "max_output_tokens": 4096,
+    "prompt_sha256": "08f64ff6a23793c3a886c7afaa2eca56d5be5f84ab6eafc99fb16883fe675a52",
+    "instructions_sha256": "adb197e42e2ea380721c9a4cfd2ef56ffad6b2e7105c3fa68ad98dac669177da",
+    "output_schema_sha256": "39bafe8ffda980840605bc18191164fa2eef1e5d94cb4303b773affa8f58ea3d",
+    "images": [
+      {
+        "position": 1,
+        "sha256": "56b944c775e8af51a8ee67e7cab61a219cbbc66c4050344b7a9b62c1084aa821",
+        "bytes": 75376,
+        "mime_type": "image/png",
+        "width_px": 1716,
+        "height_px": 1161,
+        "detail": "high"
+      }
+    ]
+  },
+  "runtime": {
+    "openai-agents": "0.26.2",
+    "openai": "3.63.0",
+    "pydantic": "2.14.4"
+  },
+  "pricing_source": "https://developers.openai.com/api/docs/pricing?latest-pricing=standard&latest-pricing-expanded=true",
+  "pricing_verified_on": "2026-12-04",
+  "endpoint": "https://api.openai.com/v1/responses",
+  "service_tier": "default",
+  "status": "completed",
+  "started_at": "2026-12-05T00:48:54.704033+00:00",
+  "provider_calls": [
+    {
+      "sequence": 1,
+      "role": "executor",
+      "status": "completed",
+      "requested_model": "gpt-6-luna",
+      "model": "gpt-6-luna",
+      "reasoning_effort": "low",
+      "max_output_tokens": 4096,
+      "service_tier": "default",
+      "wire_request_sha256": "ccf2a6a7f7a8ea2a4328fe42608c969fcec3e70b1c5e571d6104dbd30daf3d8a",
+      "input_images": [
+        {
+          "position": 1,
+          "sha256": "56b944c775e8af51a8ee67e7cab61a219cbbc66c4050344b7a9b62c1084aa821",
+          "bytes": 75376,
+          "mime_type": "image/png",
+          "width_px": 1716,
+          "height_px": 1161,
+          "detail": "high"
+        }
+      ],
+      "image_count": 1,
+      "client_request_id": "643b7775-7c3e-4e06-9c77-ff5ac264292a",
+      "started_at": "2026-12-05T00:48:54.715219+00:00",
+      "token_counts": {
+        "input_tokens": 2896,
+        "output_tokens": 321,
+        "total_tokens": 3217,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 2893,
+        "reasoning_tokens": 154,
+        "image_input_tokens": null
+      },
+      "estimated_cost_usd": 0.000522425,
+      "elapsed_s": 2.5964,
+      "http_status": 200,
+      "openai_request_id": "req_4a288421c7e6495bb750c5207e331cdc",
+      "response_id": "resp_0f6c23da2949e15e016b135f772f3087d29835ec5a8e67c1d6",
+      "cost_nanodollars": 522425,
+      "reason": null,
+      "error_code": null
+    }
+  ],
+  "advisor_calls": [],
+  "output": {
+    "case_id": "V11",
+    "aircraft_id": "NAT6906",
+    "issue_time_s": 1540,
+    "boundary_side": "west",
+    "motion": "indeterminate",
+    "forecast_intersections": {
+      "two_report_constant_velocity": false,
+      "source_residual_resampling": false,
+      "source_heading_aligned_flow": false
+    },
+    "supporting_timestamps_s": [
+      1540
+    ],
+    "future_turn": "not_identifiable",
+    "evidence": "At 00:25:40 (1540 s), the displayed NAT6906 report is west of the dashed boundary meridian; no earlier aircraft report is shown, so its distance change cannot be determined. All three forecast outlines are well east of the meridian and do not touch or cross it. The map does not establish whether the aircraft will make a planned turn after issue."
+  },
+  "executor_output": {
+    "case_id": "V11",
+    "aircraft_id": "NAT6906",
+    "issue_time_s": 1540,
+    "boundary_side": "west",
+    "motion": "indeterminate",
+    "forecast_intersections": {
+      "two_report_constant_velocity": false,
+      "source_residual_resampling": false,
+      "source_heading_aligned_flow": false
+    },
+    "supporting_timestamps_s": [
+      1540
+    ],
+    "future_turn": "not_identifiable",
+    "evidence": "At 00:25:40 (1540 s), the displayed NAT6906 report is west of the dashed boundary meridian; no earlier aircraft report is shown, so its distance change cannot be determined. All three forecast outlines are well east of the meridian and do not touch or cross it. The map does not establish whether the aircraft will make a planned turn after issue."
+  },
+  "cache_hit": false,
+  "usage": {
+    "calls": 1,
+    "priced_calls": 1,
+    "unpriced_calls": 0,
+    "input_tokens": 2896,
+    "output_tokens": 321,
+    "total_tokens": 3217,
+    "cached_input_tokens": 0,
+    "cache_write_tokens": 2893,
+    "reasoning_tokens": 154,
+    "image_input_tokens": null,
+    "known_estimated_cost_usd": 0.000522425,
+    "estimated_cost_usd": 0.000522425,
+    "by_model": {
+      "gpt-6-luna": {
+        "calls": 1,
+        "priced_calls": 1,
+        "unpriced_calls": 0,
+        "input_tokens": 2896,
+        "output_tokens": 321,
+        "total_tokens": 3217,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 2893,
+        "reasoning_tokens": 154,
+        "image_input_tokens": null,
+        "known_estimated_cost_usd": 0.000522425,
+        "estimated_cost_usd": 0.000522425
+      }
+    }
+  },
+  "known_estimated_cost_usd": 0.000522425,
+  "estimated_cost_usd": 0.000522425,
+  "finished_at": "2026-12-05T00:48:57.316887+00:00",
+  "elapsed_s": 2.6111
+}

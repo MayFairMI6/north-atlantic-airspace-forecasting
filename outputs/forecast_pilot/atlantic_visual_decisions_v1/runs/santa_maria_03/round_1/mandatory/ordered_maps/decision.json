@@ -1,0 +1,60 @@
+{
+  "case_id": "santa_maria_03",
+  "round": 1,
+  "policy": "mandatory",
+  "modality": "ordered_maps",
+  "proposals_sha256": "7327c0da441cb136621887563bda5641774125302eaada59b69d0fd8381a1693",
+  "request_id": "visual-decision-v1:santa_maria_03:1:mandatory:ordered_maps",
+  "receipt_sha256": "2253c34504f6aea11c5dbdc24ba2870cebf1502d540e23b1936cbc727b79ac06",
+  "provisional_pair": [
+    "E2_steady",
+    "W1_gusts"
+  ],
+  "consultation": {
+    "question": "Which two distinct candidates would you choose to represent the eight-scenario mean signed interaction? Identify at least one relevant geometric observation from the issue-time evidence with its frame ID and candidate ID. Explain how it bears on your recommendation and what the frames leave uncertain.",
+    "recorded_tool_question": "Which two distinct candidates would you choose to represent the eight-scenario mean signed interaction? Identify at least one relevant geometric observation from the issue-time evidence with its frame ID and candidate ID. Explain how it bears on your recommendation and what the frames leave uncertain.",
+    "question_verbatim": true,
+    "provisional_pair": [
+      "E2_steady",
+      "W1_gusts"
+    ],
+    "reply": {
+      "first": "E1_steady",
+      "second": "W2_gusts",
+      "rationale": "I recommend this as a balanced, low-information selection rather than claiming these are known to reproduce the sealed mean: it spans the eastbound and westbound aircraft classes and different wind groups, while avoiding selection based on large predicted interaction magnitude. At issue, both cited aircraft are west of the boundary, but their displayed forecast regions are on opposite sides of it. The frames do not reveal the signed long-minus-short interaction, future maneuver realization, or target-time geometry, so they cannot establish which pair minimizes the mean error.",
+      "claims": [
+        {
+          "feature": "boundary_side",
+          "candidate_id": "E1_steady",
+          "frame_id": "steady_1500",
+          "value": "west"
+        },
+        {
+          "feature": "forecast_intersection",
+          "candidate_id": "E1_steady",
+          "frame_id": "steady_1500",
+          "value": "separate"
+        },
+        {
+          "feature": "forecast_intersection",
+          "candidate_id": "W2_gusts",
+          "frame_id": "gusts_1500",
+          "value": "separate"
+        }
+      ]
+    },
+    "tool_call_id": "call_440388c4f05941379ea03cd5b313c165"
+  },
+  "final_pair": [
+    "E1_steady",
+    "W2_gusts"
+  ],
+  "changed_mind": true,
+  "rationale": "I changed the pair to follow the specialist\u2019s recommendation. It still spans eastbound and westbound candidates and steady and gusty winds, without selecting for a large interaction. The issue-time frames report E1_steady west of the boundary with a forecast intersection classified as separate, and W2_gusts with a separate forecast intersection. This is limited geometric evidence, not target-time observation or evidence of the sealed signed interactions, so it cannot establish which pair most closely matches the eight-candidate mean.",
+  "cell_provider_calls": 3,
+  "cell_elapsed_s": 8.2022,
+  "cell_estimated_cost_usd": 0.002633025,
+  "shared_proposal_call_count": 2,
+  "attributed_elapsed_s": 10.131224999999999,
+  "attributed_estimated_cost_usd": 0.0027748250000000003
+}

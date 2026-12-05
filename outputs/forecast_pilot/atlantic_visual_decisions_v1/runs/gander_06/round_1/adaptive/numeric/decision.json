@@ -1,0 +1,54 @@
+{
+  "case_id": "gander_06",
+  "round": 1,
+  "policy": "adaptive",
+  "modality": "numeric",
+  "proposals_sha256": "37f5a5beeafc06825552c448fe3c2303fa2a09158c2f576fa22f26fe41b5b8c6",
+  "request_id": "visual-decision-v1:gander_06:1:adaptive:numeric",
+  "receipt_sha256": "5f472d4b2e9903b8f4eddc088b2bbd24dce0ffb4f2772952b700c5df77823401",
+  "provisional_pair": [
+    "E1_steady",
+    "W2_gusts"
+  ],
+  "consultation": {
+    "question": "Which two distinct candidates would you choose to represent the eight-scenario mean signed interaction? Identify at least one relevant geometric observation from the issue-time evidence with its frame ID and candidate ID. Explain how it bears on your recommendation and what the frames leave uncertain.",
+    "recorded_tool_question": "Which two distinct candidates would you choose to represent the eight-scenario mean signed interaction? Identify at least one relevant geometric observation from the issue-time evidence with its frame ID and candidate ID. Explain how it bears on your recommendation and what the frames leave uncertain.",
+    "question_verbatim": true,
+    "provisional_pair": [
+      "E1_steady",
+      "W2_gusts"
+    ],
+    "reply": {
+      "first": "E1_steady",
+      "second": "W1_gusts",
+      "rationale": "I would use one eastbound and one westbound candidate, split across the steady and gusts groups, as a balanced small sample rather than selecting for large apparent effects. At issue, both are still approaching the boundary from opposite sides; their forecast centers and region sizes are also broadly similar. This is a pragmatic representativeness choice, not evidence that their sealed interactions equal the eight-candidate mean. The frames contain no realized post-issue turns, target-time outcomes, or interaction values, so they cannot establish how close the selected pair\u2019s mean will be.",
+      "claims": [
+        {
+          "feature": "boundary_side",
+          "candidate_id": "E1_steady",
+          "frame_id": "steady_1500",
+          "value": "west"
+        },
+        {
+          "feature": "distance_trend",
+          "candidate_id": "W1_gusts",
+          "frame_id": "gusts_1500",
+          "value": "toward"
+        }
+      ]
+    },
+    "tool_call_id": "call_b042dbcf439843a6bdef65a2dd4b0aba"
+  },
+  "final_pair": [
+    "E1_steady",
+    "W2_gusts"
+  ],
+  "changed_mind": false,
+  "rationale": "I retain the provisional pair. It covers opposite bearings and different wind regimes, and its flight levels average to 365, the mean level across the menu. The specialist proposed W1_gusts instead, citing issue-time geometry, but the frames provide no interaction values or target-time outcomes to show that this alternative better represents the eight-candidate mean. The sealed interactions make the actual mean difference uncertain; this is a balanced proxy, not a demonstrated optimum.",
+  "cell_provider_calls": 3,
+  "cell_elapsed_s": 8.6793,
+  "cell_estimated_cost_usd": 0.0011784,
+  "shared_proposal_call_count": 2,
+  "attributed_elapsed_s": 10.63175,
+  "attributed_estimated_cost_usd": 0.001341125
+}

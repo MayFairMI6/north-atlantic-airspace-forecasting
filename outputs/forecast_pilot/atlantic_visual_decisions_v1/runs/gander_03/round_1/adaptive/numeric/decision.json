@@ -1,0 +1,60 @@
+{
+  "case_id": "gander_03",
+  "round": 1,
+  "policy": "adaptive",
+  "modality": "numeric",
+  "proposals_sha256": "0c1a015c1877e452963a817c296975d819d9168589061a5d00e6249a7625f83c",
+  "request_id": "visual-decision-v1:gander_03:1:adaptive:numeric",
+  "receipt_sha256": "9f6a125a25f345bec9995c9b90a9aed400b063ffaecef5d2774b8b57adf2ac44",
+  "provisional_pair": [
+    "W1_gusts",
+    "E1_steady"
+  ],
+  "consultation": {
+    "question": "Which two distinct candidates would you choose to represent the eight-scenario mean signed interaction? Identify at least one relevant geometric observation from the issue-time evidence with its frame ID and candidate ID. Explain how it bears on your recommendation and what the frames leave uncertain.",
+    "recorded_tool_question": "Which two distinct candidates would you choose to represent the eight-scenario mean signed interaction? Identify at least one relevant geometric observation from the issue-time evidence with its frame ID and candidate ID. Explain how it bears on your recommendation and what the frames leave uncertain.",
+    "question_verbatim": true,
+    "provisional_pair": [
+      "W1_gusts",
+      "E1_steady"
+    ],
+    "reply": {
+      "first": "E1_steady",
+      "second": "W1_steady",
+      "rationale": "I would use this reciprocal eastbound/westbound pair as a geometry-based, balanced proxy for the eight-candidate mean, rather than selecting for large apparent effects. At issue, their markers are on opposite sides of the boundary and both are moving toward it in the steady reports. This is only a selection heuristic: the frames do not reveal the sealed signed interactions or establish that these two average to the eight-candidate mean.",
+      "claims": [
+        {
+          "feature": "boundary_side",
+          "candidate_id": "E1_steady",
+          "frame_id": "steady_1500",
+          "value": "west"
+        },
+        {
+          "feature": "distance_trend",
+          "candidate_id": "E1_steady",
+          "frame_id": "steady_1500",
+          "value": "toward"
+        },
+        {
+          "feature": "distance_trend",
+          "candidate_id": "W1_steady",
+          "frame_id": "steady_1500",
+          "value": "toward"
+        }
+      ]
+    },
+    "tool_call_id": "call_f6722743915449c0a188eced76b1e239"
+  },
+  "final_pair": [
+    "W1_gusts",
+    "E1_steady"
+  ],
+  "changed_mind": false,
+  "rationale": "I retain the provisional pair. It spans reciprocal headings and includes one gust and one steady candidate, giving a reasonable design-based proxy for the equally weighted set. The specialist noted that E1_steady and W1_steady were both moving toward the boundary in the issue-time steady report, but that geometry does not establish which pair\u2019s mean signed interaction is closer to the eight-candidate mean. The interactions remain sealed, and issue-time frames are not target observations.",
+  "cell_provider_calls": 3,
+  "cell_elapsed_s": 10.3775,
+  "cell_estimated_cost_usd": 0.001323275,
+  "shared_proposal_call_count": 2,
+  "attributed_elapsed_s": 12.433425,
+  "attributed_estimated_cost_usd": 0.001492875
+}

@@ -1,0 +1,60 @@
+{
+  "case_id": "santa_maria_01",
+  "round": 2,
+  "policy": "adaptive",
+  "modality": "ordered_maps",
+  "proposals_sha256": "fa46c2203ef5333f1481b91fa1dcf3073eb5c8a9b7c5376e2009e2e5f39f82d9",
+  "request_id": "visual-decision-v1:santa_maria_01:2:adaptive:ordered_maps",
+  "receipt_sha256": "073fd9c28547946775a92a50cb1299bef41b76e41e2c96f4a393e2cc0eac1928",
+  "provisional_pair": [
+    "E1_steady",
+    "W1_gusts"
+  ],
+  "consultation": {
+    "question": "Which two distinct candidates would you choose to represent the eight-scenario mean signed interaction? Identify at least one relevant geometric observation from the issue-time evidence with its frame ID and candidate ID. Explain how it bears on your recommendation and what the frames leave uncertain.",
+    "recorded_tool_question": "Which two distinct candidates would you choose to represent the eight-scenario mean signed interaction? Identify at least one relevant geometric observation from the issue-time evidence with its frame ID and candidate ID. Explain how it bears on your recommendation and what the frames leave uncertain.",
+    "question_verbatim": true,
+    "provisional_pair": [
+      "E1_steady",
+      "W1_gusts"
+    ],
+    "reply": {
+      "first": "W1_steady",
+      "second": "E1_steady",
+      "rationale": "I would use this as a cautious, geometry-stratified pair: it samples opposite traffic directions under the same wind rather than selecting for a large-looking effect. At issue, W1's and E1's forecast regions are on opposite sides of the boundary and do not intersect, while the other same-direction forecast pairs are tangent. That offers contrasting issue-time geometry, but it is only a proxy for the sealed signed interaction\u2014not evidence that this pair minimizes the mean error. The frames do not reveal the realized turns, target-time errors, or interaction values; the gust and steady issue forecasts also look alike, so wind-specific differences remain uncertain.",
+      "claims": [
+        {
+          "feature": "boundary_side",
+          "candidate_id": "W1_steady",
+          "frame_id": "steady_1500",
+          "value": "east"
+        },
+        {
+          "feature": "forecast_intersection",
+          "candidate_id": "W1_steady",
+          "frame_id": "steady_1500",
+          "value": "separate"
+        },
+        {
+          "feature": "forecast_intersection",
+          "candidate_id": "E1_steady",
+          "frame_id": "steady_1500",
+          "value": "separate"
+        }
+      ]
+    },
+    "tool_call_id": "call_84067f47c6814216afab7dd4b6e4cbdd"
+  },
+  "final_pair": [
+    "E1_steady",
+    "W1_steady"
+  ],
+  "changed_mind": true,
+  "rationale": "I changed the second candidate after consultation. The specialist\u2019s issue-time evidence identifies E1_steady and W1_steady as opposite-direction cases with forecast regions on opposite sides of the boundary and no intersection (frame steady_1500). That supports a geometry-stratified pair without selecting for a large apparent effect. The frames do not show target-time errors or reveal the sealed interactions, so this remains a cautious representative choice rather than evidence that the pair minimizes the mean absolute difference.",
+  "cell_provider_calls": 3,
+  "cell_elapsed_s": 7.6099,
+  "cell_estimated_cost_usd": 0.002667275,
+  "shared_proposal_call_count": 2,
+  "attributed_elapsed_s": 9.373025,
+  "attributed_estimated_cost_usd": 0.0028064500000000003
+}

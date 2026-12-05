@@ -1,0 +1,138 @@
+{
+  "access_programs": null,
+  "background": false,
+  "billing": {
+    "payer": "openai"
+  },
+  "completed_at": 1796355584,
+  "created_at": 1796355579,
+  "error": null,
+  "frequency_penalty": 0.0,
+  "id": "resp_09c6fdb630d16a0a016b1235fb91a487d28a7d183a782cd480",
+  "image": {
+    "context_compression": "disabled"
+  },
+  "incomplete_details": null,
+  "input_transformations": [],
+  "instructions": "Forecast the horizontal aircraft position at the target time. The input uses minutes and kilometres east and north relative to the latest report. Give an along-heading (positive forward) and cross-heading (positive left) correction to the supplied two-report constant-velocity extrapolation. Use the heading between the latest two observations. Also estimate a nonnegative circular radius about your corrected center intended to cover 80 percent of comparable endpoints. Use only information in the request.",
+  "max_output_tokens": 2048,
+  "max_tool_calls": null,
+  "model": "gpt-6-luna",
+  "moderation": null,
+  "object": "response",
+  "output": [
+    {
+      "content": [],
+      "id": "rs_09c6fdb630d16a0a016b1236000e2887d29add588fdc357943",
+      "summary": [],
+      "type": "reasoning"
+    },
+    {
+      "content": [],
+      "id": "rs_09c6fdb630d16a0a016b123600341087d298722ce05b53c8d3",
+      "summary": [],
+      "type": "reasoning"
+    },
+    {
+      "content": [
+        {
+          "annotations": [],
+          "logprobs": [],
+          "text": "{\"along_km\":0.46,\"left_km\":4.36,\"radius80_km\":8}",
+          "type": "output_text"
+        }
+      ],
+      "id": "msg_09c6fdb630d16a0a016b123600519c87d2833cb1692535f663",
+      "phase": "final_answer",
+      "role": "assistant",
+      "status": "completed",
+      "type": "message"
+    }
+  ],
+  "parallel_tool_calls": true,
+  "presence_penalty": 0.0,
+  "previous_response_id": null,
+  "prompt_cache_key": null,
+  "prompt_cache_retention": "24h",
+  "reasoning": {
+    "context": "all_turns",
+    "effort": "low",
+    "mode": "standard",
+    "summary": null
+  },
+  "safety_identifier": null,
+  "service_tier": "default",
+  "status": "completed",
+  "store": false,
+  "temperature": 1.0,
+  "text": {
+    "format": {
+      "description": null,
+      "name": "forecast",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "along_km": {
+            "type": "number"
+          },
+          "left_km": {
+            "type": "number"
+          },
+          "radius80_km": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "along_km",
+          "left_km",
+          "radius80_km"
+        ],
+        "additionalProperties": false
+      },
+      "strict": true,
+      "type": "json_schema"
+    },
+    "verbosity": "medium"
+  },
+  "tool_choice": "auto",
+  "tool_usage": {
+    "image_gen": {
+      "input_tokens": 0,
+      "input_tokens_details": {
+        "image_tokens": 0,
+        "text_tokens": 0
+      },
+      "output_tokens": 0,
+      "output_tokens_details": {
+        "image_tokens": 0,
+        "text_tokens": 0
+      },
+      "total_tokens": 0
+    },
+    "web_search": {
+      "num_requests": 0
+    }
+  },
+  "tools": [],
+  "top_logprobs": 0,
+  "top_p": 0.98,
+  "truncation": "disabled",
+  "usage": {
+    "input_tokens": 235,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 0
+      },
+      "cached_tokens": 0
+    },
+    "output_tokens": 574,
+    "output_tokens_details": {
+      "reasoning_tokens": 541
+    },
+    "total_tokens": 809
+  },
+  "user": null,
+  "metadata": {}
+}

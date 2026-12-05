@@ -1,0 +1,60 @@
+{
+  "case_id": "gander_04",
+  "round": 1,
+  "policy": "mandatory",
+  "modality": "numeric",
+  "proposals_sha256": "c292d493283b90a83117c477ab35fbb6eb2fde8c285abf15de735d29d05aef69",
+  "request_id": "visual-decision-v1:gander_04:1:mandatory:numeric",
+  "receipt_sha256": "9037369357bd192a020eff1191e558c43e23da5cbce31ab6b72ea4af3c3cb55c",
+  "provisional_pair": [
+    "E1_gusts",
+    "W1_steady"
+  ],
+  "consultation": {
+    "question": "Which two distinct candidates would you choose to represent the eight-scenario mean signed interaction? Identify at least one relevant geometric observation from the issue-time evidence with its frame ID and candidate ID. Explain how it bears on your recommendation and what the frames leave uncertain.",
+    "recorded_tool_question": "Which two distinct candidates would you choose to represent the eight-scenario mean signed interaction? Identify at least one relevant geometric observation from the issue-time evidence with its frame ID and candidate ID. Explain how it bears on your recommendation and what the frames leave uncertain.",
+    "question_verbatim": true,
+    "provisional_pair": [
+      "E1_gusts",
+      "W1_steady"
+    ],
+    "reply": {
+      "first": "E1_steady",
+      "second": "W1_gusts",
+      "rationale": "I would use one eastbound and one westbound candidate from different wind groups as a balanced, deliberately modest proxy for the eight-candidate mean. The issue-time geometry is very similar across the two wind groups, so the frames do not provide a strong basis for preferring one wind regime. This is a representative-selection judgment, not an estimate of either candidate\u2019s signed interaction: the interaction values are sealed, and future turn realization and target-time errors are unobserved.",
+      "claims": [
+        {
+          "feature": "boundary_side",
+          "candidate_id": "E1_steady",
+          "frame_id": "steady_1500",
+          "value": "west"
+        },
+        {
+          "feature": "distance_trend",
+          "candidate_id": "W1_gusts",
+          "frame_id": "gusts_1500",
+          "value": "toward"
+        },
+        {
+          "feature": "forecast_intersection",
+          "candidate_id": "E1_steady",
+          "frame_id": "steady_1500",
+          "value": "separate"
+        }
+      ]
+    },
+    "tool_call_id": "call_5ce1884baf8b4d2f9deb26c40a66c3e9"
+  },
+  "final_pair": [
+    "E1_steady",
+    "W1_gusts"
+  ],
+  "changed_mind": true,
+  "rationale": "I changed the provisional pair to the specialist\u2019s eastbound/westbound, cross-wind-group choice. The issue-time frame steady_1500 for E1_steady places it west of the boundary, while gusts_1500 for W1_gusts shows distance trending toward it; this supports a geometrically varied proxy, not a claim about the sealed interactions. The frames do not reveal target-time errors or establish which pair is closest to the eight-candidate mean.",
+  "cell_provider_calls": 3,
+  "cell_elapsed_s": 7.787,
+  "cell_estimated_cost_usd": 0.001060625,
+  "shared_proposal_call_count": 2,
+  "attributed_elapsed_s": 9.60605,
+  "attributed_estimated_cost_usd": 0.001207975
+}

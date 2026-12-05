@@ -1,0 +1,60 @@
+{
+  "case_id": "gander_04",
+  "round": 2,
+  "policy": "adaptive",
+  "modality": "numeric",
+  "proposals_sha256": "ba9f3c82cf8668c869f1dcfd28c692f4d11d78d7e5a0c02d185a7a35f99f163d",
+  "request_id": "visual-decision-v1:gander_04:2:adaptive:numeric",
+  "receipt_sha256": "2b2c51e9937460c450940f3eb1926c373ba4ee370c0bbc65cf7c66e9c406c35a",
+  "provisional_pair": [
+    "E2_steady",
+    "W1_gusts"
+  ],
+  "consultation": {
+    "question": "Which two distinct candidates would you choose to represent the eight-scenario mean signed interaction? Identify at least one relevant geometric observation from the issue-time evidence with its frame ID and candidate ID. Explain how it bears on your recommendation and what the frames leave uncertain.",
+    "recorded_tool_question": "Which two distinct candidates would you choose to represent the eight-scenario mean signed interaction? Identify at least one relevant geometric observation from the issue-time evidence with its frame ID and candidate ID. Explain how it bears on your recommendation and what the frames leave uncertain.",
+    "question_verbatim": true,
+    "provisional_pair": [
+      "E2_steady",
+      "W1_gusts"
+    ],
+    "reply": {
+      "first": "E2_steady",
+      "second": "W1_gusts",
+      "rationale": "I would use one eastbound and one westbound candidate, with different wind groups, as a compact hedge across direction and wind conditions. At issue, both are moving toward the boundary in their respective ordered reports, while their markers remain on opposite sides. This is only a geometry-based selection heuristic: the frames do not reveal the sealed signed interactions or establish which pair best matches their eight-candidate mean. They also do not observe target-time positions or realized maneuvers.",
+      "claims": [
+        {
+          "feature": "boundary_side",
+          "candidate_id": "E2_steady",
+          "frame_id": "steady_1500",
+          "value": "west"
+        },
+        {
+          "feature": "distance_trend",
+          "candidate_id": "E2_steady",
+          "frame_id": "steady_1500",
+          "value": "toward"
+        },
+        {
+          "feature": "boundary_side",
+          "candidate_id": "W1_gusts",
+          "frame_id": "gusts_1500",
+          "value": "east"
+        }
+      ]
+    },
+    "tool_call_id": "call_c3c92c17921840fc858b679a52501a60"
+  },
+  "final_pair": [
+    "E2_steady",
+    "W1_gusts"
+  ],
+  "changed_mind": false,
+  "rationale": "I retain the provisional pair. It balances eastbound and westbound candidates and includes one steady-wind and one gusts candidate. At issue, E2_steady is west of the boundary and moving toward it (frame steady_1500); W1_gusts is east of the boundary (frame gusts_1500). This is a reasonable design-based hedge, not evidence that the pair minimizes the mean difference: the interactions are sealed, and the frames do not establish target-time positions or realized outcomes.",
+  "cell_provider_calls": 3,
+  "cell_elapsed_s": 6.925,
+  "cell_estimated_cost_usd": 0.001040525,
+  "shared_proposal_call_count": 2,
+  "attributed_elapsed_s": 8.512925,
+  "attributed_estimated_cost_usd": 0.001176875
+}

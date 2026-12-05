@@ -1,0 +1,106 @@
+{
+  "version": 1,
+  "request_id": "visual-decision-v1:santa_maria_05:1:proposal:scenario",
+  "request_sha256": "051d7b77ab84239144df195c04766eac57be45210df52f09160d07fca1544757",
+  "request": {
+    "agent_name": "scenario proposer",
+    "model": "gpt-6-luna",
+    "reasoning_effort": "low",
+    "max_output_tokens": 2048,
+    "prompt_sha256": "a2d05ded9d72718e2bb70ba9aba3a0aceff2e3bcb5edb8b12e962f7ea14bcd37",
+    "instructions_sha256": "de2ac8c7415d773aff88ce9a01a478ccf8c5ceca51dd5212a723293d90336e1e",
+    "output_schema_sha256": "315f57a97513ddfd4984cfe4ae20352c13c334949819d89b271887b51028408b",
+    "images": []
+  },
+  "runtime": {
+    "openai-agents": "0.26.2",
+    "openai": "3.63.0",
+    "pydantic": "2.14.4"
+  },
+  "pricing_source": "https://developers.openai.com/api/docs/pricing?latest-pricing=standard&latest-pricing-expanded=true",
+  "pricing_verified_on": "2026-12-04",
+  "endpoint": "https://api.openai.com/v1/responses",
+  "service_tier": "default",
+  "status": "completed",
+  "started_at": "2026-12-05T05:00:35.442149+00:00",
+  "provider_calls": [
+    {
+      "sequence": 1,
+      "role": "executor",
+      "status": "completed",
+      "requested_model": "gpt-6-luna",
+      "model": "gpt-6-luna",
+      "reasoning_effort": "low",
+      "max_output_tokens": 2048,
+      "service_tier": "default",
+      "wire_request_sha256": "1098b6c48619820d1687d893c3736f61f1f0cf6a20dea96ff375bff0f71b9309",
+      "input_images": [],
+      "image_count": 0,
+      "client_request_id": "21acff98-bc1c-422d-b4dd-e6b9cf942317",
+      "started_at": "2026-12-05T05:00:35.455169+00:00",
+      "token_counts": {
+        "input_tokens": 583,
+        "output_tokens": 512,
+        "total_tokens": 1095,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": 411,
+        "image_input_tokens": null
+      },
+      "estimated_cost_usd": 0.0003143,
+      "elapsed_s": 3.6893,
+      "http_status": 200,
+      "openai_request_id": "req_818bc85273c24e829974786ca39e0ba6",
+      "response_id": "resp_0e7a6bc7178b3531016b139a7392d887d2b6beaadb0ea677c9",
+      "cost_nanodollars": 314300,
+      "reason": null,
+      "error_code": null
+    }
+  ],
+  "advisor_calls": [],
+  "output": {
+    "first": "E2_steady",
+    "second": "W1_gusts",
+    "rationale": "This pair balances eastbound and westbound geometry and includes one steady-wind and one gusty-wind case, matching the menu’s equal split across those factors. Its flight levels (370 and 360) are also near the menu’s center. With the interactions sealed, this is a design-based representative choice, not a claim about observed target outcomes."
+  },
+  "executor_output": {
+    "first": "E2_steady",
+    "second": "W1_gusts",
+    "rationale": "This pair balances eastbound and westbound geometry and includes one steady-wind and one gusty-wind case, matching the menu’s equal split across those factors. Its flight levels (370 and 360) are also near the menu’s center. With the interactions sealed, this is a design-based representative choice, not a claim about observed target outcomes."
+  },
+  "cache_hit": false,
+  "usage": {
+    "calls": 1,
+    "priced_calls": 1,
+    "unpriced_calls": 0,
+    "input_tokens": 583,
+    "output_tokens": 512,
+    "total_tokens": 1095,
+    "cached_input_tokens": 0,
+    "cache_write_tokens": 0,
+    "reasoning_tokens": 411,
+    "image_input_tokens": null,
+    "known_estimated_cost_usd": 0.0003143,
+    "estimated_cost_usd": 0.0003143,
+    "by_model": {
+      "gpt-6-luna": {
+        "calls": 1,
+        "priced_calls": 1,
+        "unpriced_calls": 0,
+        "input_tokens": 583,
+        "output_tokens": 512,
+        "total_tokens": 1095,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": 411,
+        "image_input_tokens": null,
+        "known_estimated_cost_usd": 0.0003143,
+        "estimated_cost_usd": 0.0003143
+      }
+    }
+  },
+  "known_estimated_cost_usd": 0.0003143,
+  "estimated_cost_usd": 0.0003143,
+  "finished_at": "2026-12-05T05:00:39.148956+00:00",
+  "elapsed_s": 3.7028
+}

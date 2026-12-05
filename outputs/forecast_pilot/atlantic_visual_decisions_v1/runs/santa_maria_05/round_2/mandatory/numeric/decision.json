@@ -1,0 +1,54 @@
+{
+  "case_id": "santa_maria_05",
+  "round": 2,
+  "policy": "mandatory",
+  "modality": "numeric",
+  "proposals_sha256": "0774557c770ba4348a9b628718d82051dfc5da6314784b2a7e1628f08d88732b",
+  "request_id": "visual-decision-v1:santa_maria_05:2:mandatory:numeric",
+  "receipt_sha256": "3118de70e5ac83ff851d4d1046bf5a729ed90351a1ba9e43b913f6365142314c",
+  "provisional_pair": [
+    "E1_steady",
+    "W2_gusts"
+  ],
+  "consultation": {
+    "question": "Which two distinct candidates would you choose to represent the eight-scenario mean signed interaction? Identify at least one relevant geometric observation from the issue-time evidence with its frame ID and candidate ID. Explain how it bears on your recommendation and what the frames leave uncertain.",
+    "recorded_tool_question": "Which two distinct candidates would you choose to represent the eight-scenario mean signed interaction? Identify at least one relevant geometric observation from the issue-time evidence with its frame ID and candidate ID. Explain how it bears on your recommendation and what the frames leave uncertain.",
+    "question_verbatim": true,
+    "provisional_pair": [
+      "E1_steady",
+      "W2_gusts"
+    ],
+    "reply": {
+      "first": "E2_steady",
+      "second": "W1_steady",
+      "rationale": "I would use one eastbound and one westbound candidate under the steady wind as a balanced, central pair rather than selecting for extreme forecast geometry. At issue, E2_steady is 30.1 km west of the boundary while W1_steady is 84.3 km east of it; their forecast-region centers lie on opposite sides as well. This is a reasoned proxy for the eight-candidate mean, not a way to infer the sealed signed interactions. The frames show issue-time positions and forecast regions only; they do not reveal target-time outcomes or the interaction values, so the pair\u2019s representativeness cannot be verified.",
+      "claims": [
+        {
+          "feature": "boundary_side",
+          "candidate_id": "E2_steady",
+          "frame_id": "steady_1500",
+          "value": "west"
+        },
+        {
+          "feature": "distance_trend",
+          "candidate_id": "E2_steady",
+          "frame_id": "steady_1500",
+          "value": "toward"
+        }
+      ]
+    },
+    "tool_call_id": "call_cd4799bc30754e97ad59302f2626d700"
+  },
+  "final_pair": [
+    "E2_steady",
+    "W1_steady"
+  ],
+  "changed_mind": true,
+  "rationale": "I changed the provisional pair to the specialist\u2019s opposite-heading, steady-wind pair. The issue-time frame steady_1500 places E2_steady 30.1 km west of the boundary and W1_steady 84.3 km east of it, supporting a geometrically balanced sample. This is only a proxy for the equally weighted mean: issue-time frames do not reveal target-time outcomes or the sealed signed interactions, so the pair\u2019s accuracy under the primary loss cannot be verified.",
+  "cell_provider_calls": 3,
+  "cell_elapsed_s": 10.1701,
+  "cell_estimated_cost_usd": 0.001098975,
+  "shared_proposal_call_count": 2,
+  "attributed_elapsed_s": 11.943175,
+  "attributed_estimated_cost_usd": 0.0012407750000000002
+}

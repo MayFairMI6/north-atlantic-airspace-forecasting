@@ -1,0 +1,60 @@
+{
+  "case_id": "gander_02",
+  "round": 1,
+  "policy": "mandatory",
+  "modality": "numeric",
+  "proposals_sha256": "9aa497273d33a0bcb921d8ce7d4cd79ebea41b647a0b19fb5e58886a498f176d",
+  "request_id": "visual-decision-v1:gander_02:1:mandatory:numeric",
+  "receipt_sha256": "48856d6156e4a4ab59c2bb6869b1c830fa0926df3793b61065c887b64fe237d4",
+  "provisional_pair": [
+    "W1_steady",
+    "E2_gusts"
+  ],
+  "consultation": {
+    "question": "Which two distinct candidates would you choose to represent the eight-scenario mean signed interaction? Identify at least one relevant geometric observation from the issue-time evidence with its frame ID and candidate ID. Explain how it bears on your recommendation and what the frames leave uncertain.",
+    "recorded_tool_question": "Which two distinct candidates would you choose to represent the eight-scenario mean signed interaction? Identify at least one relevant geometric observation from the issue-time evidence with its frame ID and candidate ID. Explain how it bears on your recommendation and what the frames leave uncertain.",
+    "question_verbatim": true,
+    "provisional_pair": [
+      "W1_steady",
+      "E2_gusts"
+    ],
+    "reply": {
+      "first": "W1_steady",
+      "second": "E1_gusts",
+      "rationale": "I would use one westbound and one eastbound candidate, with one from each wind group, to avoid representing the eight-scenario mean with only one direction or wind condition. At issue, W1_steady is west of the boundary and its reports move toward it; its forecast outline remains separate from the boundary. This is relevant geometric context, not a measurement of the signed interaction. The frames do not reveal the post-issue maneuver realization, report-gap errors, or any candidate\u2019s sealed interaction, so this is a balanced selection rather than a claim that these two are known to equal the mean.",
+      "claims": [
+        {
+          "feature": "boundary_side",
+          "candidate_id": "W1_steady",
+          "frame_id": "steady_1500",
+          "value": "west"
+        },
+        {
+          "feature": "distance_trend",
+          "candidate_id": "W1_steady",
+          "frame_id": "steady_1500",
+          "value": "toward"
+        },
+        {
+          "feature": "forecast_intersection",
+          "candidate_id": "W1_steady",
+          "frame_id": "steady_1500",
+          "value": "separate"
+        }
+      ]
+    },
+    "tool_call_id": "call_d3ef8b9607d1431bbca1d0afb1517d79"
+  },
+  "final_pair": [
+    "W1_steady",
+    "E2_gusts"
+  ],
+  "changed_mind": false,
+  "rationale": "I retain the provisional pair. It spans westbound and eastbound candidates and steady and gusts winds; the specialist\u2019s issue-time observation for W1_steady (frame steady_1500) places it west of the boundary, moving toward it, with its forecast outline separate from the boundary. That geometry is relevant context but does not establish the signed interaction or show target-time observations. Since the eight interactions are sealed, this remains a balanced design choice, not a claim that the pair is known to minimize the realized mean error.",
+  "cell_provider_calls": 3,
+  "cell_elapsed_s": 7.1299,
+  "cell_estimated_cost_usd": 0.001053875,
+  "shared_proposal_call_count": 2,
+  "attributed_elapsed_s": 8.97495,
+  "attributed_estimated_cost_usd": 0.0012031
+}

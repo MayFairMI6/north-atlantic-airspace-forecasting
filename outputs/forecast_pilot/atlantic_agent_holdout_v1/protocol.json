@@ -1,0 +1,12 @@
+{
+  "purpose": "Out-of-case functional test of the two architectures after the previously studied report-age cases. All choices below fixed before generating new holdout answers.",
+  "provenance": "Existing paired Bluebird simulations. A profile can have been used in earlier simulator cadence studies while remaining held out from the report-age agent comparison.",
+  "case_order": ["gander_shanwick_p1", "new_york_santa_maria_p2"],
+  "selection_rule": "Choose the two lowest positive distinct profile indices outside prior focal/transfer indices 0, 3 and 7, assigning them in the original simulator protocol boundary order.",
+  "aircraft": "E1", "weather": "steady", "issue_min": 20, "target_min": 30, "ages_min": [0, 10],
+  "models_and_prompts": "Same GPT-6 Luna low, same role prompts, scoring definitions, numerical tools and output schema as the first comparison. No tuning on holdout answers.",
+  "control": "Single agent using same aggregate tools, output limit per response, per-run cumulative dollar limit and at most 12 responses.",
+  "unit": "One simulated profile per boundary; ages share one true endpoint. Descriptive functional assessment only.",
+  "per_run_usd": 0.06,
+  "completed_task": "Correct outputs against independent records and valid ordering, with two handoffs for the team. Record errors, cost and time even if the team loses."
+}

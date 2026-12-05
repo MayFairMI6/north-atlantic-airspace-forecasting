@@ -1,0 +1,60 @@
+{
+  "case_id": "gander_03",
+  "round": 1,
+  "policy": "mandatory",
+  "modality": "numeric",
+  "proposals_sha256": "0c1a015c1877e452963a817c296975d819d9168589061a5d00e6249a7625f83c",
+  "request_id": "visual-decision-v1:gander_03:1:mandatory:numeric",
+  "receipt_sha256": "877a80691aa1630e4a81f1d77ce48d4ae198553ed658f5e9343c8793e7a5928f",
+  "provisional_pair": [
+    "W1_gusts",
+    "E2_steady"
+  ],
+  "consultation": {
+    "question": "Which two distinct candidates would you choose to represent the eight-scenario mean signed interaction? Identify at least one relevant geometric observation from the issue-time evidence with its frame ID and candidate ID. Explain how it bears on your recommendation and what the frames leave uncertain.",
+    "recorded_tool_question": "Which two distinct candidates would you choose to represent the eight-scenario mean signed interaction? Identify at least one relevant geometric observation from the issue-time evidence with its frame ID and candidate ID. Explain how it bears on your recommendation and what the frames leave uncertain.",
+    "question_verbatim": true,
+    "provisional_pair": [
+      "W1_gusts",
+      "E2_steady"
+    ],
+    "reply": {
+      "first": "E2_steady",
+      "second": "W1_gusts",
+      "rationale": "I would use one eastbound and one westbound candidate at the two middle latitude tracks, with one from each wind group. This gives a reasonably balanced geometric sample of the eight scenarios, rather than selecting for a large presumed interaction. The issue frames show similar broad geometry across wind groups, but they do not reveal the sealed signed interactions, so this is a geometry-based representative choice, not a verified minimizer of mean error.",
+      "claims": [
+        {
+          "feature": "boundary_side",
+          "candidate_id": "E2_steady",
+          "frame_id": "steady_1500",
+          "value": "west"
+        },
+        {
+          "feature": "boundary_side",
+          "candidate_id": "W1_gusts",
+          "frame_id": "gusts_1500",
+          "value": "east"
+        },
+        {
+          "feature": "distance_trend",
+          "candidate_id": "E2_steady",
+          "frame_id": "steady_1500",
+          "value": "toward"
+        }
+      ]
+    },
+    "tool_call_id": "call_62778b3d0ea54e028abeceae2ae724bb"
+  },
+  "final_pair": [
+    "E2_steady",
+    "W1_gusts"
+  ],
+  "changed_mind": false,
+  "rationale": "I retain the provisional pair; the specialist recommends the same unordered pair. It covers reciprocal headings and both wind conditions. The issue-time frame steady_1500 for E2_steady places it west of the boundary and shows it moving toward it, while gusts_1500 for W1_gusts places it east of the boundary. Those observations support a geometrically balanced sample, but the frames do not reveal the sealed interactions or establish that this pair minimizes the absolute mean error. They are issue-time evidence, not observations at the target.",
+  "cell_provider_calls": 3,
+  "cell_elapsed_s": 7.2241,
+  "cell_estimated_cost_usd": 0.0010146,
+  "shared_proposal_call_count": 2,
+  "attributed_elapsed_s": 9.280025,
+  "attributed_estimated_cost_usd": 0.0011842
+}

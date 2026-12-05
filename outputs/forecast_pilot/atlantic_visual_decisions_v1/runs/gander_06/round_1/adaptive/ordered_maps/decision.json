@@ -1,0 +1,60 @@
+{
+  "case_id": "gander_06",
+  "round": 1,
+  "policy": "adaptive",
+  "modality": "ordered_maps",
+  "proposals_sha256": "37f5a5beeafc06825552c448fe3c2303fa2a09158c2f576fa22f26fe41b5b8c6",
+  "request_id": "visual-decision-v1:gander_06:1:adaptive:ordered_maps",
+  "receipt_sha256": "48c468584dfce9acb10a84dd48974e44420da7d2e3b5fb69ac70087871f1017f",
+  "provisional_pair": [
+    "E1_steady",
+    "W2_gusts"
+  ],
+  "consultation": {
+    "question": "Which two distinct candidates would you choose to represent the eight-scenario mean signed interaction? Identify at least one relevant geometric observation from the issue-time evidence with its frame ID and candidate ID. Explain how it bears on your recommendation and what the frames leave uncertain.",
+    "recorded_tool_question": "Which two distinct candidates would you choose to represent the eight-scenario mean signed interaction? Identify at least one relevant geometric observation from the issue-time evidence with its frame ID and candidate ID. Explain how it bears on your recommendation and what the frames leave uncertain.",
+    "question_verbatim": true,
+    "provisional_pair": [
+      "E1_steady",
+      "W2_gusts"
+    ],
+    "reply": {
+      "first": "E1_steady",
+      "second": "W1_steady",
+      "rationale": "I would use one eastbound and one westbound candidate under the same wind as a balanced, deliberately modest two-case proxy for the eight-candidate mean\u2014not because either appears to have a large interaction. At issue, the steady forecast outlines for E1 and E2 intersect, while the W1 and W2 outlines are approximately tangent. That is useful geometric context, but it does not establish the sign or magnitude of the sealed long-minus-short interaction. These frames show issue-time markers and forecast regions, not realized future tracks, report-gap penalties, or target-time observations; representativeness therefore remains uncertain.",
+      "claims": [
+        {
+          "feature": "boundary_side",
+          "candidate_id": "E1_steady",
+          "frame_id": "steady_1500",
+          "value": "west"
+        },
+        {
+          "feature": "boundary_side",
+          "candidate_id": "W1_steady",
+          "frame_id": "steady_1500",
+          "value": "east"
+        },
+        {
+          "feature": "forecast_intersection",
+          "candidate_id": "E1_steady",
+          "frame_id": "steady_1500",
+          "value": "intersects"
+        }
+      ]
+    },
+    "tool_call_id": "call_2ef8338a01c3485ebeda06694b2716dd"
+  },
+  "final_pair": [
+    "E1_steady",
+    "W1_steady"
+  ],
+  "changed_mind": true,
+  "rationale": "I changed the provisional pair after consultation. One eastbound and one westbound candidate under steady wind offers a balanced two-case proxy without mixing wind regimes. The issue-time frame steady_1500 shows E1_steady and E2_steady forecast outlines intersecting, while W1_steady and W2_steady outlines are approximately tangent. This is relevant geometric context, not evidence of the sealed interaction values: the frames do not show realized target-time tracks or report-gap penalties. The pair is therefore a reasoned proxy, not a claim that its mean is known to be closest.",
+  "cell_provider_calls": 3,
+  "cell_elapsed_s": 7.8791,
+  "cell_estimated_cost_usd": 0.00275065,
+  "shared_proposal_call_count": 2,
+  "attributed_elapsed_s": 9.83155,
+  "attributed_estimated_cost_usd": 0.0029133749999999997
+}

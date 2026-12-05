@@ -1,0 +1,60 @@
+{
+  "case_id": "gander_01",
+  "round": 2,
+  "policy": "mandatory",
+  "modality": "numeric",
+  "proposals_sha256": "0d9b1e8585b69062f2fce5cfca93d8a07861a18e746fe43e57ccbe8a71c2dc02",
+  "request_id": "visual-decision-v1:gander_01:2:mandatory:numeric",
+  "receipt_sha256": "d35bde9db449f0f2f0edbdfd1c392a7a41e88147af6e1ad25077c9dd118b2dca",
+  "provisional_pair": [
+    "E2_steady",
+    "W1_gusts"
+  ],
+  "consultation": {
+    "question": "Which two distinct candidates would you choose to represent the eight-scenario mean signed interaction? Identify at least one relevant geometric observation from the issue-time evidence with its frame ID and candidate ID. Explain how it bears on your recommendation and what the frames leave uncertain.",
+    "recorded_tool_question": "Which two distinct candidates would you choose to represent the eight-scenario mean signed interaction? Identify at least one relevant geometric observation from the issue-time evidence with its frame ID and candidate ID. Explain how it bears on your recommendation and what the frames leave uncertain.",
+    "question_verbatim": true,
+    "provisional_pair": [
+      "E2_steady",
+      "W1_gusts"
+    ],
+    "reply": {
+      "first": "E2_steady",
+      "second": "W1_gusts",
+      "rationale": "I would use one eastbound/steady and one westbound/gusts candidate to span direction and wind conditions rather than select two nearly redundant cases. At issue, both are still approaching the boundary, while their forecast regions remain on their respective sides. That is useful geometric coverage, not evidence that their signed interactions equal the eight-candidate mean. The frames do not reveal the sealed interactions or target-time outcomes, so the mean-representativeness claim is uncertain.",
+      "claims": [
+        {
+          "feature": "boundary_side",
+          "candidate_id": "E2_steady",
+          "frame_id": "steady_1500",
+          "value": "west"
+        },
+        {
+          "feature": "distance_trend",
+          "candidate_id": "W1_gusts",
+          "frame_id": "gusts_1500",
+          "value": "toward"
+        },
+        {
+          "feature": "forecast_intersection",
+          "candidate_id": "W1_gusts",
+          "frame_id": "gusts_1500",
+          "value": "separate"
+        }
+      ]
+    },
+    "tool_call_id": "call_a041a1a12bec41f7abbb29258c7c90fe"
+  },
+  "final_pair": [
+    "E2_steady",
+    "W1_gusts"
+  ],
+  "changed_mind": false,
+  "rationale": "I retain the provisional pair, which spans eastbound/steady and westbound/gusty cases. The issue-time frame steady_1500 places E2_steady on the west side of the boundary; gusts_1500 shows W1_gusts trending toward it, with forecast regions remaining separate. This geometric coverage supports the choice as a representative design, but the frames do not reveal the sealed interactions or target-time outcomes, so they cannot establish that this pair\u2019s mean is closest to the eight-candidate mean.",
+  "cell_provider_calls": 3,
+  "cell_elapsed_s": 8.6451,
+  "cell_estimated_cost_usd": 0.00114805,
+  "shared_proposal_call_count": 2,
+  "attributed_elapsed_s": 10.052,
+  "attributed_estimated_cost_usd": 0.0012819
+}

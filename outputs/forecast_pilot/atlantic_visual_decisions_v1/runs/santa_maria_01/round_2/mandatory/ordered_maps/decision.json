@@ -1,0 +1,60 @@
+{
+  "case_id": "santa_maria_01",
+  "round": 2,
+  "policy": "mandatory",
+  "modality": "ordered_maps",
+  "proposals_sha256": "fa46c2203ef5333f1481b91fa1dcf3073eb5c8a9b7c5376e2009e2e5f39f82d9",
+  "request_id": "visual-decision-v1:santa_maria_01:2:mandatory:ordered_maps",
+  "receipt_sha256": "232a61c8f73998448117d74dc5693a0dfe2aca62a37b2a2cdd8f57b63b4541d1",
+  "provisional_pair": [
+    "E1_steady",
+    "W1_gusts"
+  ],
+  "consultation": {
+    "question": "Which two distinct candidates would you choose to represent the eight-scenario mean signed interaction? Identify at least one relevant geometric observation from the issue-time evidence with its frame ID and candidate ID. Explain how it bears on your recommendation and what the frames leave uncertain.",
+    "recorded_tool_question": "Which two distinct candidates would you choose to represent the eight-scenario mean signed interaction? Identify at least one relevant geometric observation from the issue-time evidence with its frame ID and candidate ID. Explain how it bears on your recommendation and what the frames leave uncertain.",
+    "question_verbatim": true,
+    "provisional_pair": [
+      "E1_steady",
+      "W1_gusts"
+    ],
+    "reply": {
+      "first": "E2_steady",
+      "second": "W2_gusts",
+      "rationale": "I would use one candidate from each wind group and from opposite sides of the boundary, rather than select for a large predicted effect. The issue-time outlines suggest relevant but different geometries: E2\u2019s forecast region overlaps E1\u2019s, while W2\u2019s is tangent to W1\u2019s. This gives the pair some coverage of both patterns without treating either geometry as a measurement of the sealed signed interaction. The frames do not reveal the long-minus-short interaction values or establish which pair minimizes the mean error; future maneuver realization and target-time geometry are unobserved, so this is a cautious, not guaranteed, choice.",
+      "claims": [
+        {
+          "feature": "forecast_intersection",
+          "candidate_id": "E2_steady",
+          "frame_id": "steady_1500",
+          "value": "intersects"
+        },
+        {
+          "feature": "forecast_intersection",
+          "candidate_id": "W2_gusts",
+          "frame_id": "gusts_1500",
+          "value": "intersects"
+        },
+        {
+          "feature": "boundary_side",
+          "candidate_id": "E2_steady",
+          "frame_id": "steady_1500",
+          "value": "west"
+        }
+      ]
+    },
+    "tool_call_id": "call_175a1eda19f24147ab517c9fe8178257"
+  },
+  "final_pair": [
+    "E2_steady",
+    "W2_gusts"
+  ],
+  "changed_mind": true,
+  "rationale": "I changed the provisional pair to follow the specialist\u2019s recommendation: E2_steady and W2_gusts cover opposite sides of the boundary and different forecast-geometry patterns, while including both wind groups. The issue-time frames report forecast intersections for these candidates (E2_steady in steady_1500; W2_gusts in gusts_1500). These are forecast-geometry clues, not target-time observations or measurements of the sealed signed interactions, so this pair is a cautious representative choice\u2014not a guarantee of minimizing the mean error.",
+  "cell_provider_calls": 3,
+  "cell_elapsed_s": 8.5455,
+  "cell_estimated_cost_usd": 0.00267805,
+  "shared_proposal_call_count": 2,
+  "attributed_elapsed_s": 10.308625000000001,
+  "attributed_estimated_cost_usd": 0.002817225
+}

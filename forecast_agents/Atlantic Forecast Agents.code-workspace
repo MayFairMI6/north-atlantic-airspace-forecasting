@@ -1,0 +1,79 @@
+{
+  "folders": [
+    {
+      "name": "Agent source",
+      "path": "."
+    },
+    {
+      "name": "First two crossings",
+      "path": "../outputs/forecast_pilot/atlantic_agent_comparison_v1"
+    },
+    {
+      "name": "Held-out crossings",
+      "path": "../outputs/forecast_pilot/atlantic_agent_holdout_v1"
+    },
+    {
+      "name": "Specialist experiment results",
+      "path": "../outputs/forecast_pilot/atlantic_specialist_autonomy_v1"
+    },
+    {
+      "name": "Experience ablation",
+      "path": "../outputs/forecast_pilot/atlantic_experience_ablation_v1"
+    },
+    {
+      "name": "Visual map benchmark",
+      "path": "../outputs/forecast_pilot/atlantic_visual_reading_v1"
+    },
+    {
+      "name": "SDK consultations",
+      "path": "../outputs/forecast_pilot/atlantic_visual_decisions_v1"
+    }
+  ],
+  "tasks": {
+    "version": "2.0.0",
+    "tasks": [
+      {
+        "label": "Open the specialist experiment guide",
+        "type": "process",
+        "command": "code",
+        "args": [
+          "--reuse-window",
+          "${workspaceFolder:Agent source}/SPECIALIST_GUIDE.md"
+        ],
+        "osx": {
+          "command": "/usr/bin/open",
+          "args": [
+            "-a",
+            "Visual Studio Code",
+            "${workspaceFolder:Agent source}/SPECIALIST_GUIDE.md"
+          ]
+        },
+        "problemMatcher": []
+      }
+    ]
+  },
+  "launch": {
+    "version": "0.2.0",
+    "configurations": [
+      {
+        "name": "Inspect original tool calls offline",
+        "type": "debugpy",
+        "request": "launch",
+        "module": "forecast_agents.audit",
+        "cwd": "${workspaceFolder:Agent source}/..",
+        "console": "integratedTerminal"
+      },
+      {
+        "name": "Inspect held-out tool calls offline",
+        "type": "debugpy",
+        "request": "launch",
+        "module": "forecast_agents.audit",
+        "cwd": "${workspaceFolder:Agent source}/..",
+        "args": [
+          "outputs/forecast_pilot/atlantic_agent_holdout_v1/agents"
+        ],
+        "console": "integratedTerminal"
+      }
+    ]
+  }
+}

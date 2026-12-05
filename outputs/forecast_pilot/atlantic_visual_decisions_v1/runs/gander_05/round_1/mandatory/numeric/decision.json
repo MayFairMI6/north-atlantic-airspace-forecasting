@@ -1,0 +1,60 @@
+{
+  "case_id": "gander_05",
+  "round": 1,
+  "policy": "mandatory",
+  "modality": "numeric",
+  "proposals_sha256": "ed36c60dd75a756701487a7e0e9f908046d7357d13c66b619a0fc9799d980828",
+  "request_id": "visual-decision-v1:gander_05:1:mandatory:numeric",
+  "receipt_sha256": "a0d7b56048c007ecc61e59836a0ebbd6b61cc32cab4d445f055c51b397f263a1",
+  "provisional_pair": [
+    "E2_steady",
+    "W1_gusts"
+  ],
+  "consultation": {
+    "question": "Which two distinct candidates would you choose to represent the eight-scenario mean signed interaction? Identify at least one relevant geometric observation from the issue-time evidence with its frame ID and candidate ID. Explain how it bears on your recommendation and what the frames leave uncertain.",
+    "recorded_tool_question": "Which two distinct candidates would you choose to represent the eight-scenario mean signed interaction? Identify at least one relevant geometric observation from the issue-time evidence with its frame ID and candidate ID. Explain how it bears on your recommendation and what the frames leave uncertain.",
+    "question_verbatim": true,
+    "provisional_pair": [
+      "E2_steady",
+      "W1_gusts"
+    ],
+    "reply": {
+      "first": "E2_steady",
+      "second": "W2_gusts",
+      "rationale": "I would use this as a balanced, issue-time geometric sample: one eastbound and one westbound candidate, and one from each wind group. At steady_1500, E2 is still west of the boundary while its forecast region is east of it; at gusts_1500, W2 is east of the boundary while its forecast region is west of it. That gives the pair contrasting boundary-crossing forecast geometries rather than selecting candidates because of presumed large interactions. The frames do not reveal the sealed signed interactions or their mean, nor do they observe target-time positions, realized turns, or report-gap penalties. Thus this is a reasoned sampling recommendation, not a guarantee that the pair\u2019s mean matches the eight-candidate mean.",
+      "claims": [
+        {
+          "feature": "boundary_side",
+          "candidate_id": "E2_steady",
+          "frame_id": "steady_1500",
+          "value": "west"
+        },
+        {
+          "feature": "distance_trend",
+          "candidate_id": "W2_gusts",
+          "frame_id": "gusts_1500",
+          "value": "toward"
+        },
+        {
+          "feature": "forecast_intersection",
+          "candidate_id": "W2_gusts",
+          "frame_id": "gusts_1500",
+          "value": "separate"
+        }
+      ]
+    },
+    "tool_call_id": "call_b0cedd7e9a174053bb568724e5191e87"
+  },
+  "final_pair": [
+    "E2_steady",
+    "W2_gusts"
+  ],
+  "changed_mind": true,
+  "rationale": "I changed the second candidate to W2_gusts, following the specialist\u2019s issue-time geometry comparison. The cited frames show contrasting forecast boundary-crossing geometries: E2_steady is west of the boundary while its forecast region is east of it (steady_1500); W2_gusts is east of the boundary while its forecast region is west of it (gusts_1500). The pair also includes opposite headings and different wind regimes. These are sampling considerations, not evidence of the sealed interactions or target-time outcomes, so the pair cannot be guaranteed to match the eight-candidate mean.",
+  "cell_provider_calls": 3,
+  "cell_elapsed_s": 9.0949,
+  "cell_estimated_cost_usd": 0.001202675,
+  "shared_proposal_call_count": 2,
+  "attributed_elapsed_s": 11.0127,
+  "attributed_estimated_cost_usd": 0.0013565250000000001
+}

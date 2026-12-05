@@ -1,0 +1,60 @@
+{
+  "case_id": "gander_02",
+  "round": 2,
+  "policy": "mandatory",
+  "modality": "ordered_maps",
+  "proposals_sha256": "a27ada271dc7170695e1d6d930220c21aedd596eb16854c493553941a8825f7e",
+  "request_id": "visual-decision-v1:gander_02:2:mandatory:ordered_maps",
+  "receipt_sha256": "1192b45f079a12781b85e72202ecba889d72ff356b0925921d58b5ac92ac33eb",
+  "provisional_pair": [
+    "W1_steady",
+    "E2_gusts"
+  ],
+  "consultation": {
+    "question": "Which two distinct candidates would you choose to represent the eight-scenario mean signed interaction? Identify at least one relevant geometric observation from the issue-time evidence with its frame ID and candidate ID. Explain how it bears on your recommendation and what the frames leave uncertain.",
+    "recorded_tool_question": "Which two distinct candidates would you choose to represent the eight-scenario mean signed interaction? Identify at least one relevant geometric observation from the issue-time evidence with its frame ID and candidate ID. Explain how it bears on your recommendation and what the frames leave uncertain.",
+    "question_verbatim": true,
+    "provisional_pair": [
+      "W1_steady",
+      "E2_gusts"
+    ],
+    "reply": {
+      "first": "W1_steady",
+      "second": "E2_gusts",
+      "rationale": "I would use one westbound and one eastbound candidate, with one from each wind group, as a balanced small sample rather than selecting for large predicted effects. At issue, the forecast regions shown are separate from both selected aircraft markers. This is only geometric evidence: it does not reveal the sealed signed interactions or establish which pair minimizes the mean error. The frames do not show target-time positions, realized turns, report-gap penalties, or whether these candidates represent the eight-candidate mean.",
+      "claims": [
+        {
+          "feature": "forecast_intersection",
+          "candidate_id": "W1_steady",
+          "frame_id": "steady_1500",
+          "value": "separate"
+        },
+        {
+          "feature": "forecast_intersection",
+          "candidate_id": "E2_gusts",
+          "frame_id": "gusts_1500",
+          "value": "separate"
+        },
+        {
+          "feature": "boundary_side",
+          "candidate_id": "W1_steady",
+          "frame_id": "steady_1500",
+          "value": "east"
+        }
+      ]
+    },
+    "tool_call_id": "call_d70dea2ef01b42f69e37dfdfea9d6e6c"
+  },
+  "final_pair": [
+    "W1_steady",
+    "E2_gusts"
+  ],
+  "changed_mind": false,
+  "rationale": "Retain the provisional pair as a balanced, issue-time representative sample: it spans westbound and eastbound flights and steady and gusty wind. The specialist notes that the forecast regions in frames steady_1500 and gusts_1500 are separate from the selected aircraft markers. That geometry is relevant context, but it does not reveal the sealed interactions or show target-time positions and realized penalties, so it cannot establish which pair minimizes the mean error. The choice is therefore representative, not outcome-informed.",
+  "cell_provider_calls": 3,
+  "cell_elapsed_s": 6.6575,
+  "cell_estimated_cost_usd": 0.002575825,
+  "shared_proposal_call_count": 2,
+  "attributed_elapsed_s": 8.24415,
+  "attributed_estimated_cost_usd": 0.0027120499999999997
+}

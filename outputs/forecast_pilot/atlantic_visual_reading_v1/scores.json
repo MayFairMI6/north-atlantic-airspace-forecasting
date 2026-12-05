@@ -1,0 +1,2618 @@
+[
+  {
+    "case_id": "V01",
+    "model": "gpt-6.2-astra",
+    "condition": "single_frame",
+    "checks": {
+      "case_id": true,
+      "aircraft_id": true,
+      "issue_time_s": true,
+      "boundary_side": true,
+      "motion": true,
+      "forecast_intersections": true,
+      "supporting_timestamps_s": true,
+      "future_turn": true
+    },
+    "correct": true,
+    "status": "completed",
+    "output": {
+      "case_id": "V01",
+      "aircraft_id": "NAT0519",
+      "issue_time_s": 1200,
+      "boundary_side": "west",
+      "motion": "indeterminate",
+      "forecast_intersections": {
+        "two_report_constant_velocity": false,
+        "source_residual_resampling": false,
+        "source_heading_aligned_flow": false
+      },
+      "supporting_timestamps_s": [
+        1200
+      ],
+      "future_turn": "not_identifiable",
+      "evidence": "The sole report, a square labeled NAT0519, is about 108 km west of the boundary at 1200 s. One report cannot show a change in distance. All three forecast disks lie entirely west of the boundary; they are predictions, not later reports showing whether the aircraft takes the planned turn."
+    },
+    "result_sha256": "4a27661dc1304120c5d11482a61199a50a7606abd6c0ad6bf7bdddf7cbb6c5f3"
+  },
+  {
+    "case_id": "V01",
+    "model": "gpt-6.2-astra",
+    "condition": "ordered_frames",
+    "checks": {
+      "case_id": true,
+      "aircraft_id": true,
+      "issue_time_s": true,
+      "boundary_side": true,
+      "motion": true,
+      "forecast_intersections": true,
+      "supporting_timestamps_s": true,
+      "future_turn": true
+    },
+    "correct": true,
+    "status": "completed",
+    "output": {
+      "case_id": "V01",
+      "aircraft_id": "NAT0519",
+      "issue_time_s": 1200,
+      "boundary_side": "west",
+      "motion": "toward",
+      "forecast_intersections": {
+        "two_report_constant_velocity": false,
+        "source_residual_resampling": false,
+        "source_heading_aligned_flow": false
+      },
+      "supporting_timestamps_s": [
+        1080,
+        1140,
+        1200
+      ],
+      "future_turn": "not_identifiable",
+      "evidence": "The three square report markers lie approximately 138, 123, and 108 km west of the boundary, respectively. At issue, all three forecast disks lie entirely west of the dashed boundary meridian. They are prediction regions, and no post-issue report shows whether the aircraft takes the planned turn."
+    },
+    "result_sha256": "516bb434e99194efe3d2530a33045cc724b933fdbd1975b8e467b92ead409996"
+  },
+  {
+    "case_id": "V01",
+    "model": "gpt-6.2-astra",
+    "condition": "numeric",
+    "checks": {
+      "case_id": true,
+      "aircraft_id": true,
+      "issue_time_s": true,
+      "boundary_side": true,
+      "motion": true,
+      "forecast_intersections": true,
+      "supporting_timestamps_s": true,
+      "future_turn": true
+    },
+    "correct": true,
+    "status": "completed",
+    "output": {
+      "case_id": "V01",
+      "aircraft_id": "NAT0519",
+      "issue_time_s": 1200,
+      "boundary_side": "west",
+      "motion": "toward",
+      "forecast_intersections": {
+        "two_report_constant_velocity": false,
+        "source_residual_resampling": false,
+        "source_heading_aligned_flow": false
+      },
+      "supporting_timestamps_s": [
+        1080,
+        1140,
+        1200
+      ],
+      "future_turn": "not_identifiable",
+      "evidence": "The reports place NAT0519 on the Gander (west) side, with its distance to the boundary decreasing from 137.4 to 122.8 to 108.1 km. At issue, the eastern edges of the constant-velocity, residual-resampling, and heading-aligned-flow disks remain 10.6, 13.6, and 11.5 km west of the meridian, respectively. These disks are predictions; no post-issue report shows whether the aircraft takes the planned turn."
+    },
+    "result_sha256": "a01e2b3672eb772dede33e66f9cde077282c1cd170226973fccb42ea98226045"
+  },
+  {
+    "case_id": "V01",
+    "model": "gpt-6-luna",
+    "condition": "single_frame",
+    "checks": {
+      "case_id": true,
+      "aircraft_id": true,
+      "issue_time_s": true,
+      "boundary_side": true,
+      "motion": true,
+      "forecast_intersections": true,
+      "supporting_timestamps_s": true,
+      "future_turn": true
+    },
+    "correct": true,
+    "status": "completed",
+    "output": {
+      "case_id": "V01",
+      "aircraft_id": "NAT0519",
+      "issue_time_s": 1200,
+      "boundary_side": "west",
+      "motion": "indeterminate",
+      "forecast_intersections": {
+        "two_report_constant_velocity": false,
+        "source_residual_resampling": false,
+        "source_heading_aligned_flow": false
+      },
+      "supporting_timestamps_s": [
+        1200
+      ],
+      "future_turn": "not_identifiable",
+      "evidence": "At 00:20:00 (1200 s), the displayed NAT0519 report is west of the boundary; only one observation is shown, so movement cannot be compared over time. All three forecast prediction regions remain west of and do not touch the boundary. The map provides no evidence establishing whether the aircraft will take the planned turn."
+    },
+    "result_sha256": "dfee1d0c8ee3634385cd2d5cdb088642de7a3928c1fc56967845e2e875aefdf9"
+  },
+  {
+    "case_id": "V01",
+    "model": "gpt-6-luna",
+    "condition": "ordered_frames",
+    "checks": {
+      "case_id": true,
+      "aircraft_id": true,
+      "issue_time_s": true,
+      "boundary_side": true,
+      "motion": true,
+      "forecast_intersections": true,
+      "supporting_timestamps_s": true,
+      "future_turn": true
+    },
+    "correct": true,
+    "status": "completed",
+    "output": {
+      "case_id": "V01",
+      "aircraft_id": "NAT0519",
+      "issue_time_s": 1200,
+      "boundary_side": "west",
+      "motion": "toward",
+      "forecast_intersections": {
+        "two_report_constant_velocity": false,
+        "source_residual_resampling": false,
+        "source_heading_aligned_flow": false
+      },
+      "supporting_timestamps_s": [
+        1080,
+        1140,
+        1200
+      ],
+      "future_turn": "not_identifiable",
+      "evidence": "Displayed reports for NAT0519 move closer to the x=0 boundary across 1080, 1140, and 1200 s, with the latest report west of it. At issue, all three forecast outlines remain separated from the boundary; they are prediction regions, not aircraft reports. The maps show no evidence of whether the aircraft will actually make a planned turn."
+    },
+    "result_sha256": "0277ba713423c42af70809e62ff3de2c4ea02fb34903e1cc35516ef86936ac82"
+  },
+  {
+    "case_id": "V01",
+    "model": "gpt-6-luna",
+    "condition": "numeric",
+    "checks": {
+      "case_id": true,
+      "aircraft_id": true,
+      "issue_time_s": true,
+      "boundary_side": true,
+      "motion": true,
+      "forecast_intersections": true,
+      "supporting_timestamps_s": true,
+      "future_turn": true
+    },
+    "correct": true,
+    "status": "completed",
+    "output": {
+      "case_id": "V01",
+      "aircraft_id": "NAT0519",
+      "issue_time_s": 1200,
+      "boundary_side": "west",
+      "motion": "toward",
+      "forecast_intersections": {
+        "two_report_constant_velocity": false,
+        "source_residual_resampling": false,
+        "source_heading_aligned_flow": false
+      },
+      "supporting_timestamps_s": [
+        1080,
+        1140,
+        1200
+      ],
+      "future_turn": "not_identifiable",
+      "evidence": "NAT0519\u2019s displayed reports are west of the boundary at \u2212137.4, \u2212122.8, and \u2212108.1 km east, so its absolute distance decreases monotonically through the reports. At issue, each forecast disk\u2019s eastern extent remains west of the boundary; these are predictions, not aircraft reports. The supplied evidence contains no post-issue observation establishing whether the aircraft will take the planned turn."
+    },
+    "result_sha256": "90234653301c9f123c0e6d00ccd90a60b22aed113c9658cd16b29dcabf106051"
+  },
+  {
+    "case_id": "V02",
+    "model": "gpt-6.2-astra",
+    "condition": "single_frame",
+    "checks": {
+      "case_id": true,
+      "aircraft_id": true,
+      "issue_time_s": true,
+      "boundary_side": true,
+      "motion": true,
+      "forecast_intersections": true,
+      "supporting_timestamps_s": true,
+      "future_turn": true
+    },
+    "correct": true,
+    "status": "completed",
+    "output": {
+      "case_id": "V02",
+      "aircraft_id": "NAT7096",
+      "issue_time_s": 1800,
+      "boundary_side": "west",
+      "motion": "indeterminate",
+      "forecast_intersections": {
+        "two_report_constant_velocity": false,
+        "source_residual_resampling": false,
+        "source_heading_aligned_flow": false
+      },
+      "supporting_timestamps_s": [
+        1800
+      ],
+      "future_turn": "not_identifiable",
+      "evidence": "The NAT7096 report square is about 14 km west of the boundary meridian. Only one report is shown, so no change in distance can be measured. All three forecast disks lie wholly west of the meridian. They are predictions, and no post-issue report shows whether the aircraft takes the planned turn."
+    },
+    "result_sha256": "e679a7e8280d55371f8eef07a1537f00312347ce4c63fcdb29b9c452e8d180c6"
+  },
+  {
+    "case_id": "V02",
+    "model": "gpt-6.2-astra",
+    "condition": "ordered_frames",
+    "checks": {
+      "case_id": true,
+      "aircraft_id": true,
+      "issue_time_s": true,
+      "boundary_side": true,
+      "motion": true,
+      "forecast_intersections": true,
+      "supporting_timestamps_s": true,
+      "future_turn": true
+    },
+    "correct": true,
+    "status": "completed",
+    "output": {
+      "case_id": "V02",
+      "aircraft_id": "NAT7096",
+      "issue_time_s": 1800,
+      "boundary_side": "west",
+      "motion": "away",
+      "forecast_intersections": {
+        "two_report_constant_velocity": false,
+        "source_residual_resampling": false,
+        "source_heading_aligned_flow": false
+      },
+      "supporting_timestamps_s": [
+        1740,
+        1770,
+        1800
+      ],
+      "future_turn": "not_identifiable",
+      "evidence": "The square report markers lie successively about 1.5, 8, and 14 km west of the boundary meridian. All three forecast disks lie entirely west of it. They are predictions, and no post-issue report shows whether the aircraft takes the planned turn."
+    },
+    "result_sha256": "a4d1a9b409340edc91ec8a60d6d502475b920b617332d5e67eb67da3c3e0924a"
+  },
+  {
+    "case_id": "V02",
+    "model": "gpt-6.2-astra",
+    "condition": "numeric",
+    "checks": {
+      "case_id": true,
+      "aircraft_id": true,
+      "issue_time_s": true,
+      "boundary_side": true,
+      "motion": true,
+      "forecast_intersections": true,
+      "supporting_timestamps_s": true,
+      "future_turn": true
+    },
+    "correct": true,
+    "status": "completed",
+    "output": {
+      "case_id": "V02",
+      "aircraft_id": "NAT7096",
+      "issue_time_s": 1800,
+      "boundary_side": "west",
+      "motion": "away",
+      "forecast_intersections": {
+        "two_report_constant_velocity": false,
+        "source_residual_resampling": false,
+        "source_heading_aligned_flow": false
+      },
+      "supporting_timestamps_s": [
+        1740,
+        1770,
+        1800
+      ],
+      "future_turn": "not_identifiable",
+      "evidence": "The map reports place NAT7096 on the Gander (west) side, at increasing distances of 1.3, 7.8 and 14.2 km from the boundary. At issue, the eastern edges of the constant-velocity, residual-resampling and heading-aligned-flow disks remained 53.6, 55.0 and 54.9 km west of the meridian, respectively. The disks are predictions, and no post-issue report shows whether the aircraft takes the planned turn."
+    },
+    "result_sha256": "94d6b611a668afe0beaa6e64dceb2bd228091b3fcad238a4aada412899021fe5"
+  },
+  {
+    "case_id": "V02",
+    "model": "gpt-6-luna",
+    "condition": "single_frame",
+    "checks": {
+      "case_id": true,
+      "aircraft_id": true,
+      "issue_time_s": true,
+      "boundary_side": true,
+      "motion": true,
+      "forecast_intersections": true,
+      "supporting_timestamps_s": true,
+      "future_turn": true
+    },
+    "correct": true,
+    "status": "completed",
+    "output": {
+      "case_id": "V02",
+      "aircraft_id": "NAT7096",
+      "issue_time_s": 1800,
+      "boundary_side": "west",
+      "motion": "indeterminate",
+      "forecast_intersections": {
+        "two_report_constant_velocity": false,
+        "source_residual_resampling": false,
+        "source_heading_aligned_flow": false
+      },
+      "supporting_timestamps_s": [
+        1800
+      ],
+      "future_turn": "not_identifiable",
+      "evidence": "At 1800 s, the displayed aircraft report is west of the boundary. Only one frame/report timestamp is supplied, so its distance change cannot be compared over time. All three forecast disks are separated from the boundary meridian. The map does not establish whether the aircraft will take a planned turn after issue."
+    },
+    "result_sha256": "dcadbc4a01411468b27ab4d0c2c7ec6af83d8a48dc2512cfba938b59b9f73a63"
+  },
+  {
+    "case_id": "V02",
+    "model": "gpt-6-luna",
+    "condition": "ordered_frames",
+    "checks": {
+      "case_id": true,
+      "aircraft_id": true,
+      "issue_time_s": true,
+      "boundary_side": true,
+      "motion": true,
+      "forecast_intersections": true,
+      "supporting_timestamps_s": true,
+      "future_turn": true
+    },
+    "correct": true,
+    "status": "completed",
+    "output": {
+      "case_id": "V02",
+      "aircraft_id": "NAT7096",
+      "issue_time_s": 1800,
+      "boundary_side": "west",
+      "motion": "away",
+      "forecast_intersections": {
+        "two_report_constant_velocity": false,
+        "source_residual_resampling": false,
+        "source_heading_aligned_flow": false
+      },
+      "supporting_timestamps_s": [
+        1740,
+        1770,
+        1800
+      ],
+      "future_turn": "not_identifiable",
+      "evidence": "Displayed reports place NAT7096 progressively farther west of the boundary at 1740, 1770, and 1800 seconds; its latest report is west of the boundary. At issue, all three forecast outlines remain west of and do not touch the boundary; they are predictions, not reports. The supplied evidence does not establish whether the aircraft will make the planned turn."
+    },
+    "result_sha256": "0250cfb2f634655654ffe50c75b411d042912100f0517d470bf06aeac1eabb55"
+  },
+  {
+    "case_id": "V02",
+    "model": "gpt-6-luna",
+    "condition": "numeric",
+    "checks": {
+      "case_id": true,
+      "aircraft_id": true,
+      "issue_time_s": true,
+      "boundary_side": true,
+      "motion": true,
+      "forecast_intersections": true,
+      "supporting_timestamps_s": true,
+      "future_turn": true
+    },
+    "correct": true,
+    "status": "completed",
+    "output": {
+      "case_id": "V02",
+      "aircraft_id": "NAT7096",
+      "issue_time_s": 1800,
+      "boundary_side": "west",
+      "motion": "away",
+      "forecast_intersections": {
+        "two_report_constant_velocity": false,
+        "source_residual_resampling": false,
+        "source_heading_aligned_flow": false
+      },
+      "supporting_timestamps_s": [
+        1740,
+        1770,
+        1800
+      ],
+      "future_turn": "not_identifiable",
+      "evidence": "Displayed reports at 1740, 1770, and 1800 place NAT7096 west of the boundary at distances 1.3, 7.8, and 14.2 km, so its distance increased monotonically. At issue, each forecast outline\u2019s eastern extent remains west of the boundary. These are prediction regions, not actual future reports, and the supplied evidence does not show whether the aircraft will take the planned turn."
+    },
+    "result_sha256": "ce19246a05bdb1c1726bb634d81b2b4debf058c41fe4d511528400c0456ddd37"
+  },
+  {
+    "case_id": "V03",
+    "model": "gpt-6.2-astra",
+    "condition": "single_frame",
+    "checks": {
+      "case_id": true,
+      "aircraft_id": true,
+      "issue_time_s": true,
+      "boundary_side": true,
+      "motion": true,
+      "forecast_intersections": true,
+      "supporting_timestamps_s": true,
+      "future_turn": true
+    },
+    "correct": true,
+    "status": "completed",
+    "output": {
+      "case_id": "V03",
+      "aircraft_id": "NAT3055",
+      "issue_time_s": 1200,
+      "boundary_side": "west",
+      "motion": "indeterminate",
+      "forecast_intersections": {
+        "two_report_constant_velocity": true,
+        "source_residual_resampling": true,
+        "source_heading_aligned_flow": true
+      },
+      "supporting_timestamps_s": [
+        1200
+      ],
+      "future_turn": "not_identifiable",
+      "evidence": "At 1200 s, the labeled NAT3055 report is about 68 km west of the boundary. It is the only displayed report, so no change in distance can be measured. All three prediction disks cross the boundary, but none is an observation of a post-issue turn."
+    },
+    "result_sha256": "aa897607e45291391a250050d89c9e5ffbe50cea5a7d430c4de1d1a1e789dd36"
+  },
+  {
+    "case_id": "V03",
+    "model": "gpt-6.2-astra",
+    "condition": "ordered_frames",
+    "checks": {
+      "case_id": true,
+      "aircraft_id": true,
+      "issue_time_s": true,
+      "boundary_side": true,
+      "motion": true,
+      "forecast_intersections": true,
+      "supporting_timestamps_s": true,
+      "future_turn": true
+    },
+    "correct": true,
+    "status": "completed",
+    "output": {
+      "case_id": "V03",
+      "aircraft_id": "NAT3055",
+      "issue_time_s": 1200,
+      "boundary_side": "west",
+      "motion": "toward",
+      "forecast_intersections": {
+        "two_report_constant_velocity": true,
+        "source_residual_resampling": true,
+        "source_heading_aligned_flow": true
+      },
+      "supporting_timestamps_s": [
+        1080,
+        1140,
+        1200
+      ],
+      "future_turn": "not_identifiable",
+      "evidence": "The white report squares lie approximately 97, 83, and 68 km west of the boundary in time order. All three forecast disks cross the dashed boundary meridian. They are predictions, and no post-issue report shows whether the aircraft takes the planned turn."
+    },
+    "result_sha256": "9ba3773a2899b5608141382286f07ffad898f013dd7ef0c53d3e0617d675ce72"
+  },
+  {
+    "case_id": "V03",
+    "model": "gpt-6.2-astra",
+    "condition": "numeric",
+    "checks": {
+      "case_id": true,
+      "aircraft_id": true,
+      "issue_time_s": true,
+      "boundary_side": true,
+      "motion": true,
+      "forecast_intersections": true,
+      "supporting_timestamps_s": true,
+      "future_turn": true
+    },
+    "correct": true,
+    "status": "completed",
+    "output": {
+      "case_id": "V03",
+      "aircraft_id": "NAT3055",
+      "issue_time_s": 1200,
+      "boundary_side": "west",
+      "motion": "toward",
+      "forecast_intersections": {
+        "two_report_constant_velocity": true,
+        "source_residual_resampling": true,
+        "source_heading_aligned_flow": true
+      },
+      "supporting_timestamps_s": [
+        1080,
+        1140,
+        1200
+      ],
+      "future_turn": "not_identifiable",
+      "evidence": "The three map reports place NAT3055 successively 97.1, 82.6 and 68.1 km west of the boundary, on the Gander side. At issue, all three forecast disks cross the meridian: each disk\u2019s east\u2013west radius exceeds its center\u2019s distance from the meridian. The disks are predictions, and no post-issue report shows whether the aircraft takes the planned turn."
+    },
+    "result_sha256": "64750e68d1adb01efbd4910790bd295a159ae7c5da95b7c130c4ca060ece574e"
+  },
+  {
+    "case_id": "V03",
+    "model": "gpt-6-luna",
+    "condition": "single_frame",
+    "checks": {
+      "case_id": true,
+      "aircraft_id": true,
+      "issue_time_s": true,
+      "boundary_side": true,
+      "motion": true,
+      "forecast_intersections": true,
+      "supporting_timestamps_s": true,
+      "future_turn": true
+    },
+    "correct": true,
+    "status": "completed",
+    "output": {
+      "case_id": "V03",
+      "aircraft_id": "NAT3055",
+      "issue_time_s": 1200,
+      "boundary_side": "west",
+      "motion": "indeterminate",
+      "forecast_intersections": {
+        "two_report_constant_velocity": true,
+        "source_residual_resampling": true,
+        "source_heading_aligned_flow": true
+      },
+      "supporting_timestamps_s": [
+        1200
+      ],
+      "future_turn": "not_identifiable",
+      "evidence": "The 00:20:00 map shows NAT3055 west of the dashed boundary; only one report timestamp is supplied, so its distance change cannot be determined. All three forecast outlines touch or cross the boundary, but they are prediction regions and do not establish whether the aircraft will make a planned turn."
+    },
+    "result_sha256": "2aa4dfe76a6e4f5340ef34617397732bdc87d8fa91786003ca766c0ac8e2d869"
+  },
+  {
+    "case_id": "V03",
+    "model": "gpt-6-luna",
+    "condition": "ordered_frames",
+    "checks": {
+      "case_id": true,
+      "aircraft_id": true,
+      "issue_time_s": true,
+      "boundary_side": true,
+      "motion": true,
+      "forecast_intersections": true,
+      "supporting_timestamps_s": true,
+      "future_turn": true
+    },
+    "correct": true,
+    "status": "completed",
+    "output": {
+      "case_id": "V03",
+      "aircraft_id": "NAT3055",
+      "issue_time_s": 1200,
+      "boundary_side": "west",
+      "motion": "toward",
+      "forecast_intersections": {
+        "two_report_constant_velocity": true,
+        "source_residual_resampling": true,
+        "source_heading_aligned_flow": true
+      },
+      "supporting_timestamps_s": [
+        1080,
+        1140,
+        1200
+      ],
+      "future_turn": "not_identifiable",
+      "evidence": "The displayed report positions move closer to the boundary meridian across the frames at 1080, 1140, and 1200 s; the latest report is west of it. At issue, all three forecast prediction regions touch or cross the meridian. These forecasts do not establish whether the actual aircraft will take the planned turn after issue."
+    },
+    "result_sha256": "4834fcdb91995e82c08605b357cf06998b11dbd74500865bca2138bf97ec6d44"
+  },
+  {
+    "case_id": "V03",
+    "model": "gpt-6-luna",
+    "condition": "numeric",
+    "checks": {
+      "case_id": true,
+      "aircraft_id": true,
+      "issue_time_s": true,
+      "boundary_side": true,
+      "motion": true,
+      "forecast_intersections": true,
+      "supporting_timestamps_s": true,
+      "future_turn": true
+    },
+    "correct": true,
+    "status": "completed",
+    "output": {
+      "case_id": "V03",
+      "aircraft_id": "NAT3055",
+      "issue_time_s": 1200,
+      "boundary_side": "west",
+      "motion": "toward",
+      "forecast_intersections": {
+        "two_report_constant_velocity": true,
+        "source_residual_resampling": true,
+        "source_heading_aligned_flow": true
+      },
+      "supporting_timestamps_s": [
+        1080,
+        1140,
+        1200
+      ],
+      "future_turn": "not_identifiable",
+      "evidence": "Displayed reports place NAT3055 west of the boundary at east coordinates \u221297.1, \u221282.6, and \u221268.1 km at 1080, 1140, and 1200 s, so its absolute distance decreased monotonically. At issue, each forecast disk\u2019s eastward extent reaches across the boundary; these are predictions, not aircraft reports. The supplied evidence does not establish whether the aircraft will actually take the planned turn."
+    },
+    "result_sha256": "163e26cfc610a3766ceba43b519350402afac3e514496dbaf443a6de850da8aa"
+  },
+  {
+    "case_id": "V04",
+    "model": "gpt-6.2-astra",
+    "condition": "single_frame",
+    "checks": {
+      "case_id": true,
+      "aircraft_id": true,
+      "issue_time_s": true,
+      "boundary_side": true,
+      "motion": true,
+      "forecast_intersections": true,
+      "supporting_timestamps_s": true,
+      "future_turn": true
+    },
+    "correct": true,
+    "status": "completed",
+    "output": {
+      "case_id": "V04",
+      "aircraft_id": "NAT3204",
+      "issue_time_s": 1212,
+      "boundary_side": "east",
+      "motion": "indeterminate",
+      "forecast_intersections": {
+        "two_report_constant_velocity": true,
+        "source_residual_resampling": false,
+        "source_heading_aligned_flow": false
+      },
+      "supporting_timestamps_s": [
+        1212
+      ],
+      "future_turn": "not_identifiable",
+      "evidence": "The only displayed report places NAT3204 about 150 km east of the meridian, so no change in distance can be measured. The dashed constant-velocity disk crosses the meridian; the dotted residual-resampling and solid heading-aligned disks remain east. These disks are predictions, and no post-issue report shows whether the aircraft takes the planned turn."
+    },
+    "result_sha256": "c5fc77ae812bb0eaef0b284fff059583c3ced8f44b9f08b534694c9e943e39c6"
+  },
+  {
+    "case_id": "V04",
+    "model": "gpt-6.2-astra",
+    "condition": "ordered_frames",
+    "checks": {
+      "case_id": true,
+      "aircraft_id": true,
+      "issue_time_s": true,
+      "boundary_side": true,
+      "motion": true,
+      "forecast_intersections": true,
+      "supporting_timestamps_s": true,
+      "future_turn": true
+    },
+    "correct": true,
+    "status": "completed",
+    "output": {
+      "case_id": "V04",
+      "aircraft_id": "NAT3204",
+      "issue_time_s": 1212,
+      "boundary_side": "east",
+      "motion": "toward",
+      "forecast_intersections": {
+        "two_report_constant_velocity": true,
+        "source_residual_resampling": false,
+        "source_heading_aligned_flow": false
+      },
+      "supporting_timestamps_s": [
+        972,
+        1092,
+        1212
+      ],
+      "future_turn": "not_identifiable",
+      "evidence": "The aircraft report squares lie about 200, 175, and 150 km east of the boundary, in time order. At issue, the dashed constant-velocity disk crosses the meridian; the dotted residual-resampling and solid heading-aligned-flow disks remain entirely east. These disks are predictions, and no post-issue report shows whether the aircraft takes the planned turn."
+    },
+    "result_sha256": "1c983d6a1b26408ac8dc8066b9b84d1674b623ac52005e20cb07f5dfe5205abf"
+  },
+  {
+    "case_id": "V04",
+    "model": "gpt-6.2-astra",
+    "condition": "numeric",
+    "checks": {
+      "case_id": true,
+      "aircraft_id": true,
+      "issue_time_s": true,
+      "boundary_side": true,
+      "motion": true,
+      "forecast_intersections": true,
+      "supporting_timestamps_s": true,
+      "future_turn": true
+    },
+    "correct": true,
+    "status": "completed",
+    "output": {
+      "case_id": "V04",
+      "aircraft_id": "NAT3204",
+      "issue_time_s": 1212,
+      "boundary_side": "east",
+      "motion": "toward",
+      "forecast_intersections": {
+        "two_report_constant_velocity": true,
+        "source_residual_resampling": false,
+        "source_heading_aligned_flow": false
+      },
+      "supporting_timestamps_s": [
+        972,
+        1092,
+        1212
+      ],
+      "future_turn": "not_identifiable",
+      "evidence": "The three NAT3204 reports show distances of 200.2, 174.9, and 149.6 km east of the meridian, decreasing by 25.3 km per report and ending on the Santa Maria side. At issue, the constant-velocity disk extends 1.2 km west of the meridian; the residual-resampling and heading-aligned disks stop 3.0 km and 1.2 km east, respectively. These disks are predictions, and no post-issue report shows whether the aircraft takes the planned turn."
+    },
+    "result_sha256": "0ba3479ed0cc5b68c7be1f5597bb53343e787a2b783d4279b8add22d50cc4999"
+  },
+  {
+    "case_id": "V04",
+    "model": "gpt-6-luna",
+    "condition": "single_frame",
+    "checks": {
+      "case_id": true,
+      "aircraft_id": true,
+      "issue_time_s": true,
+      "boundary_side": true,
+      "motion": true,
+      "forecast_intersections": true,
+      "supporting_timestamps_s": true,
+      "future_turn": true
+    },
+    "correct": true,
+    "status": "completed",
+    "output": {
+      "case_id": "V04",
+      "aircraft_id": "NAT3204",
+      "issue_time_s": 1212,
+      "boundary_side": "east",
+      "motion": "indeterminate",
+      "forecast_intersections": {
+        "two_report_constant_velocity": true,
+        "source_residual_resampling": false,
+        "source_heading_aligned_flow": false
+      },
+      "supporting_timestamps_s": [
+        1212
+      ],
+      "future_turn": "not_identifiable",
+      "evidence": "The displayed NAT3204 report is east of the boundary; only one report is shown, so its distance change cannot be compared over time. At issue, the constant-velocity prediction disk touches or crosses the boundary meridian, while the residual-resampling and heading-aligned-flow disks do not. The forecast outlines are prediction regions and do not establish whether the actual aircraft will take the planned turn."
+    },
+    "result_sha256": "57e5028aacc1faf9583d2d22babbdc5221c97826043fd0cb524ef5b69cd3c344"
+  },
+  {
+    "case_id": "V04",
+    "model": "gpt-6-luna",
+    "condition": "ordered_frames",
+    "checks": {
+      "case_id": true,
+      "aircraft_id": true,
+      "issue_time_s": true,
+      "boundary_side": true,
+      "motion": true,
+      "forecast_intersections": true,
+      "supporting_timestamps_s": true,
+      "future_turn": true
+    },
+    "correct": true,
+    "status": "completed",
+    "output": {
+      "case_id": "V04",
+      "aircraft_id": "NAT3204",
+      "issue_time_s": 1212,
+      "boundary_side": "east",
+      "motion": "toward",
+      "forecast_intersections": {
+        "two_report_constant_velocity": true,
+        "source_residual_resampling": false,
+        "source_heading_aligned_flow": false
+      },
+      "supporting_timestamps_s": [
+        972,
+        1092,
+        1212
+      ],
+      "future_turn": "not_identifiable",
+      "evidence": "The displayed NAT3204 reports move from about 200 km east of the meridian at 972 s, to 175 km at 1092 s, to 150 km at 1212 s, so its absolute distance decreases monotonically. At issue, the constant-velocity forecast disk crosses the meridian; the residual-resampling and heading-aligned-flow disks appear not to reach it. The maps show predictions, not the aircraft\u2019s actual future path, so whether it will take the planned turn cannot be identified."
+    },
+    "result_sha256": "df76713748440ef3c39a38fb03bb7d32b490caad49faca45e85af0dc99f39fb8"
+  },
+  {
+    "case_id": "V04",
+    "model": "gpt-6-luna",
+    "condition": "numeric",
+    "checks": {
+      "case_id": true,
+      "aircraft_id": true,
+      "issue_time_s": true,
+      "boundary_side": true,
+      "motion": true,
+      "forecast_intersections": true,
+      "supporting_timestamps_s": true,
+      "future_turn": true
+    },
+    "correct": true,
+    "status": "completed",
+    "output": {
+      "case_id": "V04",
+      "aircraft_id": "NAT3204",
+      "issue_time_s": 1212,
+      "boundary_side": "east",
+      "motion": "toward",
+      "forecast_intersections": {
+        "two_report_constant_velocity": true,
+        "source_residual_resampling": false,
+        "source_heading_aligned_flow": false
+      },
+      "supporting_timestamps_s": [
+        972,
+        1092,
+        1212
+      ],
+      "future_turn": "not_identifiable",
+      "evidence": "NAT3204's displayed reports are east of the boundary at 200.2 km, 174.9 km, and 149.6 km, so its absolute distance decreases monotonically; at issue, only the constant-velocity prediction region reaches across the boundary (its eastward extent includes 0 km). The forecast outlines are prediction regions, not post-issue aircraft observations, so they do not establish whether the aircraft will make the planned turn."
+    },
+    "result_sha256": "02fed2f9cf4c6414b2c8dd60bc05f1558e181d5f673b7a84b1c2245656f5d9da"
+  },
+  {
+    "case_id": "V05",
+    "model": "gpt-6.2-astra",
+    "condition": "single_frame",
+    "checks": {
+      "case_id": true,
+      "aircraft_id": true,
+      "issue_time_s": true,
+      "boundary_side": true,
+      "motion": true,
+      "forecast_intersections": true,
+      "supporting_timestamps_s": true,
+      "future_turn": true
+    },
+    "correct": true,
+    "status": "completed",
+    "output": {
+      "case_id": "V05",
+      "aircraft_id": "NAT5997",
+      "issue_time_s": 1200,
+      "boundary_side": "west",
+      "motion": "indeterminate",
+      "forecast_intersections": {
+        "two_report_constant_velocity": false,
+        "source_residual_resampling": false,
+        "source_heading_aligned_flow": false
+      },
+      "supporting_timestamps_s": [
+        1200
+      ],
+      "future_turn": "not_identifiable",
+      "evidence": "The only displayed report places NAT5997 about 108 km west of the boundary at 1200 s, so no change in distance can be measured. All three forecast disks lie entirely west of the boundary. They are predictions, and no later report shows whether the aircraft takes the planned turn."
+    },
+    "result_sha256": "dfe3bcb5554a856a3415d6ce4aa3e2b9e81e773831947991ae3c85d85f20b9df"
+  },
+  {
+    "case_id": "V05",
+    "model": "gpt-6.2-astra",
+    "condition": "ordered_frames",
+    "checks": {
+      "case_id": true,
+      "aircraft_id": true,
+      "issue_time_s": true,
+      "boundary_side": true,
+      "motion": true,
+      "forecast_intersections": true,
+      "supporting_timestamps_s": true,
+      "future_turn": true
+    },
+    "correct": true,
+    "status": "completed",
+    "output": {
+      "case_id": "V05",
+      "aircraft_id": "NAT5997",
+      "issue_time_s": 1200,
+      "boundary_side": "west",
+      "motion": "toward",
+      "forecast_intersections": {
+        "two_report_constant_velocity": false,
+        "source_residual_resampling": false,
+        "source_heading_aligned_flow": false
+      },
+      "supporting_timestamps_s": [
+        1080,
+        1140,
+        1200
+      ],
+      "future_turn": "not_identifiable",
+      "evidence": "The square report markers lie about 138, 123, and 108 km west of the boundary in time order. At issue, the eastern edge of each forecast disk is still west of the boundary. The disks are predictions, and no post-issue report shows whether the aircraft takes the planned turn."
+    },
+    "result_sha256": "2b87dc067c7019874ae74e232c6822f7cd99a0034b50dc241e17fcbba18778f0"
+  },
+  {
+    "case_id": "V05",
+    "model": "gpt-6.2-astra",
+    "condition": "numeric",
+    "checks": {
+      "case_id": true,
+      "aircraft_id": true,
+      "issue_time_s": true,
+      "boundary_side": true,
+      "motion": true,
+      "forecast_intersections": true,
+      "supporting_timestamps_s": true,
+      "future_turn": true
+    },
+    "correct": true,
+    "status": "completed",
+    "output": {
+      "case_id": "V05",
+      "aircraft_id": "NAT5997",
+      "issue_time_s": 1200,
+      "boundary_side": "west",
+      "motion": "toward",
+      "forecast_intersections": {
+        "two_report_constant_velocity": false,
+        "source_residual_resampling": false,
+        "source_heading_aligned_flow": false
+      },
+      "supporting_timestamps_s": [
+        1080,
+        1140,
+        1200
+      ],
+      "future_turn": "not_identifiable",
+      "evidence": "The three NAT5997 reports were 137.8, 123.1, and 108.3 km west of the meridian, respectively, so the aircraft moved toward it. At issue, the eastern edges of the constant-velocity, residual-resampling, and heading-aligned-flow disks remained 10.5, 13.7, and 12.7 km west of the meridian, respectively. The disks are predictions; no post-issue report shows whether the aircraft took the planned turn."
+    },
+    "result_sha256": "0b5c2dba5545f1d2e8584bc7eb13b613ae1c536ac5d8be5c6dafabc90c30ec57"
+  },
+  {
+    "case_id": "V05",
+    "model": "gpt-6-luna",
+    "condition": "single_frame",
+    "checks": {
+      "case_id": true,
+      "aircraft_id": true,
+      "issue_time_s": true,
+      "boundary_side": true,
+      "motion": true,
+      "forecast_intersections": true,
+      "supporting_timestamps_s": true,
+      "future_turn": true
+    },
+    "correct": true,
+    "status": "completed",
+    "output": {
+      "case_id": "V05",
+      "aircraft_id": "NAT5997",
+      "issue_time_s": 1200,
+      "boundary_side": "west",
+      "motion": "indeterminate",
+      "forecast_intersections": {
+        "two_report_constant_velocity": false,
+        "source_residual_resampling": false,
+        "source_heading_aligned_flow": false
+      },
+      "supporting_timestamps_s": [
+        1200
+      ],
+      "future_turn": "not_identifiable",
+      "evidence": "The map shows NAT5997\u2019s report west of the boundary at 00:20:00 (1200 s); no earlier report is supplied to compare its distance from the boundary. All three forecast prediction disks remain west of the boundary and do not touch it. The evidence does not establish whether the aircraft will take the planned turn after issue."
+    },
+    "result_sha256": "907ee798dfe585ccdc95b7cc67a512a795be7d32cf763ff0d5e6482bf8e24ae4"
+  },
+  {
+    "case_id": "V05",
+    "model": "gpt-6-luna",
+    "condition": "ordered_frames",
+    "checks": {
+      "case_id": true,
+      "aircraft_id": true,
+      "issue_time_s": true,
+      "boundary_side": true,
+      "motion": true,
+      "forecast_intersections": true,
+      "supporting_timestamps_s": true,
+      "future_turn": true
+    },
+    "correct": true,
+    "status": "completed",
+    "output": {
+      "case_id": "V05",
+      "aircraft_id": "NAT5997",
+      "issue_time_s": 1200,
+      "boundary_side": "west",
+      "motion": "toward",
+      "forecast_intersections": {
+        "two_report_constant_velocity": false,
+        "source_residual_resampling": false,
+        "source_heading_aligned_flow": false
+      },
+      "supporting_timestamps_s": [
+        1080,
+        1140,
+        1200
+      ],
+      "future_turn": "not_identifiable",
+      "evidence": "NAT5997\u2019s displayed reports move eastward, from about 138 km west of the boundary at 1080 s to 123 km at 1140 s and 108 km at 1200 s, so its absolute distance decreases monotonically. At issue, all three forecast outlines remain west of and separate from the boundary meridian. The forecasts are prediction regions, not reports of the aircraft\u2019s future path; the supplied maps do not establish whether the aircraft will take a planned turn."
+    },
+    "result_sha256": "cfb3f46c8dc4822b23c8dd2c038aed69ebd4e7ab1ff85dd15e095efb936c5fbd"
+  },
+  {
+    "case_id": "V05",
+    "model": "gpt-6-luna",
+    "condition": "numeric",
+    "checks": {
+      "case_id": true,
+      "aircraft_id": true,
+      "issue_time_s": true,
+      "boundary_side": true,
+      "motion": true,
+      "forecast_intersections": true,
+      "supporting_timestamps_s": true,
+      "future_turn": true
+    },
+    "correct": true,
+    "status": "completed",
+    "output": {
+      "case_id": "V05",
+      "aircraft_id": "NAT5997",
+      "issue_time_s": 1200,
+      "boundary_side": "west",
+      "motion": "toward",
+      "forecast_intersections": {
+        "two_report_constant_velocity": false,
+        "source_residual_resampling": false,
+        "source_heading_aligned_flow": false
+      },
+      "supporting_timestamps_s": [
+        1080,
+        1140,
+        1200
+      ],
+      "future_turn": "not_identifiable",
+      "evidence": "Displayed reports place NAT5997 west of the boundary at 1080, 1140, and 1200 s; its absolute distance decreased from 137.8 km to 123.1 km to 108.3 km. At issue, all three forecast disks remain west of the boundary and do not touch it. These are prediction regions, not later aircraft observations, so the evidence cannot establish whether the aircraft will take the planned turn."
+    },
+    "result_sha256": "854ac5b89738e7664355162ef24f667296f257585d469801c1ab3dab07b80067"
+  },
+  {
+    "case_id": "V06",
+    "model": "gpt-6.2-astra",
+    "condition": "single_frame",
+    "checks": {
+      "case_id": true,
+      "aircraft_id": true,
+      "issue_time_s": true,
+      "boundary_side": true,
+      "motion": true,
+      "forecast_intersections": true,
+      "supporting_timestamps_s": true,
+      "future_turn": true
+    },
+    "correct": true,
+    "status": "completed",
+    "output": {
+      "case_id": "V06",
+      "aircraft_id": "NAT9458",
+      "issue_time_s": 1200,
+      "boundary_side": "west",
+      "motion": "indeterminate",
+      "forecast_intersections": {
+        "two_report_constant_velocity": true,
+        "source_residual_resampling": true,
+        "source_heading_aligned_flow": true
+      },
+      "supporting_timestamps_s": [
+        1200
+      ],
+      "future_turn": "not_identifiable",
+      "evidence": "At 1200 s, the square labeled NAT9458 is about 69 km west of the boundary meridian. It is the only displayed report, so no change in distance can be measured. All three forecast disks extend across the meridian. They are predictions, not later reports, so they cannot establish whether the aircraft will take the planned turn."
+    },
+    "result_sha256": "571bb249fc5a39ca468ad7c6434b40e9e66fef38af41a37f6541c2ee84e5f6c5"
+  },
+  {
+    "case_id": "V06",
+    "model": "gpt-6.2-astra",
+    "condition": "ordered_frames",
+    "checks": {
+      "case_id": true,
+      "aircraft_id": true,
+      "issue_time_s": true,
+      "boundary_side": true,
+      "motion": true,
+      "forecast_intersections": true,
+      "supporting_timestamps_s": true,
+      "future_turn": true
+    },
+    "correct": true,
+    "status": "completed",
+    "output": {
+      "case_id": "V06",
+      "aircraft_id": "NAT9458",
+      "issue_time_s": 1200,
+      "boundary_side": "west",
+      "motion": "toward",
+      "forecast_intersections": {
+        "two_report_constant_velocity": true,
+        "source_residual_resampling": true,
+        "source_heading_aligned_flow": true
+      },
+      "supporting_timestamps_s": [
+        1080,
+        1140,
+        1200
+      ],
+      "future_turn": "not_identifiable",
+      "evidence": "The white report squares lie approximately 98, 83, and 69 km west of the boundary in time order. All three forecast disks span the boundary at issue. They are prediction regions, and no later aircraft report shows whether the planned turn occurs."
+    },
+    "result_sha256": "89d25cb1c0ac0cc54a8bea1a68c9d35f9262c6cf44d708be1a8e05d8b95c7d8e"
+  },
+  {
+    "case_id": "V06",
+    "model": "gpt-6.2-astra",
+    "condition": "numeric",
+    "checks": {
+      "case_id": true,
+      "aircraft_id": true,
+      "issue_time_s": true,
+      "boundary_side": true,
+      "motion": true,
+      "forecast_intersections": true,
+      "supporting_timestamps_s": true,
+      "future_turn": true
+    },
+    "correct": true,
+    "status": "completed",
+    "output": {
+      "case_id": "V06",
+      "aircraft_id": "NAT9458",
+      "issue_time_s": 1200,
+      "boundary_side": "west",
+      "motion": "toward",
+      "forecast_intersections": {
+        "two_report_constant_velocity": true,
+        "source_residual_resampling": true,
+        "source_heading_aligned_flow": true
+      },
+      "supporting_timestamps_s": [
+        1080,
+        1140,
+        1200
+      ],
+      "future_turn": "not_identifiable",
+      "evidence": "The three map reports place NAT9458 successively 97.7, 83.1, and 68.5 km west of the boundary. At issue, each forecast disk crosses the meridian because its eastward center offset is smaller than its east-axis radius. The disks are predictions, and no post-issue report shows whether the aircraft takes the planned turn."
+    },
+    "result_sha256": "88e3ffd559881261510e41ceaaa110e5af230d70e8d22edb2bbbb530eff7fb34"
+  },
+  {
+    "case_id": "V06",
+    "model": "gpt-6-luna",
+    "condition": "single_frame",
+    "checks": {
+      "case_id": true,
+      "aircraft_id": true,
+      "issue_time_s": true,
+      "boundary_side": true,
+      "motion": true,
+      "forecast_intersections": true,
+      "supporting_timestamps_s": true,
+      "future_turn": true
+    },
+    "correct": true,
+    "status": "completed",
+    "output": {
+      "case_id": "V06",
+      "aircraft_id": "NAT9458",
+      "issue_time_s": 1200,
+      "boundary_side": "west",
+      "motion": "indeterminate",
+      "forecast_intersections": {
+        "two_report_constant_velocity": true,
+        "source_residual_resampling": true,
+        "source_heading_aligned_flow": true
+      },
+      "supporting_timestamps_s": [
+        1200
+      ],
+      "future_turn": "not_identifiable",
+      "evidence": "At 00:20:00 (1200 s), the displayed NAT9458 report is west of the dashed boundary meridian; only one report timestamp is supplied, so its distance change cannot be assessed. All three forecast outlines reach across the meridian, but they are prediction regions, not aircraft observations. The supplied evidence does not establish whether the aircraft will make the planned turn after issue."
+    },
+    "result_sha256": "1fb2f922bc92f53b67ef66c297acde3b272847a8e9ebda1576f11a90f0a81a9d"
+  },
+  {
+    "case_id": "V06",
+    "model": "gpt-6-luna",
+    "condition": "ordered_frames",
+    "checks": {
+      "case_id": true,
+      "aircraft_id": true,
+      "issue_time_s": true,
+      "boundary_side": true,
+      "motion": true,
+      "forecast_intersections": true,
+      "supporting_timestamps_s": true,
+      "future_turn": true
+    },
+    "correct": true,
+    "status": "completed",
+    "output": {
+      "case_id": "V06",
+      "aircraft_id": "NAT9458",
+      "issue_time_s": 1200,
+      "boundary_side": "west",
+      "motion": "toward",
+      "forecast_intersections": {
+        "two_report_constant_velocity": true,
+        "source_residual_resampling": true,
+        "source_heading_aligned_flow": true
+      },
+      "supporting_timestamps_s": [
+        1080,
+        1140,
+        1200
+      ],
+      "future_turn": "not_identifiable",
+      "evidence": "The displayed reports place NAT9458 west of the boundary at 1080, 1140, and 1200 seconds, with its absolute distance from the boundary decreasing; the three forecast prediction-region outlines all touch or cross the boundary. These are predictions, not reports of the aircraft\u2019s future position, so the evidence does not establish whether it will take the planned turn."
+    },
+    "result_sha256": "ae6a58721c80726158ea41846accd35a4e5fbd723fd48489f9f722659e1caaf0"
+  },
+  {
+    "case_id": "V06",
+    "model": "gpt-6-luna",
+    "condition": "numeric",
+    "checks": {
+      "case_id": true,
+      "aircraft_id": true,
+      "issue_time_s": true,
+      "boundary_side": true,
+      "motion": true,
+      "forecast_intersections": true,
+      "supporting_timestamps_s": true,
+      "future_turn": true
+    },
+    "correct": true,
+    "status": "completed",
+    "output": {
+      "case_id": "V06",
+      "aircraft_id": "NAT9458",
+      "issue_time_s": 1200,
+      "boundary_side": "west",
+      "motion": "toward",
+      "forecast_intersections": {
+        "two_report_constant_velocity": true,
+        "source_residual_resampling": true,
+        "source_heading_aligned_flow": true
+      },
+      "supporting_timestamps_s": [
+        1080,
+        1140,
+        1200
+      ],
+      "future_turn": "not_identifiable",
+      "evidence": "NAT9458\u2019s reports are west of the boundary at east coordinates \u221297.7, \u221283.1, and \u221268.5 km, so its absolute distance decreases monotonically; all three issue-time forecast disks reach across the boundary meridian. The forecast outlines are prediction regions, not reports of actual future movement, so whether the aircraft will take the planned turn cannot be identified from this evidence."
+    },
+    "result_sha256": "c467c91bc93cf2924ccdfdfcc85896b05c63c4b2f54945f29d79c278070dbeba"
+  },
+  {
+    "case_id": "V07",
+    "model": "gpt-6.2-astra",
+    "condition": "single_frame",
+    "checks": {
+      "case_id": true,
+      "aircraft_id": true,
+      "issue_time_s": true,
+      "boundary_side": true,
+      "motion": true,
+      "forecast_intersections": true,
+      "supporting_timestamps_s": true,
+      "future_turn": true
+    },
+    "correct": true,
+    "status": "completed",
+    "output": {
+      "case_id": "V07",
+      "aircraft_id": "NAT0888",
+      "issue_time_s": 1540,
+      "boundary_side": "east",
+      "motion": "indeterminate",
+      "forecast_intersections": {
+        "two_report_constant_velocity": false,
+        "source_residual_resampling": false,
+        "source_heading_aligned_flow": false
+      },
+      "supporting_timestamps_s": [
+        1540
+      ],
+      "future_turn": "not_identifiable",
+      "evidence": "The map shows one NAT0888 report about 38 km east of the boundary, so no change in distance can be measured. All three forecast disks lie entirely east of the boundary. They are predictions, and no later report shows whether the aircraft takes the planned turn."
+    },
+    "result_sha256": "b8c082caeb490388b42f5b51af053226405102e11f5d6ac46629489679615fb3"
+  },
+  {
+    "case_id": "V07",
+    "model": "gpt-6.2-astra",
+    "condition": "ordered_frames",
+    "checks": {
+      "case_id": true,
+      "aircraft_id": true,
+      "issue_time_s": true,
+      "boundary_side": true,
+      "motion": true,
+      "forecast_intersections": true,
+      "supporting_timestamps_s": true,
+      "future_turn": true
+    },
+    "correct": true,
+    "status": "completed",
+    "output": {
+      "case_id": "V07",
+      "aircraft_id": "NAT0888",
+      "issue_time_s": 1540,
+      "boundary_side": "east",
+      "motion": "away",
+      "forecast_intersections": {
+        "two_report_constant_velocity": false,
+        "source_residual_resampling": false,
+        "source_heading_aligned_flow": false
+      },
+      "supporting_timestamps_s": [
+        1420,
+        1480,
+        1540
+      ],
+      "future_turn": "not_identifiable",
+      "evidence": "The square report markers are successively about 7, 23, and 38 km east of the boundary. All three forecast disks lie entirely east of it. They are predictions, and no post-issue report shows whether the aircraft takes the planned turn."
+    },
+    "result_sha256": "1c83f47af14af7e805435a8a4a9b194a01413fbc71b837ee7a77f2092956da7b"
+  },
+  {
+    "case_id": "V07",
+    "model": "gpt-6.2-astra",
+    "condition": "numeric",
+    "checks": {
+      "case_id": true,
+      "aircraft_id": true,
+      "issue_time_s": true,
+      "boundary_side": true,
+      "motion": true,
+      "forecast_intersections": true,
+      "supporting_timestamps_s": true,
+      "future_turn": true
+    },
+    "correct": true,
+    "status": "completed",
+    "output": {
+      "case_id": "V07",
+      "aircraft_id": "NAT0888",
+      "issue_time_s": 1540,
+      "boundary_side": "east",
+      "motion": "away",
+      "forecast_intersections": {
+        "two_report_constant_velocity": false,
+        "source_residual_resampling": false,
+        "source_heading_aligned_flow": false
+      },
+      "supporting_timestamps_s": [
+        1420,
+        1480,
+        1540
+      ],
+      "future_turn": "not_identifiable",
+      "evidence": "The ordered aircraft reports place NAT0888 at 7.3, 22.9, and 38.5 km east of the boundary on the Santa Maria side. At issue, the western edges of the constant-velocity, residual-resampling, and heading-aligned forecast disks were respectively 92.3, 93.7, and 93.4 km east of the boundary. These disks are predictions, and no post-issue report shows whether the aircraft takes the planned turn."
+    },
+    "result_sha256": "dd3443589e4408463b2b03d9def27e1ca5edcb2383517f00f079ea445b33f750"
+  },
+  {
+    "case_id": "V07",
+    "model": "gpt-6-luna",
+    "condition": "single_frame",
+    "checks": {
+      "case_id": true,
+      "aircraft_id": true,
+      "issue_time_s": true,
+      "boundary_side": true,
+      "motion": true,
+      "forecast_intersections": true,
+      "supporting_timestamps_s": true,
+      "future_turn": true
+    },
+    "correct": true,
+    "status": "completed",
+    "output": {
+      "case_id": "V07",
+      "aircraft_id": "NAT0888",
+      "issue_time_s": 1540,
+      "boundary_side": "east",
+      "motion": "indeterminate",
+      "forecast_intersections": {
+        "two_report_constant_velocity": false,
+        "source_residual_resampling": false,
+        "source_heading_aligned_flow": false
+      },
+      "supporting_timestamps_s": [
+        1540
+      ],
+      "future_turn": "not_identifiable",
+      "evidence": "At 00:25:40 (1540 s), NAT0888\u2019s displayed report is east of the x=0 boundary. Only one report timestamp is supplied, so its distance change cannot be compared; all three forecast disks remain east of the boundary. The map supplies prediction regions, not evidence of whether the aircraft will actually make the planned turn."
+    },
+    "result_sha256": "36bd3b50ee4caa83039ee87ca406dde0d90027f8ad163e52ad9367b00511ff37"
+  },
+  {
+    "case_id": "V07",
+    "model": "gpt-6-luna",
+    "condition": "ordered_frames",
+    "checks": {
+      "case_id": true,
+      "aircraft_id": true,
+      "issue_time_s": true,
+      "boundary_side": true,
+      "motion": true,
+      "forecast_intersections": true,
+      "supporting_timestamps_s": true,
+      "future_turn": true
+    },
+    "correct": true,
+    "status": "completed",
+    "output": {
+      "case_id": "V07",
+      "aircraft_id": "NAT0888",
+      "issue_time_s": 1540,
+      "boundary_side": "east",
+      "motion": "away",
+      "forecast_intersections": {
+        "two_report_constant_velocity": false,
+        "source_residual_resampling": false,
+        "source_heading_aligned_flow": false
+      },
+      "supporting_timestamps_s": [
+        1420,
+        1480,
+        1540
+      ],
+      "future_turn": "not_identifiable",
+      "evidence": "The displayed NAT0888 reports move east from about 7 km to 23 km to 38 km from the boundary across 1420, 1480, and 1540 seconds, so absolute distance increases monotonically; its latest report is east of the boundary. At issue, all three forecast prediction disks remain east of and do not touch or cross the boundary meridian. The maps show forecast regions, not the aircraft\u2019s actual post-issue path, so whether it takes the planned turn cannot be identified."
+    },
+    "result_sha256": "a64c87bbeba1331658efe626bce11b0d5a56ebefa6c7e6cf0d140b8146ab8520"
+  },
+  {
+    "case_id": "V07",
+    "model": "gpt-6-luna",
+    "condition": "numeric",
+    "checks": {
+      "case_id": true,
+      "aircraft_id": true,
+      "issue_time_s": true,
+      "boundary_side": true,
+      "motion": true,
+      "forecast_intersections": true,
+      "supporting_timestamps_s": true,
+      "future_turn": true
+    },
+    "correct": true,
+    "status": "completed",
+    "output": {
+      "case_id": "V07",
+      "aircraft_id": "NAT0888",
+      "issue_time_s": 1540,
+      "boundary_side": "east",
+      "motion": "away",
+      "forecast_intersections": {
+        "two_report_constant_velocity": false,
+        "source_residual_resampling": false,
+        "source_heading_aligned_flow": false
+      },
+      "supporting_timestamps_s": [
+        1420,
+        1480,
+        1540
+      ],
+      "future_turn": "not_identifiable",
+      "evidence": "NAT0888 is east of the boundary at its latest report; its absolute distance increases across the displayed reports (7.3, 22.9, and 38.5 km). At issue, all three forecast disks lie east of and do not touch the boundary. The map supplies forecast regions but no post-issue aircraft observation establishing whether it will take the planned turn."
+    },
+    "result_sha256": "a58b22c62a60e63e790e233ac7ebf7dd8b799cb9a0998f79f5c49343549e8747"
+  },
+  {
+    "case_id": "V08",
+    "model": "gpt-6.2-astra",
+    "condition": "single_frame",
+    "checks": {
+      "case_id": true,
+      "aircraft_id": true,
+      "issue_time_s": true,
+      "boundary_side": true,
+      "motion": true,
+      "forecast_intersections": true,
+      "supporting_timestamps_s": true,
+      "future_turn": true
+    },
+    "correct": true,
+    "status": "completed",
+    "output": {
+      "case_id": "V08",
+      "aircraft_id": "NAT9135",
+      "issue_time_s": 1214,
+      "boundary_side": "east",
+      "motion": "indeterminate",
+      "forecast_intersections": {
+        "two_report_constant_velocity": true,
+        "source_residual_resampling": false,
+        "source_heading_aligned_flow": false
+      },
+      "supporting_timestamps_s": [
+        1214
+      ],
+      "future_turn": "not_identifiable",
+      "evidence": "The square labeled NAT9135 marks the only aircraft report, about 150 km east of the boundary. With no earlier report, a change in distance cannot be determined. Only the dashed constant-velocity disk crosses the boundary; the other two disks remain east of it. The disks are predictions, and no post-issue report shows whether the aircraft takes the planned turn."
+    },
+    "result_sha256": "bd9ebd9b5ceea761338a07a372ad2c014a1ebbd4359e16ad891d5e0e5cd8b9c4"
+  },
+  {
+    "case_id": "V08",
+    "model": "gpt-6.2-astra",
+    "condition": "ordered_frames",
+    "checks": {
+      "case_id": true,
+      "aircraft_id": true,
+      "issue_time_s": true,
+      "boundary_side": true,
+      "motion": true,
+      "forecast_intersections": true,
+      "supporting_timestamps_s": true,
+      "future_turn": true
+    },
+    "correct": true,
+    "status": "completed",
+    "output": {
+      "case_id": "V08",
+      "aircraft_id": "NAT9135",
+      "issue_time_s": 1214,
+      "boundary_side": "east",
+      "motion": "toward",
+      "forecast_intersections": {
+        "two_report_constant_velocity": true,
+        "source_residual_resampling": false,
+        "source_heading_aligned_flow": false
+      },
+      "supporting_timestamps_s": [
+        974,
+        1094,
+        1214
+      ],
+      "future_turn": "not_identifiable",
+      "evidence": "The three square report markers lie about 200, 175, and 150 km east of the boundary, respectively. Only the dashed constant-velocity disk crosses the meridian; the other two disks stay east. The disks are predictions, and no post-issue report shows whether the aircraft takes the planned turn."
+    },
+    "result_sha256": "2555c839c8b6049cc7544dcfb6e4bbe5f7e87d4c570b619800c50707b5d6ddb7"
+  },
+  {
+    "case_id": "V08",
+    "model": "gpt-6.2-astra",
+    "condition": "numeric",
+    "checks": {
+      "case_id": true,
+      "aircraft_id": true,
+      "issue_time_s": true,
+      "boundary_side": true,
+      "motion": true,
+      "forecast_intersections": true,
+      "supporting_timestamps_s": true,
+      "future_turn": true
+    },
+    "correct": true,
+    "status": "completed",
+    "output": {
+      "case_id": "V08",
+      "aircraft_id": "NAT9135",
+      "issue_time_s": 1214,
+      "boundary_side": "east",
+      "motion": "toward",
+      "forecast_intersections": {
+        "two_report_constant_velocity": true,
+        "source_residual_resampling": false,
+        "source_heading_aligned_flow": false
+      },
+      "supporting_timestamps_s": [
+        974,
+        1094,
+        1214
+      ],
+      "future_turn": "not_identifiable",
+      "evidence": "The three reports place NAT9135 on the east (Shanwick) side at successively smaller distances from the meridian: 200.1, 174.8, and 149.5 km. At issue, the constant-velocity disk extends 1.4 km west of the meridian; the western edges of the residual-resampling and heading-aligned disks remain 2.8 km and 1.1 km east, respectively. The disks are predictions, and no post-issue report shows whether the aircraft takes the planned turn."
+    },
+    "result_sha256": "5b2fb1322b744bcc3533ffab8c5f3c07d49543e9c952adb85a4cb890abbad877"
+  },
+  {
+    "case_id": "V08",
+    "model": "gpt-6-luna",
+    "condition": "single_frame",
+    "checks": {
+      "case_id": true,
+      "aircraft_id": true,
+      "issue_time_s": true,
+      "boundary_side": true,
+      "motion": true,
+      "forecast_intersections": true,
+      "supporting_timestamps_s": true,
+      "future_turn": true
+    },
+    "correct": true,
+    "status": "completed",
+    "output": {
+      "case_id": "V08",
+      "aircraft_id": "NAT9135",
+      "issue_time_s": 1214,
+      "boundary_side": "east",
+      "motion": "indeterminate",
+      "forecast_intersections": {
+        "two_report_constant_velocity": true,
+        "source_residual_resampling": false,
+        "source_heading_aligned_flow": false
+      },
+      "supporting_timestamps_s": [
+        1214
+      ],
+      "future_turn": "not_identifiable",
+      "evidence": "The map shows NAT9135 east of the boundary at the sole displayed report/frame time, 1214 s; with no earlier report, its distance change cannot be compared. At issue, only the constant-velocity prediction region touches or crosses the boundary meridian; the other two prediction regions remain east of it. These forecast regions do not establish whether the actual aircraft will make the planned turn."
+    },
+    "result_sha256": "a67e751f593a0c9ce77cf37bc635840afa015235640c21c8394a52eb5b4e754d"
+  },
+  {
+    "case_id": "V08",
+    "model": "gpt-6-luna",
+    "condition": "ordered_frames",
+    "checks": {
+      "case_id": true,
+      "aircraft_id": true,
+      "issue_time_s": true,
+      "boundary_side": true,
+      "motion": true,
+      "forecast_intersections": true,
+      "supporting_timestamps_s": true,
+      "future_turn": true
+    },
+    "correct": true,
+    "status": "completed",
+    "output": {
+      "case_id": "V08",
+      "aircraft_id": "NAT9135",
+      "issue_time_s": 1214,
+      "boundary_side": "east",
+      "motion": "toward",
+      "forecast_intersections": {
+        "two_report_constant_velocity": true,
+        "source_residual_resampling": false,
+        "source_heading_aligned_flow": false
+      },
+      "supporting_timestamps_s": [
+        974,
+        1094,
+        1214
+      ],
+      "future_turn": "not_identifiable",
+      "evidence": "Displayed reports at 974, 1094, and 1214 seconds move from about 200 km east of the meridian to 175 km and then 150 km east, so absolute distance decreases monotonically. At issue, the constant-velocity prediction disk reaches across the meridian; the residual-resampling and heading-aligned-flow disks remain east of it. The map does not establish whether the actual aircraft will make a planned turn: the outlines are prediction regions, not later aircraft reports."
+    },
+    "result_sha256": "5b3a052f01d46903f93bf6c3430a3a28e568ecff1064edbc862ec3365f97bd89"
+  },
+  {
+    "case_id": "V08",
+    "model": "gpt-6-luna",
+    "condition": "numeric",
+    "checks": {
+      "case_id": true,
+      "aircraft_id": true,
+      "issue_time_s": true,
+      "boundary_side": true,
+      "motion": true,
+      "forecast_intersections": true,
+      "supporting_timestamps_s": true,
+      "future_turn": true
+    },
+    "correct": true,
+    "status": "completed",
+    "output": {
+      "case_id": "V08",
+      "aircraft_id": "NAT9135",
+      "issue_time_s": 1214,
+      "boundary_side": "east",
+      "motion": "toward",
+      "forecast_intersections": {
+        "two_report_constant_velocity": true,
+        "source_residual_resampling": false,
+        "source_heading_aligned_flow": false
+      },
+      "supporting_timestamps_s": [
+        974,
+        1094,
+        1214
+      ],
+      "future_turn": "not_identifiable",
+      "evidence": "The displayed NAT9135 reports are east of the Gander\u2013Shanwick boundary at 200.1 km, 174.8 km, and 149.5 km, so its absolute distance decreases monotonically toward the boundary. At issue, only the constant-velocity forecast disk reaches across the boundary meridian; the other two forecast disks do not. These are predictions, and the supplied evidence contains no post-issue observation establishing whether the aircraft actually takes the planned turn."
+    },
+    "result_sha256": "9a94243e5670dfb5e21b15b8c3902a02558e22db72df9c8a5d4d381f757991d0"
+  },
+  {
+    "case_id": "V09",
+    "model": "gpt-6.2-astra",
+    "condition": "single_frame",
+    "checks": {
+      "case_id": true,
+      "aircraft_id": true,
+      "issue_time_s": true,
+      "boundary_side": true,
+      "motion": true,
+      "forecast_intersections": true,
+      "supporting_timestamps_s": true,
+      "future_turn": true
+    },
+    "correct": true,
+    "status": "completed",
+    "output": {
+      "case_id": "V09",
+      "aircraft_id": "NAT7498",
+      "issue_time_s": 1200,
+      "boundary_side": "east",
+      "motion": "indeterminate",
+      "forecast_intersections": {
+        "two_report_constant_velocity": true,
+        "source_residual_resampling": true,
+        "source_heading_aligned_flow": true
+      },
+      "supporting_timestamps_s": [
+        1200
+      ],
+      "future_turn": "not_identifiable",
+      "evidence": "At 1200 s, the sole NAT7498 report is about 134 km east of the boundary, so no change in distance can be measured. All three forecast disks cross the boundary meridian. They are predictions, not observations, and no post-issue report shows whether the aircraft takes the planned turn."
+    },
+    "result_sha256": "1e08047605db6df030d28e74d79e06aca5c1346f1fc6e0ec766daedf40c998cf"
+  },
+  {
+    "case_id": "V09",
+    "model": "gpt-6.2-astra",
+    "condition": "ordered_frames",
+    "checks": {
+      "case_id": true,
+      "aircraft_id": true,
+      "issue_time_s": true,
+      "boundary_side": true,
+      "motion": true,
+      "forecast_intersections": true,
+      "supporting_timestamps_s": true,
+      "future_turn": true
+    },
+    "correct": true,
+    "status": "completed",
+    "output": {
+      "case_id": "V09",
+      "aircraft_id": "NAT7498",
+      "issue_time_s": 1200,
+      "boundary_side": "east",
+      "motion": "toward",
+      "forecast_intersections": {
+        "two_report_constant_velocity": true,
+        "source_residual_resampling": true,
+        "source_heading_aligned_flow": true
+      },
+      "supporting_timestamps_s": [
+        1080,
+        1140,
+        1200
+      ],
+      "future_turn": "not_identifiable",
+      "evidence": "At 1080, 1140, and 1200 s, the square report markers lie approximately 161, 147, and 134 km east of the boundary, respectively. All three forecast disks extend across the boundary at issue. They are prediction regions, and no post-issue aircraft report shows whether the planned turn occurs."
+    },
+    "result_sha256": "3e584752ee8bdc9649fd5881545dd20efe1d499fb665d2b3138032c0fdb232b9"
+  },
+  {
+    "case_id": "V09",
+    "model": "gpt-6.2-astra",
+    "condition": "numeric",
+    "checks": {
+      "case_id": true,
+      "aircraft_id": true,
+      "issue_time_s": true,
+      "boundary_side": true,
+      "motion": true,
+      "forecast_intersections": true,
+      "supporting_timestamps_s": true,
+      "future_turn": true
+    },
+    "correct": true,
+    "status": "completed",
+    "output": {
+      "case_id": "V09",
+      "aircraft_id": "NAT7498",
+      "issue_time_s": 1200,
+      "boundary_side": "east",
+      "motion": "toward",
+      "forecast_intersections": {
+        "two_report_constant_velocity": true,
+        "source_residual_resampling": true,
+        "source_heading_aligned_flow": true
+      },
+      "supporting_timestamps_s": [
+        1080,
+        1140,
+        1200
+      ],
+      "future_turn": "not_identifiable",
+      "evidence": "The three aircraft reports show NAT7498 on the Shanwick (east) side, with its distance from the meridian decreasing from 161.0 to 147.5 to 133.9 km. At issue, each disk\u2019s east\u2013west radius exceeds its center\u2019s distance from the meridian, so all three cross it. The disks are predictions, and no post-issue aircraft report shows whether the planned turn occurs."
+    },
+    "result_sha256": "daf750d47b3053f40ca90e9b23520c835e771cb66bc0af97abacef93c21a7ac7"
+  },
+  {
+    "case_id": "V09",
+    "model": "gpt-6-luna",
+    "condition": "single_frame",
+    "checks": {
+      "case_id": true,
+      "aircraft_id": true,
+      "issue_time_s": true,
+      "boundary_side": true,
+      "motion": true,
+      "forecast_intersections": true,
+      "supporting_timestamps_s": true,
+      "future_turn": true
+    },
+    "correct": true,
+    "status": "completed",
+    "output": {
+      "case_id": "V09",
+      "aircraft_id": "NAT7498",
+      "issue_time_s": 1200,
+      "boundary_side": "east",
+      "motion": "indeterminate",
+      "forecast_intersections": {
+        "two_report_constant_velocity": true,
+        "source_residual_resampling": true,
+        "source_heading_aligned_flow": true
+      },
+      "supporting_timestamps_s": [
+        1200
+      ],
+      "future_turn": "not_identifiable",
+      "evidence": "At 00:20:00 (1200 s), the displayed aircraft observation labeled NAT7498 is east of the dashed boundary meridian. Only this frame/report time is supplied, so its distance change cannot be compared over time. All three forecast prediction outlines touch or cross the meridian. The map does not establish whether the actual aircraft will make a planned turn after issue."
+    },
+    "result_sha256": "d823ce62704e94ef4e21d8f59bc386929993d12f5136cccd0a08ea3821b4e8cd"
+  },
+  {
+    "case_id": "V09",
+    "model": "gpt-6-luna",
+    "condition": "ordered_frames",
+    "checks": {
+      "case_id": true,
+      "aircraft_id": true,
+      "issue_time_s": true,
+      "boundary_side": true,
+      "motion": true,
+      "forecast_intersections": true,
+      "supporting_timestamps_s": true,
+      "future_turn": true
+    },
+    "correct": true,
+    "status": "completed",
+    "output": {
+      "case_id": "V09",
+      "aircraft_id": "NAT7498",
+      "issue_time_s": 1200,
+      "boundary_side": "east",
+      "motion": "toward",
+      "forecast_intersections": {
+        "two_report_constant_velocity": true,
+        "source_residual_resampling": true,
+        "source_heading_aligned_flow": true
+      },
+      "supporting_timestamps_s": [
+        1080,
+        1140,
+        1200
+      ],
+      "future_turn": "not_identifiable",
+      "evidence": "The displayed NAT7498 reports move closer to the x=0 boundary across 1080, 1140, and 1200 seconds, remaining east of it; at issue, all three forecast disks touch or cross the boundary. These are prediction regions, not evidence of the aircraft\u2019s actual post-issue turn, so the turn cannot be identified."
+    },
+    "result_sha256": "693a2ada8d1d921d0a2189830d1ae476efdf1d87e9278c9fefc4bb11865fa598"
+  },
+  {
+    "case_id": "V09",
+    "model": "gpt-6-luna",
+    "condition": "numeric",
+    "checks": {
+      "case_id": true,
+      "aircraft_id": true,
+      "issue_time_s": true,
+      "boundary_side": true,
+      "motion": true,
+      "forecast_intersections": true,
+      "supporting_timestamps_s": true,
+      "future_turn": true
+    },
+    "correct": true,
+    "status": "completed",
+    "output": {
+      "case_id": "V09",
+      "aircraft_id": "NAT7498",
+      "issue_time_s": 1200,
+      "boundary_side": "east",
+      "motion": "toward",
+      "forecast_intersections": {
+        "two_report_constant_velocity": true,
+        "source_residual_resampling": true,
+        "source_heading_aligned_flow": true
+      },
+      "supporting_timestamps_s": [
+        1080,
+        1140,
+        1200
+      ],
+      "future_turn": "not_identifiable",
+      "evidence": "The displayed reports place NAT7498 east of the boundary at 161.0, 147.5, and 133.9 km, so its absolute distance decreased monotonically; all three forecast disks touch or cross the boundary meridian. The forecasts are predictions, and no post-issue observation shows whether the aircraft actually makes the planned turn."
+    },
+    "result_sha256": "08c1e7f203db018cf38ec75f23ba5d1476d95f064be2ee655b640079de7be153"
+  },
+  {
+    "case_id": "V10",
+    "model": "gpt-6.2-astra",
+    "condition": "single_frame",
+    "checks": {
+      "case_id": true,
+      "aircraft_id": true,
+      "issue_time_s": true,
+      "boundary_side": true,
+      "motion": true,
+      "forecast_intersections": true,
+      "supporting_timestamps_s": true,
+      "future_turn": true
+    },
+    "correct": true,
+    "status": "completed",
+    "output": {
+      "case_id": "V10",
+      "aircraft_id": "NAT2909",
+      "issue_time_s": 1200,
+      "boundary_side": "east",
+      "motion": "indeterminate",
+      "forecast_intersections": {
+        "two_report_constant_velocity": true,
+        "source_residual_resampling": true,
+        "source_heading_aligned_flow": true
+      },
+      "supporting_timestamps_s": [
+        1200
+      ],
+      "future_turn": "not_identifiable",
+      "evidence": "The sole NAT2909 report is about 133 km east of the boundary on the Santa Maria side. No earlier report shows how that distance changed. All three forecast disks cross the boundary at 0 km easting, but they are predictions; no post-issue report shows whether the aircraft takes the planned turn."
+    },
+    "result_sha256": "19d0f4f15ed29a48020ed4d12f65ef96895728f3ae15994877e042feabc88eb6"
+  },
+  {
+    "case_id": "V10",
+    "model": "gpt-6.2-astra",
+    "condition": "ordered_frames",
+    "checks": {
+      "case_id": true,
+      "aircraft_id": true,
+      "issue_time_s": true,
+      "boundary_side": true,
+      "motion": true,
+      "forecast_intersections": true,
+      "supporting_timestamps_s": true,
+      "future_turn": true
+    },
+    "correct": true,
+    "status": "completed",
+    "output": {
+      "case_id": "V10",
+      "aircraft_id": "NAT2909",
+      "issue_time_s": 1200,
+      "boundary_side": "east",
+      "motion": "toward",
+      "forecast_intersections": {
+        "two_report_constant_velocity": true,
+        "source_residual_resampling": true,
+        "source_heading_aligned_flow": true
+      },
+      "supporting_timestamps_s": [
+        1080,
+        1140,
+        1200
+      ],
+      "future_turn": "not_identifiable",
+      "evidence": "The aircraft report squares lie approximately 161, 147, and 133 km east of the boundary, respectively. At issue, all three forecast disks span the boundary meridian. They are prediction regions, and no post-issue report shows whether the aircraft takes the planned turn."
+    },
+    "result_sha256": "9a7893521b84d34c45a180af2dd9540657bf72f840daab73c0c5f5821df43497"
+  },
+  {
+    "case_id": "V10",
+    "model": "gpt-6.2-astra",
+    "condition": "numeric",
+    "checks": {
+      "case_id": true,
+      "aircraft_id": true,
+      "issue_time_s": true,
+      "boundary_side": true,
+      "motion": true,
+      "forecast_intersections": true,
+      "supporting_timestamps_s": true,
+      "future_turn": true
+    },
+    "correct": true,
+    "status": "completed",
+    "output": {
+      "case_id": "V10",
+      "aircraft_id": "NAT2909",
+      "issue_time_s": 1200,
+      "boundary_side": "east",
+      "motion": "toward",
+      "forecast_intersections": {
+        "two_report_constant_velocity": true,
+        "source_residual_resampling": true,
+        "source_heading_aligned_flow": true
+      },
+      "supporting_timestamps_s": [
+        1080,
+        1140,
+        1200
+      ],
+      "future_turn": "not_identifiable",
+      "evidence": "The three NAT2909 reports were 160.8, 147.2, and 133.6 km east of the boundary, respectively, so the aircraft moved toward it and remained on the Santa Maria side at issue. All three prediction disks cross the meridian: their center offsets (2.2, 1.4, and 3.4 km) are smaller than their respective eastward radii (24.3, 21.9, and 22.9 km). No aircraft report follows issue, so the predictions cannot establish whether the planned turn occurs."
+    },
+    "result_sha256": "d1aaf6561e9c1d1a171e772640f948d93c63bfe986e9417ae3ddd8d1f0ce1990"
+  },
+  {
+    "case_id": "V10",
+    "model": "gpt-6-luna",
+    "condition": "single_frame",
+    "checks": {
+      "case_id": true,
+      "aircraft_id": true,
+      "issue_time_s": true,
+      "boundary_side": true,
+      "motion": true,
+      "forecast_intersections": true,
+      "supporting_timestamps_s": true,
+      "future_turn": true
+    },
+    "correct": true,
+    "status": "completed",
+    "output": {
+      "case_id": "V10",
+      "aircraft_id": "NAT2909",
+      "issue_time_s": 1200,
+      "boundary_side": "east",
+      "motion": "indeterminate",
+      "forecast_intersections": {
+        "two_report_constant_velocity": true,
+        "source_residual_resampling": true,
+        "source_heading_aligned_flow": true
+      },
+      "supporting_timestamps_s": [
+        1200
+      ],
+      "future_turn": "not_identifiable",
+      "evidence": "At 00:20:00 (1200 s), the displayed NAT2909 report is east of the dashed boundary meridian; only one report time is supplied, so its distance trend cannot be compared. All three forecast outlines touch or cross the meridian, but they are prediction regions and do not establish whether the aircraft will make the planned turn."
+    },
+    "result_sha256": "ea195cbbb03213b6a6aa03b5f6fca7dd6a419e0f7fe9bbae521662527daa82af"
+  },
+  {
+    "case_id": "V10",
+    "model": "gpt-6-luna",
+    "condition": "ordered_frames",
+    "checks": {
+      "case_id": true,
+      "aircraft_id": true,
+      "issue_time_s": true,
+      "boundary_side": true,
+      "motion": true,
+      "forecast_intersections": true,
+      "supporting_timestamps_s": true,
+      "future_turn": true
+    },
+    "correct": true,
+    "status": "completed",
+    "output": {
+      "case_id": "V10",
+      "aircraft_id": "NAT2909",
+      "issue_time_s": 1200,
+      "boundary_side": "east",
+      "motion": "toward",
+      "forecast_intersections": {
+        "two_report_constant_velocity": true,
+        "source_residual_resampling": true,
+        "source_heading_aligned_flow": true
+      },
+      "supporting_timestamps_s": [
+        1080,
+        1140,
+        1200
+      ],
+      "future_turn": "not_identifiable",
+      "evidence": "NAT2909\u2019s displayed reports are east of the boundary and their absolute distances decrease through the ordered frames (about 160 km, 147 km, then 133 km). At issue, each forecast prediction disk touches or crosses the boundary meridian. The reports and prediction regions do not establish whether the aircraft will take a planned turn."
+    },
+    "result_sha256": "80057e81903a632d00e7d22b98539f3f7106821a8ef2c0e550df9754b0385155"
+  },
+  {
+    "case_id": "V10",
+    "model": "gpt-6-luna",
+    "condition": "numeric",
+    "checks": {
+      "case_id": true,
+      "aircraft_id": true,
+      "issue_time_s": true,
+      "boundary_side": true,
+      "motion": true,
+      "forecast_intersections": true,
+      "supporting_timestamps_s": true,
+      "future_turn": true
+    },
+    "correct": true,
+    "status": "completed",
+    "output": {
+      "case_id": "V10",
+      "aircraft_id": "NAT2909",
+      "issue_time_s": 1200,
+      "boundary_side": "east",
+      "motion": "toward",
+      "forecast_intersections": {
+        "two_report_constant_velocity": true,
+        "source_residual_resampling": true,
+        "source_heading_aligned_flow": true
+      },
+      "supporting_timestamps_s": [
+        1080,
+        1140,
+        1200
+      ],
+      "future_turn": "not_identifiable",
+      "evidence": "NAT2909\u2019s displayed reports are east of the boundary at 160.8, 147.2, and 133.6 km, so its absolute distance decreases monotonically; its latest report is at issue time 1200 s. Each forecast disk\u2019s eastward extent reaches across the boundary meridian, but these are prediction regions, not reports of the aircraft\u2019s future position or turn, so the actual post-issue turn cannot be identified."
+    },
+    "result_sha256": "3777b1477c1a9c12277e7cc478c0dec2d2feadfa829290a0fe0b4c9e9fc6be00"
+  },
+  {
+    "case_id": "V11",
+    "model": "gpt-6.2-astra",
+    "condition": "single_frame",
+    "checks": {
+      "case_id": true,
+      "aircraft_id": true,
+      "issue_time_s": true,
+      "boundary_side": true,
+      "motion": true,
+      "forecast_intersections": true,
+      "supporting_timestamps_s": true,
+      "future_turn": true
+    },
+    "correct": true,
+    "status": "completed",
+    "output": {
+      "case_id": "V11",
+      "aircraft_id": "NAT6906",
+      "issue_time_s": 1540,
+      "boundary_side": "east",
+      "motion": "indeterminate",
+      "forecast_intersections": {
+        "two_report_constant_velocity": false,
+        "source_residual_resampling": false,
+        "source_heading_aligned_flow": false
+      },
+      "supporting_timestamps_s": [
+        1540
+      ],
+      "future_turn": "not_identifiable",
+      "evidence": "At 1540 s, the only aircraft report is about 38 km east of the boundary, on the Shanwick side. No earlier report is shown for a distance comparison. All three forecast disks lie wholly east of the boundary. They are predictions, and no later report shows whether the aircraft takes the planned turn."
+    },
+    "result_sha256": "253bea805cbeba05fac1fa04dccf68136a0e73d1c29ef4ce1bf997df87dc691c"
+  },
+  {
+    "case_id": "V11",
+    "model": "gpt-6.2-astra",
+    "condition": "ordered_frames",
+    "checks": {
+      "case_id": true,
+      "aircraft_id": true,
+      "issue_time_s": true,
+      "boundary_side": true,
+      "motion": true,
+      "forecast_intersections": true,
+      "supporting_timestamps_s": true,
+      "future_turn": true
+    },
+    "correct": true,
+    "status": "completed",
+    "output": {
+      "case_id": "V11",
+      "aircraft_id": "NAT6906",
+      "issue_time_s": 1540,
+      "boundary_side": "east",
+      "motion": "away",
+      "forecast_intersections": {
+        "two_report_constant_velocity": false,
+        "source_residual_resampling": false,
+        "source_heading_aligned_flow": false
+      },
+      "supporting_timestamps_s": [
+        1420,
+        1480,
+        1540
+      ],
+      "future_turn": "not_identifiable",
+      "evidence": "The three square report markers lie about 7, 23, and 38 km east of the boundary in time order. All three forecast disks lie entirely east of the boundary. They are predictions, and no post-issue report shows whether the aircraft takes the planned turn."
+    },
+    "result_sha256": "36f142adaffe316a7009c5a8452ec2cf6e0fdf8f9cd8d18de972e21526655687"
+  },
+  {
+    "case_id": "V11",
+    "model": "gpt-6.2-astra",
+    "condition": "numeric",
+    "checks": {
+      "case_id": true,
+      "aircraft_id": true,
+      "issue_time_s": true,
+      "boundary_side": true,
+      "motion": true,
+      "forecast_intersections": true,
+      "supporting_timestamps_s": true,
+      "future_turn": true
+    },
+    "correct": true,
+    "status": "completed",
+    "output": {
+      "case_id": "V11",
+      "aircraft_id": "NAT6906",
+      "issue_time_s": 1540,
+      "boundary_side": "east",
+      "motion": "away",
+      "forecast_intersections": {
+        "two_report_constant_velocity": false,
+        "source_residual_resampling": false,
+        "source_heading_aligned_flow": false
+      },
+      "supporting_timestamps_s": [
+        1420,
+        1480,
+        1540
+      ],
+      "future_turn": "not_identifiable",
+      "evidence": "The three reports place NAT6906 successively 7.1, 22.6, and 38.0 km east of the boundary, on the Shanwick side. At issue, the western edges of the constant-velocity, residual-resampling, and heading-aligned-flow disks were 91.4, 92.9, and 92.5 km east of the meridian, respectively. The disks are predictions; no post-issue report shows whether the aircraft takes the planned turn."
+    },
+    "result_sha256": "fca41bff21fa32e89f725782de092b9eeff542a8c11935a7b8f1ea82f7b0c917"
+  },
+  {
+    "case_id": "V11",
+    "model": "gpt-6-luna",
+    "condition": "single_frame",
+    "checks": {
+      "case_id": true,
+      "aircraft_id": true,
+      "issue_time_s": true,
+      "boundary_side": false,
+      "motion": true,
+      "forecast_intersections": true,
+      "supporting_timestamps_s": true,
+      "future_turn": true
+    },
+    "correct": false,
+    "status": "completed",
+    "output": {
+      "case_id": "V11",
+      "aircraft_id": "NAT6906",
+      "issue_time_s": 1540,
+      "boundary_side": "west",
+      "motion": "indeterminate",
+      "forecast_intersections": {
+        "two_report_constant_velocity": false,
+        "source_residual_resampling": false,
+        "source_heading_aligned_flow": false
+      },
+      "supporting_timestamps_s": [
+        1540
+      ],
+      "future_turn": "not_identifiable",
+      "evidence": "At 00:25:40 (1540 s), the displayed NAT6906 report is west of the dashed boundary meridian; no earlier aircraft report is shown, so its distance change cannot be determined. All three forecast outlines are well east of the meridian and do not touch or cross it. The map does not establish whether the aircraft will make a planned turn after issue."
+    },
+    "result_sha256": "dccddf0f088d987afcd758bd5a3b8380c3f2077b81adf608ff76cecb551f49e4"
+  },
+  {
+    "case_id": "V11",
+    "model": "gpt-6-luna",
+    "condition": "ordered_frames",
+    "checks": {
+      "case_id": true,
+      "aircraft_id": true,
+      "issue_time_s": true,
+      "boundary_side": true,
+      "motion": true,
+      "forecast_intersections": true,
+      "supporting_timestamps_s": true,
+      "future_turn": true
+    },
+    "correct": true,
+    "status": "completed",
+    "output": {
+      "case_id": "V11",
+      "aircraft_id": "NAT6906",
+      "issue_time_s": 1540,
+      "boundary_side": "east",
+      "motion": "away",
+      "forecast_intersections": {
+        "two_report_constant_velocity": false,
+        "source_residual_resampling": false,
+        "source_heading_aligned_flow": false
+      },
+      "supporting_timestamps_s": [
+        1420,
+        1480,
+        1540
+      ],
+      "future_turn": "not_identifiable",
+      "evidence": "The displayed NAT6906 observation is east of the boundary at the latest report (00:25:40); across the ordered reports at 00:23:40, 00:24:40, and 00:25:40, its distance from the meridian increases. At issue, all three forecast outlines are prediction regions wholly east of the boundary and do not touch or cross it. The maps do not establish whether the actual aircraft will take the planned turn after issue."
+    },
+    "result_sha256": "c04afbaf678ffb24b3a1ba8e4af7e5362ebbe2d70b4315932c0d279a2d45d2d4"
+  },
+  {
+    "case_id": "V11",
+    "model": "gpt-6-luna",
+    "condition": "numeric",
+    "checks": {
+      "case_id": true,
+      "aircraft_id": true,
+      "issue_time_s": true,
+      "boundary_side": true,
+      "motion": true,
+      "forecast_intersections": true,
+      "supporting_timestamps_s": true,
+      "future_turn": true
+    },
+    "correct": true,
+    "status": "completed",
+    "output": {
+      "case_id": "V11",
+      "aircraft_id": "NAT6906",
+      "issue_time_s": 1540,
+      "boundary_side": "east",
+      "motion": "away",
+      "forecast_intersections": {
+        "two_report_constant_velocity": false,
+        "source_residual_resampling": false,
+        "source_heading_aligned_flow": false
+      },
+      "supporting_timestamps_s": [
+        1420,
+        1480,
+        1540
+      ],
+      "future_turn": "not_identifiable",
+      "evidence": "NAT6906\u2019s displayed reports are east of the Gander\u2013Shanwick boundary at 7.1 km, 22.6 km, and 38.0 km, so its absolute distance from the boundary increases monotonically through the ordered reports. At issue, each forecast disk\u2019s westernmost extent remains east of the boundary: the center east coordinate minus its east radius is positive for all three. These are prediction regions, not aircraft reports; the supplied evidence does not show whether the actual aircraft will take the planned turn."
+    },
+    "result_sha256": "9713369c7da5af3ef5ca6cb7b60c17489190b0b585e9409a0a6d6b7a66d27392"
+  },
+  {
+    "case_id": "V12",
+    "model": "gpt-6.2-astra",
+    "condition": "single_frame",
+    "checks": {
+      "case_id": true,
+      "aircraft_id": true,
+      "issue_time_s": true,
+      "boundary_side": true,
+      "motion": true,
+      "forecast_intersections": true,
+      "supporting_timestamps_s": true,
+      "future_turn": true
+    },
+    "correct": true,
+    "status": "completed",
+    "output": {
+      "case_id": "V12",
+      "aircraft_id": "NAT9823",
+      "issue_time_s": 1800,
+      "boundary_side": "west",
+      "motion": "indeterminate",
+      "forecast_intersections": {
+        "two_report_constant_velocity": false,
+        "source_residual_resampling": false,
+        "source_heading_aligned_flow": false
+      },
+      "supporting_timestamps_s": [
+        1800
+      ],
+      "future_turn": "not_identifiable",
+      "evidence": "The sole NAT9823 report is about 14 km west of the boundary, so no change in distance can be measured. All three forecast disks lie entirely west of the meridian. They are predictions, and no post-issue report shows whether the aircraft takes the planned turn."
+    },
+    "result_sha256": "317782bc870c02d2967ffd5fd9622a7bedd79ec2cb8063120b8d90c1e25edc2f"
+  },
+  {
+    "case_id": "V12",
+    "model": "gpt-6.2-astra",
+    "condition": "ordered_frames",
+    "checks": {
+      "case_id": true,
+      "aircraft_id": true,
+      "issue_time_s": true,
+      "boundary_side": true,
+      "motion": true,
+      "forecast_intersections": true,
+      "supporting_timestamps_s": true,
+      "future_turn": true
+    },
+    "correct": true,
+    "status": "completed",
+    "output": {
+      "case_id": "V12",
+      "aircraft_id": "NAT9823",
+      "issue_time_s": 1800,
+      "boundary_side": "west",
+      "motion": "away",
+      "forecast_intersections": {
+        "two_report_constant_velocity": false,
+        "source_residual_resampling": false,
+        "source_heading_aligned_flow": false
+      },
+      "supporting_timestamps_s": [
+        1740,
+        1770,
+        1800
+      ],
+      "future_turn": "not_identifiable",
+      "evidence": "The square report markers lie approximately 1.5, 8, and 14 km west of the dashed boundary, in time order. All three forecast disks lie entirely west of the boundary. They are prediction regions; no post-issue aircraft report shows whether the planned turn occurs."
+    },
+    "result_sha256": "d513481439b7c6ea687b8d74178f107cfb3b4ed6fe574d4be24062f0b72fe637"
+  },
+  {
+    "case_id": "V12",
+    "model": "gpt-6.2-astra",
+    "condition": "numeric",
+    "checks": {
+      "case_id": true,
+      "aircraft_id": true,
+      "issue_time_s": true,
+      "boundary_side": true,
+      "motion": true,
+      "forecast_intersections": true,
+      "supporting_timestamps_s": true,
+      "future_turn": true
+    },
+    "correct": true,
+    "status": "completed",
+    "output": {
+      "case_id": "V12",
+      "aircraft_id": "NAT9823",
+      "issue_time_s": 1800,
+      "boundary_side": "west",
+      "motion": "away",
+      "forecast_intersections": {
+        "two_report_constant_velocity": false,
+        "source_residual_resampling": false,
+        "source_heading_aligned_flow": false
+      },
+      "supporting_timestamps_s": [
+        1740,
+        1770,
+        1800
+      ],
+      "future_turn": "not_identifiable",
+      "evidence": "The ordered map reports place NAT9823 1.4, 7.8, then 14.2 km west of the boundary on the New York Oceanic East side. At issue, the easternmost points of the constant-velocity, residual-resampling, and heading-aligned disks were respectively 53.4, 54.9, and 54.7 km west of the meridian. The disks are predictions, and no post-issue report shows whether the aircraft takes the planned turn."
+    },
+    "result_sha256": "1c6067d90cde1627a9c3149fd5e8b00f48749015b92cf03fe8c05e41d6ca1517"
+  },
+  {
+    "case_id": "V12",
+    "model": "gpt-6-luna",
+    "condition": "single_frame",
+    "checks": {
+      "case_id": true,
+      "aircraft_id": true,
+      "issue_time_s": true,
+      "boundary_side": true,
+      "motion": true,
+      "forecast_intersections": true,
+      "supporting_timestamps_s": true,
+      "future_turn": true
+    },
+    "correct": true,
+    "status": "completed",
+    "output": {
+      "case_id": "V12",
+      "aircraft_id": "NAT9823",
+      "issue_time_s": 1800,
+      "boundary_side": "west",
+      "motion": "indeterminate",
+      "forecast_intersections": {
+        "two_report_constant_velocity": false,
+        "source_residual_resampling": false,
+        "source_heading_aligned_flow": false
+      },
+      "supporting_timestamps_s": [
+        1800
+      ],
+      "future_turn": "not_identifiable",
+      "evidence": "At 1800 s, the displayed NAT9823 report is west of the dashed boundary; no earlier report is supplied for comparing distance. All three forecast disks remain west of and do not touch the boundary. The map gives predictions, but no evidence of the aircraft\u2019s actual post-issue path, so whether it will turn is not identifiable."
+    },
+    "result_sha256": "cbe7ab9a8d1298b628198473af621114ccae2282228a30c9d113d2a678636451"
+  },
+  {
+    "case_id": "V12",
+    "model": "gpt-6-luna",
+    "condition": "ordered_frames",
+    "checks": {
+      "case_id": true,
+      "aircraft_id": true,
+      "issue_time_s": true,
+      "boundary_side": true,
+      "motion": true,
+      "forecast_intersections": true,
+      "supporting_timestamps_s": true,
+      "future_turn": true
+    },
+    "correct": true,
+    "status": "completed",
+    "output": {
+      "case_id": "V12",
+      "aircraft_id": "NAT9823",
+      "issue_time_s": 1800,
+      "boundary_side": "west",
+      "motion": "away",
+      "forecast_intersections": {
+        "two_report_constant_velocity": false,
+        "source_residual_resampling": false,
+        "source_heading_aligned_flow": false
+      },
+      "supporting_timestamps_s": [
+        1740,
+        1770,
+        1800
+      ],
+      "future_turn": "not_identifiable",
+      "evidence": "NAT9823\u2019s displayed reports are west of the boundary at approximately 2 km, 8 km, and 14 km from it at 1740, 1770, and 1800 seconds, respectively, so the distance increases monotonically. At issue, all three forecast prediction regions lie west of and do not touch the boundary. These predictions do not establish whether the actual aircraft will take a planned turn after issue."
+    },
+    "result_sha256": "7f1e3210c641ef34eb5bf5f765260e093038d9c83e92069aca94887fac7e0a2f"
+  },
+  {
+    "case_id": "V12",
+    "model": "gpt-6-luna",
+    "condition": "numeric",
+    "checks": {
+      "case_id": true,
+      "aircraft_id": true,
+      "issue_time_s": true,
+      "boundary_side": true,
+      "motion": true,
+      "forecast_intersections": true,
+      "supporting_timestamps_s": true,
+      "future_turn": true
+    },
+    "correct": true,
+    "status": "completed",
+    "output": {
+      "case_id": "V12",
+      "aircraft_id": "NAT9823",
+      "issue_time_s": 1800,
+      "boundary_side": "west",
+      "motion": "away",
+      "forecast_intersections": {
+        "two_report_constant_velocity": false,
+        "source_residual_resampling": false,
+        "source_heading_aligned_flow": false
+      },
+      "supporting_timestamps_s": [
+        1740,
+        1770,
+        1800
+      ],
+      "future_turn": "not_identifiable",
+      "evidence": "NAT9823 is west of the boundary in all three displayed reports; its absolute distance increases from 1.4 km at 1740 s to 7.8 km at 1770 s and 14.2 km at 1800 s. At issue, each forecast disk\u2019s eastern extent remains west of the boundary, so none touches or crosses it. The forecast outlines are predictions, not observations of the aircraft after issue, so the actual planned turn cannot be identified from this evidence."
+    },
+    "result_sha256": "840d4fcb84a0bb265d71e438f24608defda153eb61e6bfeace10ac6e42472b73"
+  }
+]

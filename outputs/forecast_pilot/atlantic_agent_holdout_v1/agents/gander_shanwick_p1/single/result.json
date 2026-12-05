@@ -1,0 +1,379 @@
+{
+  "case": "gander_shanwick_p1",
+  "architecture": "single_agent",
+  "model": "gpt-6-luna",
+  "latency_s": 10.707,
+  "handoffs": [],
+  "tool_count": 8,
+  "evaluation": {
+    "task_success": true,
+    "passed_checks": 47,
+    "total_checks": 47,
+    "check_fraction": 1.0,
+    "categories": {
+      "structure": {
+        "passed": 1,
+        "total": 1
+      },
+      "identity": {
+        "passed": 3,
+        "total": 3
+      },
+      "clock": {
+        "passed": 8,
+        "total": 8
+      },
+      "point_error": {
+        "passed": 12,
+        "total": 12
+      },
+      "uncertainty": {
+        "passed": 12,
+        "total": 12
+      },
+      "distribution": {
+        "passed": 6,
+        "total": 6
+      },
+      "claim_limits": {
+        "passed": 4,
+        "total": 4
+      },
+      "within_profile_change": {
+        "passed": 1,
+        "total": 1
+      }
+    },
+    "checks": {
+      "output_structure": {
+        "category": "structure",
+        "passed": true,
+        "issues": []
+      },
+      "case": {
+        "category": "identity",
+        "passed": true,
+        "expected": "gander_shanwick_p1",
+        "actual": "gander_shanwick_p1"
+      },
+      "issue_min": {
+        "category": "clock",
+        "passed": true,
+        "expected": 20,
+        "actual": 20
+      },
+      "target_min": {
+        "category": "clock",
+        "passed": true,
+        "expected": 30,
+        "actual": 30
+      },
+      "age_0.case_id": {
+        "category": "identity",
+        "passed": true,
+        "expected": "gander_shanwick__p1__steady__E1__age00",
+        "actual": "gander_shanwick__p1__steady__E1__age00"
+      },
+      "age_0.report_age_min": {
+        "category": "clock",
+        "passed": true,
+        "expected": 0,
+        "actual": 0
+      },
+      "age_0.report_minutes": {
+        "category": "clock",
+        "passed": true,
+        "expected": [
+          10,
+          15,
+          20
+        ],
+        "actual": [
+          10,
+          15,
+          20
+        ]
+      },
+      "age_0.lead_from_latest_report_min": {
+        "category": "clock",
+        "passed": true,
+        "expected": 10,
+        "actual": 10
+      },
+      "age_0.methods.two_report_constant_velocity.absolute_signed_distance_error_km": {
+        "category": "point_error",
+        "passed": true,
+        "expected": 4.731887549444309,
+        "actual": 4.731887549444309,
+        "absolute_tolerance": 0.0050001
+      },
+      "age_0.methods.two_report_constant_velocity.horizontal_error_km": {
+        "category": "point_error",
+        "passed": true,
+        "expected": 30.75574824039533,
+        "actual": 30.75574824039533,
+        "absolute_tolerance": 0.0050001
+      },
+      "age_0.methods.two_report_constant_velocity.covered80": {
+        "category": "uncertainty",
+        "passed": true,
+        "expected": 0.0,
+        "actual": 0,
+        "absolute_tolerance": 0.0005001
+      },
+      "age_0.methods.two_report_constant_velocity.area80_km2": {
+        "category": "uncertainty",
+        "passed": true,
+        "expected": 1844.637806651039,
+        "actual": 1844.637806651039,
+        "absolute_tolerance": 0.0050001
+      },
+      "age_0.methods.two_report_constant_velocity.energy_score_km": {
+        "category": "distribution",
+        "passed": true,
+        "expected": 30.75574824039533,
+        "actual": 30.75574824039533,
+        "absolute_tolerance": 0.0050001
+      },
+      "age_0.methods.source_residual_resampling.absolute_signed_distance_error_km": {
+        "category": "point_error",
+        "passed": true,
+        "expected": 2.9699722292954363,
+        "actual": 2.9699722292954363,
+        "absolute_tolerance": 0.0050001
+      },
+      "age_0.methods.source_residual_resampling.horizontal_error_km": {
+        "category": "point_error",
+        "passed": true,
+        "expected": 29.72304743873595,
+        "actual": 29.72304743873595,
+        "absolute_tolerance": 0.0050001
+      },
+      "age_0.methods.source_residual_resampling.covered80": {
+        "category": "uncertainty",
+        "passed": true,
+        "expected": 0.0,
+        "actual": 0,
+        "absolute_tolerance": 0.0005001
+      },
+      "age_0.methods.source_residual_resampling.area80_km2": {
+        "category": "uncertainty",
+        "passed": true,
+        "expected": 1498.2673724631895,
+        "actual": 1498.2673724631895,
+        "absolute_tolerance": 0.0050001
+      },
+      "age_0.methods.source_residual_resampling.energy_score_km": {
+        "category": "distribution",
+        "passed": true,
+        "expected": 25.052681757082343,
+        "actual": 25.052681757082343,
+        "absolute_tolerance": 0.0050001
+      },
+      "age_0.methods.source_heading_aligned_flow.absolute_signed_distance_error_km": {
+        "category": "point_error",
+        "passed": true,
+        "expected": 2.659419788337464,
+        "actual": 2.659419788337464,
+        "absolute_tolerance": 0.0050001
+      },
+      "age_0.methods.source_heading_aligned_flow.horizontal_error_km": {
+        "category": "point_error",
+        "passed": true,
+        "expected": 32.683654040711446,
+        "actual": 32.683654040711446,
+        "absolute_tolerance": 0.0050001
+      },
+      "age_0.methods.source_heading_aligned_flow.covered80": {
+        "category": "uncertainty",
+        "passed": true,
+        "expected": 0.0,
+        "actual": 0,
+        "absolute_tolerance": 0.0005001
+      },
+      "age_0.methods.source_heading_aligned_flow.area80_km2": {
+        "category": "uncertainty",
+        "passed": true,
+        "expected": 1832.1918236960612,
+        "actual": 1832.1918236960612,
+        "absolute_tolerance": 0.0050001
+      },
+      "age_0.methods.source_heading_aligned_flow.energy_score_km": {
+        "category": "distribution",
+        "passed": true,
+        "expected": 28.011198605994995,
+        "actual": 28.011198605994995,
+        "absolute_tolerance": 0.0050001
+      },
+      "age_10.case_id": {
+        "category": "identity",
+        "passed": true,
+        "expected": "gander_shanwick__p1__steady__E1__age10",
+        "actual": "gander_shanwick__p1__steady__E1__age10"
+      },
+      "age_10.report_age_min": {
+        "category": "clock",
+        "passed": true,
+        "expected": 10,
+        "actual": 10
+      },
+      "age_10.report_minutes": {
+        "category": "clock",
+        "passed": true,
+        "expected": [
+          0,
+          5,
+          10
+        ],
+        "actual": [
+          0,
+          5,
+          10
+        ]
+      },
+      "age_10.lead_from_latest_report_min": {
+        "category": "clock",
+        "passed": true,
+        "expected": 20,
+        "actual": 20
+      },
+      "age_10.methods.two_report_constant_velocity.absolute_signed_distance_error_km": {
+        "category": "point_error",
+        "passed": true,
+        "expected": 4.003902763039406,
+        "actual": 4.003902763039406,
+        "absolute_tolerance": 0.0050001
+      },
+      "age_10.methods.two_report_constant_velocity.horizontal_error_km": {
+        "category": "point_error",
+        "passed": true,
+        "expected": 38.35014125996546,
+        "actual": 38.35014125996546,
+        "absolute_tolerance": 0.0050001
+      },
+      "age_10.methods.two_report_constant_velocity.covered80": {
+        "category": "uncertainty",
+        "passed": true,
+        "expected": 0.0,
+        "actual": 0,
+        "absolute_tolerance": 0.0005001
+      },
+      "age_10.methods.two_report_constant_velocity.area80_km2": {
+        "category": "uncertainty",
+        "passed": true,
+        "expected": 1844.637806651039,
+        "actual": 1844.637806651039,
+        "absolute_tolerance": 0.0050001
+      },
+      "age_10.methods.two_report_constant_velocity.energy_score_km": {
+        "category": "distribution",
+        "passed": true,
+        "expected": 38.35014125996546,
+        "actual": 38.35014125996546,
+        "absolute_tolerance": 0.0050001
+      },
+      "age_10.methods.source_residual_resampling.absolute_signed_distance_error_km": {
+        "category": "point_error",
+        "passed": true,
+        "expected": 0.5326444317855703,
+        "actual": 0.5326444317855703,
+        "absolute_tolerance": 0.0050001
+      },
+      "age_10.methods.source_residual_resampling.horizontal_error_km": {
+        "category": "point_error",
+        "passed": true,
+        "expected": 36.413693729196225,
+        "actual": 36.413693729196225,
+        "absolute_tolerance": 0.0050001
+      },
+      "age_10.methods.source_residual_resampling.covered80": {
+        "category": "uncertainty",
+        "passed": true,
+        "expected": 0.0,
+        "actual": 0,
+        "absolute_tolerance": 0.0005001
+      },
+      "age_10.methods.source_residual_resampling.area80_km2": {
+        "category": "uncertainty",
+        "passed": true,
+        "expected": 1498.2673724631895,
+        "actual": 1498.2673724631895,
+        "absolute_tolerance": 0.0050001
+      },
+      "age_10.methods.source_residual_resampling.energy_score_km": {
+        "category": "distribution",
+        "passed": true,
+        "expected": 27.182060486822255,
+        "actual": 27.182060486822255,
+        "absolute_tolerance": 0.0050001
+      },
+      "age_10.methods.source_heading_aligned_flow.absolute_signed_distance_error_km": {
+        "category": "point_error",
+        "passed": true,
+        "expected": 0.550204076346129,
+        "actual": 0.550204076346129,
+        "absolute_tolerance": 0.0050001
+      },
+      "age_10.methods.source_heading_aligned_flow.horizontal_error_km": {
+        "category": "point_error",
+        "passed": true,
+        "expected": 43.65802227829086,
+        "actual": 43.65802227829086,
+        "absolute_tolerance": 0.0050001
+      },
+      "age_10.methods.source_heading_aligned_flow.covered80": {
+        "category": "uncertainty",
+        "passed": true,
+        "expected": 0.0,
+        "actual": 0,
+        "absolute_tolerance": 0.0005001
+      },
+      "age_10.methods.source_heading_aligned_flow.area80_km2": {
+        "category": "uncertainty",
+        "passed": true,
+        "expected": 1832.1918236960612,
+        "actual": 1832.1918236960612,
+        "absolute_tolerance": 0.0050001
+      },
+      "age_10.methods.source_heading_aligned_flow.energy_score_km": {
+        "category": "distribution",
+        "passed": true,
+        "expected": 33.0638587139059,
+        "actual": 33.0638587139059,
+        "absolute_tolerance": 0.0050001
+      },
+      "source_type": {
+        "category": "claim_limits",
+        "passed": true,
+        "expected": "simulation_archive_replay",
+        "actual": "simulation_archive_replay"
+      },
+      "shared_scoring_endpoint": {
+        "category": "claim_limits",
+        "passed": true,
+        "expected": true,
+        "actual": true
+      },
+      "supports_live_validation": {
+        "category": "claim_limits",
+        "passed": true,
+        "expected": false,
+        "actual": false
+      },
+      "supports_population_calibration": {
+        "category": "claim_limits",
+        "passed": true,
+        "expected": false,
+        "actual": false
+      },
+      "flow_horizontal_error_change_km": {
+        "category": "within_profile_change",
+        "passed": true,
+        "expected": 10.974368237579412,
+        "actual": 10.974368237579414,
+        "absolute_tolerance": 0.0100001
+      }
+    }
+  },
+  "failure": null
+}

@@ -1,0 +1,60 @@
+{
+  "case_id": "santa_maria_01",
+  "round": 2,
+  "policy": "adaptive",
+  "modality": "numeric",
+  "proposals_sha256": "fa46c2203ef5333f1481b91fa1dcf3073eb5c8a9b7c5376e2009e2e5f39f82d9",
+  "request_id": "visual-decision-v1:santa_maria_01:2:adaptive:numeric",
+  "receipt_sha256": "06b65de9c6ee32d14fa1ed9158eaab5ba13a55c57cf46cc5a68fe6ded26070bd",
+  "provisional_pair": [
+    "E1_steady",
+    "W1_gusts"
+  ],
+  "consultation": {
+    "question": "Which two distinct candidates would you choose to represent the eight-scenario mean signed interaction? Identify at least one relevant geometric observation from the issue-time evidence with its frame ID and candidate ID. Explain how it bears on your recommendation and what the frames leave uncertain.",
+    "recorded_tool_question": "Which two distinct candidates would you choose to represent the eight-scenario mean signed interaction? Identify at least one relevant geometric observation from the issue-time evidence with its frame ID and candidate ID. Explain how it bears on your recommendation and what the frames leave uncertain.",
+    "question_verbatim": true,
+    "provisional_pair": [
+      "E1_steady",
+      "W1_gusts"
+    ],
+    "reply": {
+      "first": "E2_steady",
+      "second": "W1_gusts",
+      "rationale": "I would use this cross-wind pair as a geometry-informed, balanced sample: E2 and W1 occupy the closest opposing north\u2013south lanes in the issue-time evidence, while the pair includes both wind groups. That makes them plausible representatives of interaction-sensitive cases, but it does not establish that their sealed signed interactions are near the eight-candidate mean. The frames show issue-time positions and forecast regions, not realized turns, future geometry, interaction values, or representativeness; the mean therefore remains uncertain.",
+      "claims": [
+        {
+          "feature": "distance_trend",
+          "candidate_id": "E2_steady",
+          "frame_id": "steady_1500",
+          "value": "toward"
+        },
+        {
+          "feature": "boundary_side",
+          "candidate_id": "W1_gusts",
+          "frame_id": "gusts_1500",
+          "value": "east"
+        },
+        {
+          "feature": "forecast_intersection",
+          "candidate_id": "E2_steady",
+          "frame_id": "steady_1500",
+          "value": "separate"
+        }
+      ]
+    },
+    "tool_call_id": "call_21053f2840b744d096fce70c6df4da05"
+  },
+  "final_pair": [
+    "E2_steady",
+    "W1_gusts"
+  ],
+  "changed_mind": true,
+  "rationale": "I provisionally selected a pair spanning eastbound/westbound geometry and both wind regimes. The specialist instead recommended E2_steady and W1_gusts, citing issue-time evidence that E2_steady was trending toward the boundary and had a separate forecast intersection (frame steady_1500), while W1_gusts was on the east side of the boundary (frame gusts_1500). That geometric evidence supports considering this pair, but the frames do not reveal the sealed interactions or establish that this pair\u2019s mean matches the eight-candidate mean. I therefore change to the specialist\u2019s pair while treating it as an uncertain, evidence-informed choice\u2014not a claim about target-time observations.",
+  "cell_provider_calls": 3,
+  "cell_elapsed_s": 8.5675,
+  "cell_estimated_cost_usd": 0.001126525,
+  "shared_proposal_call_count": 2,
+  "attributed_elapsed_s": 10.330625000000001,
+  "attributed_estimated_cost_usd": 0.0012657
+}

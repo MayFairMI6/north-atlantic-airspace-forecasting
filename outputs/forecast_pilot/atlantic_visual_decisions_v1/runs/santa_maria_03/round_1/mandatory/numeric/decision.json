@@ -1,0 +1,60 @@
+{
+  "case_id": "santa_maria_03",
+  "round": 1,
+  "policy": "mandatory",
+  "modality": "numeric",
+  "proposals_sha256": "7327c0da441cb136621887563bda5641774125302eaada59b69d0fd8381a1693",
+  "request_id": "visual-decision-v1:santa_maria_03:1:mandatory:numeric",
+  "receipt_sha256": "451d7f11b4cfbd05e041fae97a2c2cb34b6909f515f97df58d24ee835102e6fe",
+  "provisional_pair": [
+    "E2_steady",
+    "W1_gusts"
+  ],
+  "consultation": {
+    "question": "Which two distinct candidates would you choose to represent the eight-scenario mean signed interaction? Identify at least one relevant geometric observation from the issue-time evidence with its frame ID and candidate ID. Explain how it bears on your recommendation and what the frames leave uncertain.",
+    "recorded_tool_question": "Which two distinct candidates would you choose to represent the eight-scenario mean signed interaction? Identify at least one relevant geometric observation from the issue-time evidence with its frame ID and candidate ID. Explain how it bears on your recommendation and what the frames leave uncertain.",
+    "question_verbatim": true,
+    "provisional_pair": [
+      "E2_steady",
+      "W1_gusts"
+    ],
+    "reply": {
+      "first": "E2_steady",
+      "second": "W1_gusts",
+      "rationale": "I\u2019d use one eastbound and one westbound candidate, with one from each wind group, as a compact hedge across the profile\u2019s directional and wind variation. At issue, both selected aircraft are moving toward the boundary in their own wind group, but their forecast regions lie on opposite sides and do not reach it. This is a defensible coverage-based choice, not evidence that either candidate\u2019s sealed interaction is near the eight-candidate mean. The frames show issue-time geometry only; they do not reveal post-issue maneuver realization, target-time geometry, or the interactions needed to verify representativeness.",
+      "claims": [
+        {
+          "feature": "boundary_side",
+          "candidate_id": "E2_steady",
+          "frame_id": "steady_1500",
+          "value": "west"
+        },
+        {
+          "feature": "distance_trend",
+          "candidate_id": "W1_gusts",
+          "frame_id": "gusts_1500",
+          "value": "toward"
+        },
+        {
+          "feature": "forecast_intersection",
+          "candidate_id": "W1_gusts",
+          "frame_id": "gusts_1500",
+          "value": "separate"
+        }
+      ]
+    },
+    "tool_call_id": "call_faa9509d9f364b79839a66c2ae6d479a"
+  },
+  "final_pair": [
+    "E2_steady",
+    "W1_gusts"
+  ],
+  "changed_mind": false,
+  "rationale": "I retain the provisional pair. It samples opposite directions and both wind regimes, a reasonable coverage-based choice for representing the equally weighted mean without selecting for interaction magnitude. The specialist noted that E2_steady is west of the boundary in the steady_1500 frame and W1_gusts is moving toward it in gusts_1500, while its forecast region remains separate from the boundary. These are issue-time observations only; they do not establish target-time geometry or reveal the sealed interactions, so representativeness remains uncertain.",
+  "cell_provider_calls": 3,
+  "cell_elapsed_s": 7.4228,
+  "cell_estimated_cost_usd": 0.001029025,
+  "shared_proposal_call_count": 2,
+  "attributed_elapsed_s": 9.351825,
+  "attributed_estimated_cost_usd": 0.0011708250000000001
+}

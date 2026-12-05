@@ -1,0 +1,60 @@
+{
+  "case_id": "santa_maria_01",
+  "round": 1,
+  "policy": "mandatory",
+  "modality": "ordered_maps",
+  "proposals_sha256": "43c25fbd071e7ac294b9992a0681c831a697f822ea2ab3f3862aaeda1a9cbcd8",
+  "request_id": "visual-decision-v1:santa_maria_01:1:mandatory:ordered_maps",
+  "receipt_sha256": "f07c50226a0cfb2bfb02d5ad21b5b92341a116004a301a71fa3448abd0972c5e",
+  "provisional_pair": [
+    "W1_steady",
+    "E1_gusts"
+  ],
+  "consultation": {
+    "question": "Which two distinct candidates would you choose to represent the eight-scenario mean signed interaction? Identify at least one relevant geometric observation from the issue-time evidence with its frame ID and candidate ID. Explain how it bears on your recommendation and what the frames leave uncertain.",
+    "recorded_tool_question": "Which two distinct candidates would you choose to represent the eight-scenario mean signed interaction? Identify at least one relevant geometric observation from the issue-time evidence with its frame ID and candidate ID. Explain how it bears on your recommendation and what the frames leave uncertain.",
+    "question_verbatim": true,
+    "provisional_pair": [
+      "W1_steady",
+      "E1_gusts"
+    ],
+    "reply": {
+      "first": "W1_steady",
+      "second": "E2_gusts",
+      "rationale": "I would use one westbound and one eastbound candidate, with different aircraft identities, as a practical two-case representation spanning the profile rather than selecting for extreme interaction. The issue-time frames show the candidates\u2019 positions and forecast regions, but do not reveal the sealed signed interactions, so this is a reasoned proxy\u2014not a demonstrated minimum-loss pair.",
+      "claims": [
+        {
+          "feature": "boundary_side",
+          "candidate_id": "W1_steady",
+          "frame_id": "steady_1500",
+          "value": "east"
+        },
+        {
+          "feature": "distance_trend",
+          "candidate_id": "E2_gusts",
+          "frame_id": "gusts_1500",
+          "value": "toward"
+        },
+        {
+          "feature": "forecast_intersection",
+          "candidate_id": "W1_steady",
+          "frame_id": "steady_1500",
+          "value": "intersects"
+        }
+      ]
+    },
+    "tool_call_id": "call_43dd60d874f740f7ac25ab198f1879ce"
+  },
+  "final_pair": [
+    "W1_steady",
+    "E2_gusts"
+  ],
+  "changed_mind": true,
+  "rationale": "I changed the second candidate based on the specialist\u2019s recommendation, retaining W1_steady while pairing it with an eastbound gusts case. The issue-time frame steady_1500 identifies W1_steady\u2019s boundary side as east and shows a forecast intersection; gusts_1500 shows E2_gusts moving toward the boundary. These are issue-time geometric indications, not target-time observations or the sealed interaction values, so they motivate a representative cross-direction pair but cannot establish which pair minimizes the absolute difference from the eight-candidate mean.",
+  "cell_provider_calls": 3,
+  "cell_elapsed_s": 21.8433,
+  "cell_estimated_cost_usd": 0.002595525,
+  "shared_proposal_call_count": 2,
+  "attributed_elapsed_s": 23.726824999999998,
+  "attributed_estimated_cost_usd": 0.002742325
+}

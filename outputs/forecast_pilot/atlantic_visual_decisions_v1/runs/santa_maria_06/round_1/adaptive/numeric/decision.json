@@ -1,0 +1,60 @@
+{
+  "case_id": "santa_maria_06",
+  "round": 1,
+  "policy": "adaptive",
+  "modality": "numeric",
+  "proposals_sha256": "93dcb597bb3a9b03a4496d4a46a9ab57fe16cd0f5cbcbf339a19ab4fe79989c6",
+  "request_id": "visual-decision-v1:santa_maria_06:1:adaptive:numeric",
+  "receipt_sha256": "06adb6ae35c76fe395f9ca5ff8a6be78b65a08171c25d516fd2bb715e074971f",
+  "provisional_pair": [
+    "W1_steady",
+    "E2_gusts"
+  ],
+  "consultation": {
+    "question": "Which two distinct candidates would you choose to represent the eight-scenario mean signed interaction? Identify at least one relevant geometric observation from the issue-time evidence with its frame ID and candidate ID. Explain how it bears on your recommendation and what the frames leave uncertain.",
+    "recorded_tool_question": "Which two distinct candidates would you choose to represent the eight-scenario mean signed interaction? Identify at least one relevant geometric observation from the issue-time evidence with its frame ID and candidate ID. Explain how it bears on your recommendation and what the frames leave uncertain.",
+    "question_verbatim": true,
+    "provisional_pair": [
+      "W1_steady",
+      "E2_gusts"
+    ],
+    "reply": {
+      "first": "E2_steady",
+      "second": "W1_gusts",
+      "rationale": "I would use one eastbound and one westbound candidate, split across the two wind groups, as a modestly balanced pair for the eight-candidate mean. At issue, both are moving toward the boundary, but from opposite sides. This is a coverage-based choice, not a claim that their sealed interactions are known or that the pair is guaranteed to minimize the loss. The frames show forecast geometry only; they do not reveal realized turns, target-time errors, or the signed interactions.",
+      "claims": [
+        {
+          "feature": "boundary_side",
+          "candidate_id": "E2_steady",
+          "frame_id": "steady_1500",
+          "value": "west"
+        },
+        {
+          "feature": "distance_trend",
+          "candidate_id": "W1_gusts",
+          "frame_id": "gusts_1500",
+          "value": "toward"
+        },
+        {
+          "feature": "forecast_intersection",
+          "candidate_id": "E2_steady",
+          "frame_id": "steady_1500",
+          "value": "separate"
+        }
+      ]
+    },
+    "tool_call_id": "call_eb0dd348376248179e18b772319a29de"
+  },
+  "final_pair": [
+    "E2_steady",
+    "W1_gusts"
+  ],
+  "changed_mind": true,
+  "rationale": "I changed the provisional pair after consultation. The specialist recommended E2_steady and W1_gusts, pairing opposite directions across the two wind conditions. Issue-time evidence notes that E2_steady is west of the boundary and W1_gusts is moving toward it (frames steady_1500 and gusts_1500). That supports a coverage-based choice, but the frames show forecast geometry\u2014not target-time observations or the sealed signed interactions\u2014so the pair is not known to minimize the mean-error loss.",
+  "cell_provider_calls": 3,
+  "cell_elapsed_s": 9.3691,
+  "cell_estimated_cost_usd": 0.0011014,
+  "shared_proposal_call_count": 2,
+  "attributed_elapsed_s": 10.8288,
+  "attributed_estimated_cost_usd": 0.001223825
+}

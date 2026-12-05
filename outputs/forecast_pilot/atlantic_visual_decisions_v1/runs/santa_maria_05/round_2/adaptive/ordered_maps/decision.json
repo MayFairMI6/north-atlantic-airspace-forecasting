@@ -1,0 +1,60 @@
+{
+  "case_id": "santa_maria_05",
+  "round": 2,
+  "policy": "adaptive",
+  "modality": "ordered_maps",
+  "proposals_sha256": "0774557c770ba4348a9b628718d82051dfc5da6314784b2a7e1628f08d88732b",
+  "request_id": "visual-decision-v1:santa_maria_05:2:adaptive:ordered_maps",
+  "receipt_sha256": "3b22e95d73a18cc8018ea75c353bc30342dab071522afa81606be45a8aafb29c",
+  "provisional_pair": [
+    "E1_steady",
+    "W2_gusts"
+  ],
+  "consultation": {
+    "question": "Which two distinct candidates would you choose to represent the eight-scenario mean signed interaction? Identify at least one relevant geometric observation from the issue-time evidence with its frame ID and candidate ID. Explain how it bears on your recommendation and what the frames leave uncertain.",
+    "recorded_tool_question": "Which two distinct candidates would you choose to represent the eight-scenario mean signed interaction? Identify at least one relevant geometric observation from the issue-time evidence with its frame ID and candidate ID. Explain how it bears on your recommendation and what the frames leave uncertain.",
+    "question_verbatim": true,
+    "provisional_pair": [
+      "E1_steady",
+      "W2_gusts"
+    ],
+    "reply": {
+      "first": "E1_steady",
+      "second": "W1_steady",
+      "rationale": "I would use one eastbound and one westbound candidate as a simple directional stratification of the eight equally weighted cases, rather than select for extreme-looking geometry. At issue, the steady forecast regions for E1 and E2 overlap, while W1's issue-time outline is separate from W2's; this makes the eastbound choice a reasonable representative of a shared forecast configuration and the westbound choice a distinct directional counterpart. This is only a proxy-based recommendation: the frames show issue-time positions and forecast regions, not the later turn realization, report-gap interaction, or target-time outcome. They therefore cannot establish that this pair minimizes the sealed mean-interaction loss.",
+      "claims": [
+        {
+          "feature": "boundary_side",
+          "candidate_id": "E1_steady",
+          "frame_id": "steady_1500",
+          "value": "west"
+        },
+        {
+          "feature": "forecast_intersection",
+          "candidate_id": "E1_steady",
+          "frame_id": "steady_1500",
+          "value": "intersects"
+        },
+        {
+          "feature": "forecast_intersection",
+          "candidate_id": "W1_steady",
+          "frame_id": "steady_1500",
+          "value": "separate"
+        }
+      ]
+    },
+    "tool_call_id": "call_839bfa5851bb4f2ea1c220bbe2a3f622"
+  },
+  "final_pair": [
+    "E1_steady",
+    "W2_gusts"
+  ],
+  "changed_mind": false,
+  "rationale": "I retained the provisional pair. It samples opposite headings and includes both steady and gusty conditions, while the specialist\u2019s issue-time geometry supports directional stratification but does not show which westbound candidate better represents the sealed interaction mean. The frames do not reveal turn realizations, report-gap interactions, or target-time outcomes, so they cannot establish a lower mean-error loss for changing the pair.",
+  "cell_provider_calls": 3,
+  "cell_elapsed_s": 8.8721,
+  "cell_estimated_cost_usd": 0.0027959,
+  "shared_proposal_call_count": 2,
+  "attributed_elapsed_s": 10.645175,
+  "attributed_estimated_cost_usd": 0.0029377
+}

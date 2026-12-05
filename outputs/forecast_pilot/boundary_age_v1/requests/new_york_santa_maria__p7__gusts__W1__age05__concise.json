@@ -1,0 +1,37 @@
+{
+  "model": "gpt-6-luna",
+  "instructions": "Forecast the horizontal aircraft position at the target time. The input uses minutes and kilometres east and north relative to the latest report. Give an along-heading (positive forward) and cross-heading (positive left) correction to the supplied two-report constant-velocity extrapolation. Use the heading between the latest two observations. Also estimate a nonnegative circular radius about your corrected center intended to cover 80 percent of comparable endpoints. Use only information in the request.",
+  "input": "{\"report_minutes\": [5, 10, 15], \"positions_east_north_km\": [[135.19563, -4.19791], [67.67234, -1.83903], [0.0, 0.0]], \"issue_minute\": 20, \"target_minute\": 30, \"constant_velocity_east_north_km\": [-203.01703, 5.51708]}",
+  "store": false,
+  "reasoning": {
+    "effort": "low"
+  },
+  "max_output_tokens": 2048,
+  "text": {
+    "format": {
+      "type": "json_schema",
+      "name": "forecast",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "along_km": {
+            "type": "number"
+          },
+          "left_km": {
+            "type": "number"
+          },
+          "radius80_km": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "along_km",
+          "left_km",
+          "radius80_km"
+        ],
+        "additionalProperties": false
+      }
+    }
+  }
+}

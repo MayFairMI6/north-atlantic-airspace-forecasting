@@ -1,0 +1,134 @@
+{
+  "version": 1,
+  "request_id": "visual-v1:V11:gpt-6-luna:numeric",
+  "request_sha256": "ded1e0d3d0c9006f23958ad68d57901e35ad5014793030eeb5e9fe89aa5c4681",
+  "request": {
+    "agent_name": "Atlantic visual specialist",
+    "model": "gpt-6-luna",
+    "reasoning_effort": "low",
+    "max_output_tokens": 4096,
+    "prompt_sha256": "d3a42a48b58df9a71d2c50f344202060593a1481cdab4b1d42de5a9930291446",
+    "instructions_sha256": "adb197e42e2ea380721c9a4cfd2ef56ffad6b2e7105c3fa68ad98dac669177da",
+    "output_schema_sha256": "39bafe8ffda980840605bc18191164fa2eef1e5d94cb4303b773affa8f58ea3d",
+    "images": []
+  },
+  "runtime": {
+    "openai-agents": "0.26.2",
+    "openai": "3.63.0",
+    "pydantic": "2.14.4"
+  },
+  "pricing_source": "https://developers.openai.com/api/docs/pricing?latest-pricing=standard&latest-pricing-expanded=true",
+  "pricing_verified_on": "2026-12-04",
+  "endpoint": "https://api.openai.com/v1/responses",
+  "service_tier": "default",
+  "status": "completed",
+  "started_at": "2026-12-05T00:48:59.824954+00:00",
+  "provider_calls": [
+    {
+      "sequence": 1,
+      "role": "executor",
+      "status": "completed",
+      "requested_model": "gpt-6-luna",
+      "model": "gpt-6-luna",
+      "reasoning_effort": "low",
+      "max_output_tokens": 4096,
+      "service_tier": "default",
+      "wire_request_sha256": "86434c82631fd6e63b4efadbc6228c14c064cba93d4de322003397f4e613e541",
+      "input_images": [],
+      "image_count": 0,
+      "client_request_id": "d73541c9-9718-4e4a-abf4-4c7e84e3693f",
+      "started_at": "2026-12-05T00:48:59.856173+00:00",
+      "token_counts": {
+        "input_tokens": 889,
+        "output_tokens": 201,
+        "total_tokens": 1090,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": 0,
+        "image_input_tokens": null
+      },
+      "estimated_cost_usd": 0.0001894,
+      "elapsed_s": 1.3286,
+      "http_status": 200,
+      "openai_request_id": "req_00a3b3aa3a784104b0ea7eb97c3b595a",
+      "response_id": "resp_0d168faa4c6436a5016b135f7bfc6487d2a2d707b5801e7acf",
+      "cost_nanodollars": 189400,
+      "reason": null,
+      "error_code": null
+    }
+  ],
+  "advisor_calls": [],
+  "output": {
+    "case_id": "V11",
+    "aircraft_id": "NAT6906",
+    "issue_time_s": 1540,
+    "boundary_side": "east",
+    "motion": "away",
+    "forecast_intersections": {
+      "two_report_constant_velocity": false,
+      "source_residual_resampling": false,
+      "source_heading_aligned_flow": false
+    },
+    "supporting_timestamps_s": [
+      1420,
+      1480,
+      1540
+    ],
+    "future_turn": "not_identifiable",
+    "evidence": "NAT6906’s displayed reports are east of the Gander–Shanwick boundary at 7.1 km, 22.6 km, and 38.0 km, so its absolute distance from the boundary increases monotonically through the ordered reports. At issue, each forecast disk’s westernmost extent remains east of the boundary: the center east coordinate minus its east radius is positive for all three. These are prediction regions, not aircraft reports; the supplied evidence does not show whether the actual aircraft will take the planned turn."
+  },
+  "executor_output": {
+    "case_id": "V11",
+    "aircraft_id": "NAT6906",
+    "issue_time_s": 1540,
+    "boundary_side": "east",
+    "motion": "away",
+    "forecast_intersections": {
+      "two_report_constant_velocity": false,
+      "source_residual_resampling": false,
+      "source_heading_aligned_flow": false
+    },
+    "supporting_timestamps_s": [
+      1420,
+      1480,
+      1540
+    ],
+    "future_turn": "not_identifiable",
+    "evidence": "NAT6906’s displayed reports are east of the Gander–Shanwick boundary at 7.1 km, 22.6 km, and 38.0 km, so its absolute distance from the boundary increases monotonically through the ordered reports. At issue, each forecast disk’s westernmost extent remains east of the boundary: the center east coordinate minus its east radius is positive for all three. These are prediction regions, not aircraft reports; the supplied evidence does not show whether the actual aircraft will take the planned turn."
+  },
+  "cache_hit": false,
+  "usage": {
+    "calls": 1,
+    "priced_calls": 1,
+    "unpriced_calls": 0,
+    "input_tokens": 889,
+    "output_tokens": 201,
+    "total_tokens": 1090,
+    "cached_input_tokens": 0,
+    "cache_write_tokens": 0,
+    "reasoning_tokens": 0,
+    "image_input_tokens": null,
+    "known_estimated_cost_usd": 0.0001894,
+    "estimated_cost_usd": 0.0001894,
+    "by_model": {
+      "gpt-6-luna": {
+        "calls": 1,
+        "priced_calls": 1,
+        "unpriced_calls": 0,
+        "input_tokens": 889,
+        "output_tokens": 201,
+        "total_tokens": 1090,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": 0,
+        "image_input_tokens": null,
+        "known_estimated_cost_usd": 0.0001894,
+        "estimated_cost_usd": 0.0001894
+      }
+    }
+  },
+  "known_estimated_cost_usd": 0.0001894,
+  "estimated_cost_usd": 0.0001894,
+  "finished_at": "2026-12-05T00:49:01.189473+00:00",
+  "elapsed_s": 1.3621
+}

@@ -1,0 +1,60 @@
+{
+  "case_id": "santa_maria_02",
+  "round": 1,
+  "policy": "adaptive",
+  "modality": "ordered_maps",
+  "proposals_sha256": "3221005a2d1c0e87a00ed02b864cf91d3af16ea33dfad115a421af2dc70575c4",
+  "request_id": "visual-decision-v1:santa_maria_02:1:adaptive:ordered_maps",
+  "receipt_sha256": "28894b3a43b526be954190252e9268b155ed0ecbc76a56cc647126c0280acc81",
+  "provisional_pair": [
+    "E1_steady",
+    "W1_gusts"
+  ],
+  "consultation": {
+    "question": "Which two distinct candidates would you choose to represent the eight-scenario mean signed interaction? Identify at least one relevant geometric observation from the issue-time evidence with its frame ID and candidate ID. Explain how it bears on your recommendation and what the frames leave uncertain.",
+    "recorded_tool_question": "Which two distinct candidates would you choose to represent the eight-scenario mean signed interaction? Identify at least one relevant geometric observation from the issue-time evidence with its frame ID and candidate ID. Explain how it bears on your recommendation and what the frames leave uncertain.",
+    "question_verbatim": true,
+    "provisional_pair": [
+      "E1_steady",
+      "W1_gusts"
+    ],
+    "reply": {
+      "first": "W1_steady",
+      "second": "E1_gusts",
+      "rationale": "I would use this pair as a deliberately contrasting, geometry-informed sample: W1\u2019s issue-time forecast is tangent to W2\u2019s, while E1\u2019s forecast is separate from E2\u2019s. That gives the pair coverage of distinct issue-time geometries rather than selecting for a presumed large interaction. These are predictions, not target-time observations; the frames do not reveal the sealed signed interactions or establish that this pair minimizes the mean-error loss.",
+      "claims": [
+        {
+          "feature": "boundary_side",
+          "candidate_id": "W1_steady",
+          "frame_id": "steady_1500",
+          "value": "east"
+        },
+        {
+          "feature": "forecast_intersection",
+          "candidate_id": "W1_steady",
+          "frame_id": "steady_1500",
+          "value": "intersects"
+        },
+        {
+          "feature": "forecast_intersection",
+          "candidate_id": "E1_gusts",
+          "frame_id": "gusts_1500",
+          "value": "separate"
+        }
+      ]
+    },
+    "tool_call_id": "call_69193dbd0da542bf88e480c10c737f8f"
+  },
+  "final_pair": [
+    "W1_steady",
+    "E1_gusts"
+  ],
+  "changed_mind": true,
+  "rationale": "I changed the provisional pair to follow the specialist\u2019s geometry-informed choice. The issue-time frames show W1_steady\u2019s forecast intersecting W2\u2019s (steady_1500), while E1_gusts\u2019 forecast is separate from E2\u2019s (gusts_1500), providing coverage of contrasting forecast geometries. Those frames are predictions, not target-time observations, and do not reveal the sealed interactions or prove this pair minimizes the mean-difference loss; the choice remains a representative design rather than an outcome-based estimate.",
+  "cell_provider_calls": 3,
+  "cell_elapsed_s": 9.3582,
+  "cell_estimated_cost_usd": 0.0027954,
+  "shared_proposal_call_count": 2,
+  "attributed_elapsed_s": 11.033725,
+  "attributed_estimated_cost_usd": 0.002935325
+}

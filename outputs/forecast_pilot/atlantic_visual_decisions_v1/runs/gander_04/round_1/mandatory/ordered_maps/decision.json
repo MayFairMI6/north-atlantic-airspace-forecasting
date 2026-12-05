@@ -1,0 +1,60 @@
+{
+  "case_id": "gander_04",
+  "round": 1,
+  "policy": "mandatory",
+  "modality": "ordered_maps",
+  "proposals_sha256": "c292d493283b90a83117c477ab35fbb6eb2fde8c285abf15de735d29d05aef69",
+  "request_id": "visual-decision-v1:gander_04:1:mandatory:ordered_maps",
+  "receipt_sha256": "ad3e04e01bf6840e5f152c6be6c6d4ee37920e7fd12acb088fbb28d33612bf70",
+  "provisional_pair": [
+    "E1_gusts",
+    "W1_steady"
+  ],
+  "consultation": {
+    "question": "Which two distinct candidates would you choose to represent the eight-scenario mean signed interaction? Identify at least one relevant geometric observation from the issue-time evidence with its frame ID and candidate ID. Explain how it bears on your recommendation and what the frames leave uncertain.",
+    "recorded_tool_question": "Which two distinct candidates would you choose to represent the eight-scenario mean signed interaction? Identify at least one relevant geometric observation from the issue-time evidence with its frame ID and candidate ID. Explain how it bears on your recommendation and what the frames leave uncertain.",
+    "question_verbatim": true,
+    "provisional_pair": [
+      "E1_gusts",
+      "W1_steady"
+    ],
+    "reply": {
+      "first": "E1_steady",
+      "second": "W1_gusts",
+      "rationale": "I would use this as a balanced, geometry-based pair: it samples one eastbound and one westbound candidate and one candidate from each wind group, rather than selecting for a large apparent effect. The issue-time frames cannot establish which pair best matches the sealed eight-candidate mean; this is a cautious proxy, not a verified optimum.",
+      "claims": [
+        {
+          "feature": "boundary_side",
+          "candidate_id": "E1_steady",
+          "frame_id": "steady_1500",
+          "value": "west"
+        },
+        {
+          "feature": "boundary_side",
+          "candidate_id": "W1_gusts",
+          "frame_id": "gusts_1500",
+          "value": "east"
+        },
+        {
+          "feature": "forecast_intersection",
+          "candidate_id": "E1_steady",
+          "frame_id": "steady_1500",
+          "value": "separate"
+        }
+      ]
+    },
+    "tool_call_id": "call_42d188c635284a0aa26e681643600a8e"
+  },
+  "final_pair": [
+    "E1_gusts",
+    "W1_steady"
+  ],
+  "changed_mind": false,
+  "rationale": "I retain the provisional pair as a cautious, balanced proxy: it spans eastbound and westbound candidates and the two wind conditions. The specialist instead suggested E1_steady and W1_gusts, citing issue-time geometry, but that observation does not establish which pair best matches the sealed interaction mean. With the interactions unavailable, neither pair can be verified as closest. The issue-time frames are not target-time observations.",
+  "cell_provider_calls": 3,
+  "cell_elapsed_s": 7.9785,
+  "cell_estimated_cost_usd": 0.002674375,
+  "shared_proposal_call_count": 2,
+  "attributed_elapsed_s": 9.797550000000001,
+  "attributed_estimated_cost_usd": 0.002821725
+}

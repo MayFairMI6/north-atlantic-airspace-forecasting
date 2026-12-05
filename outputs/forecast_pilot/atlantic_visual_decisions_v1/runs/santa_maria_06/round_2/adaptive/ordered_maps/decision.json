@@ -1,0 +1,60 @@
+{
+  "case_id": "santa_maria_06",
+  "round": 2,
+  "policy": "adaptive",
+  "modality": "ordered_maps",
+  "proposals_sha256": "bc4524eb3963bee5a564570570bedbebe67f69b4ca95540fdb18efdf1d54c736",
+  "request_id": "visual-decision-v1:santa_maria_06:2:adaptive:ordered_maps",
+  "receipt_sha256": "3f69303b18c37a09ef257a9655f2a751cc82eedba63559f4fe576d3a5ded8df4",
+  "provisional_pair": [
+    "W1_steady",
+    "E1_gusts"
+  ],
+  "consultation": {
+    "question": "Which two distinct candidates would you choose to represent the eight-scenario mean signed interaction? Identify at least one relevant geometric observation from the issue-time evidence with its frame ID and candidate ID. Explain how it bears on your recommendation and what the frames leave uncertain.",
+    "recorded_tool_question": "Which two distinct candidates would you choose to represent the eight-scenario mean signed interaction? Identify at least one relevant geometric observation from the issue-time evidence with its frame ID and candidate ID. Explain how it bears on your recommendation and what the frames leave uncertain.",
+    "question_verbatim": true,
+    "provisional_pair": [
+      "W1_steady",
+      "E1_gusts"
+    ],
+    "reply": {
+      "first": "W1_steady",
+      "second": "E1_gusts",
+      "rationale": "I recommend this cross-wind, opposing-direction pair as a balanced small sample, rather than selecting for large apparent forecast effects. At issue, W1_steady is east of the boundary and its forecast outline is separate from it (steady_1500); the frames do not reveal whether either candidate\u2019s turn-versus-straight interaction will be above or below the eight-candidate mean. This is therefore a cautious representativeness choice, not a claim that the pair is known to minimize the sealed-mean error. The frames show issue-time geometry and reports only\u2014not target-time outcomes or realized maneuvers.",
+      "claims": [
+        {
+          "feature": "boundary_side",
+          "candidate_id": "W1_steady",
+          "frame_id": "steady_1500",
+          "value": "east"
+        },
+        {
+          "feature": "forecast_intersection",
+          "candidate_id": "W1_steady",
+          "frame_id": "steady_1500",
+          "value": "separate"
+        },
+        {
+          "feature": "distance_trend",
+          "candidate_id": "W1_steady",
+          "frame_id": "steady_1500",
+          "value": "toward"
+        }
+      ]
+    },
+    "tool_call_id": "call_28cba98e7208422899e9b0e447ab84eb"
+  },
+  "final_pair": [
+    "W1_steady",
+    "E1_gusts"
+  ],
+  "changed_mind": false,
+  "rationale": "I retain the provisional pair: it spans steady and gusts conditions and balances westbound and eastbound headings. The specialist notes that W1_steady is east of the boundary and its forecast outline is separate from it at issue time (frame steady_1500). This is issue-time geometry, not a target-time observation, and it does not reveal either candidate\u2019s sealed interaction or establish that the pair minimizes the error against the eight-candidate mean. Given that uncertainty, the cross-condition, opposing-direction pair is a cautious representative choice rather than a claim about realized outcomes.",
+  "cell_provider_calls": 3,
+  "cell_elapsed_s": 8.0555,
+  "cell_estimated_cost_usd": 0.002675775,
+  "shared_proposal_call_count": 2,
+  "attributed_elapsed_s": 9.6882,
+  "attributed_estimated_cost_usd": 0.002811825
+}

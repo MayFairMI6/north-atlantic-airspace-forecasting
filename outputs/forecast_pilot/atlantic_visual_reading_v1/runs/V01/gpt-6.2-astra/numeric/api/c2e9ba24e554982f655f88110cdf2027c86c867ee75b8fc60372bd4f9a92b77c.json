@@ -1,0 +1,134 @@
+{
+  "version": 1,
+  "request_id": "visual-v1:V01:gpt-6.2-astra:numeric",
+  "request_sha256": "084ca2860defcf647a046a8afbf5e3a78a7b1a4546c1d6f192f0c2b66edd2378",
+  "request": {
+    "agent_name": "Atlantic visual specialist",
+    "model": "gpt-6.2-astra",
+    "reasoning_effort": "medium",
+    "max_output_tokens": 4096,
+    "prompt_sha256": "0424c09ccc1dc3ae5c4ca1cdb649278360b86b80555b5e4023979ae654699b04",
+    "instructions_sha256": "adb197e42e2ea380721c9a4cfd2ef56ffad6b2e7105c3fa68ad98dac669177da",
+    "output_schema_sha256": "39bafe8ffda980840605bc18191164fa2eef1e5d94cb4303b773affa8f58ea3d",
+    "images": []
+  },
+  "runtime": {
+    "openai-agents": "0.26.2",
+    "openai": "3.63.0",
+    "pydantic": "2.14.4"
+  },
+  "pricing_source": "https://developers.openai.com/api/docs/pricing?latest-pricing=standard&latest-pricing-expanded=true",
+  "pricing_verified_on": "2026-12-04",
+  "endpoint": "https://api.openai.com/v1/responses",
+  "service_tier": "default",
+  "status": "completed",
+  "started_at": "2026-12-05T00:47:44.085792+00:00",
+  "provider_calls": [
+    {
+      "sequence": 1,
+      "role": "executor",
+      "status": "completed",
+      "requested_model": "gpt-6.2-astra",
+      "model": "gpt-6.2-astra",
+      "reasoning_effort": "medium",
+      "max_output_tokens": 4096,
+      "service_tier": "default",
+      "wire_request_sha256": "5a2cce7c15afc63853f253cabfdfdb386f74bbbeff0a4b200cace3747838e23f",
+      "input_images": [],
+      "image_count": 0,
+      "client_request_id": "aaa1c461-ecd5-44a2-891e-c7155720f9b7",
+      "started_at": "2026-12-05T00:47:44.096706+00:00",
+      "token_counts": {
+        "input_tokens": 960,
+        "output_tokens": 236,
+        "total_tokens": 1196,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": 0,
+        "image_input_tokens": null
+      },
+      "estimated_cost_usd": 0.01712,
+      "elapsed_s": 4.5163,
+      "http_status": 200,
+      "openai_request_id": "req_4b0f9b425e994b3eab8405658fbb45cb",
+      "response_id": "resp_0bde7b525ae10c57016b135f306b7c87d29d7ecaafc37d1759",
+      "cost_nanodollars": 17120000,
+      "reason": null,
+      "error_code": null
+    }
+  ],
+  "advisor_calls": [],
+  "output": {
+    "case_id": "V01",
+    "aircraft_id": "NAT0519",
+    "issue_time_s": 1200,
+    "boundary_side": "west",
+    "motion": "toward",
+    "forecast_intersections": {
+      "two_report_constant_velocity": false,
+      "source_residual_resampling": false,
+      "source_heading_aligned_flow": false
+    },
+    "supporting_timestamps_s": [
+      1080,
+      1140,
+      1200
+    ],
+    "future_turn": "not_identifiable",
+    "evidence": "The reports place NAT0519 on the Gander (west) side, with its distance to the boundary decreasing from 137.4 to 122.8 to 108.1 km. At issue, the eastern edges of the constant-velocity, residual-resampling, and heading-aligned-flow disks remain 10.6, 13.6, and 11.5 km west of the meridian, respectively. These disks are predictions; no post-issue report shows whether the aircraft takes the planned turn."
+  },
+  "executor_output": {
+    "case_id": "V01",
+    "aircraft_id": "NAT0519",
+    "issue_time_s": 1200,
+    "boundary_side": "west",
+    "motion": "toward",
+    "forecast_intersections": {
+      "two_report_constant_velocity": false,
+      "source_residual_resampling": false,
+      "source_heading_aligned_flow": false
+    },
+    "supporting_timestamps_s": [
+      1080,
+      1140,
+      1200
+    ],
+    "future_turn": "not_identifiable",
+    "evidence": "The reports place NAT0519 on the Gander (west) side, with its distance to the boundary decreasing from 137.4 to 122.8 to 108.1 km. At issue, the eastern edges of the constant-velocity, residual-resampling, and heading-aligned-flow disks remain 10.6, 13.6, and 11.5 km west of the meridian, respectively. These disks are predictions; no post-issue report shows whether the aircraft takes the planned turn."
+  },
+  "cache_hit": false,
+  "usage": {
+    "calls": 1,
+    "priced_calls": 1,
+    "unpriced_calls": 0,
+    "input_tokens": 960,
+    "output_tokens": 236,
+    "total_tokens": 1196,
+    "cached_input_tokens": 0,
+    "cache_write_tokens": 0,
+    "reasoning_tokens": 0,
+    "image_input_tokens": null,
+    "known_estimated_cost_usd": 0.01712,
+    "estimated_cost_usd": 0.01712,
+    "by_model": {
+      "gpt-6.2-astra": {
+        "calls": 1,
+        "priced_calls": 1,
+        "unpriced_calls": 0,
+        "input_tokens": 960,
+        "output_tokens": 236,
+        "total_tokens": 1196,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": 0,
+        "image_input_tokens": null,
+        "known_estimated_cost_usd": 0.01712,
+        "estimated_cost_usd": 0.01712
+      }
+    }
+  },
+  "known_estimated_cost_usd": 0.01712,
+  "estimated_cost_usd": 0.01712,
+  "finished_at": "2026-12-05T00:47:48.615943+00:00",
+  "elapsed_s": 4.5282
+}

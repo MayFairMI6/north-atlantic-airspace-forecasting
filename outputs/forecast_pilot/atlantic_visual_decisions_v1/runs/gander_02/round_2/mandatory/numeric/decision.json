@@ -1,0 +1,60 @@
+{
+  "case_id": "gander_02",
+  "round": 2,
+  "policy": "mandatory",
+  "modality": "numeric",
+  "proposals_sha256": "a27ada271dc7170695e1d6d930220c21aedd596eb16854c493553941a8825f7e",
+  "request_id": "visual-decision-v1:gander_02:2:mandatory:numeric",
+  "receipt_sha256": "418fc8efd054ece5e125dec3a352caf032ae1aa91c5008b499185b382dd00fbb",
+  "provisional_pair": [
+    "W1_steady",
+    "E2_gusts"
+  ],
+  "consultation": {
+    "question": "Which two distinct candidates would you choose to represent the eight-scenario mean signed interaction? Identify at least one relevant geometric observation from the issue-time evidence with its frame ID and candidate ID. Explain how it bears on your recommendation and what the frames leave uncertain.",
+    "recorded_tool_question": "Which two distinct candidates would you choose to represent the eight-scenario mean signed interaction? Identify at least one relevant geometric observation from the issue-time evidence with its frame ID and candidate ID. Explain how it bears on your recommendation and what the frames leave uncertain.",
+    "question_verbatim": true,
+    "provisional_pair": [
+      "W1_steady",
+      "E2_gusts"
+    ],
+    "reply": {
+      "first": "W1_steady",
+      "second": "E2_steady",
+      "rationale": "I would use one westbound and one eastbound steady-wind candidate as a compact, direction-balanced proxy for the eight-candidate mean. The issue-time reports show both approaching the boundary, while their forecast regions lie on opposite sides and are far apart. This is a geometric sampling heuristic, not evidence that either candidate\u2019s signed interaction is near the sealed mean: the frames do not reveal the post-issue maneuver realization, target-time errors, or interaction values, and two candidates cannot balance all aircraft and wind cases.",
+      "claims": [
+        {
+          "feature": "boundary_side",
+          "candidate_id": "W1_steady",
+          "frame_id": "steady_1500",
+          "value": "east"
+        },
+        {
+          "feature": "distance_trend",
+          "candidate_id": "E2_steady",
+          "frame_id": "steady_1500",
+          "value": "toward"
+        },
+        {
+          "feature": "forecast_intersection",
+          "candidate_id": "E2_steady",
+          "frame_id": "steady_1500",
+          "value": "separate"
+        }
+      ]
+    },
+    "tool_call_id": "call_a6dc5299e31046c38b7d19085585dee1"
+  },
+  "final_pair": [
+    "W1_steady",
+    "E2_steady"
+  ],
+  "changed_mind": true,
+  "rationale": "I retain W1_steady and replace E2_gusts with E2_steady, following the specialist\u2019s direction-balanced recommendation. In issue-time frame steady_1500, W1_steady is east of the boundary, while E2_steady is trending toward it and its forecast intersection is separate. This geometry motivates the sampling choice but does not establish either candidate\u2019s signed interaction or closeness to the eight-candidate mean: the interactions are sealed, and the frames do not show target-time observations or the realized post-issue maneuver.",
+  "cell_provider_calls": 3,
+  "cell_elapsed_s": 9.0983,
+  "cell_estimated_cost_usd": 0.001141825,
+  "shared_proposal_call_count": 2,
+  "attributed_elapsed_s": 10.68495,
+  "attributed_estimated_cost_usd": 0.00127805
+}

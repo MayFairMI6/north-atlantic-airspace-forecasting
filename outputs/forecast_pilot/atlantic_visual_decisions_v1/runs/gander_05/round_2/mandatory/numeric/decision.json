@@ -1,0 +1,60 @@
+{
+  "case_id": "gander_05",
+  "round": 2,
+  "policy": "mandatory",
+  "modality": "numeric",
+  "proposals_sha256": "e5e606727335a6294d8631bebe66555f72f7e38fc6e35551f30a4ec51d354e48",
+  "request_id": "visual-decision-v1:gander_05:2:mandatory:numeric",
+  "receipt_sha256": "4924feaa1172d6be80ba4930ef42700c9799087deab26cce0620669c90a50cae",
+  "provisional_pair": [
+    "E2_steady",
+    "W1_gusts"
+  ],
+  "consultation": {
+    "question": "Which two distinct candidates would you choose to represent the eight-scenario mean signed interaction? Identify at least one relevant geometric observation from the issue-time evidence with its frame ID and candidate ID. Explain how it bears on your recommendation and what the frames leave uncertain.",
+    "recorded_tool_question": "Which two distinct candidates would you choose to represent the eight-scenario mean signed interaction? Identify at least one relevant geometric observation from the issue-time evidence with its frame ID and candidate ID. Explain how it bears on your recommendation and what the frames leave uncertain.",
+    "question_verbatim": true,
+    "provisional_pair": [
+      "E2_steady",
+      "W1_gusts"
+    ],
+    "reply": {
+      "first": "E2_steady",
+      "second": "W2_steady",
+      "rationale": "I would use one eastbound and one westbound candidate from the same wind group as a balanced, though uncertain, proxy for the eight-candidate mean. At issue, E2_steady\u2019s marker is west of the boundary while W2_steady\u2019s is east of it; both have moved closer to the boundary over the steady reports. These are issue-time geometric facts, not observations of the target-time interactions. The frames do not reveal the sealed signed interactions, how the planned turns are realized, or whether this pair\u2019s mean is close to the full mean, so the choice cannot be verified from the supplied evidence.",
+      "claims": [
+        {
+          "feature": "boundary_side",
+          "candidate_id": "E2_steady",
+          "frame_id": "steady_1500",
+          "value": "west"
+        },
+        {
+          "feature": "distance_trend",
+          "candidate_id": "E2_steady",
+          "frame_id": "steady_1500",
+          "value": "toward"
+        },
+        {
+          "feature": "boundary_side",
+          "candidate_id": "W2_steady",
+          "frame_id": "steady_1500",
+          "value": "east"
+        }
+      ]
+    },
+    "tool_call_id": "call_22637c91a5104bf98f54f5a672abb2ba"
+  },
+  "final_pair": [
+    "E2_steady",
+    "W2_steady"
+  ],
+  "changed_mind": true,
+  "rationale": "I retain E2_steady and replace W1_gusts with W2_steady, following the specialist\u2019s recommendation. This gives an eastbound/westbound pair in the same wind group. Issue-time frames place E2_steady west of the boundary and W2_steady east of it, with both moving toward the boundary; that is relevant geometric context, not evidence of their target-time interactions. The sealed interactions remain unknown, so neither the frames nor this balanced design establish that the pair mean is closest to the eight-candidate mean.",
+  "cell_provider_calls": 3,
+  "cell_elapsed_s": 8.2975,
+  "cell_estimated_cost_usd": 0.001071425,
+  "shared_proposal_call_count": 2,
+  "attributed_elapsed_s": 10.0062,
+  "attributed_estimated_cost_usd": 0.00122415
+}

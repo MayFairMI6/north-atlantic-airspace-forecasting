@@ -1,0 +1,132 @@
+{
+  "access_programs": null,
+  "background": false,
+  "billing": {
+    "payer": "openai"
+  },
+  "completed_at": 1796355640,
+  "created_at": 1796355636,
+  "error": null,
+  "frequency_penalty": 0.0,
+  "id": "resp_0eba746ac3042523016b123634843087d283f5f6ce0302e9f1",
+  "image": {
+    "context_compression": "disabled"
+  },
+  "incomplete_details": null,
+  "input_transformations": [],
+  "instructions": "Forecast the horizontal aircraft position at the target time. The input uses minutes and kilometres east and north relative to the latest report. Give an along-heading (positive forward) and cross-heading (positive left) correction to the supplied two-report constant-velocity extrapolation. Use the heading between the latest two observations. Also estimate a nonnegative circular radius about your corrected center intended to cover 80 percent of comparable endpoints. Use only information in the request. Two development examples illustrate endpoint corrections: [{\"inputs\": {\"report_minutes\": [-13.86667, -9.9, 0.0], \"positions_east_north_km\": [[-197.96651, -59.95501], [-141.54873, -41.93606], [0.0, 0.0]], \"issue_minute\": 0, \"target_minute\": 1.85, \"constant_velocity_east_north_km\": [26.45102, 7.83654]}, \"observed_correction_along_left_km\": [0.29474, -0.53626]}, {\"inputs\": {\"report_minutes\": [-13.86667, -5.38542, 0.0], \"positions_east_north_km\": [[224.66401, 6.27991], [86.34241, 3.9321], [0.0, 0.0]], \"issue_minute\": 0, \"target_minute\": 8.48125, \"constant_velocity_east_north_km\": [-135.97677, -6.19249]}, \"observed_correction_along_left_km\": [-1.90267, 5.92557]}]",
+  "max_output_tokens": 2048,
+  "max_tool_calls": null,
+  "model": "gpt-6-luna",
+  "moderation": null,
+  "object": "response",
+  "output": [
+    {
+      "content": [],
+      "id": "rs_0eba746ac3042523016b1236381c3087d2b67720714499d4bb",
+      "summary": [],
+      "type": "reasoning"
+    },
+    {
+      "content": [
+        {
+          "annotations": [],
+          "logprobs": [],
+          "text": "{\"along_km\":0.06,\"left_km\":-1.4,\"radius80_km\":6}",
+          "type": "output_text"
+        }
+      ],
+      "id": "msg_0eba746ac3042523016b12363833a087d28844de7e157fb359",
+      "phase": "final_answer",
+      "role": "assistant",
+      "status": "completed",
+      "type": "message"
+    }
+  ],
+  "parallel_tool_calls": true,
+  "presence_penalty": 0.0,
+  "previous_response_id": null,
+  "prompt_cache_key": null,
+  "prompt_cache_retention": "24h",
+  "reasoning": {
+    "context": "all_turns",
+    "effort": "low",
+    "mode": "standard",
+    "summary": null
+  },
+  "safety_identifier": null,
+  "service_tier": "default",
+  "status": "completed",
+  "store": false,
+  "temperature": 1.0,
+  "text": {
+    "format": {
+      "description": null,
+      "name": "forecast",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "along_km": {
+            "type": "number"
+          },
+          "left_km": {
+            "type": "number"
+          },
+          "radius80_km": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "along_km",
+          "left_km",
+          "radius80_km"
+        ],
+        "additionalProperties": false
+      },
+      "strict": true,
+      "type": "json_schema"
+    },
+    "verbosity": "medium"
+  },
+  "tool_choice": "auto",
+  "tool_usage": {
+    "image_gen": {
+      "input_tokens": 0,
+      "input_tokens_details": {
+        "image_tokens": 0,
+        "text_tokens": 0
+      },
+      "output_tokens": 0,
+      "output_tokens_details": {
+        "image_tokens": 0,
+        "text_tokens": 0
+      },
+      "total_tokens": 0
+    },
+    "web_search": {
+      "num_requests": 0
+    }
+  },
+  "tools": [],
+  "top_logprobs": 0,
+  "top_p": 0.98,
+  "truncation": "disabled",
+  "usage": {
+    "input_tokens": 505,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 0
+      },
+      "cached_tokens": 0
+    },
+    "output_tokens": 471,
+    "output_tokens_details": {
+      "reasoning_tokens": 437
+    },
+    "total_tokens": 976
+  },
+  "user": null,
+  "metadata": {}
+}

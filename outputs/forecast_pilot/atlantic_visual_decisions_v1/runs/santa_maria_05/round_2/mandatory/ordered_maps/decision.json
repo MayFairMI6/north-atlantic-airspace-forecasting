@@ -1,0 +1,60 @@
+{
+  "case_id": "santa_maria_05",
+  "round": 2,
+  "policy": "mandatory",
+  "modality": "ordered_maps",
+  "proposals_sha256": "0774557c770ba4348a9b628718d82051dfc5da6314784b2a7e1628f08d88732b",
+  "request_id": "visual-decision-v1:santa_maria_05:2:mandatory:ordered_maps",
+  "receipt_sha256": "1d1b96bbc8571e30bd140034075841c141e2438ac4da4e11861c93eaa4566c7e",
+  "provisional_pair": [
+    "E1_steady",
+    "W2_gusts"
+  ],
+  "consultation": {
+    "question": "Which two distinct candidates would you choose to represent the eight-scenario mean signed interaction? Identify at least one relevant geometric observation from the issue-time evidence with its frame ID and candidate ID. Explain how it bears on your recommendation and what the frames leave uncertain.",
+    "recorded_tool_question": "Which two distinct candidates would you choose to represent the eight-scenario mean signed interaction? Identify at least one relevant geometric observation from the issue-time evidence with its frame ID and candidate ID. Explain how it bears on your recommendation and what the frames leave uncertain.",
+    "question_verbatim": true,
+    "provisional_pair": [
+      "E1_steady",
+      "W2_gusts"
+    ],
+    "reply": {
+      "first": "E1_steady",
+      "second": "W1_gusts",
+      "rationale": "I recommend this cross-direction pair as a balanced, deliberately modest proxy for the equally weighted mean, rather than selecting candidates because their interactions might be large. In the issue frame steady_1500, E1_steady\u2019s marker is west of the boundary; the corresponding forecast regions are not observations of where aircraft will be at the target. The frames provide no direct measure of the sealed signed interaction, so this choice is necessarily a geometric heuristic, not a claim that these two candidates minimize the loss.",
+      "claims": [
+        {
+          "feature": "boundary_side",
+          "candidate_id": "E1_steady",
+          "frame_id": "steady_1500",
+          "value": "west"
+        },
+        {
+          "feature": "distance_trend",
+          "candidate_id": "E1_steady",
+          "frame_id": "steady_1500",
+          "value": "toward"
+        },
+        {
+          "feature": "boundary_side",
+          "candidate_id": "W1_gusts",
+          "frame_id": "gusts_1500",
+          "value": "east"
+        }
+      ]
+    },
+    "tool_call_id": "call_fe816c1e4abd41f9ade0c56e2bc447e6"
+  },
+  "final_pair": [
+    "E1_steady",
+    "W1_gusts"
+  ],
+  "changed_mind": true,
+  "rationale": "I changed the provisional second candidate from W2_gusts to W1_gusts, following the specialist\u2019s recommendation and the independent surveillance proposal. The specialist cited issue-time frame steady_1500, where E1_steady is west of the boundary and trending toward it; this is geometric context, not a target observation. The frames do not reveal the sealed interactions, so the cross-direction, mixed-wind pair is a representative heuristic\u2014not a guarantee of minimizing the absolute difference from the eight-candidate mean.",
+  "cell_provider_calls": 3,
+  "cell_elapsed_s": 14.8582,
+  "cell_estimated_cost_usd": 0.0026751,
+  "shared_proposal_call_count": 2,
+  "attributed_elapsed_s": 16.631275,
+  "attributed_estimated_cost_usd": 0.0028169000000000002
+}

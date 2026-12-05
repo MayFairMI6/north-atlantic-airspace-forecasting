@@ -1,0 +1,98 @@
+{
+  "case_id": "santa_maria_02",
+  "round": 2,
+  "proposals": {
+    "scenario": {
+      "first": "E2_gusts",
+      "second": "W1_steady",
+      "rationale": "This pair balances eastbound and westbound geometry and includes one candidate from each wind regime. Their flight levels (370 and 360) are also near the menu\u2019s middle, making them a reasonable scenario-design sample of the eight candidates. The profile gives issue-time setup and report timing, but no forecast values or target-time observations from which to infer the sealed interactions; this is therefore a balanced representative choice, not an outcome-based estimate."
+    },
+    "surveillance": {
+      "first": "E1_gusts",
+      "second": "W1_steady",
+      "rationale": "This pair balances the two directions (east and west) and the two wind conditions (gusts and steady), giving each selected candidate a different stratum rather than concentrating the sample in one direction or condition. The profile reports matched report-schedule pairs, which supports comparing interactions under matched clock coverage. With no candidate interactions or target observations available, this is a representative-design choice, not a claim that either candidate has a particular interaction or that the pair is known to minimize the mean error."
+    }
+  },
+  "receipts": [
+    {
+      "request_id": "visual-decision-v1:santa_maria_02:2:proposal:scenario",
+      "receipt_sha256": "a07cec112af7a18691ad984316fc63033596cdf8aaabeb09297fca19ada2422a",
+      "elapsed_s": 3.3377,
+      "estimated_cost_usd": 0.0002908,
+      "provider_calls": [
+        {
+          "sequence": 1,
+          "role": "executor",
+          "status": "completed",
+          "requested_model": "gpt-6-luna",
+          "model": "gpt-6-luna",
+          "reasoning_effort": "low",
+          "max_output_tokens": 2048,
+          "service_tier": "default",
+          "wire_request_sha256": "83496d7b569b80ae33afcef6d29d6148538feb9f3169556f7a36f497a27d2fa1",
+          "input_images": [],
+          "image_count": 0,
+          "client_request_id": "d186add7-d092-4ad8-86b0-56eef03607eb",
+          "started_at": "2026-12-05T05:01:15.508113+00:00",
+          "token_counts": {
+            "input_tokens": 583,
+            "output_tokens": 465,
+            "total_tokens": 1048,
+            "cached_input_tokens": 0,
+            "cache_write_tokens": 0,
+            "reasoning_tokens": 348,
+            "image_input_tokens": null
+          },
+          "estimated_cost_usd": 0.0002908,
+          "elapsed_s": 3.3294,
+          "http_status": 200,
+          "openai_request_id": "req_66dad283318f464dbe52d65808c6562d",
+          "response_id": "resp_02ccf5adbc02d77c016b139a9b9f9087d29c41a7c999f9c534",
+          "cost_nanodollars": 290800,
+          "reason": null,
+          "error_code": null
+        }
+      ]
+    },
+    {
+      "request_id": "visual-decision-v1:santa_maria_02:2:proposal:surveillance",
+      "receipt_sha256": "3ce7dec6bb4e45e388f1b8161690bce2fceaddd2eb0439779dbfe2c2ed50864e",
+      "elapsed_s": 4.1708,
+      "estimated_cost_usd": 0.0003234,
+      "provider_calls": [
+        {
+          "sequence": 1,
+          "role": "executor",
+          "status": "completed",
+          "requested_model": "gpt-6-luna",
+          "model": "gpt-6-luna",
+          "reasoning_effort": "low",
+          "max_output_tokens": 2048,
+          "service_tier": "default",
+          "wire_request_sha256": "5f76786a7d9a81a79049505dd2b5b2113b0ab83282f7afa890bd328d269108c9",
+          "input_images": [],
+          "image_count": 0,
+          "client_request_id": "1229d52d-b86d-4cd3-ba00-00a35df5c47d",
+          "started_at": "2026-12-05T05:01:18.852544+00:00",
+          "token_counts": {
+            "input_tokens": 584,
+            "output_tokens": 530,
+            "total_tokens": 1114,
+            "cached_input_tokens": 0,
+            "cache_write_tokens": 0,
+            "reasoning_tokens": 403,
+            "image_input_tokens": null
+          },
+          "estimated_cost_usd": 0.0003234,
+          "elapsed_s": 4.1626,
+          "http_status": 200,
+          "openai_request_id": "req_e03e448cea124bb993784e0b9370c15d",
+          "response_id": "resp_0190ccf6809d0a78016b139a9ef68087d2ab5baf654b08f9ec",
+          "cost_nanodollars": 323400,
+          "reason": null,
+          "error_code": null
+        }
+      ]
+    }
+  ]
+}

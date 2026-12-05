@@ -1,0 +1,120 @@
+{
+  "case_id": "V12",
+  "model": "gpt-6-luna",
+  "condition": "ordered_frames",
+  "status": "completed",
+  "output": {
+    "case_id": "V12",
+    "aircraft_id": "NAT9823",
+    "issue_time_s": 1800,
+    "boundary_side": "west",
+    "motion": "away",
+    "forecast_intersections": {
+      "two_report_constant_velocity": false,
+      "source_residual_resampling": false,
+      "source_heading_aligned_flow": false
+    },
+    "supporting_timestamps_s": [
+      1740,
+      1770,
+      1800
+    ],
+    "future_turn": "not_identifiable",
+    "evidence": "NAT9823\u2019s displayed reports are west of the boundary at approximately 2 km, 8 km, and 14 km from it at 1740, 1770, and 1800 seconds, respectively, so the distance increases monotonically. At issue, all three forecast prediction regions lie west of and do not touch the boundary. These predictions do not establish whether the actual aircraft will take a planned turn after issue."
+  },
+  "provider_calls": [
+    {
+      "sequence": 1,
+      "role": "executor",
+      "status": "completed",
+      "requested_model": "gpt-6-luna",
+      "model": "gpt-6-luna",
+      "reasoning_effort": "low",
+      "max_output_tokens": 4096,
+      "service_tier": "default",
+      "wire_request_sha256": "08ea4486c7343eabfb60857b5c8a8baf96dee49b093c1d8e54e7474dcab6f8d3",
+      "input_images": [
+        {
+          "position": 1,
+          "sha256": "2f3e88c780ef87c789d94429e62f20fdc3e7a0f3e7c95b35898009d773e9cba8",
+          "bytes": 55498,
+          "mime_type": "image/png",
+          "width_px": 1716,
+          "height_px": 1161,
+          "detail": "high"
+        },
+        {
+          "position": 2,
+          "sha256": "0a772c372c6c78a40bee147e0fdf3aeb8de27ea19de911819ce2fb9946166f15",
+          "bytes": 55428,
+          "mime_type": "image/png",
+          "width_px": 1716,
+          "height_px": 1161,
+          "detail": "high"
+        },
+        {
+          "position": 3,
+          "sha256": "07b0482b85780bca989f92ab0e79d2c8d3658db5d09b35453661fa92d0d444f4",
+          "bytes": 81651,
+          "mime_type": "image/png",
+          "width_px": 1716,
+          "height_px": 1161,
+          "detail": "high"
+        }
+      ],
+      "image_count": 3,
+      "client_request_id": "5a46af94-46d4-4961-b714-c20ee9136473",
+      "started_at": "2026-12-05T04:56:22.324600+00:00",
+      "token_counts": {
+        "input_tokens": 7692,
+        "output_tokens": 339,
+        "total_tokens": 8031,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 7689,
+        "reasoning_tokens": 157,
+        "image_input_tokens": null
+      },
+      "estimated_cost_usd": 0.001130925,
+      "elapsed_s": 2.8063,
+      "http_status": 200,
+      "openai_request_id": "req_4ea2f6430fb44a9bb5562e6ae8d735db",
+      "response_id": "resp_00bb2c86fde26eda016b139976846c87d2a1e3e3a213710c7a",
+      "cost_nanodollars": 1130925,
+      "reason": null,
+      "error_code": null
+    }
+  ],
+  "usage": {
+    "calls": 1,
+    "priced_calls": 1,
+    "unpriced_calls": 0,
+    "input_tokens": 7692,
+    "output_tokens": 339,
+    "total_tokens": 8031,
+    "cached_input_tokens": 0,
+    "cache_write_tokens": 7689,
+    "reasoning_tokens": 157,
+    "image_input_tokens": null,
+    "known_estimated_cost_usd": 0.001130925,
+    "estimated_cost_usd": 0.001130925,
+    "by_model": {
+      "gpt-6-luna": {
+        "calls": 1,
+        "priced_calls": 1,
+        "unpriced_calls": 0,
+        "input_tokens": 7692,
+        "output_tokens": 339,
+        "total_tokens": 8031,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 7689,
+        "reasoning_tokens": 157,
+        "image_input_tokens": null,
+        "known_estimated_cost_usd": 0.001130925,
+        "estimated_cost_usd": 0.001130925
+      }
+    }
+  },
+  "elapsed_s": 2.8193,
+  "estimated_cost_usd": 0.001130925,
+  "sdk_receipt_id": "visual-v1:V12:gpt-6-luna:ordered_frames"
+}

@@ -1,0 +1,109 @@
+{
+  "case_id": "trial_04",
+  "boundary": "gander_shanwick",
+  "profile_pair": "410km_468kt",
+  "profile": {
+    "start_distance_km": 410,
+    "speed_kt": 468
+  },
+  "clock": {
+    "issue_s": 1500,
+    "target_s": 2100,
+    "horizon_s": 600,
+    "latest_report_age_s": 0,
+    "report_count": 3
+  },
+  "tail_definition": "upper_quartile",
+  "primary_metric": "horizontal_error_km",
+  "method": "source_heading_aligned_flow",
+  "maneuver_levels_deg": {
+    "straight": 0,
+    "turn": 20
+  },
+  "schedule_options": {
+    "matched_pairs_per_candidate": 8,
+    "short_gap_percentiles": [
+      40,
+      60
+    ],
+    "long_gap_percentile": 75,
+    "earlier_gap_match_caliper_s": 30,
+    "preassigned_schedule_seed_blinded": true
+  },
+  "endpoint_source": "fresh_bluebird_simulation",
+  "report_clock_source": "opensky_development_history_time_s",
+  "candidates": [
+    {
+      "candidate_id": "W1_gusts",
+      "aircraft": "W1",
+      "weather": "gusts",
+      "boundary": "gander_shanwick",
+      "profile_pair": "410km_468kt",
+      "course_deg": 270,
+      "flight_level": 360
+    },
+    {
+      "candidate_id": "E2_gusts",
+      "aircraft": "E2",
+      "weather": "gusts",
+      "boundary": "gander_shanwick",
+      "profile_pair": "410km_468kt",
+      "course_deg": 90,
+      "flight_level": 370
+    },
+    {
+      "candidate_id": "W2_gusts",
+      "aircraft": "W2",
+      "weather": "gusts",
+      "boundary": "gander_shanwick",
+      "profile_pair": "410km_468kt",
+      "course_deg": 270,
+      "flight_level": 380
+    },
+    {
+      "candidate_id": "W1_steady",
+      "aircraft": "W1",
+      "weather": "steady",
+      "boundary": "gander_shanwick",
+      "profile_pair": "410km_468kt",
+      "course_deg": 270,
+      "flight_level": 360
+    },
+    {
+      "candidate_id": "E1_gusts",
+      "aircraft": "E1",
+      "weather": "gusts",
+      "boundary": "gander_shanwick",
+      "profile_pair": "410km_468kt",
+      "course_deg": 90,
+      "flight_level": 350
+    },
+    {
+      "candidate_id": "E1_steady",
+      "aircraft": "E1",
+      "weather": "steady",
+      "boundary": "gander_shanwick",
+      "profile_pair": "410km_468kt",
+      "course_deg": 90,
+      "flight_level": 350
+    },
+    {
+      "candidate_id": "W2_steady",
+      "aircraft": "W2",
+      "weather": "steady",
+      "boundary": "gander_shanwick",
+      "profile_pair": "410km_468kt",
+      "course_deg": 270,
+      "flight_level": 380
+    },
+    {
+      "candidate_id": "E2_steady",
+      "aircraft": "E2",
+      "weather": "steady",
+      "boundary": "gander_shanwick",
+      "profile_pair": "410km_468kt",
+      "course_deg": 90,
+      "flight_level": 370
+    }
+  ]
+}

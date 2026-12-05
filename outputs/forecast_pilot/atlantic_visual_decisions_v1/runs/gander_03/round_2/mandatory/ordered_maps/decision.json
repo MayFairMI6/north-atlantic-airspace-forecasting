@@ -1,0 +1,60 @@
+{
+  "case_id": "gander_03",
+  "round": 2,
+  "policy": "mandatory",
+  "modality": "ordered_maps",
+  "proposals_sha256": "93984198a64b3c076ace25fe7e9f6bf9f34afcd7fba2dbcae76f1fcc51bc7cac",
+  "request_id": "visual-decision-v1:gander_03:2:mandatory:ordered_maps",
+  "receipt_sha256": "f837c527100e56efc8beba3731a7b21e0a5426367bb37502972f22277ea40b6f",
+  "provisional_pair": [
+    "W1_gusts",
+    "E2_steady"
+  ],
+  "consultation": {
+    "question": "Which two distinct candidates would you choose to represent the eight-scenario mean signed interaction? Identify at least one relevant geometric observation from the issue-time evidence with its frame ID and candidate ID. Explain how it bears on your recommendation and what the frames leave uncertain.",
+    "recorded_tool_question": "Which two distinct candidates would you choose to represent the eight-scenario mean signed interaction? Identify at least one relevant geometric observation from the issue-time evidence with its frame ID and candidate ID. Explain how it bears on your recommendation and what the frames leave uncertain.",
+    "question_verbatim": true,
+    "provisional_pair": [
+      "W1_gusts",
+      "E2_steady"
+    ],
+    "reply": {
+      "first": "W1_steady",
+      "second": "E2_gusts",
+      "rationale": "I would use W1_steady and E2_gusts as a deliberately cross-direction, cross-wind pair, rather than selecting for large apparent effects. The issue forecasts show broadly comparable separation from the boundary on the westbound and eastbound sides, but they do not establish which pair best matches the sealed eight-candidate mean. The signed interaction is a future long-minus-short-gap turn-versus-straight penalty; neither it nor target-time geometry is observed here, so this is a cautious representative-sampling choice, not a demonstrated minimizer of absolute mean error.",
+      "claims": [
+        {
+          "feature": "boundary_side",
+          "candidate_id": "W1_steady",
+          "frame_id": "steady_1500",
+          "value": "east"
+        },
+        {
+          "feature": "forecast_intersection",
+          "candidate_id": "W1_steady",
+          "frame_id": "steady_1500",
+          "value": "separate"
+        },
+        {
+          "feature": "forecast_intersection",
+          "candidate_id": "E2_gusts",
+          "frame_id": "gusts_1500",
+          "value": "separate"
+        }
+      ]
+    },
+    "tool_call_id": "call_d278443c485247208187194a5338ef04"
+  },
+  "final_pair": [
+    "W1_steady",
+    "E2_gusts"
+  ],
+  "changed_mind": true,
+  "rationale": "The independent proposals agree on W1_gusts and E2_steady, a balanced cross-direction, cross-wind provisional pair. After consultation, I changed to W1_steady and E2_gusts: the issue-time frames report a separate forecast intersection for W1_steady (steady_1500) and E2_gusts (gusts_1500), supporting a similarly balanced choice without selecting for a large effect. These are issue-time forecast features, not observations at the target; the frames do not reveal the sealed interactions or establish which pair minimizes the mean-error loss.",
+  "cell_provider_calls": 3,
+  "cell_elapsed_s": 7.9462,
+  "cell_estimated_cost_usd": 0.00267095,
+  "shared_proposal_call_count": 2,
+  "attributed_elapsed_s": 9.740825000000001,
+  "attributed_estimated_cost_usd": 0.00281805
+}

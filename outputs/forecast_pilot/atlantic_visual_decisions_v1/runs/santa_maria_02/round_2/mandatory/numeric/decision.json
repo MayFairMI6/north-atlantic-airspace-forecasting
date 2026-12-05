@@ -1,0 +1,60 @@
+{
+  "case_id": "santa_maria_02",
+  "round": 2,
+  "policy": "mandatory",
+  "modality": "numeric",
+  "proposals_sha256": "85ee4989dfae62cb7e064b0fbdc5a3c1616d1b5ab33fde255e6cd5ebfeecdcc0",
+  "request_id": "visual-decision-v1:santa_maria_02:2:mandatory:numeric",
+  "receipt_sha256": "22ed766f1afd18fefea73420163329688920d8473593cb469be1d736310e3ca3",
+  "provisional_pair": [
+    "E2_gusts",
+    "W1_steady"
+  ],
+  "consultation": {
+    "question": "Which two distinct candidates would you choose to represent the eight-scenario mean signed interaction? Identify at least one relevant geometric observation from the issue-time evidence with its frame ID and candidate ID. Explain how it bears on your recommendation and what the frames leave uncertain.",
+    "recorded_tool_question": "Which two distinct candidates would you choose to represent the eight-scenario mean signed interaction? Identify at least one relevant geometric observation from the issue-time evidence with its frame ID and candidate ID. Explain how it bears on your recommendation and what the frames leave uncertain.",
+    "question_verbatim": true,
+    "provisional_pair": [
+      "E2_gusts",
+      "W1_steady"
+    ],
+    "reply": {
+      "first": "E1_steady",
+      "second": "W1_gusts",
+      "rationale": "I would use one eastbound and one westbound candidate, with one from each wind group, as a balanced two-scenario proxy rather than selecting for large interaction. In the ordered reports, both candidates move toward the boundary, and both issue-time forecast regions remain separate from it. The frames support that geometric comparison, but they do not reveal the sealed signed interactions or establish that the pair\u2019s mean matches the eight-candidate mean; no target-time outcome is observed.",
+      "claims": [
+        {
+          "feature": "boundary_side",
+          "candidate_id": "E1_steady",
+          "frame_id": "steady_1500",
+          "value": "west"
+        },
+        {
+          "feature": "distance_trend",
+          "candidate_id": "E1_steady",
+          "frame_id": "steady_1500",
+          "value": "toward"
+        },
+        {
+          "feature": "forecast_intersection",
+          "candidate_id": "W1_gusts",
+          "frame_id": "gusts_1500",
+          "value": "separate"
+        }
+      ]
+    },
+    "tool_call_id": "call_899986933050425b967168c6637f6149"
+  },
+  "final_pair": [
+    "E1_steady",
+    "W1_gusts"
+  ],
+  "changed_mind": true,
+  "rationale": "I changed the provisional pair to follow the specialist\u2019s recommendation while keeping a balanced eastbound/westbound, steady/gusts selection. The issue-time frame steady_1500 for E1_steady shows it west of and moving toward the boundary; gusts_1500 for W1_gusts shows its forecast region separate from the boundary. These are issue-time geometric evidence, not observations at the target. The frames do not reveal the sealed signed interactions or establish which pair best matches the eight-candidate mean, so the choice remains a representative proxy rather than a known optimum.",
+  "cell_provider_calls": 3,
+  "cell_elapsed_s": 18.4956,
+  "cell_estimated_cost_usd": 0.001193275,
+  "shared_proposal_call_count": 2,
+  "attributed_elapsed_s": 20.372725,
+  "attributed_estimated_cost_usd": 0.0013468249999999998
+}

@@ -1,0 +1,336 @@
+{
+  "version": 1,
+  "request_id": "visual-decision-v1:santa_maria_06:1:adaptive:ordered_maps",
+  "request_sha256": "127ca91023f5ce8b73bf2d6ecf403dbb1b34b0c049f7acaedf05beb42004fe22",
+  "request": {
+    "agent_name": "Forecast analyst",
+    "model": "gpt-6-luna",
+    "reasoning_effort": "low",
+    "max_output_tokens": 2048,
+    "prompt_sha256": "388a2519959910ee08853fbb1fa7229f97214616a1a51842b939e435e77e75af",
+    "instructions_sha256": "623baa118de4181e7bd460166681beca6652a5a047fd4b8e89dd3b354aaab56a",
+    "output_schema_sha256": "78c31f1883138c4ffa681f94fd8f4b089e377d0b01a6e549250b0ef9cfa3582e",
+    "images": [],
+    "advisor": {
+      "agent_name": "Atlantic evidence specialist",
+      "model": "gpt-6-luna",
+      "reasoning_effort": "low",
+      "max_output_tokens": 2048,
+      "prompt_sha256": "c0db5162575684b74bee3040ec7efaa0c2c6a7c276c64849f8c6663f9c90d55a",
+      "instructions_sha256": "ab0ddad287751fc3161304fb1099b6df34b2458f15e2847e9b1e18cca0bbd08a",
+      "output_schema_sha256": "53c3b189a58e4f67672a942664ff8c0e1c6e70fd3abac2ce57ac188530334ad6",
+      "images": [
+        {
+          "position": 1,
+          "sha256": "79e1d2b8bd35d76ddcf8b3689ab90be66c87209fb1a1d13ac618d5c14afab8c3",
+          "bytes": 56701,
+          "mime_type": "image/png",
+          "width_px": 1716,
+          "height_px": 1161,
+          "detail": "high"
+        },
+        {
+          "position": 2,
+          "sha256": "7a3651efb5771c296d10e374fc6a60b77a75b6bf7ca69de4b349a09dfc923976",
+          "bytes": 56484,
+          "mime_type": "image/png",
+          "width_px": 1716,
+          "height_px": 1161,
+          "detail": "high"
+        },
+        {
+          "position": 3,
+          "sha256": "0770f6a452dc9a200a41cf2334d88972493ef90c2c48fb30920ff457368bfad1",
+          "bytes": 90033,
+          "mime_type": "image/png",
+          "width_px": 1716,
+          "height_px": 1161,
+          "detail": "high"
+        },
+        {
+          "position": 4,
+          "sha256": "a082f1c8f9fc8ea9f8014765d16e767c1f9651cff634a4a56474cdc5fe65504a",
+          "bytes": 56701,
+          "mime_type": "image/png",
+          "width_px": 1716,
+          "height_px": 1161,
+          "detail": "high"
+        },
+        {
+          "position": 5,
+          "sha256": "fc9b61561c7995e73723430283256a34b7427c03bf329aa9829e6efb4affe62c",
+          "bytes": 56469,
+          "mime_type": "image/png",
+          "width_px": 1716,
+          "height_px": 1161,
+          "detail": "high"
+        },
+        {
+          "position": 6,
+          "sha256": "978fad8c3a9465b2f83e887c8d3e053395f840820be1172651a66b2ec4c88bf3",
+          "bytes": 88315,
+          "mime_type": "image/png",
+          "width_px": 1716,
+          "height_px": 1161,
+          "detail": "high"
+        }
+      ],
+      "choice": "auto",
+      "tool_name": "consult_atlantic_specialist",
+      "tool_description_sha256": "5cb65107e12adb5bd1785fa62d389be8581e394613412293fba9d50d01aa3995",
+      "fixed_question_sha256": "fa74a59609ee28d9a86d2e362fc3705574187f5556ee5c1bdb70896c88d83e79"
+    }
+  },
+  "runtime": {
+    "openai-agents": "0.26.2",
+    "openai": "3.63.0",
+    "pydantic": "2.14.4"
+  },
+  "pricing_source": "https://developers.openai.com/api/docs/pricing?latest-pricing=standard&latest-pricing-expanded=true",
+  "pricing_verified_on": "2026-12-04",
+  "endpoint": "https://api.openai.com/v1/responses",
+  "service_tier": "default",
+  "status": "completed",
+  "started_at": "2026-12-05T05:00:58.724415+00:00",
+  "provider_calls": [
+    {
+      "sequence": 1,
+      "role": "executor",
+      "status": "completed",
+      "requested_model": "gpt-6-luna",
+      "model": "gpt-6-luna",
+      "reasoning_effort": "low",
+      "max_output_tokens": 2048,
+      "service_tier": "default",
+      "wire_request_sha256": "37e2e418824e7447b95dd5a96e44399d7dd8bc8011bc4179e02f011fc70f1a57",
+      "input_images": [],
+      "image_count": 0,
+      "client_request_id": "cc07be2f-9bd0-400b-810e-facd7d76eb36",
+      "started_at": "2026-12-05T05:00:58.728670+00:00",
+      "token_counts": {
+        "input_tokens": 1120,
+        "output_tokens": 91,
+        "total_tokens": 1211,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 1117,
+        "reasoning_tokens": 0,
+        "image_input_tokens": null
+      },
+      "estimated_cost_usd": 0.000185425,
+      "elapsed_s": 0.8768,
+      "http_status": 200,
+      "openai_request_id": "req_f248830c9e464d27a0e9e00d4d3566aa",
+      "response_id": "resp_074e4076e4122512016b139a8ad86487d2b8602db205f6cac6",
+      "cost_nanodollars": 185425,
+      "reason": null,
+      "error_code": null
+    },
+    {
+      "sequence": 2,
+      "role": "advisor",
+      "status": "completed",
+      "requested_model": "gpt-6-luna",
+      "model": "gpt-6-luna",
+      "reasoning_effort": "low",
+      "max_output_tokens": 2048,
+      "service_tier": "default",
+      "wire_request_sha256": "c38a2ca61e2a5b975484ec2080fc75ec4da66fd7fcb31d983151f079fee2b428",
+      "input_images": [
+        {
+          "position": 1,
+          "sha256": "79e1d2b8bd35d76ddcf8b3689ab90be66c87209fb1a1d13ac618d5c14afab8c3",
+          "bytes": 56701,
+          "mime_type": "image/png",
+          "width_px": 1716,
+          "height_px": 1161,
+          "detail": "high"
+        },
+        {
+          "position": 2,
+          "sha256": "7a3651efb5771c296d10e374fc6a60b77a75b6bf7ca69de4b349a09dfc923976",
+          "bytes": 56484,
+          "mime_type": "image/png",
+          "width_px": 1716,
+          "height_px": 1161,
+          "detail": "high"
+        },
+        {
+          "position": 3,
+          "sha256": "0770f6a452dc9a200a41cf2334d88972493ef90c2c48fb30920ff457368bfad1",
+          "bytes": 90033,
+          "mime_type": "image/png",
+          "width_px": 1716,
+          "height_px": 1161,
+          "detail": "high"
+        },
+        {
+          "position": 4,
+          "sha256": "a082f1c8f9fc8ea9f8014765d16e767c1f9651cff634a4a56474cdc5fe65504a",
+          "bytes": 56701,
+          "mime_type": "image/png",
+          "width_px": 1716,
+          "height_px": 1161,
+          "detail": "high"
+        },
+        {
+          "position": 5,
+          "sha256": "fc9b61561c7995e73723430283256a34b7427c03bf329aa9829e6efb4affe62c",
+          "bytes": 56469,
+          "mime_type": "image/png",
+          "width_px": 1716,
+          "height_px": 1161,
+          "detail": "high"
+        },
+        {
+          "position": 6,
+          "sha256": "978fad8c3a9465b2f83e887c8d3e053395f840820be1172651a66b2ec4c88bf3",
+          "bytes": 88315,
+          "mime_type": "image/png",
+          "width_px": 1716,
+          "height_px": 1161,
+          "detail": "high"
+        }
+      ],
+      "image_count": 6,
+      "client_request_id": "59332dff-ebd3-426f-8e59-e9b5850b60be",
+      "started_at": "2026-12-05T05:00:59.619626+00:00",
+      "token_counts": {
+        "input_tokens": 15340,
+        "output_tokens": 708,
+        "total_tokens": 16048,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 15337,
+        "reasoning_tokens": 465,
+        "image_input_tokens": null
+      },
+      "estimated_cost_usd": 0.002271425,
+      "elapsed_s": 6.2289,
+      "http_status": 200,
+      "openai_request_id": "req_bb25f863d98744a49a1b13e2221f2d35",
+      "response_id": "resp_01edee01d9c32475016b139a8bcb3887d28212ba71ecbe3c6f",
+      "cost_nanodollars": 2271425,
+      "reason": null,
+      "error_code": null
+    },
+    {
+      "sequence": 3,
+      "role": "executor",
+      "status": "completed",
+      "requested_model": "gpt-6-luna",
+      "model": "gpt-6-luna",
+      "reasoning_effort": "low",
+      "max_output_tokens": 2048,
+      "service_tier": "default",
+      "wire_request_sha256": "99b6f1ec719343d935729ad873ce1a8b90020f833f11bf7e0a2684f8b725e898",
+      "input_images": [],
+      "image_count": 0,
+      "client_request_id": "33e39531-1bac-464f-b79f-adf09a8061f8",
+      "started_at": "2026-12-05T05:01:05.860097+00:00",
+      "token_counts": {
+        "input_tokens": 1308,
+        "output_tokens": 285,
+        "total_tokens": 1593,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 1305,
+        "reasoning_tokens": 126,
+        "image_input_tokens": null
+      },
+      "estimated_cost_usd": 0.000305925,
+      "elapsed_s": 2.2323,
+      "http_status": 200,
+      "openai_request_id": "req_24df2c8ca5064a43808e8d62bb0250ea",
+      "response_id": "resp_074e4076e4122512016b139a91f2a087d2a3c2e317ea973bfd",
+      "cost_nanodollars": 305925,
+      "reason": null,
+      "error_code": null
+    }
+  ],
+  "advisor_calls": [
+    {
+      "tool_name": "consult_atlantic_specialist",
+      "tool_call_id": "call_e92dd845ca634205a2357f1d9dfd7912",
+      "status": "completed",
+      "arguments": {
+        "question": "Which two distinct candidates would you choose to represent the eight-scenario mean signed interaction? Identify at least one relevant geometric observation from the issue-time evidence with its frame ID and candidate ID. Explain how it bears on your recommendation and what the frames leave uncertain.",
+        "provisional_first": "W1_steady",
+        "provisional_second": "E2_gusts"
+      },
+      "output": {
+        "claims": [
+          {
+            "candidate_id": "E2_steady",
+            "feature": "boundary_side",
+            "frame_id": "steady_1500",
+            "value": "west"
+          },
+          {
+            "candidate_id": "W1_gusts",
+            "feature": "boundary_side",
+            "frame_id": "gusts_1500",
+            "value": "east"
+          },
+          {
+            "candidate_id": "E2_steady",
+            "feature": "forecast_intersection",
+            "frame_id": "steady_1500",
+            "value": "separate"
+          }
+        ],
+        "first": "E2_steady",
+        "rationale": "I would use one eastbound and one westbound candidate, from different wind groups, to avoid letting either direction or wind condition dominate the two-case sample. At issue, E2_steady is west of the boundary and W1_gusts is east of it; the forecasts place their regions on the opposite sides, respectively. This is a geometrically balanced selection, not a claim that either interaction is large or that the pair is known to match the eight-case mean. The signed interactions are sealed, and the frames do not show the realized turns, target-time errors, or the interactions themselves, so the mean-representativeness judgment remains uncertain.",
+        "second": "W1_gusts"
+      },
+      "tool_result": "{\"claims\":[{\"candidate_id\":\"E2_steady\",\"feature\":\"boundary_side\",\"frame_id\":\"steady_1500\",\"value\":\"west\"},{\"candidate_id\":\"W1_gusts\",\"feature\":\"boundary_side\",\"frame_id\":\"gusts_1500\",\"value\":\"east\"},{\"candidate_id\":\"E2_steady\",\"feature\":\"forecast_intersection\",\"frame_id\":\"steady_1500\",\"value\":\"separate\"}],\"first\":\"E2_steady\",\"rationale\":\"I would use one eastbound and one westbound candidate, from different wind groups, to avoid letting either direction or wind condition dominate the two-case sample. At issue, E2_steady is west of the boundary and W1_gusts is east of it; the forecasts place their regions on the opposite sides, respectively. This is a geometrically balanced selection, not a claim that either interaction is large or that the pair is known to match the eight-case mean. The signed interactions are sealed, and the frames do not show the realized turns, target-time errors, or the interactions themselves, so the mean-representativeness judgment remains uncertain.\",\"second\":\"W1_gusts\"}",
+      "question_sent": "Which two distinct candidates would you choose to represent the eight-scenario mean signed interaction? Identify at least one relevant geometric observation from the issue-time evidence with its frame ID and candidate ID. Explain how it bears on your recommendation and what the frames leave uncertain."
+    }
+  ],
+  "output": {
+    "provisional_first": "W1_steady",
+    "provisional_second": "E2_gusts",
+    "final_first": "E2_steady",
+    "final_second": "W1_gusts",
+    "rationale": "I changed the provisional pair to follow the specialist’s geometrically balanced choice: E2_steady and W1_gusts span opposite directions and different wind conditions. The issue-time frames support that balance: E2_steady is west of the boundary and W1_gusts is east of it (steady_1500 and gusts_1500). This is only a design-based proxy for the eight-candidate mean. The interactions are sealed, and the frames do not provide target-time observations or establish the pair’s mean interaction."
+  },
+  "executor_output": {
+    "provisional_first": "W1_steady",
+    "provisional_second": "E2_gusts",
+    "final_first": "E2_steady",
+    "final_second": "W1_gusts",
+    "rationale": "I changed the provisional pair to follow the specialist’s geometrically balanced choice: E2_steady and W1_gusts span opposite directions and different wind conditions. The issue-time frames support that balance: E2_steady is west of the boundary and W1_gusts is east of it (steady_1500 and gusts_1500). This is only a design-based proxy for the eight-candidate mean. The interactions are sealed, and the frames do not provide target-time observations or establish the pair’s mean interaction."
+  },
+  "cache_hit": false,
+  "usage": {
+    "calls": 3,
+    "priced_calls": 3,
+    "unpriced_calls": 0,
+    "input_tokens": 17768,
+    "output_tokens": 1084,
+    "total_tokens": 18852,
+    "cached_input_tokens": 0,
+    "cache_write_tokens": 17759,
+    "reasoning_tokens": 591,
+    "image_input_tokens": null,
+    "known_estimated_cost_usd": 0.002762775,
+    "estimated_cost_usd": 0.002762775,
+    "by_model": {
+      "gpt-6-luna": {
+        "calls": 3,
+        "priced_calls": 3,
+        "unpriced_calls": 0,
+        "input_tokens": 17768,
+        "output_tokens": 1084,
+        "total_tokens": 18852,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 17759,
+        "reasoning_tokens": 591,
+        "image_input_tokens": null,
+        "known_estimated_cost_usd": 0.002762775,
+        "estimated_cost_usd": 0.002762775
+      }
+    }
+  },
+  "known_estimated_cost_usd": 0.002762775,
+  "estimated_cost_usd": 0.002762775,
+  "finished_at": "2026-12-05T05:01:08.095951+00:00",
+  "elapsed_s": 9.371
+}

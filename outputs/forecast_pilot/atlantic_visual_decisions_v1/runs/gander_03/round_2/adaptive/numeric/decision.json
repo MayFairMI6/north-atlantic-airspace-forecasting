@@ -1,0 +1,60 @@
+{
+  "case_id": "gander_03",
+  "round": 2,
+  "policy": "adaptive",
+  "modality": "numeric",
+  "proposals_sha256": "93984198a64b3c076ace25fe7e9f6bf9f34afcd7fba2dbcae76f1fcc51bc7cac",
+  "request_id": "visual-decision-v1:gander_03:2:adaptive:numeric",
+  "receipt_sha256": "d2c5fa8b33c7cb03078cdda9fed7ba8f09469e4b78533e0fe2a6dddcf174b6eb",
+  "provisional_pair": [
+    "W1_gusts",
+    "E2_steady"
+  ],
+  "consultation": {
+    "question": "Which two distinct candidates would you choose to represent the eight-scenario mean signed interaction? Identify at least one relevant geometric observation from the issue-time evidence with its frame ID and candidate ID. Explain how it bears on your recommendation and what the frames leave uncertain.",
+    "recorded_tool_question": "Which two distinct candidates would you choose to represent the eight-scenario mean signed interaction? Identify at least one relevant geometric observation from the issue-time evidence with its frame ID and candidate ID. Explain how it bears on your recommendation and what the frames leave uncertain.",
+    "question_verbatim": true,
+    "provisional_pair": [
+      "W1_gusts",
+      "E2_steady"
+    ],
+    "reply": {
+      "first": "W1_steady",
+      "second": "E1_gusts",
+      "rationale": "I would use one westbound and one eastbound candidate, split across the two wind groups, as a balanced coverage choice rather than selecting for large apparent interaction. At issue, W1 is west of the boundary and moving closer to it in the steady reports; E1 is east of the boundary and also moving closer in the gust reports. That establishes relevant issue-time geometry, not the sealed signed interactions. The frames do not show post-issue maneuver realization or target-time outcomes, so they cannot establish that this pair\u2019s mean interaction is closest to the eight-candidate mean.",
+      "claims": [
+        {
+          "feature": "boundary_side",
+          "candidate_id": "W1_steady",
+          "frame_id": "steady_1500",
+          "value": "east"
+        },
+        {
+          "feature": "distance_trend",
+          "candidate_id": "W1_steady",
+          "frame_id": "steady_1500",
+          "value": "toward"
+        },
+        {
+          "feature": "distance_trend",
+          "candidate_id": "E1_gusts",
+          "frame_id": "gusts_1500",
+          "value": "toward"
+        }
+      ]
+    },
+    "tool_call_id": "call_82840774c954454ea5dcf7ca90416b94"
+  },
+  "final_pair": [
+    "W1_gusts",
+    "E2_steady"
+  ],
+  "changed_mind": false,
+  "rationale": "Both independent proposals selected this pair. It covers opposite initial bearings and splits the wind categories, with flight levels near the middle of the listed range. The specialist proposed a similarly balanced alternative, noting that W1_steady is east of the boundary and moving toward it in frame steady_1500, while E1_gusts is moving toward the boundary in frame gusts_1500. Those are issue-time geometric observations, not evidence of the sealed interactions or target-time outcomes, so they do not establish that the alternative better represents the eight-candidate mean. I therefore retain the provisional pair; its representativeness remains uncertain.",
+  "cell_provider_calls": 3,
+  "cell_elapsed_s": 8.6971,
+  "cell_estimated_cost_usd": 0.00117565,
+  "shared_proposal_call_count": 2,
+  "attributed_elapsed_s": 10.491725,
+  "attributed_estimated_cost_usd": 0.0013227500000000001
+}

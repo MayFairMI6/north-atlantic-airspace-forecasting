@@ -1,0 +1,54 @@
+{
+  "case_id": "santa_maria_03",
+  "round": 1,
+  "policy": "adaptive",
+  "modality": "ordered_maps",
+  "proposals_sha256": "7327c0da441cb136621887563bda5641774125302eaada59b69d0fd8381a1693",
+  "request_id": "visual-decision-v1:santa_maria_03:1:adaptive:ordered_maps",
+  "receipt_sha256": "d6eb10313c92d2a5a78ba0914537f669639458df48808ee1d95227296c84669c",
+  "provisional_pair": [
+    "E2_steady",
+    "W1_gusts"
+  ],
+  "consultation": {
+    "question": "Which two distinct candidates would you choose to represent the eight-scenario mean signed interaction? Identify at least one relevant geometric observation from the issue-time evidence with its frame ID and candidate ID. Explain how it bears on your recommendation and what the frames leave uncertain.",
+    "recorded_tool_question": "Which two distinct candidates would you choose to represent the eight-scenario mean signed interaction? Identify at least one relevant geometric observation from the issue-time evidence with its frame ID and candidate ID. Explain how it bears on your recommendation and what the frames leave uncertain.",
+    "question_verbatim": true,
+    "provisional_pair": [
+      "E2_steady",
+      "W1_gusts"
+    ],
+    "reply": {
+      "first": "W1_steady",
+      "second": "W1_gusts",
+      "rationale": "I would use the same aircraft in the two wind groups as a cautious matched pair: this gives some coverage of wind-condition variation without confounding it with a change in aircraft identity. At issue, W1_steady is east of the boundary, and its forecast outline meets W2_steady\u2019s outline; that indicates potentially relevant forecast geometry, not an observed interaction or a known interaction value. The frames do not reveal the sealed signed penalties or which pair best matches the eight-candidate mean, so this is a provisional representativeness choice rather than a claim of optimality.",
+      "claims": [
+        {
+          "feature": "boundary_side",
+          "candidate_id": "W1_steady",
+          "frame_id": "steady_1500",
+          "value": "east"
+        },
+        {
+          "feature": "forecast_intersection",
+          "candidate_id": "W1_steady",
+          "frame_id": "steady_1500",
+          "value": "intersects"
+        }
+      ]
+    },
+    "tool_call_id": "call_080e72b48fd1460d8787199d451765bc"
+  },
+  "final_pair": [
+    "E2_steady",
+    "W1_gusts"
+  ],
+  "changed_mind": false,
+  "rationale": "I retain the provisional pair. It samples both wind regimes and opposite travel directions, giving broader coverage of the menu than the specialist\u2019s same-aircraft, same-direction pair. The issue-time frame observation for W1_steady is relevant geometric context, but does not establish the sealed interaction values or which pair best matches their mean. The choice is therefore a coverage-based estimate, not a claim about target-time observations.",
+  "cell_provider_calls": 3,
+  "cell_elapsed_s": 8.936,
+  "cell_estimated_cost_usd": 0.00271715,
+  "shared_proposal_call_count": 2,
+  "attributed_elapsed_s": 10.865025,
+  "attributed_estimated_cost_usd": 0.0028589500000000003
+}

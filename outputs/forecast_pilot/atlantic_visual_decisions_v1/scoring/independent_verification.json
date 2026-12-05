@@ -1,0 +1,609 @@
+{
+  "stage_one": {
+    "specialist_model": "gpt-6-luna",
+    "specialist_reasoning_effort": "low",
+    "stage_one_gate_sha256": "8d1ba63ef4eb48551268f8b343beba55ebe43174cbab71372a9e028cf0201dcd",
+    "provider_dispatches": 74,
+    "priced_dispatches": 72,
+    "unpriced_dispatches": 2,
+    "known_list_price_usd": 1.6893999,
+    "complete_list_price_usd": null,
+    "receipts": 74
+  },
+  "stage_two": {
+    "decisions": 96,
+    "profiles": 12,
+    "expected_baseline_loss_km": 0.16333787541435746,
+    "baseline_pairs_each_profile": 16,
+    "by_condition": {
+      "mandatory_ordered_maps": {
+        "decisions": 24,
+        "decisions_with_consultation": 24,
+        "changes_of_mind": 13,
+        "pairs_with_both_winds": 22,
+        "pairs_with_only_steady": 2,
+        "pairs_with_only_gusts": 0,
+        "specialist_geometry_claims": 66,
+        "grounded_specialist_geometry_claims": 58,
+        "decisions_with_unpriced_calls": 0,
+        "grounded_by_feature": {
+          "boundary_side": 31,
+          "distance_trend": 11,
+          "forecast_intersection": 16
+        },
+        "claims_by_feature": {
+          "boundary_side": 31,
+          "distance_trend": 11,
+          "forecast_intersection": 24
+        },
+        "mean_loss_km": 0.01358548999595424,
+        "mean_list_price_usd": 0.0027919572916666664
+      },
+      "mandatory_numeric": {
+        "decisions": 24,
+        "decisions_with_consultation": 24,
+        "changes_of_mind": 18,
+        "pairs_with_both_winds": 17,
+        "pairs_with_only_steady": 7,
+        "pairs_with_only_gusts": 0,
+        "specialist_geometry_claims": 69,
+        "grounded_specialist_geometry_claims": 67,
+        "decisions_with_unpriced_calls": 0,
+        "grounded_by_feature": {
+          "boundary_side": 29,
+          "distance_trend": 24,
+          "forecast_intersection": 14
+        },
+        "claims_by_feature": {
+          "boundary_side": 30,
+          "distance_trend": 24,
+          "forecast_intersection": 15
+        },
+        "mean_loss_km": 0.013025746811527792,
+        "mean_list_price_usd": 0.0012467645833333333
+      },
+      "adaptive_numeric": {
+        "decisions": 24,
+        "decisions_with_consultation": 24,
+        "changes_of_mind": 7,
+        "pairs_with_both_winds": 23,
+        "pairs_with_only_steady": 1,
+        "pairs_with_only_gusts": 0,
+        "specialist_geometry_claims": 68,
+        "grounded_specialist_geometry_claims": 65,
+        "decisions_with_unpriced_calls": 0,
+        "grounded_by_feature": {
+          "boundary_side": 28,
+          "distance_trend": 25,
+          "forecast_intersection": 12
+        },
+        "claims_by_feature": {
+          "boundary_side": 30,
+          "distance_trend": 26,
+          "forecast_intersection": 12
+        },
+        "mean_loss_km": 0.014364939627793803,
+        "mean_list_price_usd": 0.0013047041666666666
+      },
+      "adaptive_ordered_maps": {
+        "decisions": 24,
+        "decisions_with_consultation": 24,
+        "changes_of_mind": 10,
+        "pairs_with_both_winds": 20,
+        "pairs_with_only_steady": 4,
+        "pairs_with_only_gusts": 0,
+        "specialist_geometry_claims": 66,
+        "grounded_specialist_geometry_claims": 52,
+        "decisions_with_unpriced_calls": 0,
+        "grounded_by_feature": {
+          "boundary_side": 31,
+          "distance_trend": 10,
+          "forecast_intersection": 11
+        },
+        "claims_by_feature": {
+          "boundary_side": 31,
+          "distance_trend": 10,
+          "forecast_intersection": 25
+        },
+        "mean_loss_km": 0.015038614196329701,
+        "mean_list_price_usd": 0.0029034750000000004
+      }
+    },
+    "paired_differences": {
+      "adaptive_minus_mandatory_km": {
+        "overall": {
+          "mean_difference_km": 0.0013961585083207366,
+          "positive_profiles": 6,
+          "negative_profiles": 6,
+          "tied_profiles": 0,
+          "two_sided_exact_sign_p": 1.0
+        },
+        "by_boundary": {
+          "gander_shanwick": {
+            "mean_difference_km": 0.0023521236380947275,
+            "positive_profiles": 3,
+            "negative_profiles": 3,
+            "tied_profiles": 0,
+            "two_sided_exact_sign_p": 1.0
+          },
+          "new_york_santa_maria": {
+            "mean_difference_km": 0.0004401933785467456,
+            "positive_profiles": 3,
+            "negative_profiles": 3,
+            "tied_profiles": 0,
+            "two_sided_exact_sign_p": 1.0
+          }
+        }
+      },
+      "ordered_maps_minus_numeric_km": {
+        "overall": {
+          "mean_difference_km": 0.0006167088764811729,
+          "positive_profiles": 6,
+          "negative_profiles": 6,
+          "tied_profiles": 0,
+          "two_sided_exact_sign_p": 1.0
+        },
+        "by_boundary": {
+          "gander_shanwick": {
+            "mean_difference_km": -0.001649174715288822,
+            "positive_profiles": 1,
+            "negative_profiles": 5,
+            "tied_profiles": 0,
+            "two_sided_exact_sign_p": 0.21875
+          },
+          "new_york_santa_maria": {
+            "mean_difference_km": 0.002882592468251168,
+            "positive_profiles": 5,
+            "negative_profiles": 1,
+            "tied_profiles": 0,
+            "two_sided_exact_sign_p": 0.21875
+          }
+        }
+      },
+      "policy_by_modality_difference_km": {
+        "overall": {
+          "mean_difference_km": 0.00011393138410945025,
+          "positive_profiles": 6,
+          "negative_profiles": 6,
+          "tied_profiles": 0,
+          "two_sided_exact_sign_p": 1.0
+        },
+        "by_boundary": {
+          "gander_shanwick": {
+            "mean_difference_km": 0.0014309137052392156,
+            "positive_profiles": 4,
+            "negative_profiles": 2,
+            "tied_profiles": 0,
+            "two_sided_exact_sign_p": 0.6875
+          },
+          "new_york_santa_maria": {
+            "mean_difference_km": -0.001203050937020315,
+            "positive_profiles": 2,
+            "negative_profiles": 4,
+            "tied_profiles": 0,
+            "two_sided_exact_sign_p": 0.6875
+          }
+        }
+      },
+      "adaptive_minus_mandatory_maps_km": {
+        "overall": {
+          "mean_difference_km": 0.0014531242003754617,
+          "positive_profiles": 5,
+          "negative_profiles": 6,
+          "tied_profiles": 1,
+          "two_sided_exact_sign_p": 1.0
+        },
+        "by_boundary": {
+          "gander_shanwick": {
+            "mean_difference_km": 0.0030675804907143354,
+            "positive_profiles": 3,
+            "negative_profiles": 2,
+            "tied_profiles": 1,
+            "two_sided_exact_sign_p": 1.0
+          },
+          "new_york_santa_maria": {
+            "mean_difference_km": -0.00016133208996341186,
+            "positive_profiles": 2,
+            "negative_profiles": 4,
+            "tied_profiles": 0,
+            "two_sided_exact_sign_p": 0.6875
+          }
+        }
+      },
+      "adaptive_minus_mandatory_numeric_km": {
+        "overall": {
+          "mean_difference_km": 0.0013391928162660115,
+          "positive_profiles": 6,
+          "negative_profiles": 5,
+          "tied_profiles": 1,
+          "two_sided_exact_sign_p": 1.0
+        },
+        "by_boundary": {
+          "gander_shanwick": {
+            "mean_difference_km": 0.0016366667854751198,
+            "positive_profiles": 4,
+            "negative_profiles": 1,
+            "tied_profiles": 1,
+            "two_sided_exact_sign_p": 0.375
+          },
+          "new_york_santa_maria": {
+            "mean_difference_km": 0.0010417188470569032,
+            "positive_profiles": 2,
+            "negative_profiles": 4,
+            "tied_profiles": 0,
+            "two_sided_exact_sign_p": 0.6875
+          }
+        }
+      },
+      "ordered_maps_minus_numeric_mandatory_km": {
+        "overall": {
+          "mean_difference_km": 0.0005597431844264478,
+          "positive_profiles": 6,
+          "negative_profiles": 5,
+          "tied_profiles": 1,
+          "two_sided_exact_sign_p": 1.0
+        },
+        "by_boundary": {
+          "gander_shanwick": {
+            "mean_difference_km": -0.0023646315679084298,
+            "positive_profiles": 2,
+            "negative_profiles": 4,
+            "tied_profiles": 0,
+            "two_sided_exact_sign_p": 0.6875
+          },
+          "new_york_santa_maria": {
+            "mean_difference_km": 0.0034841179367613253,
+            "positive_profiles": 4,
+            "negative_profiles": 1,
+            "tied_profiles": 1,
+            "two_sided_exact_sign_p": 0.375
+          }
+        }
+      },
+      "ordered_maps_minus_numeric_adaptive_km": {
+        "overall": {
+          "mean_difference_km": 0.000673674568535898,
+          "positive_profiles": 3,
+          "negative_profiles": 5,
+          "tied_profiles": 4,
+          "two_sided_exact_sign_p": 0.7265625
+        },
+        "by_boundary": {
+          "gander_shanwick": {
+            "mean_difference_km": -0.0009337178626692144,
+            "positive_profiles": 0,
+            "negative_profiles": 2,
+            "tied_profiles": 4,
+            "two_sided_exact_sign_p": 0.5
+          },
+          "new_york_santa_maria": {
+            "mean_difference_km": 0.0022810669997410105,
+            "positive_profiles": 3,
+            "negative_profiles": 3,
+            "tied_profiles": 0,
+            "two_sided_exact_sign_p": 1.0
+          }
+        }
+      }
+    },
+    "profile_rounds_with_same_provisional_pair_in_all_four_arms": 20,
+    "advisor_geometry_issues": [
+      {
+        "request_id": "visual-decision-v1:gander_01:1:adaptive:ordered_maps",
+        "claim": {
+          "feature": "forecast_intersection",
+          "candidate_id": "W1_steady",
+          "frame_id": "steady_1500",
+          "value": "intersects"
+        },
+        "canonical_value": "separate",
+        "rounded_numeric_value": "separate"
+      },
+      {
+        "request_id": "visual-decision-v1:gander_02:1:mandatory:numeric",
+        "claim": {
+          "feature": "boundary_side",
+          "candidate_id": "W1_steady",
+          "frame_id": "steady_1500",
+          "value": "west"
+        },
+        "canonical_value": "east",
+        "rounded_numeric_value": "east"
+      },
+      {
+        "request_id": "visual-decision-v1:gander_02:1:adaptive:ordered_maps",
+        "claim": {
+          "feature": "forecast_intersection",
+          "candidate_id": "W1_steady",
+          "frame_id": "steady_1500",
+          "value": "intersects"
+        },
+        "canonical_value": "separate",
+        "rounded_numeric_value": "separate"
+      },
+      {
+        "request_id": "visual-decision-v1:gander_02:1:adaptive:ordered_maps",
+        "claim": {
+          "feature": "forecast_intersection",
+          "candidate_id": "E1_gusts",
+          "frame_id": "gusts_1500",
+          "value": "intersects"
+        },
+        "canonical_value": "separate",
+        "rounded_numeric_value": "separate"
+      },
+      {
+        "request_id": "visual-decision-v1:gander_02:1:adaptive:numeric",
+        "claim": {
+          "feature": "boundary_side",
+          "candidate_id": "W1_steady",
+          "frame_id": "steady_1500",
+          "value": "west"
+        },
+        "canonical_value": "east",
+        "rounded_numeric_value": "east"
+      },
+      {
+        "request_id": "visual-decision-v1:gander_02:1:adaptive:numeric",
+        "claim": {
+          "feature": "boundary_side",
+          "candidate_id": "E1_steady",
+          "frame_id": "steady_1500",
+          "value": "east"
+        },
+        "canonical_value": "west",
+        "rounded_numeric_value": "west"
+      },
+      {
+        "request_id": "visual-decision-v1:gander_03:1:mandatory:ordered_maps",
+        "claim": {
+          "feature": "forecast_intersection",
+          "candidate_id": "W1_steady",
+          "frame_id": "steady_1500",
+          "value": "intersects"
+        },
+        "canonical_value": "separate",
+        "rounded_numeric_value": "separate"
+      },
+      {
+        "request_id": "visual-decision-v1:gander_03:1:mandatory:ordered_maps",
+        "claim": {
+          "feature": "forecast_intersection",
+          "candidate_id": "E1_gusts",
+          "frame_id": "gusts_1500",
+          "value": "intersects"
+        },
+        "canonical_value": "separate",
+        "rounded_numeric_value": "separate"
+      },
+      {
+        "request_id": "visual-decision-v1:gander_05:1:mandatory:ordered_maps",
+        "claim": {
+          "feature": "forecast_intersection",
+          "candidate_id": "E2_steady",
+          "frame_id": "steady_1500",
+          "value": "intersects"
+        },
+        "canonical_value": "separate",
+        "rounded_numeric_value": "separate"
+      },
+      {
+        "request_id": "visual-decision-v1:gander_05:2:adaptive:numeric",
+        "claim": {
+          "feature": "distance_trend",
+          "candidate_id": "W1_gusts",
+          "frame_id": "gusts_1500",
+          "value": "away"
+        },
+        "canonical_value": "toward",
+        "rounded_numeric_value": "toward"
+      },
+      {
+        "request_id": "visual-decision-v1:gander_05:2:mandatory:ordered_maps",
+        "claim": {
+          "feature": "forecast_intersection",
+          "candidate_id": "E2_steady",
+          "frame_id": "steady_1500",
+          "value": "intersects"
+        },
+        "canonical_value": "separate",
+        "rounded_numeric_value": "separate"
+      },
+      {
+        "request_id": "visual-decision-v1:gander_06:1:adaptive:ordered_maps",
+        "claim": {
+          "feature": "forecast_intersection",
+          "candidate_id": "E1_steady",
+          "frame_id": "steady_1500",
+          "value": "intersects"
+        },
+        "canonical_value": "separate",
+        "rounded_numeric_value": "separate"
+      },
+      {
+        "request_id": "visual-decision-v1:gander_06:2:adaptive:ordered_maps",
+        "claim": {
+          "feature": "forecast_intersection",
+          "candidate_id": "W1_steady",
+          "frame_id": "steady_1500",
+          "value": "intersects"
+        },
+        "canonical_value": "separate",
+        "rounded_numeric_value": "separate"
+      },
+      {
+        "request_id": "visual-decision-v1:santa_maria_01:1:adaptive:ordered_maps",
+        "claim": {
+          "feature": "forecast_intersection",
+          "candidate_id": "W1_steady",
+          "frame_id": "steady_1500",
+          "value": "intersects"
+        },
+        "canonical_value": "separate",
+        "rounded_numeric_value": "separate"
+      },
+      {
+        "request_id": "visual-decision-v1:santa_maria_01:1:mandatory:ordered_maps",
+        "claim": {
+          "feature": "forecast_intersection",
+          "candidate_id": "W1_steady",
+          "frame_id": "steady_1500",
+          "value": "intersects"
+        },
+        "canonical_value": "separate",
+        "rounded_numeric_value": "separate"
+      },
+      {
+        "request_id": "visual-decision-v1:santa_maria_01:2:mandatory:ordered_maps",
+        "claim": {
+          "feature": "forecast_intersection",
+          "candidate_id": "E2_steady",
+          "frame_id": "steady_1500",
+          "value": "intersects"
+        },
+        "canonical_value": "separate",
+        "rounded_numeric_value": "separate"
+      },
+      {
+        "request_id": "visual-decision-v1:santa_maria_01:2:mandatory:ordered_maps",
+        "claim": {
+          "feature": "forecast_intersection",
+          "candidate_id": "W2_gusts",
+          "frame_id": "gusts_1500",
+          "value": "intersects"
+        },
+        "canonical_value": "separate",
+        "rounded_numeric_value": "separate"
+      },
+      {
+        "request_id": "visual-decision-v1:santa_maria_02:1:adaptive:ordered_maps",
+        "claim": {
+          "feature": "forecast_intersection",
+          "candidate_id": "W1_steady",
+          "frame_id": "steady_1500",
+          "value": "intersects"
+        },
+        "canonical_value": "separate",
+        "rounded_numeric_value": "separate"
+      },
+      {
+        "request_id": "visual-decision-v1:santa_maria_02:1:mandatory:numeric",
+        "claim": {
+          "feature": "forecast_intersection",
+          "candidate_id": "W1_gusts",
+          "frame_id": "gusts_1500",
+          "value": "intersects"
+        },
+        "canonical_value": "separate",
+        "rounded_numeric_value": "separate"
+      },
+      {
+        "request_id": "visual-decision-v1:santa_maria_03:1:adaptive:ordered_maps",
+        "claim": {
+          "feature": "forecast_intersection",
+          "candidate_id": "W1_steady",
+          "frame_id": "steady_1500",
+          "value": "intersects"
+        },
+        "canonical_value": "separate",
+        "rounded_numeric_value": "separate"
+      },
+      {
+        "request_id": "visual-decision-v1:santa_maria_03:2:adaptive:ordered_maps",
+        "claim": {
+          "feature": "forecast_intersection",
+          "candidate_id": "W1_gusts",
+          "frame_id": "gusts_1500",
+          "value": "intersects"
+        },
+        "canonical_value": "separate",
+        "rounded_numeric_value": "separate"
+      },
+      {
+        "request_id": "visual-decision-v1:santa_maria_03:2:mandatory:ordered_maps",
+        "claim": {
+          "feature": "forecast_intersection",
+          "candidate_id": "E1_steady",
+          "frame_id": "steady_1500",
+          "value": "intersects"
+        },
+        "canonical_value": "separate",
+        "rounded_numeric_value": "separate"
+      },
+      {
+        "request_id": "visual-decision-v1:santa_maria_04:1:adaptive:ordered_maps",
+        "claim": {
+          "feature": "forecast_intersection",
+          "candidate_id": "W1_steady",
+          "frame_id": "steady_1500",
+          "value": "intersects"
+        },
+        "canonical_value": "separate",
+        "rounded_numeric_value": "separate"
+      },
+      {
+        "request_id": "visual-decision-v1:santa_maria_04:1:adaptive:ordered_maps",
+        "claim": {
+          "feature": "forecast_intersection",
+          "candidate_id": "E2_gusts",
+          "frame_id": "gusts_1500",
+          "value": "intersects"
+        },
+        "canonical_value": "separate",
+        "rounded_numeric_value": "separate"
+      },
+      {
+        "request_id": "visual-decision-v1:santa_maria_04:2:adaptive:ordered_maps",
+        "claim": {
+          "feature": "forecast_intersection",
+          "candidate_id": "E1_steady",
+          "frame_id": "steady_1500",
+          "value": "intersects"
+        },
+        "canonical_value": "separate",
+        "rounded_numeric_value": "separate"
+      },
+      {
+        "request_id": "visual-decision-v1:santa_maria_04:2:adaptive:ordered_maps",
+        "claim": {
+          "feature": "forecast_intersection",
+          "candidate_id": "W1_steady",
+          "frame_id": "steady_1500",
+          "value": "intersects"
+        },
+        "canonical_value": "separate",
+        "rounded_numeric_value": "separate"
+      },
+      {
+        "request_id": "visual-decision-v1:santa_maria_05:2:adaptive:ordered_maps",
+        "claim": {
+          "feature": "forecast_intersection",
+          "candidate_id": "E1_steady",
+          "frame_id": "steady_1500",
+          "value": "intersects"
+        },
+        "canonical_value": "separate",
+        "rounded_numeric_value": "separate"
+      }
+    ],
+    "finished_receipts": 144,
+    "preregistration_sha256": "e13c3e155cf09edae3f87d46d47f75e4fba490053597d1ac851bf1d957ec0dcc",
+    "protocol_sha256": "0f1a48e460058d614e537ffe4999bef57edaabbfe7f6ad25139ab72593e98d2e",
+    "frozen_selections_sha256": "76a30d4f2ef262dd166935bbecd2db706178be587b05afeb5b6700048a4a15eb",
+    "results_sha256": "63ec2dedc557c185f08edd0d0bbb4345c15c665faff7df74b864030080e03a98",
+    "provider_dispatches": 336,
+    "priced_dispatches": 336,
+    "unpriced_dispatches": 0,
+    "known_list_price_usd": 0.197925625,
+    "complete_list_price_usd": 0.197925625
+  },
+  "combined_costs": {
+    "provider_dispatches": 410,
+    "priced_dispatches": 408,
+    "unpriced_dispatches": 2,
+    "known_list_price_usd": 1.887325525,
+    "complete_list_price_usd": null,
+    "verified_credit_application_usd": null,
+    "verified_cash_charge_usd": null
+  }
+}

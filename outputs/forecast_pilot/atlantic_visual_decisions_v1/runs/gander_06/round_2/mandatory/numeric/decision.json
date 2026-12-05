@@ -1,0 +1,60 @@
+{
+  "case_id": "gander_06",
+  "round": 2,
+  "policy": "mandatory",
+  "modality": "numeric",
+  "proposals_sha256": "fe07fc45f8eee6995b96876e3967feefaf99bcfda52cd6135f49d9c8cecb7673",
+  "request_id": "visual-decision-v1:gander_06:2:mandatory:numeric",
+  "receipt_sha256": "3ff19a4db40f43aa96556c74450b564d03a9cd2a85b69878087005cf1af9bcb7",
+  "provisional_pair": [
+    "E1_gusts",
+    "W1_steady"
+  ],
+  "consultation": {
+    "question": "Which two distinct candidates would you choose to represent the eight-scenario mean signed interaction? Identify at least one relevant geometric observation from the issue-time evidence with its frame ID and candidate ID. Explain how it bears on your recommendation and what the frames leave uncertain.",
+    "recorded_tool_question": "Which two distinct candidates would you choose to represent the eight-scenario mean signed interaction? Identify at least one relevant geometric observation from the issue-time evidence with its frame ID and candidate ID. Explain how it bears on your recommendation and what the frames leave uncertain.",
+    "question_verbatim": true,
+    "provisional_pair": [
+      "E1_gusts",
+      "W1_steady"
+    ],
+    "reply": {
+      "first": "E2_steady",
+      "second": "W1_gusts",
+      "rationale": "I would use one candidate from each wind group and opposite directions of travel as a deliberately balanced two-scenario sample, rather than select for a large apparent effect. The issue-time frames establish that both are approaching the boundary, but they do not reveal the sealed signed interactions or which pair best matches their eight-candidate mean. This is therefore a cautious selection, not a claim that the two-scenario mean is known to be close. Forecast regions are issue-time predictions, not observations at the target.",
+      "claims": [
+        {
+          "feature": "boundary_side",
+          "candidate_id": "E2_steady",
+          "frame_id": "steady_1500",
+          "value": "west"
+        },
+        {
+          "feature": "distance_trend",
+          "candidate_id": "W1_gusts",
+          "frame_id": "gusts_1500",
+          "value": "toward"
+        },
+        {
+          "feature": "forecast_intersection",
+          "candidate_id": "E2_steady",
+          "frame_id": "steady_1500",
+          "value": "separate"
+        }
+      ]
+    },
+    "tool_call_id": "call_61eafd1dcc0e4519ad542aa3be650901"
+  },
+  "final_pair": [
+    "E2_steady",
+    "W1_gusts"
+  ],
+  "changed_mind": true,
+  "rationale": "I changed the pair after consultation to retain a crosswind-direction, cross-wind-condition sample while incorporating the issue-time evidence. In frame `steady_1500`, `E2_steady` is on the west side of the boundary and its forecast intersection is separate; `W1_gusts` is moving toward the boundary in `gusts_1500`. These are issue-time geometric predictions, not target-time observations, and they do not reveal the sealed interactions or establish which pair minimizes the mean difference. The recommendation is therefore a cautious representative sample, not a claim of a known match.",
+  "cell_provider_calls": 3,
+  "cell_elapsed_s": 7.3147,
+  "cell_estimated_cost_usd": 0.001036775,
+  "shared_proposal_call_count": 2,
+  "attributed_elapsed_s": 8.9853,
+  "attributed_estimated_cost_usd": 0.001180875
+}

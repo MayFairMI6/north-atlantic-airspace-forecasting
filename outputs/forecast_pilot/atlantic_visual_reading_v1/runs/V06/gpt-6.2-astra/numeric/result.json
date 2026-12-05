@@ -1,0 +1,92 @@
+{
+  "case_id": "V06",
+  "model": "gpt-6.2-astra",
+  "condition": "numeric",
+  "status": "completed",
+  "output": {
+    "case_id": "V06",
+    "aircraft_id": "NAT9458",
+    "issue_time_s": 1200,
+    "boundary_side": "west",
+    "motion": "toward",
+    "forecast_intersections": {
+      "two_report_constant_velocity": true,
+      "source_residual_resampling": true,
+      "source_heading_aligned_flow": true
+    },
+    "supporting_timestamps_s": [
+      1080,
+      1140,
+      1200
+    ],
+    "future_turn": "not_identifiable",
+    "evidence": "The three map reports place NAT9458 successively 97.7, 83.1, and 68.5 km west of the boundary. At issue, each forecast disk crosses the meridian because its eastward center offset is smaller than its east-axis radius. The disks are predictions, and no post-issue report shows whether the aircraft takes the planned turn."
+  },
+  "provider_calls": [
+    {
+      "sequence": 1,
+      "role": "executor",
+      "status": "completed",
+      "requested_model": "gpt-6.2-astra",
+      "model": "gpt-6.2-astra",
+      "reasoning_effort": "medium",
+      "max_output_tokens": 4096,
+      "service_tier": "default",
+      "wire_request_sha256": "af2d98dc4a60bf0d32208d37b8c3f35ecead5b51739f8f5f535de132d8bdac93",
+      "input_images": [],
+      "image_count": 0,
+      "client_request_id": "16410d9d-9531-4bb7-8dad-38d62cad147c",
+      "started_at": "2026-12-05T00:48:21.117728+00:00",
+      "token_counts": {
+        "input_tokens": 963,
+        "output_tokens": 206,
+        "total_tokens": 1169,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": 0,
+        "image_input_tokens": null
+      },
+      "estimated_cost_usd": 0.015944,
+      "elapsed_s": 4.5265,
+      "http_status": 200,
+      "openai_request_id": "req_4ef3794a2e5443b4b87c7a8127796c1d",
+      "response_id": "resp_0a100538a57769f5016b135f5548f487d29057384b1cc75421",
+      "cost_nanodollars": 15944000,
+      "reason": null,
+      "error_code": null
+    }
+  ],
+  "usage": {
+    "calls": 1,
+    "priced_calls": 1,
+    "unpriced_calls": 0,
+    "input_tokens": 963,
+    "output_tokens": 206,
+    "total_tokens": 1169,
+    "cached_input_tokens": 0,
+    "cache_write_tokens": 0,
+    "reasoning_tokens": 0,
+    "image_input_tokens": null,
+    "known_estimated_cost_usd": 0.015944,
+    "estimated_cost_usd": 0.015944,
+    "by_model": {
+      "gpt-6.2-astra": {
+        "calls": 1,
+        "priced_calls": 1,
+        "unpriced_calls": 0,
+        "input_tokens": 963,
+        "output_tokens": 206,
+        "total_tokens": 1169,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": 0,
+        "image_input_tokens": null,
+        "known_estimated_cost_usd": 0.015944,
+        "estimated_cost_usd": 0.015944
+      }
+    }
+  },
+  "elapsed_s": 4.54,
+  "estimated_cost_usd": 0.015944,
+  "sdk_receipt_id": "visual-v1:V06:gpt-6.2-astra:numeric"
+}

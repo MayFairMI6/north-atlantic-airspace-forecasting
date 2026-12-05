@@ -1,3 +1,16 @@
+# North Atlantic study contributions
+
+| Component | Prior work or starting point | Project work |
+|---|---|---|
+| Trajectory forecasts | FlowATC conditional flow matching, linear velocity extrapolation | Adapted to three irregular oceanic reports; crossed two extrapolation centers with empirical and learned residuals, then audited transfer and calibration. |
+| Recorded evidence | OpenSky ADS-C data and published oceanic boundary geometry | Constructed time-matched report windows, separated next-report and fixed-horizon targets, and verified aircraft and date sensitivity. |
+| Controlled scenarios | Bluebird simulation framework | Compared matched routes, wind conditions and reporting schedules, and constructed and verified geographic forecast displays. |
+| Research agents | OpenAI models and Agents SDK | Designed independent proposals, verified development memory, outcome gating, temporal map reading, controlled consultations and paired scenario-selection evaluations. |
+
+[Source articles and data attribution](report/north_atlantic/Venkatesan_report.pdf) · [Source data descriptions](docs/data.md)
+
+## Earlier project components
+
 # Contributions
 
 The project adapts the FlowATC paper's forecasting design to a JFK terminal history-retention study. The source repository's forecasting development begins from commit `0ae692d91e4b8febdf9e37b71c42be49e05dc25f`; the preserved Slot A branch tip used for the submission is `839dbf0`. The earlier GAIVI runner is pinned by SHA-256 in [its frozen protocol](outputs/forecast_pilot/protocol.json). The archive's [file manifest](outputs/forecast_pilot/reproduction_inputs/manifest.json) pins the experiment inputs and results included here.

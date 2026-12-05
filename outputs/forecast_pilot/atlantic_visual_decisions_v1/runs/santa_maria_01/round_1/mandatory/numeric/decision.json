@@ -1,0 +1,60 @@
+{
+  "case_id": "santa_maria_01",
+  "round": 1,
+  "policy": "mandatory",
+  "modality": "numeric",
+  "proposals_sha256": "43c25fbd071e7ac294b9992a0681c831a697f822ea2ab3f3862aaeda1a9cbcd8",
+  "request_id": "visual-decision-v1:santa_maria_01:1:mandatory:numeric",
+  "receipt_sha256": "7e4fc907d3ee0061593eb459ae69b55746fb6e8b00f14c1a0844ceca059eedca",
+  "provisional_pair": [
+    "W1_steady",
+    "E1_gusts"
+  ],
+  "consultation": {
+    "question": "Which two distinct candidates would you choose to represent the eight-scenario mean signed interaction? Identify at least one relevant geometric observation from the issue-time evidence with its frame ID and candidate ID. Explain how it bears on your recommendation and what the frames leave uncertain.",
+    "recorded_tool_question": "Which two distinct candidates would you choose to represent the eight-scenario mean signed interaction? Identify at least one relevant geometric observation from the issue-time evidence with its frame ID and candidate ID. Explain how it bears on your recommendation and what the frames leave uncertain.",
+    "question_verbatim": true,
+    "provisional_pair": [
+      "W1_steady",
+      "E1_gusts"
+    ],
+    "reply": {
+      "first": "E1_steady",
+      "second": "W2_steady",
+      "rationale": "I would use this pair as a compact, roughly north-south-matched sample: at issue their markers are near opposite sides of the boundary and their forecast centers are at similar, opposite northings. The steady and gusts issue geometries are also very similar, so these frames give little reason to prefer one wind\u2019s pair over the other. This is a geometry-based choice, not a guarantee of minimum mean error: the signed interactions are sealed, and the issue-time frames do not show the realized post-issue turns, target-time geometry, or interaction values.",
+      "claims": [
+        {
+          "feature": "boundary_side",
+          "candidate_id": "E1_steady",
+          "frame_id": "steady_1500",
+          "value": "west"
+        },
+        {
+          "feature": "boundary_side",
+          "candidate_id": "W2_steady",
+          "frame_id": "steady_1500",
+          "value": "east"
+        },
+        {
+          "feature": "distance_trend",
+          "candidate_id": "E1_steady",
+          "frame_id": "steady_1500",
+          "value": "toward"
+        }
+      ]
+    },
+    "tool_call_id": "call_3677d295539d4bb782824609fc371972"
+  },
+  "final_pair": [
+    "E1_steady",
+    "W2_steady"
+  ],
+  "changed_mind": true,
+  "rationale": "I changed the provisional pair based on the specialist\u2019s issue-time geometric comparison: E1_steady and W2_steady are on opposite sides of the boundary and have similarly sized, opposite northings. The cited frame (steady_1500) shows E1_steady\u2019s boundary side and distance trend, and W2_steady\u2019s boundary side. This supports a balanced geometric sample, but does not establish which pair best matches the sealed interaction mean: the frames do not show realized post-issue turns, target-time geometry, or interaction values.",
+  "cell_provider_calls": 3,
+  "cell_elapsed_s": 9.6758,
+  "cell_estimated_cost_usd": 0.001174025,
+  "shared_proposal_call_count": 2,
+  "attributed_elapsed_s": 11.559325000000001,
+  "attributed_estimated_cost_usd": 0.0013208249999999999
+}

@@ -1,0 +1,60 @@
+{
+  "case_id": "santa_maria_06",
+  "round": 2,
+  "policy": "mandatory",
+  "modality": "numeric",
+  "proposals_sha256": "bc4524eb3963bee5a564570570bedbebe67f69b4ca95540fdb18efdf1d54c736",
+  "request_id": "visual-decision-v1:santa_maria_06:2:mandatory:numeric",
+  "receipt_sha256": "a8bb7280521ae944282057ffb2472812e259fab27b52368fb9a2adfcc69188bf",
+  "provisional_pair": [
+    "W1_steady",
+    "E1_gusts"
+  ],
+  "consultation": {
+    "question": "Which two distinct candidates would you choose to represent the eight-scenario mean signed interaction? Identify at least one relevant geometric observation from the issue-time evidence with its frame ID and candidate ID. Explain how it bears on your recommendation and what the frames leave uncertain.",
+    "recorded_tool_question": "Which two distinct candidates would you choose to represent the eight-scenario mean signed interaction? Identify at least one relevant geometric observation from the issue-time evidence with its frame ID and candidate ID. Explain how it bears on your recommendation and what the frames leave uncertain.",
+    "question_verbatim": true,
+    "provisional_pair": [
+      "W1_steady",
+      "E1_gusts"
+    ],
+    "reply": {
+      "first": "E1_steady",
+      "second": "W1_gusts",
+      "rationale": "I would use this as a balanced, low-assumption pair: it samples opposite travel directions and one candidate from each wind group, rather than selecting for a large-looking geometric effect. That does not establish that their mean interaction is especially close to the sealed eight-candidate mean; the frames do not reveal the target-time interaction values.",
+      "claims": [
+        {
+          "feature": "boundary_side",
+          "candidate_id": "E1_steady",
+          "frame_id": "steady_1500",
+          "value": "west"
+        },
+        {
+          "feature": "distance_trend",
+          "candidate_id": "W1_gusts",
+          "frame_id": "gusts_1500",
+          "value": "toward"
+        },
+        {
+          "feature": "forecast_intersection",
+          "candidate_id": "E1_steady",
+          "frame_id": "steady_1500",
+          "value": "separate"
+        }
+      ]
+    },
+    "tool_call_id": "call_b0f0e0820999448aa727b0d2e4c339a5"
+  },
+  "final_pair": [
+    "E1_steady",
+    "W1_gusts"
+  ],
+  "changed_mind": true,
+  "rationale": "I changed the provisional pair to the specialist\u2019s recommendation. It retains the useful balance of opposite initial bearings and one candidate from each wind condition, without treating a large geometric effect as evidence of representativeness. The issue-time frames report E1_steady west of the boundary and its forecast turn intersection as separate (steady_1500), and show W1_gusts trending toward the boundary (gusts_1500). Those observations help characterize issue-time geometry, but do not reveal the sealed interaction values or target-time outcomes, so closeness to the eight-candidate mean remains uncertain.",
+  "cell_provider_calls": 3,
+  "cell_elapsed_s": 23.842,
+  "cell_estimated_cost_usd": 0.0010475,
+  "shared_proposal_call_count": 2,
+  "attributed_elapsed_s": 25.4747,
+  "attributed_estimated_cost_usd": 0.00118355
+}

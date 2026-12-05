@@ -1,0 +1,60 @@
+{
+  "case_id": "santa_maria_01",
+  "round": 1,
+  "policy": "adaptive",
+  "modality": "ordered_maps",
+  "proposals_sha256": "43c25fbd071e7ac294b9992a0681c831a697f822ea2ab3f3862aaeda1a9cbcd8",
+  "request_id": "visual-decision-v1:santa_maria_01:1:adaptive:ordered_maps",
+  "receipt_sha256": "0893b1fa4cef41d65e0b7f113d369b8a3d2dbb020fd3f9fd1ac3fa62c9ba5e47",
+  "provisional_pair": [
+    "W1_steady",
+    "E1_gusts"
+  ],
+  "consultation": {
+    "question": "Which two distinct candidates would you choose to represent the eight-scenario mean signed interaction? Identify at least one relevant geometric observation from the issue-time evidence with its frame ID and candidate ID. Explain how it bears on your recommendation and what the frames leave uncertain.",
+    "recorded_tool_question": "Which two distinct candidates would you choose to represent the eight-scenario mean signed interaction? Identify at least one relevant geometric observation from the issue-time evidence with its frame ID and candidate ID. Explain how it bears on your recommendation and what the frames leave uncertain.",
+    "question_verbatim": true,
+    "provisional_pair": [
+      "W1_steady",
+      "E1_gusts"
+    ],
+    "reply": {
+      "first": "W1_steady",
+      "second": "E1_steady",
+      "rationale": "I would use one westbound-labelled and one eastbound-labelled scenario under the same wind, rather than select for large apparent interaction. The issue-time geometry offers a balanced pair: both aircraft are moving toward the boundary in the preceding reports, while their forecast regions occupy opposite sides. This is a representative-design choice, not a claim that these two are known to minimize the sealed interaction-mean loss.",
+      "claims": [
+        {
+          "feature": "boundary_side",
+          "candidate_id": "W1_steady",
+          "frame_id": "steady_1500",
+          "value": "east"
+        },
+        {
+          "feature": "distance_trend",
+          "candidate_id": "E1_steady",
+          "frame_id": "steady_1500",
+          "value": "toward"
+        },
+        {
+          "feature": "forecast_intersection",
+          "candidate_id": "W1_steady",
+          "frame_id": "steady_1500",
+          "value": "intersects"
+        }
+      ]
+    },
+    "tool_call_id": "call_c369306da97e447bbdf7c9932bca825a"
+  },
+  "final_pair": [
+    "W1_steady",
+    "E1_gusts"
+  ],
+  "changed_mind": false,
+  "rationale": "I retain the independently proposed pair: it spans opposite headings and includes one steady-wind and one gusty-wind candidate. The specialist\u2019s issue-time observation that W1_steady\u2019s forecast region intersects the boundary (frame steady_1500) is relevant geometry, but does not reveal its signed interaction or establish that pairing it with E1_steady better represents the eight-candidate mean. The sealed interactions remain unknown; these are representative-design considerations, not target-time observations or a guarantee of minimum loss.",
+  "cell_provider_calls": 3,
+  "cell_elapsed_s": 10.4294,
+  "cell_estimated_cost_usd": 0.0027689,
+  "shared_proposal_call_count": 2,
+  "attributed_elapsed_s": 12.312925,
+  "attributed_estimated_cost_usd": 0.0029157
+}

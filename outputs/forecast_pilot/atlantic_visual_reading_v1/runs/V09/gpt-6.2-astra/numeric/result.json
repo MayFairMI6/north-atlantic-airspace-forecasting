@@ -1,0 +1,92 @@
+{
+  "case_id": "V09",
+  "model": "gpt-6.2-astra",
+  "condition": "numeric",
+  "status": "completed",
+  "output": {
+    "case_id": "V09",
+    "aircraft_id": "NAT7498",
+    "issue_time_s": 1200,
+    "boundary_side": "east",
+    "motion": "toward",
+    "forecast_intersections": {
+      "two_report_constant_velocity": true,
+      "source_residual_resampling": true,
+      "source_heading_aligned_flow": true
+    },
+    "supporting_timestamps_s": [
+      1080,
+      1140,
+      1200
+    ],
+    "future_turn": "not_identifiable",
+    "evidence": "The three aircraft reports show NAT7498 on the Shanwick (east) side, with its distance from the meridian decreasing from 161.0 to 147.5 to 133.9 km. At issue, each disk\u2019s east\u2013west radius exceeds its center\u2019s distance from the meridian, so all three cross it. The disks are predictions, and no post-issue aircraft report shows whether the planned turn occurs."
+  },
+  "provider_calls": [
+    {
+      "sequence": 1,
+      "role": "executor",
+      "status": "completed",
+      "requested_model": "gpt-6.2-astra",
+      "model": "gpt-6.2-astra",
+      "reasoning_effort": "medium",
+      "max_output_tokens": 4096,
+      "service_tier": "default",
+      "wire_request_sha256": "d0c71b230f0f429c765d412a12831395ce8ced9825f2185b74a6892a871cf5d5",
+      "input_images": [],
+      "image_count": 0,
+      "client_request_id": "e37ade09-5710-45a3-838a-dd7afb8bdb18",
+      "started_at": "2026-12-05T00:48:44.179341+00:00",
+      "token_counts": {
+        "input_tokens": 951,
+        "output_tokens": 218,
+        "total_tokens": 1169,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": 0,
+        "image_input_tokens": null
+      },
+      "estimated_cost_usd": 0.016328,
+      "elapsed_s": 5.2189,
+      "http_status": 200,
+      "openai_request_id": "req_01ced5e9cbdd4911ab292f499bf407e8",
+      "response_id": "resp_055ce64ad4e89959016b135f6c5dfc87d2863aa3908a168fb0",
+      "cost_nanodollars": 16328000,
+      "reason": null,
+      "error_code": null
+    }
+  ],
+  "usage": {
+    "calls": 1,
+    "priced_calls": 1,
+    "unpriced_calls": 0,
+    "input_tokens": 951,
+    "output_tokens": 218,
+    "total_tokens": 1169,
+    "cached_input_tokens": 0,
+    "cache_write_tokens": 0,
+    "reasoning_tokens": 0,
+    "image_input_tokens": null,
+    "known_estimated_cost_usd": 0.016328,
+    "estimated_cost_usd": 0.016328,
+    "by_model": {
+      "gpt-6.2-astra": {
+        "calls": 1,
+        "priced_calls": 1,
+        "unpriced_calls": 0,
+        "input_tokens": 951,
+        "output_tokens": 218,
+        "total_tokens": 1169,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": 0,
+        "image_input_tokens": null,
+        "known_estimated_cost_usd": 0.016328,
+        "estimated_cost_usd": 0.016328
+      }
+    }
+  },
+  "elapsed_s": 5.2312,
+  "estimated_cost_usd": 0.016328,
+  "sdk_receipt_id": "visual-v1:V09:gpt-6.2-astra:numeric"
+}

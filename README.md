@@ -1,72 +1,43 @@
-# Selective history for terminal aircraft forecasting
+# Forecasting Aircraft Positions Across North Atlantic Airspace Boundaries
 
-This study asks which six of twelve observed positions to keep when forecasting an aircraft's next 30 seconds. It compares five history policies at JFK, tests compact and block-causal flow models under the same data and training schedule, and measures how the frozen JFK forecast and its horizontal regions transfer to Heathrow. The offline replay includes a separate check of timing and separation on simulated Bluebird tracks.
+[Read the paper](report/north_atlantic/Venkatesan_report.pdf) · [Manuscript source](report/north_atlantic/Venkatesan_report.tex) · [Source and evidence bundle](report/north_atlantic/Venkatesan_report.zip) · [Contributions](CONTRIBUTIONS.md)
 
-This research branch adds a JFK corridor replay and compares four forecasts on two recorded arrival approaches. The [corridor results](outputs/forecast_pilot/jfk_corridor_twin_v1/REPORT.md) give the held-out comparison. The [reproduction guide](docs/jfk_corridor_forecasts.md) covers the forecast, offline replay and separate Bluebird check.
+This release evaluates oceanic forecasts on recorded aircraft positions, uses the Bluebird simulator to study missing observations, and tests whether specialist agents can choose representative scenarios and interpret changing maps. The current decision task belongs to an aviation researcher selecting simulation scenarios. The study measures forecast errors and agent decisions in controlled tasks; evidence of human decision benefit requires a separate evaluation.
 
-The [eastern Atlantic pilot](outputs/forecast_pilot/atlantic_crossings_v1/REPORT.md) compares wind-conditioned and track-only FlowATC-inspired forecasts on recorded JFK–Heathrow flights, with a Bluebird wind-aware benchmark and a separate synthetic traffic simulation.
+## Reproduce the recorded result
 
-The [North Atlantic authority extension](outputs/forecast_pilot/nat_boundaries_v1/REPORT.md) builds versioned control-area and territorial layers, scores interval-observed Gander–Shanwick crossings, and compares forecasts at irregular recorded times on both sides.
-
-The [Santa Maria–Shanwick transfer study](outputs/forecast_pilot/oceanic_transfer_v1/REPORT.md) tests a distinct boundary on later dates and adds residual resampling as a probabilistic baseline for both pairs.
-
-The [2025 confirmation](outputs/forecast_pilot/oceanic_confirmation_2025/REPORT.md) freezes the heading-aligned model and its comparators on the original source region before evaluating fresh Santa Maria–Shanwick reports.
-
-The [transatlantic proposal](docs/TRANSATLANTIC_PROPOSAL.md) sets out the revised claim and Bluebird’s simulation role. The [independent-boundary screen](outputs/forecast_pilot/oceanic_independent_fixed_horizon_v1/REPORT.md) documents the available evidence at fixed horizons and the data needed to score them.
-
-The [reporting-cadence simulation](outputs/forecast_pilot/oceanic_twin_cadence_v1/REPORT.md) compares frozen forecasts on 32 paired Bluebird runs at two boundaries. The [Unity replay](unity/NorthAtlanticReplay/README.md) plays one audited scenario offline.
-
-## Install and run
-
-Use Python 3.12 from a checkout of this repository. The pinned environment uses CPU PyTorch on Apple Silicon macOS and supported Linux systems.
+From a fresh checkout, use Python 3.12 on macOS or Linux.
 
 ```sh
 python3.12 -m venv .venv
 . .venv/bin/activate
 python -m pip install -r requirements.txt
-python -m flowatc smoke
-python -m flowatc reproduce
+python scripts/smoke_north_atlantic.py
+python scripts/score_oceanic_center_factorial.py --output reproduced/center_comparison
 ```
 
-**The smoke test** trains a compact residual model and a block-causal direct model for 100 updates on 16 archived training windows, selects checkpoints on eight validation windows, generates trajectories on eight later test windows, and prints 3D ADE, FDE and an occupancy check. It also verifies split separation and checks that modifying future observations leaves the inputs and baseline unchanged. The default training seed is 17. Set another with `python -m flowatc smoke --seed 41`.
+The smoke command uses 16 source windows and four target windows. The full command recomputes Table 1 on all 1,286 recorded windows and writes a readable table to `reproduced/center_comparison/REPORT.md`. It checks the archived calibration and test predictions before interpreting the matched comparisons. All inputs for these two commands are included. Both run on CPU without a cluster login or model-provider credentials. The [full comparison](outputs/forecast_pilot/oceanic_center_factorial_v1/REPORT.md) and its [aircraft and date sensitivity analysis](outputs/forecast_pilot/oceanic_center_factorial_v1/audit/REPORT.md) distinguish the effect of velocity estimation from residual modeling.
 
-**The headline command** checks the hashes and splits, then calculates tables from individual forecasts, recorded outcomes and simulated positions. It recalculates displacement errors, paired bootstrap intervals, ensemble scores, calibration radii, grid coverage and disk areas. It compares them with the frozen results. Use `python -m flowatc reproduce --json` for all horizons, score components and intervals. Both commands run without data downloads, cluster access or credentials once dependencies are installed.
+## Inspect the map and specialist decisions
 
-On later JFK departures, the recent six positions gave 271.31 m 3D ADE, versus 303.80 m for spaced and 501.34 m for two-point constant velocity. The recent model's Heathrow August ADE was 451.95 m, versus 358.91 m for constant velocity. On the new September dates, the JFK-fit flow disk covered 80.0% of JFK departure endpoints and 49.7% of Heathrow departure endpoints at +30 seconds, with an area of 3.254 km². The raw 100 m grid covered 10.4% and 3.0%, respectively.
+- [Recorded transfer evidence](outputs/forecast_pilot/oceanic_confirmation_2025/REPORT.md) and [independent fixed-horizon label check](outputs/forecast_pilot/oceanic_center_factorial_v1/fixed_horizon_status.md).
+- [Bluebird cadence study](outputs/forecast_pilot/oceanic_twin_cadence_v1/REPORT.md) and [Unity map project](unity/NorthAtlanticReplay/README.md).
+- [Start in Visual Studio Code](forecast_agents/Atlantic%20Forecast%20Agents.code-workspace) or read the [specialist source guide](forecast_agents/SPECIALIST_GUIDE.md).
+- [Map frames with provenance](outputs/forecast_pilot/atlantic_visual_reading_v1/CAPTIONS.md), [map-reading comparison](outputs/forecast_pilot/atlantic_visual_reading_v1/REPORT.md), and [paired consultation results](outputs/forecast_pilot/atlantic_visual_decisions_v1/scoring/REPORT.md).
+- [Decision-support development plan](docs/ATLANTIC_DECISION_SUPPORT.md).
 
-## Rerun models and review the replay
+For the visual workflow use a separate Python 3.12 environment with `forecast_agents/visual_sdk_requirements.txt`. The stored replies, frozen choices and numerical outcomes allow read-only verification without API calls. Original source manifests document the datasets and redistribution terms. The two interrupted map requests have unknown billing status and are excluded from known cost totals.
+
+### Recheck the visual results after a fresh clone
+
+With the dependencies in `forecast_agents/visual_sdk_requirements.txt` installed, run:
 
 ```sh
-python -m flowatc replay
-python -m unittest discover -s tests -v
+python -m forecast_agents.verify_visual_study --chronology outputs/forecast_pilot/atlantic_visual_decisions_v1/visual_decisions_chronology.json
 ```
 
-Checkpoint replay regenerates all five JFK history-policy point forecasts, all twelve matched architecture fits' ensembles on both test cohorts, and the recent-history draws for the August Heathrow transfer, the JFK calibration block and both September test sets. The comparison uses a 5 mm tolerance for CPU arithmetic differences.
+Git recreates file modification times on checkout. The portable verifier uses a hash-bound record of original nanosecond file times to validate decision and scoring order. It compares actual provider receipt completion times with the saved selection freeze, then checks when each outcome panel and the results were saved. This check is local and free. The paper PDF and source ZIP in this branch are byte-identical to the reviewed Downloads files. Use the command above for the portable visual audit.
 
-```sh
-python -m flowatc refit-benchmark --out local-results/benchmark
-```
+The archive folders contain recorded scores and research exchanges. This release omits opaque provider-encrypted fields from older intermediate API logs. The [digest map](docs/archived_response_hashes.json) identifies both versions of each affected file. Comparisons that specifically require the original byte hashes of those intermediate replies require the owner's archived copies. The headline forecasting scorer and the two-stage visual verifier use unchanged evidence.
 
-This command retrains the twelve matched architecture fits at 1,500 updates per fit on packaged windows, then writes the checkpoint, validation result and both test ensembles for every fit. It takes longer than the smoke test. The original experiment entry points are listed in the [code index](CODE_INDEX.md). They can rebuild the windows from the raw source archives using [the acquisition instructions](docs/data.md).
-
-Open [the offline replay](outputs/forecast_pilot/airspace_replay_v1/Aircraft_Forecast_Replay.html) in a browser. The Bluebird mode uses simulated positions shared by two aircraft in one projected coordinate frame. The JFK mode shows individual archived forecast draws in a frame centered on the observation cutoff. The cell display shows ensemble shares. September coverage is summarized separately from the plotted flight.
-
-## Evaluation and provenance
-
-- One cutoff and set of future positions per recorded flight. Original JFK terminal splits are 211 train, 125 validation and 119 test flights, followed by 162 later test flights. The later test flights from June 4–10 had already been inspected in earlier project experiments. The August Heathrow and September region results are out-of-sample transfers for the JFK model.
-- JFK policy fits use training seed 17. The architecture comparison uses training seeds 17, 29 and 41. Validation noise is controlled by seed 29 in both experiments, and forecast noise by seed 41. The paired flight bootstrap uses seed 42. September region intervals resample source dates with seed 41.
-- Point forecasts average 20 paths before scoring. ADE averages Euclidean position error across the six five-second horizons and FDE uses the last horizon. Best-of-20 intentionally uses the observed future as a diagnostic. Energy score uses whole sampled paths.
-- The raw grid includes tied cells at the cumulative 80% draw-mass boundary. The disk radius is the ordered horizontal calibration error at rank `ceil(0.8 * (n + 1))` for each phase and horizon. Empirical coverage is measured separately at each horizon. Correlation within dates and the change of airports limit the interpretation of the nominal calibration target.
-- The terminal policy, architecture, transfer and region runs used a local CPU with PyTorch 2.10.0. The clean-checkout verification ran on Apple M5 Pro. The earlier 2D surface pilot used NVIDIA TITAN RTX on GAIVI with PyTorch 2.5.1+cu121. The [GAIVI job script](scripts/gaivi_forecast_pilot.sbatch), [frozen runner](outputs/forecast_pilot/run_584141/code_snapshot/forecast_flow_pilot.py) and [run metadata](outputs/forecast_pilot/run_584141/results.json) preserve its original job setup.
-- The [data and artifact guide](docs/data.md) gives source dates, licensing, checkpoints and exact reconstruction steps. The [contribution record](CONTRIBUTIONS.md) describes the paper-derived design, locally written methods and third-party software.
-
-## Report
-
-The [final report](report/Venkatesan_report.pdf) contains five body pages in the official two-column CVPR layout and one references page. To compile its editable source with Tectonic:
-
-```sh
-cd report
-tectonic Venkatesan_report.tex
-```
-
-The prebuilt coverage figure was generated using `report/build_figure.py` and the individual experiment's [September results](outputs/forecast_pilot/occupancy_regions_v1/test_results.json). The CVPR style is from the [official CVPR 2026 author kit, commit 12909ae](https://github.com/cvpr-org/author-kit/tree/12909ae437f6dbc7435069cfdb4ca44c18e6a02f).
+The submitted simulations and reusable code cite their providers in [the source package](report/north_atlantic/Venkatesan_report.zip). The scientific report comprises six main-text pages and one bibliography/disclosure page.

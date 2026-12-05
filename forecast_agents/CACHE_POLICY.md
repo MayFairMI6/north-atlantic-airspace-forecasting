@@ -1,0 +1,34 @@
+# Forecast experiment replay and prompt caching
+
+## Completed results
+
+The North Atlantic specialist comparison made 28 paid GPT-6 Luna requests and used 83,300 input tokens and 8,233 output tokens. Its API receipts record **zero provider cache reads** and 76,418 tokens written to the 30-minute provider cache across 22 requests. The recorded usage costs an estimated **$0.01435695**. At ordinary uncached input rates, holding input and output token counts constant, the estimate is **$0.01244650**. The observed cache writes added **$0.00191045**. The latter two prices describe a calculation from saved usage. [Specialist comparison receipts](../outputs/forecast_pilot/atlantic_specialist_autonomy_v1/)
+
+One subsequent paid check resubmitted a saved prompt with only explicit caching selected and no breakpoints. The original request wrote 2,517 cache tokens. The check recorded zero cache reads and writes and an estimated charge of **$0.00043050**. Replaying that identical request locally caused zero additional API calls. This check has its own receipt and is outside the 28-request comparison. [Provider check and local replay receipt](../outputs/forecast_pilot/atlantic_prompt_cache_check_v1/result.json)
+
+## Replay a completed study
+
+The replay manifest records hashes for the protocol, specialist prompts and schemas, tool and library code, source cards, numerical implementation and input files, saved API usage, frozen designs, exchanges, completed results, independent numerical reruns, and the verified experience snapshot. A completed study can be replayed locally with no API calls or incremental API fee. The verification step reads saved artifacts and does not rerun models or promote replayed outcomes into the knowledge library.
+
+Run these commands from the project directory to verify the seal or recalculate historical API accounting:
+
+```sh
+python3 -m forecast_agents.cache_policy verify outputs/forecast_pilot/atlantic_specialist_autonomy_v1
+python3 -m forecast_agents.cache_policy accounting outputs/forecast_pilot/atlantic_specialist_autonomy_v1
+```
+
+The completed comparison started before the manifest feature was in use, so its seal identifies the input fingerprint as `at_seal_time`. It verifies the saved requests, independent reruns, release order, and the transfer memory snapshot against the completed records. A new run can capture the available code and input fingerprint after the protocol is written and before paid requests. Keeping the printed manifest hash separately and passing it to `verify --expected-manifest-sha256 SHA256` checks the seal itself as well as the files it names. The separately stored digest is what detects replacement of both the manifest and its files. The seal fingerprints local dependencies and archived provider receipts. A future model alias, provider-side behavior, or simulator installation may require revalidation even when archived results still read back.
+
+Local verification fails if a pinned dependency, protocol, receipt or memory snapshot changes. Use a new output destination for an intentionally changed experiment and preserve the completed destination. A change, missing receipt, failed call or cache miss never authorizes a paid rerun. The shorter exact-request retry path in the existing transport can return an already accounted response from that individual arm's usage record. The usage record counts prior paid requests. It does not count successful local retry hits.
+
+## Provider caching for new studies
+
+The provider prompt cache reuses computation for a matching rendered prefix. A response still requires a provider request. GPT-6 Luna needs at least 1,024 visible input tokens in the shared cacheable prefix, which can be shorter than the full prompt. On Luna’s standard rates for this request range, one million ordinary input tokens cost $0.10, provider cache reads cost $0.01, default 30-minute writes cost $0.125, and output costs $0.50. An eligible 12-hour write costs $0.25 per million. Reads, writes, uncached input, and output are separate meters. A retained entry does not guarantee reuse or lower latency. [OpenAI prompt caching](https://developers.openai.com/api/docs/guides/prompt-caching) · [GPT-6 Luna pricing](https://developers.openai.com/api/docs/models/gpt-6-luna)
+
+The forecast trials use a small number of self-contained requests that change role, schema, allowed choices, retrieved evidence, or phase. New specialist runs select **explicit cache mode without breakpoints** to avoid paying to write prefixes with little demonstrated reuse. A future workload with a long prefix repeated across many comparable requests could put the stable material first and deliberately mark one breakpoint. OpenAI supports placing it on an input text block in the first developer message. Keep model, relevant reasoning settings, tool definitions and their order, and output format stable within that request family. Add case IDs, retrieved evidence, proposals and scored results after the reusable material. Use 30-minute retention for a closely spaced batch if measured reuse justifies it. Consider 12 hours only for measured reuse across a longer window that covers its higher write price. Custom cache keys can separate usage accounting. They cannot create an eligible prefix or a cache hit. [OpenAI prompt caching and breakpoint controls](https://developers.openai.com/api/docs/guides/prompt-caching)
+
+Measure each candidate policy with the same scientific task and compare cached input, write counts by lifetime, output, and total estimated cost. Do not lengthen prompts merely to reach the provider threshold. A short request or a paid provider response with no provider hit can still be eligible for exact local replay when its paid response has already been saved and accounted.
+
+## Prompt design
+
+Give each role one concrete task and make its evidence access and decision rights explicit. Keep the original question, permitted choices, clock, and constraints in a stable format. Keep the phase-specific question and role-visible evidence separate. Have each specialist cite available card IDs and state a concise justification and material limitation. Use strict output schemas for choices and signed numeric claims, then independently verify them and render outputs from the audited structures. Start with direct instructions. Add a short example only where review identifies a recurring misunderstanding, such as the sign convention for the interaction, and use a synthetic example unrelated to the active outcomes. [OpenAI prompt engineering](https://developers.openai.com/api/docs/guides/prompt-engineering) · [OpenAI reasoning best practices](https://developers.openai.com/api/docs/guides/reasoning-best-practices) · [OpenAI Structured Outputs](https://developers.openai.com/api/docs/guides/structured-outputs)

@@ -1,0 +1,660 @@
+{
+  "design": {
+    "boundary": "gander_shanwick",
+    "aircraft": "W1",
+    "profile_pair": "405km_445kt",
+    "weather": "gusts",
+    "tail_definition": "upper_quartile",
+    "schedule_seed": 53,
+    "primary_metric": "horizontal_error_km"
+  },
+  "primary_result": {
+    "metric": "horizontal_error_km",
+    "methods": {
+      "two_report_constant_velocity": {
+        "straight_long_minus_short": 1.0340408590405685,
+        "turn_long_minus_short": -1.0719919786222187,
+        "turn_minus_straight": -2.1060328376627875,
+        "range_across_timing_pairs": [
+          -2.4222284327668056,
+          -1.6039142647166496
+        ]
+      },
+      "source_residual_resampling": {
+        "straight_long_minus_short": 1.0469107328892606,
+        "turn_long_minus_short": -1.0330034703696989,
+        "turn_minus_straight": -2.0799142032589595,
+        "range_across_timing_pairs": [
+          -2.4078305582101374,
+          -1.5675793647262761
+        ]
+      },
+      "source_heading_aligned_flow": {
+        "straight_long_minus_short": -0.08267051044147067,
+        "turn_long_minus_short": 0.6136722166757156,
+        "turn_minus_straight": 0.6963427271171863,
+        "range_across_timing_pairs": [
+          0.48885499030287694,
+          0.8949017394673069
+        ]
+      }
+    }
+  },
+  "clock": {
+    "issue_s": 1500,
+    "target_s": 2100,
+    "horizon_s": 600,
+    "latest_report_age_s": 0,
+    "report_count": 3
+  },
+  "schedules": {
+    "source_histories": 273,
+    "histories_fitting_simulation_prefix": 208,
+    "typical_latest_gap_percentiles": [
+      40,
+      60
+    ],
+    "typical_latest_gap_bounds_s": [
+      358.4000000000001,
+      553.4499999999997
+    ],
+    "typical_histories": 42,
+    "tail_latest_gap_percentile": 75,
+    "tail_latest_gap_threshold_s": 744.5,
+    "tail_histories_including_ties": 52,
+    "earlier_gap_match_caliper_s": 30,
+    "available_disjoint_pairs": 17,
+    "pairs": [
+      {
+        "pair_id": "upper_quartile_00",
+        "short": {
+          "source_row": 234,
+          "report_seconds": [
+            955.0,
+            968.0,
+            1500.0
+          ],
+          "latest_gap_s": 532.0,
+          "earlier_gap_s": 13.0
+        },
+        "long": {
+          "source_row": 40,
+          "report_seconds": [
+            667.0,
+            680.0,
+            1500.0
+          ],
+          "latest_gap_s": 820.0,
+          "earlier_gap_s": 13.0
+        },
+        "earlier_gap_abs_difference_s": 0.0
+      },
+      {
+        "pair_id": "upper_quartile_04",
+        "short": {
+          "source_row": 168,
+          "report_seconds": [
+            833.75,
+            1100.75,
+            1500.0
+          ],
+          "latest_gap_s": 399.25,
+          "earlier_gap_s": 267.0
+        },
+        "long": {
+          "source_row": 134,
+          "report_seconds": [
+            400.0,
+            668.0,
+            1500.0
+          ],
+          "latest_gap_s": 832.0,
+          "earlier_gap_s": 268.0
+        },
+        "earlier_gap_abs_difference_s": 1.0
+      },
+      {
+        "pair_id": "upper_quartile_07",
+        "short": {
+          "source_row": 93,
+          "report_seconds": [
+            827.875,
+            1092.875,
+            1500.0
+          ],
+          "latest_gap_s": 407.125,
+          "earlier_gap_s": 265.0
+        },
+        "long": {
+          "source_row": 173,
+          "report_seconds": [
+            405.0,
+            668.0,
+            1500.0
+          ],
+          "latest_gap_s": 832.0,
+          "earlier_gap_s": 263.0
+        },
+        "earlier_gap_abs_difference_s": 2.0
+      },
+      {
+        "pair_id": "upper_quartile_08",
+        "short": {
+          "source_row": 178,
+          "report_seconds": [
+            668.0,
+            1028.0,
+            1500.0
+          ],
+          "latest_gap_s": 472.0,
+          "earlier_gap_s": 360.0
+        },
+        "long": {
+          "source_row": 264,
+          "report_seconds": [
+            305.0,
+            667.0,
+            1500.0
+          ],
+          "latest_gap_s": 833.0,
+          "earlier_gap_s": 362.0
+        },
+        "earlier_gap_abs_difference_s": 2.0
+      },
+      {
+        "pair_id": "upper_quartile_09",
+        "short": {
+          "source_row": 182,
+          "report_seconds": [
+            668.0,
+            1051.0,
+            1500.0
+          ],
+          "latest_gap_s": 449.0,
+          "earlier_gap_s": 383.0
+        },
+        "long": {
+          "source_row": 70,
+          "report_seconds": [
+            282.0,
+            668.0,
+            1500.0
+          ],
+          "latest_gap_s": 832.0,
+          "earlier_gap_s": 386.0
+        },
+        "earlier_gap_abs_difference_s": 3.0
+      },
+      {
+        "pair_id": "upper_quartile_11",
+        "short": {
+          "source_row": 48,
+          "report_seconds": [
+            667.75,
+            1094.0,
+            1500.0
+          ],
+          "latest_gap_s": 406.0,
+          "earlier_gap_s": 426.25
+        },
+        "long": {
+          "source_row": 69,
+          "report_seconds": [
+            245.625,
+            667.625,
+            1500.0
+          ],
+          "latest_gap_s": 832.375,
+          "earlier_gap_s": 422.0
+        },
+        "earlier_gap_abs_difference_s": 4.25
+      },
+      {
+        "pair_id": "upper_quartile_15",
+        "short": {
+          "source_row": 201,
+          "report_seconds": [
+            669.0,
+            992.0,
+            1500.0
+          ],
+          "latest_gap_s": 508.0,
+          "earlier_gap_s": 323.0
+        },
+        "long": {
+          "source_row": 13,
+          "report_seconds": [
+            352.625,
+            667.75,
+            1500.0
+          ],
+          "latest_gap_s": 832.25,
+          "earlier_gap_s": 315.125
+        },
+        "earlier_gap_abs_difference_s": 7.875
+      },
+      {
+        "pair_id": "upper_quartile_16",
+        "short": {
+          "source_row": 41,
+          "report_seconds": [
+            873.0,
+            1042.0,
+            1500.0
+          ],
+          "latest_gap_s": 458.0,
+          "earlier_gap_s": 169.0
+        },
+        "long": {
+          "source_row": 236,
+          "report_seconds": [
+            488.0,
+            668.0,
+            1500.0
+          ],
+          "latest_gap_s": 832.0,
+          "earlier_gap_s": 180.0
+        },
+        "earlier_gap_abs_difference_s": 11.0
+      }
+    ]
+  },
+  "profiles": {
+    "straight": {
+      "planned_boundary_turn_deg": 0,
+      "start_distance_km": 405,
+      "speed_kt": 445,
+      "target_lat_lon": [
+        53.22879982899978,
+        -30.554964441374935
+      ],
+      "truth_signed_distance_km": 37.137541891193194,
+      "issue_lat_lon": [
+        53.22255591711803,
+        -28.664489558601552
+      ],
+      "archive_profile_index": null,
+      "simulation_seed": 67
+    },
+    "turn": {
+      "planned_boundary_turn_deg": 20,
+      "start_distance_km": 405,
+      "speed_kt": 445,
+      "target_lat_lon": [
+        53.34265448458615,
+        -30.52393491247436
+      ],
+      "truth_signed_distance_km": 35.06108375532759,
+      "issue_lat_lon": [
+        53.22255591711803,
+        -28.664489558601552
+      ],
+      "archive_profile_index": null,
+      "simulation_seed": 67
+    }
+  },
+  "maneuver_confirmation": {
+    "realized_after_issue_by_target": true,
+    "first_100m_route_separation_s": 1910,
+    "target_ground_track_direction_difference_deg": 20.062722446421617,
+    "target_route_separation_km": 12.827437568033332,
+    "separation_threshold_km": 0.1,
+    "ground_track_direction_window_s": 30,
+    "preissue_tracks_identical": true,
+    "scored_after_forecast": true
+  },
+  "counts": {
+    "matched_schedule_pairs": 8,
+    "unique_forecast_inputs": 16,
+    "forecast_windows": 32,
+    "distinct_simulated_endpoints": 2,
+    "simulated_profile_pairs": 1,
+    "method_seed_count": {
+      "two_report_constant_velocity": 1,
+      "source_residual_resampling": 1,
+      "source_heading_aligned_flow": 3
+    }
+  },
+  "cells": {
+    "straight_short": {
+      "profile": "straight",
+      "gap": "short",
+      "schedule_pair_count": 8,
+      "methods": {
+        "two_report_constant_velocity": {
+          "horizontal_error_km": 2.937548738088927,
+          "energy_score_km": 2.937548738088927,
+          "absolute_signed_distance_error_km": 0.1797455981959235,
+          "covered80": 1.0,
+          "area80_km2": 1844.637806651039
+        },
+        "source_residual_resampling": {
+          "horizontal_error_km": 4.003667124949959,
+          "energy_score_km": 2.864270023766201,
+          "absolute_signed_distance_error_km": 1.6566272139501041,
+          "covered80": 1.0,
+          "area80_km2": 1498.2673724631895
+        },
+        "source_heading_aligned_flow": {
+          "horizontal_error_km": 2.4110076599728747,
+          "energy_score_km": 2.3834300672352353,
+          "absolute_signed_distance_error_km": 2.045001356638017,
+          "covered80": 1.0,
+          "area80_km2": 1832.191823696061
+        }
+      },
+      "mean_predicted_offsets_east_north_km": {
+        "two_report_constant_velocity": [
+          -126.03402251330186,
+          3.625297978660188
+        ],
+        "source_residual_resampling": [
+          -124.20712945379016,
+          4.342947191341473
+        ],
+        "source_heading_aligned_flow": [
+          -123.82076018221449,
+          1.3577459861746066
+        ]
+      }
+    },
+    "straight_long": {
+      "profile": "straight",
+      "gap": "long",
+      "schedule_pair_count": 8,
+      "methods": {
+        "two_report_constant_velocity": {
+          "horizontal_error_km": 3.9715895971294954,
+          "energy_score_km": 3.9715895971294954,
+          "absolute_signed_distance_error_km": 0.08332695588368644,
+          "covered80": 1.0,
+          "area80_km2": 1844.637806651039
+        },
+        "source_residual_resampling": {
+          "horizontal_error_km": 5.05057785783922,
+          "energy_score_km": 3.299044291588519,
+          "absolute_signed_distance_error_km": 1.9256366437645989,
+          "covered80": 1.0,
+          "area80_km2": 1498.2673724631895
+        },
+        "source_heading_aligned_flow": {
+          "horizontal_error_km": 2.328337149531404,
+          "energy_score_km": 2.265205566752771,
+          "absolute_signed_distance_error_km": 2.252490027937065,
+          "covered80": 1.0,
+          "area80_km2": 1832.191823696061
+        }
+      },
+      "mean_predicted_offsets_east_north_km": {
+        "two_report_constant_velocity": [
+          -125.7723079965016,
+          4.665001579583776
+        ],
+        "source_residual_resampling": [
+          -123.9395087086883,
+          5.367432610679816
+        ],
+        "source_heading_aligned_flow": [
+          -123.61434261220016,
+          0.7483990359365299
+        ]
+      }
+    },
+    "turn_short": {
+      "profile": "turn",
+      "gap": "short",
+      "schedule_pair_count": 8,
+      "methods": {
+        "two_report_constant_velocity": {
+          "horizontal_error_km": 9.98471462082643,
+          "energy_score_km": 9.98471462082643,
+          "absolute_signed_distance_error_km": 2.256203734061531,
+          "covered80": 1.0,
+          "area80_km2": 1844.637806651039
+        },
+        "source_residual_resampling": {
+          "horizontal_error_km": 9.02133832024045,
+          "energy_score_km": 5.468898015351466,
+          "absolute_signed_distance_error_km": 0.4198309219155032,
+          "covered80": 1.0,
+          "area80_km2": 1498.2673724631895
+        },
+        "source_heading_aligned_flow": {
+          "horizontal_error_km": 12.01223554167099,
+          "energy_score_km": 7.842774020214234,
+          "absolute_signed_distance_error_km": 0.5778047824954775,
+          "covered80": 1.0,
+          "area80_km2": 1832.191823696061
+        }
+      },
+      "mean_predicted_offsets_east_north_km": {
+        "two_report_constant_velocity": [
+          -126.03402251330186,
+          3.625297978660188
+        ],
+        "source_residual_resampling": [
+          -124.20712945379016,
+          4.342947191341473
+        ],
+        "source_heading_aligned_flow": [
+          -123.82076018221449,
+          1.3577459861746066
+        ]
+      }
+    },
+    "turn_long": {
+      "profile": "turn",
+      "gap": "long",
+      "schedule_pair_count": 8,
+      "methods": {
+        "two_report_constant_velocity": {
+          "horizontal_error_km": 8.91272264220421,
+          "energy_score_km": 8.91272264220421,
+          "absolute_signed_distance_error_km": 1.993131179981921,
+          "covered80": 1.0,
+          "area80_km2": 1844.637806651039
+        },
+        "source_residual_resampling": {
+          "horizontal_error_km": 7.98833484987075,
+          "energy_score_km": 4.76056464811672,
+          "absolute_signed_distance_error_km": 0.15082149210100848,
+          "covered80": 1.0,
+          "area80_km2": 1498.2673724631895
+        },
+        "source_heading_aligned_flow": {
+          "horizontal_error_km": 12.625907758346704,
+          "energy_score_km": 8.58185546862194,
+          "absolute_signed_distance_error_km": 0.5958526679341765,
+          "covered80": 1.0,
+          "area80_km2": 1832.191823696061
+        }
+      },
+      "mean_predicted_offsets_east_north_km": {
+        "two_report_constant_velocity": [
+          -125.7723079965016,
+          4.665001579583776
+        ],
+        "source_residual_resampling": [
+          -123.9395087086883,
+          5.367432610679816
+        ],
+        "source_heading_aligned_flow": [
+          -123.61434261220016,
+          0.7483990359365299
+        ]
+      }
+    }
+  },
+  "paired_gap_penalty": {
+    "two_report_constant_velocity": {
+      "horizontal_error_km": {
+        "straight_long_minus_short": 1.0340408590405685,
+        "turn_long_minus_short": -1.0719919786222187,
+        "turn_minus_straight": -2.1060328376627875,
+        "range_across_timing_pairs": [
+          -2.4222284327668056,
+          -1.6039142647166496
+        ]
+      },
+      "energy_score_km": {
+        "straight_long_minus_short": 1.0340408590405685,
+        "turn_long_minus_short": -1.0719919786222187,
+        "turn_minus_straight": -2.1060328376627875,
+        "range_across_timing_pairs": [
+          -2.4222284327668056,
+          -1.6039142647166496
+        ]
+      },
+      "absolute_signed_distance_error_km": {
+        "straight_long_minus_short": -0.09641864231223707,
+        "turn_long_minus_short": -0.26307255407960994,
+        "turn_minus_straight": -0.16665391176737288,
+        "range_across_timing_pairs": [
+          -0.221407986369627,
+          -0.15663821951527268
+        ]
+      },
+      "covered80": {
+        "straight_long_minus_short": 0.0,
+        "turn_long_minus_short": 0.0,
+        "turn_minus_straight": 0.0,
+        "range_across_timing_pairs": [
+          0.0,
+          0.0
+        ]
+      },
+      "area80_km2": {
+        "straight_long_minus_short": 0.0,
+        "turn_long_minus_short": 0.0,
+        "turn_minus_straight": 0.0,
+        "range_across_timing_pairs": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "source_residual_resampling": {
+      "horizontal_error_km": {
+        "straight_long_minus_short": 1.0469107328892606,
+        "turn_long_minus_short": -1.0330034703696989,
+        "turn_minus_straight": -2.0799142032589595,
+        "range_across_timing_pairs": [
+          -2.4078305582101374,
+          -1.5675793647262761
+        ]
+      },
+      "energy_score_km": {
+        "straight_long_minus_short": 0.434774267822318,
+        "turn_long_minus_short": -0.7083333672347463,
+        "turn_minus_straight": -1.1431076350570641,
+        "range_across_timing_pairs": [
+          -1.316494073708009,
+          -0.8691427062865476
+        ]
+      },
+      "absolute_signed_distance_error_km": {
+        "straight_long_minus_short": 0.2690094298144947,
+        "turn_long_minus_short": -0.2690094298144947,
+        "turn_minus_straight": -0.5380188596289894,
+        "range_across_timing_pairs": [
+          -0.7045178615871635,
+          -0.3294395534208121
+        ]
+      },
+      "covered80": {
+        "straight_long_minus_short": 0.0,
+        "turn_long_minus_short": 0.0,
+        "turn_minus_straight": 0.0,
+        "range_across_timing_pairs": [
+          0.0,
+          0.0
+        ]
+      },
+      "area80_km2": {
+        "straight_long_minus_short": 0.0,
+        "turn_long_minus_short": 0.0,
+        "turn_minus_straight": 0.0,
+        "range_across_timing_pairs": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "source_heading_aligned_flow": {
+      "horizontal_error_km": {
+        "straight_long_minus_short": -0.08267051044147067,
+        "turn_long_minus_short": 0.6136722166757156,
+        "turn_minus_straight": 0.6963427271171863,
+        "range_across_timing_pairs": [
+          0.48885499030287694,
+          0.8949017394673069
+        ]
+      },
+      "energy_score_km": {
+        "straight_long_minus_short": -0.11822450048246419,
+        "turn_long_minus_short": 0.7390814484077078,
+        "turn_minus_straight": 0.857305948890172,
+        "range_across_timing_pairs": [
+          0.552356518744896,
+          1.0349816088913344
+        ]
+      },
+      "absolute_signed_distance_error_km": {
+        "straight_long_minus_short": 0.20748867129904824,
+        "turn_long_minus_short": 0.018047885438699077,
+        "turn_minus_straight": -0.18944078586034918,
+        "range_across_timing_pairs": [
+          -0.23480205045622415,
+          -0.14334272395492087
+        ]
+      },
+      "covered80": {
+        "straight_long_minus_short": 0.0,
+        "turn_long_minus_short": 0.0,
+        "turn_minus_straight": 0.0,
+        "range_across_timing_pairs": [
+          0.0,
+          0.0
+        ]
+      },
+      "area80_km2": {
+        "straight_long_minus_short": 0.0,
+        "turn_long_minus_short": 0.0,
+        "turn_minus_straight": 0.0,
+        "range_across_timing_pairs": [
+          0.0,
+          0.0
+        ]
+      }
+    }
+  },
+  "provenance": {
+    "source_type": "bluebird_simulation",
+    "endpoint_source": "bluebird_simulation",
+    "live_data": false,
+    "schedule_source": "opensky_development_history_time_s",
+    "schedule_source_sha256": "5712a19b873814c2c7c808cd4e559146a9583d2ce9f8fe273ba342a1e8705a19",
+    "schedule_source_fields": [
+      "history_time_s"
+    ],
+    "bluebird_commit": "d25de6ced993f0e3e1b0a9e07d3b57d9fdd38959",
+    "archived_simulator_states_sha256": null,
+    "selected_simulated_tracks_sha256": "2dbb23b00163cc709354114f85b764136cddc9976cdae90cdcfb8a0c49a42f32",
+    "frozen_model_manifest_sha256": "0058af0ca0deea345c1a8a998b1ab6f4b940287fa7a012b28ba9388d8a4987c7",
+    "frozen_protocol_sha256": "0769ccb55f0195552c21631cc746fb6db2f442cda46a37689b42516a65ba9145",
+    "maximum_source_calibration_difference_m": {
+      "two_report_constant_velocity": 0.0,
+      "source_residual_resampling": 0.0,
+      "source_heading_aligned_flow": 0.0
+    },
+    "future_state_poisoning_passed": true,
+    "forecast_before_target_lookup": true,
+    "planned_profile_pair_before_endpoint_scoring": true,
+    "shared_weather_forcing_within_pair": true,
+    "gust_seed": 67,
+    "same_truth_within_profile": true,
+    "nominal_disk_coverage": 0.8,
+    "supports_live_validation": false,
+    "supports_population_calibration": false
+  }
+}

@@ -1,0 +1,190 @@
+{
+  "version": 1,
+  "request_id": "visual-v1:V11:gpt-6.2-astra:ordered_frames",
+  "request_sha256": "abd101da4863766216c72f08d69ec29e393d2a7791c9aedc59fc63d31fea36ba",
+  "request": {
+    "agent_name": "Atlantic visual specialist",
+    "model": "gpt-6.2-astra",
+    "reasoning_effort": "medium",
+    "max_output_tokens": 4096,
+    "prompt_sha256": "08f64ff6a23793c3a886c7afaa2eca56d5be5f84ab6eafc99fb16883fe675a52",
+    "instructions_sha256": "adb197e42e2ea380721c9a4cfd2ef56ffad6b2e7105c3fa68ad98dac669177da",
+    "output_schema_sha256": "39bafe8ffda980840605bc18191164fa2eef1e5d94cb4303b773affa8f58ea3d",
+    "images": [
+      {
+        "position": 1,
+        "sha256": "b72d445d449a1f8dbbfd2d1e2d81d80e149cb39b5aaaab0a6107a94e0a020cdc",
+        "bytes": 50058,
+        "mime_type": "image/png",
+        "width_px": 1716,
+        "height_px": 1161,
+        "detail": "high"
+      },
+      {
+        "position": 2,
+        "sha256": "dc2d2afac59e999355f16936ccae947a3499795eafd81c3741878088ec101329",
+        "bytes": 49869,
+        "mime_type": "image/png",
+        "width_px": 1716,
+        "height_px": 1161,
+        "detail": "high"
+      },
+      {
+        "position": 3,
+        "sha256": "56b944c775e8af51a8ee67e7cab61a219cbbc66c4050344b7a9b62c1084aa821",
+        "bytes": 75376,
+        "mime_type": "image/png",
+        "width_px": 1716,
+        "height_px": 1161,
+        "detail": "high"
+      }
+    ]
+  },
+  "runtime": {
+    "openai-agents": "0.26.2",
+    "openai": "3.63.0",
+    "pydantic": "2.14.4"
+  },
+  "pricing_source": "https://developers.openai.com/api/docs/pricing?latest-pricing=standard&latest-pricing-expanded=true",
+  "pricing_verified_on": "2026-12-04",
+  "endpoint": "https://api.openai.com/v1/responses",
+  "service_tier": "default",
+  "status": "completed",
+  "started_at": "2026-12-05T00:48:54.705070+00:00",
+  "provider_calls": [
+    {
+      "sequence": 1,
+      "role": "executor",
+      "status": "completed",
+      "requested_model": "gpt-6.2-astra",
+      "model": "gpt-6.2-astra",
+      "reasoning_effort": "medium",
+      "max_output_tokens": 4096,
+      "service_tier": "default",
+      "wire_request_sha256": "0a409e0e6e3fff73a338a118f7b0ad8f211e3eb4bffb68f55869d2d7ff4bee2a",
+      "input_images": [
+        {
+          "position": 1,
+          "sha256": "b72d445d449a1f8dbbfd2d1e2d81d80e149cb39b5aaaab0a6107a94e0a020cdc",
+          "bytes": 50058,
+          "mime_type": "image/png",
+          "width_px": 1716,
+          "height_px": 1161,
+          "detail": "high"
+        },
+        {
+          "position": 2,
+          "sha256": "dc2d2afac59e999355f16936ccae947a3499795eafd81c3741878088ec101329",
+          "bytes": 49869,
+          "mime_type": "image/png",
+          "width_px": 1716,
+          "height_px": 1161,
+          "detail": "high"
+        },
+        {
+          "position": 3,
+          "sha256": "56b944c775e8af51a8ee67e7cab61a219cbbc66c4050344b7a9b62c1084aa821",
+          "bytes": 75376,
+          "mime_type": "image/png",
+          "width_px": 1716,
+          "height_px": 1161,
+          "detail": "high"
+        }
+      ],
+      "image_count": 3,
+      "client_request_id": "7a34687e-b41a-4ac7-92fd-299f79fe8ccb",
+      "started_at": "2026-12-05T00:48:54.716895+00:00",
+      "token_counts": {
+        "input_tokens": 7757,
+        "output_tokens": 185,
+        "total_tokens": 7942,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 7692,
+        "reasoning_tokens": 0,
+        "image_input_tokens": null
+      },
+      "estimated_cost_usd": 0.08484,
+      "elapsed_s": 5.0861,
+      "http_status": 200,
+      "openai_request_id": "req_c28cdcf3ec3f4e7bbf1dd82cc51958b2",
+      "response_id": "resp_0256cc6ef4463e8b016b135f773fe087d2b65689f6e5238bd8",
+      "cost_nanodollars": 84840000,
+      "reason": null,
+      "error_code": null
+    }
+  ],
+  "advisor_calls": [],
+  "output": {
+    "case_id": "V11",
+    "aircraft_id": "NAT6906",
+    "issue_time_s": 1540,
+    "boundary_side": "east",
+    "motion": "away",
+    "forecast_intersections": {
+      "two_report_constant_velocity": false,
+      "source_residual_resampling": false,
+      "source_heading_aligned_flow": false
+    },
+    "supporting_timestamps_s": [
+      1420,
+      1480,
+      1540
+    ],
+    "future_turn": "not_identifiable",
+    "evidence": "The three square report markers lie about 7, 23, and 38 km east of the boundary in time order. All three forecast disks lie entirely east of the boundary. They are predictions, and no post-issue report shows whether the aircraft takes the planned turn."
+  },
+  "executor_output": {
+    "case_id": "V11",
+    "aircraft_id": "NAT6906",
+    "issue_time_s": 1540,
+    "boundary_side": "east",
+    "motion": "away",
+    "forecast_intersections": {
+      "two_report_constant_velocity": false,
+      "source_residual_resampling": false,
+      "source_heading_aligned_flow": false
+    },
+    "supporting_timestamps_s": [
+      1420,
+      1480,
+      1540
+    ],
+    "future_turn": "not_identifiable",
+    "evidence": "The three square report markers lie about 7, 23, and 38 km east of the boundary in time order. All three forecast disks lie entirely east of the boundary. They are predictions, and no post-issue report shows whether the aircraft takes the planned turn."
+  },
+  "cache_hit": false,
+  "usage": {
+    "calls": 1,
+    "priced_calls": 1,
+    "unpriced_calls": 0,
+    "input_tokens": 7757,
+    "output_tokens": 185,
+    "total_tokens": 7942,
+    "cached_input_tokens": 0,
+    "cache_write_tokens": 7692,
+    "reasoning_tokens": 0,
+    "image_input_tokens": null,
+    "known_estimated_cost_usd": 0.08484,
+    "estimated_cost_usd": 0.08484,
+    "by_model": {
+      "gpt-6.2-astra": {
+        "calls": 1,
+        "priced_calls": 1,
+        "unpriced_calls": 0,
+        "input_tokens": 7757,
+        "output_tokens": 185,
+        "total_tokens": 7942,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 7692,
+        "reasoning_tokens": 0,
+        "image_input_tokens": null,
+        "known_estimated_cost_usd": 0.08484,
+        "estimated_cost_usd": 0.08484
+      }
+    }
+  },
+  "known_estimated_cost_usd": 0.08484,
+  "estimated_cost_usd": 0.08484,
+  "finished_at": "2026-12-05T00:48:59.808418+00:00",
+  "elapsed_s": 5.1016
+}

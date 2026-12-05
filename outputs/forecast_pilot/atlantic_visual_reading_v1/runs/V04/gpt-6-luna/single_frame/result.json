@@ -1,0 +1,100 @@
+{
+  "case_id": "V04",
+  "model": "gpt-6-luna",
+  "condition": "single_frame",
+  "status": "completed",
+  "output": {
+    "case_id": "V04",
+    "aircraft_id": "NAT3204",
+    "issue_time_s": 1212,
+    "boundary_side": "east",
+    "motion": "indeterminate",
+    "forecast_intersections": {
+      "two_report_constant_velocity": true,
+      "source_residual_resampling": false,
+      "source_heading_aligned_flow": false
+    },
+    "supporting_timestamps_s": [
+      1212
+    ],
+    "future_turn": "not_identifiable",
+    "evidence": "The displayed NAT3204 report is east of the boundary; only one report is shown, so its distance change cannot be compared over time. At issue, the constant-velocity prediction disk touches or crosses the boundary meridian, while the residual-resampling and heading-aligned-flow disks do not. The forecast outlines are prediction regions and do not establish whether the actual aircraft will take the planned turn."
+  },
+  "provider_calls": [
+    {
+      "sequence": 1,
+      "role": "executor",
+      "status": "completed",
+      "requested_model": "gpt-6-luna",
+      "model": "gpt-6-luna",
+      "reasoning_effort": "low",
+      "max_output_tokens": 4096,
+      "service_tier": "default",
+      "wire_request_sha256": "847e2624d6bbae24851e26e8f84bb22bbea708e9cde2ef52a201917b195cb02a",
+      "input_images": [
+        {
+          "position": 1,
+          "sha256": "82be75e478168d51117d9aac8284124e237af056e4dcfdf43effc25d88dca075",
+          "bytes": 80962,
+          "mime_type": "image/png",
+          "width_px": 1716,
+          "height_px": 1161,
+          "detail": "high"
+        }
+      ],
+      "image_count": 1,
+      "client_request_id": "7395aef1-6db6-4de1-8081-f96bc585b2de",
+      "started_at": "2026-12-05T00:47:58.867129+00:00",
+      "token_counts": {
+        "input_tokens": 2896,
+        "output_tokens": 441,
+        "total_tokens": 3337,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 2893,
+        "reasoning_tokens": 272,
+        "image_input_tokens": null
+      },
+      "estimated_cost_usd": 0.000582425,
+      "elapsed_s": 3.3896,
+      "http_status": 200,
+      "openai_request_id": "req_e6a0f40b38ee41958c098b34a8ed25a3",
+      "response_id": "resp_0b37e29aba6caa1a016b135f3f81fc87d2907ed3d85d6e03f2",
+      "cost_nanodollars": 582425,
+      "reason": null,
+      "error_code": null
+    }
+  ],
+  "usage": {
+    "calls": 1,
+    "priced_calls": 1,
+    "unpriced_calls": 0,
+    "input_tokens": 2896,
+    "output_tokens": 441,
+    "total_tokens": 3337,
+    "cached_input_tokens": 0,
+    "cache_write_tokens": 2893,
+    "reasoning_tokens": 272,
+    "image_input_tokens": null,
+    "known_estimated_cost_usd": 0.000582425,
+    "estimated_cost_usd": 0.000582425,
+    "by_model": {
+      "gpt-6-luna": {
+        "calls": 1,
+        "priced_calls": 1,
+        "unpriced_calls": 0,
+        "input_tokens": 2896,
+        "output_tokens": 441,
+        "total_tokens": 3337,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 2893,
+        "reasoning_tokens": 272,
+        "image_input_tokens": null,
+        "known_estimated_cost_usd": 0.000582425,
+        "estimated_cost_usd": 0.000582425
+      }
+    }
+  },
+  "elapsed_s": 3.3998,
+  "estimated_cost_usd": 0.000582425,
+  "sdk_receipt_id": "visual-v1:V04:gpt-6-luna:single_frame"
+}

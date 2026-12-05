@@ -1,0 +1,609 @@
+[
+  {
+    "kind": "retrieval",
+    "runtime": "deterministic",
+    "role": "scenario",
+    "query": "matched Bluebird aircraft routes turn gusts experience",
+    "cards": [
+      {
+        "claim": "The project's prior cadence protocol fixes an issue time and explicit target horizons and pairs aircraft and weather across reporting schedules. Its separate report-age protocol keeps the gaps between the three input reports fixed while moving the latest visible report relative to issue.",
+        "forecast_use": "Keep observation cadence and age distinct. Record the scheduled, available and used report times, and report both issue-to-target and newest-report-to-target lead. Compare only matched endpoints across schedule and model arms.",
+        "id": "project-fixed-clock-pairing",
+        "kind": "project_evidence",
+        "limitations": "These are archived simulated treatments. Moving the issue-relative observation cutoff and changing interval cadence answer different questions, even if the newest report has the same age.",
+        "roles": [
+          "experiment",
+          "observer",
+          "analyst"
+        ],
+        "source_ids": [
+          "project-oceanic-cadence-protocol",
+          "project-age-report"
+        ],
+        "sources": [
+          {
+            "id": "project-oceanic-cadence-protocol",
+            "locator": "clock, profile, comparators, paired_uncertainty and scope",
+            "path": "outputs/forecast_pilot/oceanic_twin_cadence_v1/protocol.json",
+            "sha256": "0769ccb55f0195552c21631cc746fb6db2f442cda46a37689b42516a65ba9145",
+            "title": "Fixed-horizon forecasting under simulated oceanic reporting gaps",
+            "version": "oceanic_twin_cadence_v1 frozen protocol"
+          },
+          {
+            "id": "project-age-report",
+            "locator": "Opening protocol and definitions of errors and disk coverage",
+            "path": "outputs/forecast_pilot/boundary_age_v1/REPORT.md",
+            "sha256": "df526e29775017d10905d357917a680db75babea583cc0098ac07fda61f43cea",
+            "title": "Report age and fixed-time North Atlantic boundary forecasts",
+            "version": "boundary_age_v1"
+          }
+        ],
+        "title": "Previously verified report-age and cadence controls",
+        "topics": [
+          "report age cadence gap observation schedule",
+          "issue target clock fixed horizon",
+          "matched endpoints paired profiles gusts",
+          "newest report effective lead",
+          "bluebird forecast verification"
+        ]
+      },
+      {
+        "claim": "Bluebird combines operational data and a probabilistic physics-informed model to represent London-area en route traffic in an environment for evaluating agents. The North Atlantic project uses scripted scenario replays.",
+        "forecast_use": "Use simulator profiles as a controlled way to vary observation timing while retaining an exact matched endpoint. Keep the simulator, scenario profile, weather and clock visible in the evidence.",
+        "id": "bluebird-probabilistic-twin",
+        "kind": "primary_research",
+        "limitations": "The North Atlantic scenarios remain simulated endpoints. The London-area paper and local replays do not give prospective North Atlantic flight accuracy or authorize controller actions.",
+        "roles": [
+          "experiment",
+          "observer"
+        ],
+        "source_ids": [
+          "bluebird-scitech-2026",
+          "project-oceanic-cadence-protocol"
+        ],
+        "sources": [
+          {
+            "doi": "10.2514/6.2026-1794",
+            "id": "bluebird-scitech-2026",
+            "locator": "Abstract, simulator purpose and evaluation setting",
+            "title": "A Probabilistic Digital Twin of UK En Route Airspace for Training and Evaluating AI Agents for Air Traffic Control",
+            "url": "https://arxiv.org/abs/2601.03113v1",
+            "version": "AIAA SciTech 2026, arXiv:2601.03113v1"
+          },
+          {
+            "id": "project-oceanic-cadence-protocol",
+            "locator": "clock, profile, comparators, paired_uncertainty and scope",
+            "path": "outputs/forecast_pilot/oceanic_twin_cadence_v1/protocol.json",
+            "sha256": "0769ccb55f0195552c21631cc746fb6db2f442cda46a37689b42516a65ba9145",
+            "title": "Fixed-horizon forecasting under simulated oceanic reporting gaps",
+            "version": "oceanic_twin_cadence_v1 frozen protocol"
+          }
+        ],
+        "title": "Bluebird simulator provenance",
+        "topics": [
+          "bluebird simulator digital twin",
+          "simulation archive provenance",
+          "matched profiles and weather",
+          "north atlantic synthetic replay"
+        ]
+      },
+      {
+        "claim": "The SESAR study indexed anonymized lessons from simulated BlueSky conflict resolution and retrieved similar cases after filtering on formation and aircraft count. Its strongest configuration resolved 119 of 120 cases; its multi-agent configurations showed no gain in the resolved count from retrieval in table II.",
+        "forecast_use": "Keep evidence-backed experience scoped to its setting and make it equally available to matched study arms. Verify an analogy against current evidence before applying it.",
+        "id": "sesar-experience-library",
+        "kind": "primary_research",
+        "limitations": "The paper tested BlueSky conflict resolution, a different simulator and task. The reported failures include agents following retrieved advice without adequately checking the current case.",
+        "roles": [
+          "experiment",
+          "analyst"
+        ],
+        "source_ids": [
+          "sesar-sids-2024-047"
+        ],
+        "sources": [
+          {
+            "id": "sesar-sids-2024-047",
+            "locator": "Section II.D and figures 4\u20135, experience construction/retrieval; sections III.C\u2013IV.C and table II, results and failures",
+            "title": "Automatic Control With Human-Like Reasoning: Exploring Language Model Embodied Air Traffic Agents",
+            "url": "https://sesar.eu/sites/default/files/documents/sid/2024/papers/SIDs_2024_paper_047%20final.pdf",
+            "version": "SESAR Innovation Days 2024, conference paper 047"
+          }
+        ],
+        "title": "SESAR experience retrieval and its limits",
+        "topics": [
+          "sesar experience library agent memory",
+          "retrieval similar case",
+          "planner verifier single multiple agent",
+          "matched evaluation",
+          "bluesky simulation"
+        ]
+      },
+      {
+        "claim": "Bluebird's assurance framework pairs defined use cases with evidence, assumptions and limitations about the simulator's accuracy and functionality.",
+        "forecast_use": "Keep the requested use and evidence scope together when interpreting an experiment based on Bluebird.",
+        "id": "bluebird-fidelity",
+        "kind": "primary_research",
+        "limitations": "A fidelity argument for one use does not validate a new geographic domain, an unknown reporting process or an operational deployment.",
+        "roles": [
+          "experiment",
+          "analyst"
+        ],
+        "source_ids": [
+          "bluebird-assurance-2026"
+        ],
+        "sources": [
+          {
+            "doi": "10.2514/6.2026-1793",
+            "id": "bluebird-assurance-2026",
+            "locator": "Abstract, assurance evidence and target use cases",
+            "title": "A framework for assuring the accuracy and fidelity of an AI-enabled Digital Twin of en route UK airspace",
+            "url": "https://arxiv.org/abs/2601.03120v1",
+            "version": "AIAA SciTech 2026, arXiv:2601.03120v1"
+          }
+        ],
+        "title": "Simulator fidelity depends on the intended use",
+        "topics": [
+          "bluebird fidelity assurance",
+          "simulation versus live",
+          "validation evidence",
+          "regulatory operational claims"
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "proposal",
+    "runtime": "deterministic",
+    "role": "scenario",
+    "visible_roles": [],
+    "decision": {
+      "selection": {
+        "boundary": "gander_shanwick",
+        "aircraft": "E1",
+        "profile_pair": "405km_445kt",
+        "weather": "gusts"
+      },
+      "citations": [
+        "project-fixed-clock-pairing"
+      ],
+      "rationale": "Fixed reference uses a predeclared eligible setting and the upper quartile as its tail."
+    }
+  },
+  {
+    "kind": "retrieval",
+    "runtime": "deterministic",
+    "role": "surveillance",
+    "query": "OpenSky observed gap sampling timestamps monitoring evidence",
+    "cards": [
+      {
+        "claim": "ICAO NAT Doc 007 separates regional monitoring of horizontal navigation from technical height keeping and operational deviations from cleared levels. The NAT Central Monitoring Agency assesses vertical navigation performance in NAT RVSM airspace against the applicable safety standard.",
+        "forecast_use": "Describe a crossing as geometric when the evidence contains only positions; use operational records if assessing actual controller transfer, cleared levels or navigation compliance.",
+        "id": "nat-monitoring",
+        "kind": "official_documentation",
+        "limitations": "A geometric boundary crossing, altitude observation or horizontal forecast hit does not supply a handover time, clearance record or region-wide safety conclusion.",
+        "roles": [
+          "experiment",
+          "observer",
+          "analyst"
+        ],
+        "source_ids": [
+          "icao-nat-007-2026-1",
+          "project-crossing-protocol"
+        ],
+        "sources": [
+          {
+            "id": "icao-nat-007-2026-1",
+            "locator": "Chapter 13, sections 13.1\u201313.3, regional monitoring, horizontal navigation and height keeping",
+            "title": "North Atlantic Operations and Airspace Manual (NAT Doc 007)",
+            "url": "https://www.icao.int/sites/default/files/EURNAT/Documents/EUR%20and%20Nat%20Docs/NAT%20Documents/NAT%20Documents/NAT%20Doc%20007/NAT-Doc-007-EN-Edition-V.2026-1-Amd-0.pdf#page=122",
+            "version": "2026-1 Amendment 0, applicable from 19 March 2026"
+          },
+          {
+            "id": "project-crossing-protocol",
+            "locator": "Date-split trigger and crossing counts and protocol",
+            "path": "outputs/forecast_pilot/nat_boundaries_v1/results.json",
+            "sha256": "d3a6ca854ddd9ba80a4505f5c20f1323a64d4802d03d67d0bb941309c96b18cd",
+            "title": "Gander\u2013Shanwick crossing protocol and scores",
+            "version": "nat_boundaries_v1"
+          }
+        ],
+        "title": "ICAO North Atlantic operational monitoring",
+        "topics": [
+          "icao nat doc 007",
+          "central monitoring agency cma",
+          "horizontal navigation crossing handover",
+          "rvsm height keeping clearance collision risk",
+          "target level of safety"
+        ]
+      },
+      {
+        "claim": "OpenSky REST provides distinct nullable barometric and geometric altitude fields, both in metres. Vertical rate is in metres per second.",
+        "forecast_use": "Preserve altitude reference and units as explicit metadata. A pressure-altitude or flight-level filter must use the matching source/quantity and a documented conversion.",
+        "id": "opensky-altitude-fields",
+        "kind": "data_documentation",
+        "limitations": "These fields are independent estimates. Converting units alone cannot replace a missing barometric measurement with a geometric measurement or establish an operationally cleared level.",
+        "roles": [
+          "observer",
+          "analyst"
+        ],
+        "source_ids": [
+          "opensky-rest-1.4"
+        ],
+        "sources": [
+          {
+            "id": "opensky-rest-1.4",
+            "locator": "All State Vectors response and service limitations",
+            "title": "The OpenSky Network REST API documentation",
+            "url": "https://openskynetwork.github.io/opensky-api/rest.html#all-state-vectors",
+            "version": "API documentation 1.4.0, checked 4 December 2026"
+          }
+        ],
+        "title": "OpenSky altitude reference and units",
+        "topics": [
+          "opensky rest barometric pressure altitude geometric altitude",
+          "baro_altitude geo_altitude metres flight level",
+          "missing altitude units"
+        ]
+      },
+      {
+        "claim": "The original recorded Gander\u2013Shanwick source contains 273 development next-position windows, each with three timestamped input positions and a later target at the first subsequent contiguous report. The project independently retained 73 calibration positions. The 273 position windows are distinct from the geometric crossing-bracket cohort.",
+        "forecast_use": "Treat the source development reports as a basis for empirical residuals or training. If using actual development timing, obtain the observed gaps from the immutable windows and keep future target values out of the issue-time payload.",
+        "id": "development-273-intervals",
+        "kind": "project_evidence",
+        "limitations": "The retrospective next-position query supplies the elapsed time to the next report. It does not predict report arrival, certify fixed-horizon or live performance, or represent the later OpenSky v1.4 cohort.",
+        "roles": [
+          "experiment",
+          "observer",
+          "analyst"
+        ],
+        "source_ids": [
+          "project-development-next-position",
+          "project-development-windows",
+          "project-crossing-protocol",
+          "opensky-adsc-v1.0"
+        ],
+        "sources": [
+          {
+            "id": "project-development-next-position",
+            "locator": "settings.report_position_counts, settings.target and settings.input_sha256",
+            "path": "outputs/forecast_pilot/nat_boundaries_v1/report_forecast_results.json",
+            "sha256": "34acb2049ce9cd11101f6d0f10c6da37ceb92236ec75f20f47f052ef4edc0f7f",
+            "title": "Gander\u2013Shanwick archived next-report position forecast results",
+            "version": "nat_boundaries_v1"
+          },
+          {
+            "id": "project-development-windows",
+            "locator": "history_time_s and positions_m arrays, 273 rows with three context observations; horizon_s and target_m arrays, one query/target per row",
+            "path": "outputs/forecast_pilot/nat_boundaries_v1/development_positions.npz",
+            "sha256": "5712a19b873814c2c7c808cd4e559146a9583d2ce9f8fe273ba342a1e8705a19",
+            "title": "Gander\u2013Shanwick development next-report windows",
+            "version": "nat_boundaries_v1"
+          },
+          {
+            "id": "project-crossing-protocol",
+            "locator": "Date-split trigger and crossing counts and protocol",
+            "path": "outputs/forecast_pilot/nat_boundaries_v1/results.json",
+            "sha256": "d3a6ca854ddd9ba80a4505f5c20f1323a64d4802d03d67d0bb941309c96b18cd",
+            "title": "Gander\u2013Shanwick crossing protocol and scores",
+            "version": "nat_boundaries_v1"
+          },
+          {
+            "doi": "10.5281/zenodo.10041840",
+            "file_md5": "4bd719de1c59b46c2c4732ed181986d8",
+            "id": "opensky-adsc-v1.0",
+            "locator": "Dataset description and adsc_decoded.txt",
+            "title": "ADS-C Air Traffic Data Collected by the OpenSky Network",
+            "url": "https://zenodo.org/records/10041840",
+            "version": "Zenodo release 1, 25 October 2023"
+          }
+        ],
+        "title": "273 observed development windows for the original oceanic forecasters",
+        "topics": [
+          "273 development intervals windows observed irregular reports",
+          "gander shanwick source training",
+          "next report position retrospective query",
+          "three report history and target",
+          "reference residual resampling"
+        ]
+      },
+      {
+        "claim": "OpenSky's version 1.4 decoded ADS-C archive is the checksum-matched source for the later authority transfer screen. The project screen covers 7 July 2023 through 31 December 2024, with July and September 2024 split boundaries.",
+        "forecast_use": "Cite the recorded ADS-C archive by release and retain both its checksum and the screened cohort definition. Keep historical recordings distinct from the simulator and prospective live feeds.",
+        "id": "opensky-adsc-release",
+        "kind": "data_documentation",
+        "limitations": "A data release is not a claim of continuous surveillance. The original 273 development windows use its own earlier archive and protocol. REST state-vector field definitions do not specify the ADS-C archive format.",
+        "roles": [
+          "experiment",
+          "observer"
+        ],
+        "source_ids": [
+          "opensky-adsc-v1.4",
+          "project-oceanic-transfer-screen",
+          "opensky-adsc-v1.0"
+        ],
+        "sources": [
+          {
+            "doi": "10.5281/zenodo.14659997",
+            "file_md5": "f7abe4cf168e8ff3b24623c44d895833",
+            "id": "opensky-adsc-v1.4",
+            "locator": "Dataset description and checksum for adsc_decoded.txt",
+            "title": "ADS-C Air Traffic Data Collected by the OpenSky Network",
+            "url": "https://zenodo.org/records/14659997",
+            "version": "Zenodo release 1.4, 15 January 2025"
+          },
+          {
+            "id": "project-oceanic-transfer-screen",
+            "locator": "source, source_md5, report_date_range, split_dates_utc and selected boundary counts",
+            "path": "outputs/forecast_pilot/oceanic_transfer_v1/coverage.json",
+            "sha256": "a6bba6f055eabecffad05d7d8de103a1a67142fb9ecab03fcc7242e177e0fa5a",
+            "title": "North Atlantic authority transfer cohort screen",
+            "version": "oceanic_transfer_v1"
+          },
+          {
+            "doi": "10.5281/zenodo.10041840",
+            "file_md5": "4bd719de1c59b46c2c4732ed181986d8",
+            "id": "opensky-adsc-v1.0",
+            "locator": "Dataset description and adsc_decoded.txt",
+            "title": "ADS-C Air Traffic Data Collected by the OpenSky Network",
+            "url": "https://zenodo.org/records/10041840",
+            "version": "Zenodo release 1, 25 October 2023"
+          }
+        ],
+        "title": "OpenSky archived ADS-C data release 1.4",
+        "topics": [
+          "opensky v1.4 archive satellite ads-c",
+          "data release checksum provenance",
+          "oceanic transfer cohort",
+          "santa maria shanwick september december 2024"
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "proposal",
+    "runtime": "deterministic",
+    "role": "surveillance",
+    "visible_roles": [],
+    "decision": {
+      "selection": {
+        "tail_definition": "upper_quartile"
+      },
+      "citations": [
+        "nat-monitoring"
+      ],
+      "rationale": "Fixed reference uses a predeclared eligible setting and the upper quartile as its tail."
+    }
+  },
+  {
+    "kind": "handoff",
+    "runtime": "deterministic",
+    "sender": "scenario",
+    "recipient": "analyst",
+    "decision": {
+      "selection": {
+        "boundary": "gander_shanwick",
+        "aircraft": "E1",
+        "profile_pair": "405km_445kt",
+        "weather": "gusts"
+      },
+      "citations": [
+        "project-fixed-clock-pairing"
+      ],
+      "rationale": "Fixed reference uses a predeclared eligible setting and the upper quartile as its tail."
+    }
+  },
+  {
+    "kind": "handoff",
+    "runtime": "deterministic",
+    "sender": "surveillance",
+    "recipient": "analyst",
+    "decision": {
+      "selection": {
+        "tail_definition": "upper_quartile"
+      },
+      "citations": [
+        "nat-monitoring"
+      ],
+      "rationale": "Fixed reference uses a predeclared eligible setting and the upper quartile as its tail."
+    }
+  },
+  {
+    "kind": "retrieval",
+    "runtime": "deterministic",
+    "role": "analyst",
+    "query": "FlowATC energy score calibration simulation experience limits",
+    "cards": [
+      {
+        "claim": "The reviewed airport study measures both forecast-region coverage and footprint area and uses energy score for sampled trajectories. The paired oceanic replay uses position error and source-calibrated horizontal disks.",
+        "forecast_use": "Report point error, energy score, observed disk hits and area separately. Keep the coverage target and the sample denominator visible. For a point mass, energy score equals distance to the observed endpoint.",
+        "id": "flowatc-forecast-regions",
+        "kind": "project_evidence",
+        "limitations": "A single hit reveals neither a per-flight probability nor population calibration. A different horizon, forecast footprint or surveillance domain requires its own evaluation.",
+        "roles": [
+          "analyst"
+        ],
+        "source_ids": [
+          "flowatc-reviewed",
+          "project-age-report"
+        ],
+        "sources": [
+          {
+            "id": "flowatc-reviewed",
+            "locator": "Experiment design, energy score and calibration for horizontal regions",
+            "path": "../FlowATC_Reviewed_Edition/Venkatesan_report.pdf",
+            "sha256": "49f37f3b89b5fa60886d1eed269dce6772424e3e25a8cd0a8752114e1f718f44",
+            "title": "Do Aircraft Forecast Regions Transfer Across Airports? A 30-Second Departure Study at JFK, Heathrow, and Sydney",
+            "version": "Project reviewed edition"
+          },
+          {
+            "id": "project-age-report",
+            "locator": "Opening protocol and definitions of errors and disk coverage",
+            "path": "outputs/forecast_pilot/boundary_age_v1/REPORT.md",
+            "sha256": "df526e29775017d10905d357917a680db75babea583cc0098ac07fda61f43cea",
+            "title": "Report age and fixed-time North Atlantic boundary forecasts",
+            "version": "boundary_age_v1"
+          }
+        ],
+        "title": "Point errors, distribution scores and calibrated regions",
+        "topics": [
+          "flowatc forecast region",
+          "energy score",
+          "nominal coverage calibration hit",
+          "coverage area disk sharpness",
+          "horizontal point error endpoint"
+        ]
+      },
+      {
+        "claim": "The SESAR study indexed anonymized lessons from simulated BlueSky conflict resolution and retrieved similar cases after filtering on formation and aircraft count. Its strongest configuration resolved 119 of 120 cases; its multi-agent configurations showed no gain in the resolved count from retrieval in table II.",
+        "forecast_use": "Keep evidence-backed experience scoped to its setting and make it equally available to matched study arms. Verify an analogy against current evidence before applying it.",
+        "id": "sesar-experience-library",
+        "kind": "primary_research",
+        "limitations": "The paper tested BlueSky conflict resolution, a different simulator and task. The reported failures include agents following retrieved advice without adequately checking the current case.",
+        "roles": [
+          "experiment",
+          "analyst"
+        ],
+        "source_ids": [
+          "sesar-sids-2024-047"
+        ],
+        "sources": [
+          {
+            "id": "sesar-sids-2024-047",
+            "locator": "Section II.D and figures 4\u20135, experience construction/retrieval; sections III.C\u2013IV.C and table II, results and failures",
+            "title": "Automatic Control With Human-Like Reasoning: Exploring Language Model Embodied Air Traffic Agents",
+            "url": "https://sesar.eu/sites/default/files/documents/sid/2024/papers/SIDs_2024_paper_047%20final.pdf",
+            "version": "SESAR Innovation Days 2024, conference paper 047"
+          }
+        ],
+        "title": "SESAR experience retrieval and its limits",
+        "topics": [
+          "sesar experience library agent memory",
+          "retrieval similar case",
+          "planner verifier single multiple agent",
+          "matched evaluation",
+          "bluesky simulation"
+        ]
+      },
+      {
+        "claim": "FlowATC conditions a block-causal generative Transformer on irregularly sampled historical ADS-B trajectory observations and samples future trajectories. The reported training corpus is from the San Francisco Bay Area.",
+        "forecast_use": "Compare the local compact endpoint-residual flow and residual resampling against a two-report constant-velocity reference. Identify the trained method and its source data independently of the methodological anchor.",
+        "id": "flowatc-method",
+        "kind": "primary_research",
+        "limitations": "The public preprint's architecture, region and metrics differ from the local oceanic experiment. Its evidence does not establish North Atlantic transfer.",
+        "roles": [
+          "experiment",
+          "analyst"
+        ],
+        "source_ids": [
+          "flowatc-arxiv-2026",
+          "project-oceanic-cadence-protocol"
+        ],
+        "sources": [
+          {
+            "doi": "10.48550/arXiv.2609.16528",
+            "id": "flowatc-arxiv-2026",
+            "locator": "Abstract, irregular ADS-B input, sequence inpainting and model comparisons",
+            "title": "FlowATC: Aircraft Trajectory Prediction via Flow Matching",
+            "url": "https://arxiv.org/abs/2609.16528v1",
+            "version": "arXiv:2609.16528v1, September 2026"
+          },
+          {
+            "id": "project-oceanic-cadence-protocol",
+            "locator": "clock, profile, comparators, paired_uncertainty and scope",
+            "path": "outputs/forecast_pilot/oceanic_twin_cadence_v1/protocol.json",
+            "sha256": "0769ccb55f0195552c21631cc746fb6db2f442cda46a37689b42516a65ba9145",
+            "title": "Fixed-horizon forecasting under simulated oceanic reporting gaps",
+            "version": "oceanic_twin_cadence_v1 frozen protocol"
+          }
+        ],
+        "title": "FlowATC and native irregular trajectory observations",
+        "topics": [
+          "flowatc conditional flow matching",
+          "irregular surveillance cadence",
+          "trajectory distribution",
+          "constant velocity baseline",
+          "native ads-b sampling"
+        ]
+      },
+      {
+        "claim": "Bluebird's assurance framework pairs defined use cases with evidence, assumptions and limitations about the simulator's accuracy and functionality.",
+        "forecast_use": "Keep the requested use and evidence scope together when interpreting an experiment based on Bluebird.",
+        "id": "bluebird-fidelity",
+        "kind": "primary_research",
+        "limitations": "A fidelity argument for one use does not validate a new geographic domain, an unknown reporting process or an operational deployment.",
+        "roles": [
+          "experiment",
+          "analyst"
+        ],
+        "source_ids": [
+          "bluebird-assurance-2026"
+        ],
+        "sources": [
+          {
+            "doi": "10.2514/6.2026-1793",
+            "id": "bluebird-assurance-2026",
+            "locator": "Abstract, assurance evidence and target use cases",
+            "title": "A framework for assuring the accuracy and fidelity of an AI-enabled Digital Twin of en route UK airspace",
+            "url": "https://arxiv.org/abs/2601.03120v1",
+            "version": "AIAA SciTech 2026, arXiv:2601.03120v1"
+          }
+        ],
+        "title": "Simulator fidelity depends on the intended use",
+        "topics": [
+          "bluebird fidelity assurance",
+          "simulation versus live",
+          "validation evidence",
+          "regulatory operational claims"
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "freeze",
+    "runtime": "deterministic",
+    "role": "analyst",
+    "design": {
+      "boundary": "gander_shanwick",
+      "aircraft": "E1",
+      "profile_pair": "405km_445kt",
+      "weather": "gusts",
+      "tail_definition": "upper_quartile",
+      "schedule_seed": 53,
+      "primary_metric": "horizontal_error_km"
+    },
+    "citations": [
+      "flowatc-forecast-regions"
+    ],
+    "rationale": "Predeclared point-error control.",
+    "challenge": "none"
+  },
+  {
+    "kind": "observation_release",
+    "runtime": "deterministic",
+    "role": "engine",
+    "design_sha256": "8de61c6fd61ff200f15b1e084e359019bd0111d5034cfd0b158ffc0a6c5bae77"
+  },
+  {
+    "kind": "result",
+    "runtime": "deterministic",
+    "role": "engine",
+    "study_sha256": "7da265fcc941fc74cbcd055c8ff60490f6e52ae705544d2c41d3d79e5b6b4e57"
+  },
+  {
+    "kind": "reading",
+    "runtime": "deterministic",
+    "role": "analyst",
+    "reading": {
+      "effect_km": -0.12691152834891406,
+      "direction": "negative",
+      "unit": "km",
+      "scope": "four_matched_simulated_cells",
+      "n_cells": 4,
+      "n_profiles": 2,
+      "supports_population_calibration": false,
+      "supports_live_validation": false,
+      "supports_causal_turn_effect": false,
+      "interpretation": "Signed flow difference in gap penalties on this simulated paired comparison only."
+    }
+  }
+]

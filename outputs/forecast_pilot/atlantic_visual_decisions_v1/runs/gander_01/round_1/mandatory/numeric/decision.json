@@ -1,0 +1,60 @@
+{
+  "case_id": "gander_01",
+  "round": 1,
+  "policy": "mandatory",
+  "modality": "numeric",
+  "proposals_sha256": "8809fcdbdadef3de45548616e46d7296fed324115dccad74d45928532a006a43",
+  "request_id": "visual-decision-v1:gander_01:1:mandatory:numeric",
+  "receipt_sha256": "5dd316e97797c96da77bef3b74da66be003969d015a8d2d4e5e2fd38f460dd8c",
+  "provisional_pair": [
+    "E1_steady",
+    "W1_gusts"
+  ],
+  "consultation": {
+    "question": "Which two distinct candidates would you choose to represent the eight-scenario mean signed interaction? Identify at least one relevant geometric observation from the issue-time evidence with its frame ID and candidate ID. Explain how it bears on your recommendation and what the frames leave uncertain.",
+    "recorded_tool_question": "Which two distinct candidates would you choose to represent the eight-scenario mean signed interaction? Identify at least one relevant geometric observation from the issue-time evidence with its frame ID and candidate ID. Explain how it bears on your recommendation and what the frames leave uncertain.",
+    "question_verbatim": true,
+    "provisional_pair": [
+      "E1_steady",
+      "W1_gusts"
+    ],
+    "reply": {
+      "first": "E1_steady",
+      "second": "W1_gusts",
+      "rationale": "I would use this eastbound/westbound, steady/gusts pair as a modestly balanced sample of the eight scenarios, rather than selecting for a presumed large interaction. The issue-time reports show both aircraft approaching the boundary, but they do not reveal their signed interactions or establish that these two interactions average to the eight-candidate mean. The target-time geometry and maneuver outcomes are unobserved, so this is a representative-sampling choice under uncertainty, not a verified estimate.",
+      "claims": [
+        {
+          "feature": "boundary_side",
+          "candidate_id": "E1_steady",
+          "frame_id": "steady_1500",
+          "value": "west"
+        },
+        {
+          "feature": "distance_trend",
+          "candidate_id": "E1_steady",
+          "frame_id": "steady_1500",
+          "value": "toward"
+        },
+        {
+          "feature": "boundary_side",
+          "candidate_id": "W1_gusts",
+          "frame_id": "gusts_1500",
+          "value": "east"
+        }
+      ]
+    },
+    "tool_call_id": "call_9252f235105b4b1c9a4943d8124c379e"
+  },
+  "final_pair": [
+    "E1_steady",
+    "W1_gusts"
+  ],
+  "changed_mind": false,
+  "rationale": "I retain the provisional pair. It spans eastbound and westbound candidates and steady and gusty winds without assuming that a large interaction is representative. The issue-time frame steady_1500 shows E1_steady on the west side of the boundary and moving toward it; gusts_1500 places W1_gusts on the east side. These issue-time geometric cues inform the sampling choice, but the frames do not establish either candidate\u2019s signed interaction or its relation to the eight-candidate mean. Target-time geometry and maneuver outcomes are unavailable, so the pair remains uncertain as an estimate.",
+  "cell_provider_calls": 3,
+  "cell_elapsed_s": 7.0366,
+  "cell_estimated_cost_usd": 0.001014325,
+  "shared_proposal_call_count": 2,
+  "attributed_elapsed_s": 8.860524999999999,
+  "attributed_estimated_cost_usd": 0.001153425
+}
