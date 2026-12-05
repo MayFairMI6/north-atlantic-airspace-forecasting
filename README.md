@@ -1,5 +1,7 @@
 # Forecasting Aircraft Positions Across North Atlantic Airspace Boundaries
 
+[MODEL TRAINING: annotated weight-update loop](docs/code_reading/SUBSTANTIVE_training_atlantic_flow.py) · [Completion ledger](docs/ATLANTIC_COMPLETION_LEDGER.md)
+
 [Read the paper](report/north_atlantic/Venkatesan_report.pdf) · [Manuscript source](report/north_atlantic/Venkatesan_report.tex) · [Source and evidence bundle](report/north_atlantic/Venkatesan_report.zip) · [Contributions](CONTRIBUTIONS.md)
 
 This release evaluates oceanic forecasts on recorded aircraft positions, uses the Bluebird simulator to study missing observations, and tests whether specialist agents can choose representative scenarios and interpret changing maps. The current decision task belongs to an aviation researcher selecting simulation scenarios. The study measures forecast errors and agent decisions in controlled tasks; evidence of human decision benefit requires a separate evaluation.

@@ -1,5 +1,16 @@
 # Code index
 
+## MODEL TRAINING — start here
+
+| Substantive code | What to inspect |
+|---|---|
+| [MODEL TRAINING: annotated weight-update loop](docs/code_reading/SUBSTANTIVE_training_atlantic_flow.py) | The actual `flow_model` function with reading annotations. Find **WEIGHT UPDATE** at `fit.step()`. |
+| [MODEL TRAINING: executable source](scripts/run_oceanic_report_forecasts.py#L40) | Defines the network and AdamW optimizer. `loss.backward()` computes gradients, gradient clipping bounds their norm, and [line 59](scripts/run_oceanic_report_forecasts.py#L59) applies each update. |
+| [TRAINING TARGETS: matched centers](scripts/run_oceanic_transfer.py#L60) | Constructs source residual labels, applies development-only scaling and fits each seed. The [matched comparison](scripts/score_oceanic_center_factorial.py#L107) supplies the chosen two- or three-report center. |
+| [INFERENCE: sample with frozen weights](scripts/run_oceanic_report_forecasts.py#L63) | Euler integration changes each sampled residual state. Training happened earlier, on 273 development windows, at 900 optimizer updates per fit for three seeds per center. |
+
+The published experiment checks the original script's SHA-256. The reading copy preserves its training function statement for statement and adds comments. The hosted Luna and Astra agent calls use frozen model weights.
+
 **SUBSTANTIVE** code implements a method, experimental control or evaluation used for a study result. **PROCEDURAL** code supports acquisition, packaging, tests or replays. The archived 2D source keeps its original bytes. A separate [annotated reading copy](docs/forecast_flow_pilot_annotated.py) explains the conditioning and integration.
 
 | Classification | Files | Role |
