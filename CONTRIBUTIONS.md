@@ -11,13 +11,21 @@
 
 ## December 11 additions
 
-The starting release was [2407e5b](https://github.com/MayFairMI6/aircraft-video-context-compaction/commit/2407e5bc2511c360e53681a9274ec60bf4df7962). The [Bluebird simulator](https://github.com/project-bluebird/BluebirdATC/tree/d25de6ced993f0e3e1b0a9e07d3b57d9fdd38959) is pinned in requirements-bluebird.txt.
+The starting release was [2407e5b](https://github.com/MayFairMI6/north-atlantic-airspace-forecasting/commit/2407e5bc2511c360e53681a9274ec60bf4df7962). The [Bluebird simulator](https://github.com/project-bluebird/BluebirdATC/tree/d25de6ced993f0e3e1b0a9e07d3b57d9fdd38959) is pinned in requirements-bluebird.txt.
 
 | Component | Origin | Work in this release |
 |---|---|---|
 | Bay Area paths | [FlowATC, Table 3](https://arxiv.org/abs/2609.16528), [adsb.lol](https://www.adsb.lol/docs/open-data/historical) via [adsb.exposed](https://github.com/ClickHouse/adsb.exposed) | Implemented the six-state Transformer locally, trained a May checkpoint and compared nested draw minima against broadcast velocity. Original April weights and split were unavailable. |
 | Fixed two-minute controls | Atlantic six-arm study | Refit at both centers with date- and aircraft-disjoint Bay Area data, then audited interpolation, coverage, and motion strata. |
 | Multi-agent decisions | OpenAI Agents SDK, simulated Bluebird profiles | Built clearance routing, paired review and three-choice selection, recomputed losses from archived responses, and limited future live concurrency. |
+
+## Fresh scenario selection experiment
+
+| Component | Starting point | Work in this revision |
+|---|---|---|
+| Simulator | [Earlier release eb98170](https://github.com/MayFairMI6/north-atlantic-airspace-forecasting/tree/eb9817038351717d046da37c2642f8119dea86ea), pinned Bluebird 0.4.0 | Registered 24 profiles, rotated levels and flight directions, verified matched observation histories. |
+| Estimation | [Post-stratification](https://www150.statcan.gc.ca/n1/pub/12-001-x/2022002/article/00001-eng.htm), [medoid selection](https://arxiv.org/abs/1810.05691) | Enumerated finite menus, derived weights, froze a development comparator and tested new agent decisions with the identical estimators. |
+| Evaluation | Original OpenAI Agents SDK workflow | Separated the lead analyst from specialist proposals, routed ambiguous cases, audited costs and compared paired losses and repeat stability. |
 
 ## Earlier project components
 

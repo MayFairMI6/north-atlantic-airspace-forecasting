@@ -3,20 +3,20 @@
 \usepackage[pagenumbers]{cvpr}
 \usepackage[hidelinks]{hyperref}
 \usepackage{array}
-\newcommand{\studytitle}{Forecasting Aircraft Positions Across North Atlantic Airspace Boundaries}
+\newcommand{\studytitle}{North Atlantic Aircraft Forecasting and Multi-Agent Scenario Selection}
 \title{\studytitle}
-\hypersetup{pdftitle={Forecasting Aircraft Positions Across North Atlantic Airspace Boundaries}}
+\hypersetup{pdftitle={North Atlantic Aircraft Forecasting and Multi-Agent Scenario Selection}}
 \author{}
 \begin{document}
 \raggedbottom
 \maketitle
 
 \begin{abstract}
-When aircraft reports are sparse, which forecast errors can a researcher anticipate, and which flights should a small simulation study include? I adapted FlowATC to forecast positions near North Atlantic airspace boundaries. On 1,286 recorded windows, the choice of velocity estimate reversed the ranking of conditional flow and historical error resampling. A separate Bay Area experiment tested how far that finding travels. In Bluebird, I asked specialists to select scenarios before seeing outcomes. Additional visual advice changed one of eight selections at each budget. The analyst's pairs came closer than its triplets to the average effect of a reporting gap on a turn. Random selection showed the opposite pattern.
+A long interval between aircraft reports can hide a turn. How well can a forecaster locate the aircraft, and which simulated flights should a researcher examine to estimate the effect of those gaps? I adapted FlowATC to three oceanic reports. On 1,286 recorded forecasts, changing the velocity estimate reversed the ranking of historical error resampling and conditional flow. I then used Bluebird to separate two decisions: which flights to select and how much weight to give each. On 24 new profiles, weighting the three selected cases by the share of traffic in each direction cut mean estimation error from 88.50 to 10.63 m. A fixed statistical rule achieved 10.52 m. The improvement came largely from how I combined cases, even though the agents chose different flights across runs.
 \end{abstract}
 
 \section{Introduction and research question}
-How accurately can a model fitted at one oceanic boundary locate an aircraft at another at the time of its next report? And when only a few simulated flights can be examined, can specialist agents select cases that capture the effect of missing reports on a turn? I test both questions by measuring errors against positions hidden from the forecaster and the agents.
+How accurately can a model fitted at one oceanic boundary locate an aircraft at another at the time of its next report? When a researcher can examine only a few flights, do specialist agents estimate the effect of reporting gaps on turns better than a rule that balances flight directions? I test both questions by measuring errors against positions hidden from the forecaster and the agents.
 
 \paragraph{Related work.}
 Xapelli et al. showed how satellite reports extend coverage over oceans where ground receivers are sparse~\cite{xapelli,opensky15}. FlowATC generates paths from irregular Bay Area observations~\cite{flowatc}. I use its learning objective at a different scale, where three successive reports may span minutes. Bluebird supplies a known aircraft position between reports~\cite{bluebird}. Andriu\v{s}kevi\v{c}ius and Sun retrieved experience to resolve traffic conflicts~\cite{experience}. I test retrieval earlier in the process, when researchers choose which experiments to run.
@@ -139,9 +139,7 @@ Heading-aligned flow & 9.43 & \textbf{7.89} & 83.3 & 1,832 \\
 \end{table}
 
 \subsection{Age of the newest report}
-I then held the five-minute spacing and minute-20 issue fixed while withholding groups of recent reports. The latest report was 0, 5, or 10 minutes old. All three views scored the same minute-30 simulator position, so the elapsed time from the latest report to target increased from 10 to 20 min. The experiment uses two previously unused profiles with four aircraft across the two wind settings at each boundary. It contains 48 scored windows per method but 16 distinct aircraft endpoints.
-
-With older reports, flow's mean horizontal error increased even as its error in distance perpendicular to the boundary decreased. An aircraft can be close to its predicted distance from the boundary and still be far from the predicted position along that boundary. Figure~\ref{fig:case} shows one missed endpoint, with the observed simulator endpoint outside the forecast disk. The boundary outlines come from the published geometry and the aircraft positions from Bluebird.
+Holding the five-minute spacing and minute-30 target fixed, I withheld 0, 5 or 10 minutes of reports before issue. On 16 distinct aircraft endpoints the mean horizontal error of flow increased with age while its error perpendicular to the boundary fell. An aircraft can be at the right distance from the line but far along it from the forecast. Figure~\ref{fig:case} shows an endpoint outside its predicted disk.
 
 \section{Agents for experimental decisions}
 \subsection{Agent orchestration and decision flow}
@@ -163,12 +161,12 @@ For every candidate I scored heading-aligned flow on a matched straight and 20-d
 A positive interaction means the change associated with the long gap is larger on the turning route. The engine averages forecast errors within each route and gap condition. Recorded times define the reports. The tracks and endpoint positions come from simulation.
 
 \paragraph{Selection loss.}
-Let $S_i$ contain the selected cases for profile $i$. I measure how closely their mean interaction estimates the equally weighted mean over all eight:
+For selected set $S$ with nonnegative weights summing to one, my reference is the full menu mean $\mu$:
 \[
- L_i=\left|\frac{1}{|S_i|}\sum_{c\in S_i}\Delta_{ic}
-            -\frac{1}{8}\sum_{c=1}^8\Delta_{ic}\right|.
+\mu=\tfrac18\sum_{i=1}^8\Delta_i,\qquad
+L(S,w)=\left|\sum_{i\in S} w_i\Delta_i-\mu\right|.
 \]
-The unit of comparison is a profile. The loss measures error in the estimated effect of a longer gap, not aircraft position error.
+I report $L$ in metres. It measures error in estimating the gap effect. The experimental unit is the flight profile.
 
 \paragraph{Memory result.}
 With one choice, mean loss rose from 303.8 to 305.4 m after retrieval. One profile improved, two worsened and five tied (two-sided sign test on non-ties, $p=1$). Both teams always chose steady wind. Neither beat the 302.4 m expected loss of uniform selection. Consulting past results changed some recommendations without broadening wind coverage.
@@ -189,53 +187,68 @@ From the issue frame alone, Luna placed NAT6906 west of the meridian (Fig.~\ref{
 \label{fig:visualreader}
 \end{figure*}
 
-\subsection{Using map readings to select simulations}
-\label{sec:consultation}
-Each of 12 fresh Bluebird profiles supplied eight aircraft--wind combinations. The analyst selected two to estimate the full-panel mean gap-by-turn interaction (Section~\ref{sec:memory}). I scored the absolute difference between the two means and compared it with a wind-stratified draw~\cite{neyman}.
+\subsection{When should the map reader ask for help?}
+On 12 development profiles the analyst sought advice at every opportunity. Of 49 intersection claims from maps, 22 were false positives. With numerical evidence, 26 of 27 claims were correct. I therefore gave the analyst an independent check.
 
-Within each of two rounds, all four conditions shared the initial specialist proposals. A Luna analyst could call a Luna advisor through the OpenAI Agents SDK before committing. I crossed mandatory or optional advice with three ordered maps per wind or their numerical values. The last map, at minute 25, added forecast regions. I froze all 96 decisions before revealing the minute-35 positions, then averaged both rounds within each profile.
+A projected forecast ellipse centered at easting $c$ with east semiaxis $a$ projects onto $[c-a,c+a]$. Every easting in this interval occurs on its horizontal diameter. Thus the meridian $x=b$ intersects the closed ellipse exactly when $g=|c-b|-a\leq0$. Tangency counts. This tests the forecast outline, not a subsequent aircraft crossing. I requested Astra review if Luna disagreed with this test or $|g|$ fell within half the combined stroke widths plus one pixel.
 
-The analyst consulted on all optional turns. Maps and numbers each gave lower loss on six profiles (paired sign test, $p=1$). Every selected pair contained one eastbound and one westbound aircraft. The four workflows outperformed the wind-stratified random rule. In a post-hoc check, random pairs balanced for wind and direction averaged 0.0146 km loss, within the agents' range of 0.0130--0.0150 km.
+\subsection{Separating selection from estimation}
+On eight earlier profiles, mean loss with selective review rose from 42.2 m for pairs to 97.0 m for triplets. Uniform random selection improved from 143.9 to 135.3 m. In these balanced menus a triplet inevitably overrepresents one flight direction. Reweighting the same triplets after inspecting the results reduced loss to 15.1 m. I used these eight profiles only for development in the new test.
 
-The advisor correctly cited every boundary side and distance trend it mentioned from maps. Only 27 of its 49 intersection claims were correct. All 22 errors described a region crossing the meridian when it fell short. With numbers, 26 of 27 intersection claims were correct. Because the advisor chose its claims, these fractions describe its replies on the tested menus.
+\paragraph{Direction weights.}
+Let $N_d$ and $n_d$ count all and selected cases in direction $d$. Following post-stratification~\cite{little}, assign each selected case $i$ in direction $d$ weight
+\[
+ w_i=\frac{N_d}{8n_d},\qquad
+ \widehat\mu-\mu=\sum_d\frac{N_d}{8}
+ (\bar\Delta_{S,d}-\bar\Delta_d).
+\]
+Indeed, summing $n_d$ equal weights gives $N_d/8$. Subtracting the full mean then leaves only the within-direction differences shown above. If effects agree within each direction the estimate is exact. When a direction is missing I flag the selection and revert to equal weights.
 
-\subsection{Selective visual review}
-For a meridian at easting $b$, a forecast region centered at easting $c$ with eastward radius $a$ has signed clearance $g=|c-b|-a$. A nonpositive value means the region touches or overlaps the line. An overlap describes forecast uncertainty. The aircraft may still remain on its original side.
+\paragraph{Controls.}
+I enumerated every subset of sizes two through six. I compared uniform draws, balance by wind, direction or both~\cite{neyman}, and geometric representatives. For the latter I minimized the sum of distances from each case to its nearest selected case~\cite{medoids}. The feature vector combines heading, wind and signed clearance standardized on development data. Radius was constant. Let $A_i$ contain the nearest selected cases to $i$ in Euclidean feature distance. Their Voronoi weights are
+\[
+ w_j=\tfrac18\sum_{i=1}^8\frac{\mathbf{1}\{j\in A_i\}}{|A_i|}.
+\]
+Each case splits its mass $1/8$ equally among tied representatives, so these weights sum to one. Joint weighting matches both margins with the smallest squared change to equal weights. When infeasible I use direction weights, then equal weights.
 
-I chose eight further profiles with both intersections and separations. At each boundary I took the two profiles closest to tangency and the two farthest away, ranked by minimum absolute clearance in pixels. Luna read all 64 regions and found all 29 intersections but added three false ones. I requested an independent Astra reading if Luna disagreed with the geometry or the absolute clearance was within half the combined stroke widths plus one pixel. Two profiles qualified. Both readers made the same three errors. Both final analysts received the exact geometry and correctly classified all regions. Only the selective analyst received Astra's recommendation.
-
-\subsection{Ablation: two or three choices}
-Two choices allow a contrast across winds. A third can add an opposite direction while keeping one aircraft under both winds. I compared each budget with uniform selection by enumerating every distinct set. After the original pair experiment, I asked Luna to select three jointly from the same eight menus. It could replace every earlier suggestion. I reused the issue-time maps, initial pair proposals, routing decisions and specialist replies. The analysts saw no realized errors. For six profiles that triggered no review, each budget used a shared decision across policies.
+\subsection{Fresh Bluebird experiment}
+I fixed 12 profiles at each boundary, eight with equal eastbound and westbound counts and four with a 3:1 or 1:3 split. I varied starting distance, speed, altitude assignments, winds and observation schedules. For each budget of two, three or four, Luna chose alone, with independent specialist proposals and a first map reading, or with selective Astra review. The two teams shared decisions on unflagged profiles. A second round used fresh proposals and the same readings. I sealed all 432 decisions before generating outcomes.
 
 \begin{table}[t]
 \centering
-\caption{Mean selection loss $L_i$ in metres over eight Bluebird profiles. Lower values indicate a closer estimate of the panel's gap-by-turn effect. The random estimates average over 28 pairs or 56 triplets per profile.}
+\caption{First-round mean absolute error in the estimated gap effect (metres) across 24 Bluebird profiles. Each column selects $k$ of eight cases. The statistical rule was chosen on eight earlier profiles. Lower is better.}
 \label{tab:budget}
 \small
-\begin{tabular}{@{}lrr@{}}
+\begin{tabular}{@{}lrrr@{}}
 \toprule
-Selection policy & Two of eight & Three of eight \\
+Selection and weighting & $k=2$ & $k=3$ & $k=4$ \\
 \midrule
-Uniform random & 143.9 & 135.3 \\
-Luna analyst and first reader & 89.4 & 129.0 \\
-With selective Astra review & 42.2 & 97.0 \\
+Uniform, equal & 153.19 & 129.02 & 81.43 \\
+Frozen statistical rule & 61.98 & 10.52 & 7.60 \\
+Single, direction & 131.22 & 9.20 & 7.61 \\
+Team, direction & 25.70 & 9.74 & 9.28 \\
+Selective, equal & 73.54 & 88.50 & 15.24 \\
+Selective, direction & 25.81 & 10.63 & 9.19 \\
+Geometric representatives & 62.16 & 8.17 & 7.71 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-In Table~\ref{tab:budget}, a larger random set helped on average. The analyst's pairs performed better than its triplets. At either budget, review changed only one Gander--Shanwick selection. The initial triplet included only westbound aircraft. Replacing one gust case with an eastbound flight reduced loss from 371.1 to 114.5 m on that profile. Across eight profiles, the mean reduction was 32.1 m (exploratory 95\% interval 0--96.2 m, resampling profiles within boundary). Seven ties leave little evidence of a general review benefit.
+\paragraph{What improved?}
+In the prespecified first round, direction weighting helped on all 24 selective triplets (Table~\ref{tab:budget}). Loss fell by 77.87 m (95\% interval 72.12--82.98 m). I resampled paired profiles 10,000 times within boundary and traffic mix (seed 1211). Reductions averaged 95.88 m on balanced and 41.86 m on asymmetric profiles. Averaging the two rounds within profile gave a 77.40 m reduction, though only four profiles repeated the identical triplet. With direction weights, three choices improved on two by 15.18 m (95\% interval 0.72--38.32 m). A fourth saved 1.44 m, with an interval spanning zero.
 
-\paragraph{What the third choice bought.}
-The selective triplets covered both winds and flight directions on all eight menus. Only one included the same aircraft under both winds. The recommendations therefore gave the analyst geographic variety more often than a matched wind comparison. Adding a uniformly random third case to the original reviewed pair would have averaged 111.1 m loss. Choosing three jointly lowered that figure to 97.0 m, yet the original pair alone averaged 42.2 m. A case can add diversity and still move a small set's mean away from the target.
+The statistical rule sampled uniformly among sets closest to the panel's directional proportions. Eight development profiles determined its weights: equal for pairs and quartets, directional for triplets. At three choices the selective analyst's weighted loss exceeded the rule's by 0.11 m (95\% interval $-2.63$ to $3.53$ m). Selecting geometric representatives and weighting by cell size gave 8.17 m. This secondary comparison suggests that a researcher can cover important differences using only the issue-time geometry.
+
+\paragraph{Why the pair result differs.}
+With two choices the selective workflow beat the frozen rule by 36.17 m overall. This advantage came from asymmetric panels. In a 3:1 panel, two majority cases and one case per direction are equally close to the true proportions. The rule averages over both possibilities. It lost by 146.00 m on asymmetric profiles but beat the analyst by 18.75 m on balanced ones. The pair result depends on how ties and weights are handled.
+
+\paragraph{A specialist exchange.}
+In the first Gander profile, Luna described the A3 and A4 outlines as tangent. Astra reported overlap. The A3 gust region extended 0.87 km across the meridian. Both analysts kept A4 in steady wind, A1 in gusts and A2 in steady wind. The second reading sharpened the explanation without changing the selection.
 
 \section{Limitations and failure analysis}
-The two recorded Atlantic boundaries share Shanwick and the next report determines the query time. Sparse observations leave uncertainty about turns between reports. The Bay Area check spans four test days and a single calibration day. A pooled radius can cover many straight flights while missing turns. Future tests could condition the radius on heading changes measured before issue and check coverage on later dates.
+Only four profiles triggered independent review. Across those profiles, first-round direction-weighted triplet loss rose by 5.34 m after consultation. The second opinion also involved a new analyst call, so response variation and advice are confounded. Both rounds reused the readings. These are controlled simulations with four aircraft, two headings and prescribed winds. The target describes these eight cases, not the frequency of real traffic.
 
-At 20 draws the closest endpoint beat velocity on 60.4\% of May windows, but the lowest path error beat it on only 28.9\%. Neither hindsight minimum selects a path at issue.
-
-The three-choice run reused pair advice and changed the analyst prompt. I would repeat both budgets on fresh profiles, varying the budget for every role. Validation on recorded traffic needs independent, precisely timed positions~\cite{nats}.
-
-A fixed pair with signed error $d$ gains a third case with deviation $u$ from the panel mean. Its new loss is $|2d+u|/3$. Thus even a diverse addition can worsen a close estimate. This identity describes the random-addition control. The analyst could replace the entire pair.
+The two recorded Atlantic boundaries share Shanwick, and the next report determined the query time. Prospective validation requires independent, precisely timed positions~\cite{nats}. In the Bay Area a pooled radius missed many turns. The path minima use hindsight, so neither metric identifies which path to choose at issue. The trial covers four test dates and a single calibration day.
 
 \section{Contributions and reproducibility}
 \begin{center}
@@ -253,15 +266,15 @@ Component & Starting point & Project contribution \\
 Forecast methods & FlowATC and velocity extrapolation & Independent Bay Area fit and matched Atlantic residual tests \\
 Recorded transfer & OpenSky ADS-C and historical airspace geometry & Transfer and fixed-time verification \\
 Simulation & Bluebird \texttt{d25de6c} & Matched cadence and report-age tests \\
-Research agents & OpenAI models, Agents SDK and local scores & Memory, map review and selection-budget tests \\
+Research agents & OpenAI models, Agents SDK and local scores & Memory, map review and weighting tests \\
 \bottomrule
 \end{tabular}
 \end{minipage}
 \end{center}
-The repository records the sources in Table~\ref{tab:contribution}. Its offline check recomputes interactions from four error cells and enumerates all subsets using archived decisions.
+The archive for Table~\ref{tab:contribution} includes 628 completed calls (estimated cost \$1.46). Its offline check reconstructs each interaction and enumerates the subsets.
 
 \section{Conclusion}
-Which correction worked best in the Atlantic depended on how I estimated velocity. In the Bay Area, flow improved the two-minute distribution at both centers, yet its regions often missed turns. In Bluebird, exact geometry corrected false intersections. In both budget tests, the only improvement from a second reading came when the analyst included both directions. I would first compare a new advisor with a rule that samples both flight directions, then ask which ambiguous cases still benefit from review.
+In recorded Atlantic traffic, the velocity estimate reversed the ranking of the two forecast corrections. In Bluebird, changing how I combined the same three flights mattered more than a second map reading. I would test direction weighting against geometric selection on larger menus where flights on the same heading follow more varied routes.
 
 \clearpage
 {\raggedright
@@ -282,6 +295,8 @@ Which correction worked best in the Atlantic depended on how I estimated velocit
 \bibitem{experience} J. Andriu\v{s}kevi\v{c}ius and J. Sun. Automatic Control With Human-Like Reasoning: Exploring Language Model Embodied Air Traffic Agents. \href{https://arxiv.org/abs/2409.09717}{SESAR Innovation Days}, 2024.
 \bibitem{kim} Y. Kim et al. Towards a Science of Scaling Agent Systems. \href{https://arxiv.org/abs/2512.08296v3}{arXiv:2512.08296v3}, 2026.
 \bibitem{neyman} J. Neyman. On the Two Different Aspects of the Representative Method: The Method of Stratified Sampling and the Method of Purposive Selection. \href{https://doi.org/10.1111/j.2397-2335.1934.tb04184.x}{Journal of the Royal Statistical Society}, 97(4):558--606, 1934.
+\bibitem{little} R. J. A. Little. Bayes, buttressed by design-based ideas, is the best overarching paradigm for sample survey inference. \href{https://www150.statcan.gc.ca/n1/pub/12-001-x/2022002/article/00001-eng.htm}{Survey Methodology}, 48(2), 2022.
+\bibitem{medoids} E. Schubert and P. J. Rousseeuw. Faster k-Medoids Clustering: Improving the PAM, CLARA, and CLARANS Algorithms. \href{https://arxiv.org/abs/1810.05691}{arXiv:1810.05691}, 2018.
 \end{thebibliography}
 }
 

@@ -4,6 +4,9 @@
 
 | SUBSTANTIVE | What to inspect | PROCEDURAL |
 |---|---|---|
+| [Fresh profiles](forecast_agents/budget_profiles.py) · [issue and outcome gates](forecast_agents/budget_inputs.py) | Rebuild the 24 simulated profiles, verify equal pre-issue tracks and require frozen choices before releasing future positions. | [Failure recovery](forecast_agents/budget_recovery.py) |
+| [Agent choices](forecast_agents/budget_decisions.py) · [weights](forecast_agents/budget_estimators.py) | Trace a selection from ordered maps and proposals to direction, wind, joint and geometric weights. | [Estimator tests](forecast_agents/test_budget_estimators.py) |
+| [Profile comparisons](forecast_agents/budget_evaluation.py) · [independent audit](forecast_agents/check_weighting.py) · [receipt and geometry audit](forecast_agents/budget_receipts.py) | Reconstruct signed effects, verify every live decision, and resample profiles within each site and composition. | [Scoring tests](forecast_agents/test_budget_evaluation.py) |
 | [Atlantic comparison](scripts/score_oceanic_center_factorial.py) · [fit variation](scripts/atlantic_fit_variation.py) | Cross the two velocity estimates with empirical errors and conditional flow. | [Smoke test](scripts/smoke_north_atlantic.py) |
 | [Training](scripts/benchmark_sfo_flow_tiny.py) · [native scoring](scripts/score_sfo_flow_tiny.py) | Block-causal attention, noise-to-future training, nested integration and horizontal errors. | [Archive acquisition](scripts/acquire_sfo_independent_adsb.py) |
 | [Windows](scripts/prepare_sfo_independent_windows.py) · [matched endpoint scoring](scripts/score_sfo_matched.py) | Geofence, aircraft and date split, interpolation and scoring on identical verified positions. | [Results text](scripts/report_sfo_matched.py) |

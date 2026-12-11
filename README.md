@@ -1,4 +1,4 @@
-# Forecasting Aircraft Positions Across North Atlantic Airspace Boundaries
+# North Atlantic Aircraft Forecasting and Multi-Agent Scenario Selection
 
 [Read the paper](report/north_atlantic/Venkatesan_report.pdf) · [Manuscript source](report/north_atlantic/Venkatesan_report.tex) · [LaTeX source and figures](report/north_atlantic/Venkatesan_report.zip) · [Contributions](CONTRIBUTIONS.md)
 
@@ -30,8 +30,24 @@ python scripts/atlantic_fit_variation.py
 - **Table 1.** The Atlantic scorer retrains compact flow on CPU at seeds 17, 29 and 41. The second command above measures variation between these fits.
 - **Table 2.** The first command reads all 56,478 independent May test windows from saved score batches. The 20-draw minima are 3,489.5 m path error and 4,113.0 m final error. April entries are transcribed from [FlowATC Table 3](https://arxiv.org/html/2609.16528v1). The [independent model](outputs/forecast_pilot/sfo_anchor_v1/protocol.md) uses a smaller training budget. The [recorded May inputs](outputs/forecast_pilot/sfo_independent_v1/data_protocol.md) come from adsb.lol contributors via adsb.exposed under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). The seven filtered archives, queries and receipts are included under that license.
 - **Table 3.** The [Bluebird cadence study](outputs/forecast_pilot/oceanic_twin_cadence_v1/REPORT.md) uses simulator outcomes at fixed times. See the [pinned simulator version](requirements-bluebird.txt).
-- **Table 4.** The first command recomputes the effect of a longer reporting gap on turns, then scores all 28 pairs and 56 triplets for each of eight profiles. The same selective review policy yielded 42.2 and 97.0 m respectively. The [retrospective comparison](outputs/forecast_pilot/atlantic_three_scenario_v1/REPORT.md) reuses original specialist advice. This loss measures how closely a selected subset estimates the full-panel effect.
+- **Table 4.** [Fresh weighting experiment](outputs/forecast_pilot/atlantic_weighting_v1/REPORT.md) · [Geometric and statistical derivations](docs/SCENARIO_GEOMETRY.md). The check reconstructs the signed effect for all eight aircraft–wind combinations in each of 24 new profiles. It independently checks selections, weights and the frozen statistical rule at each tested budget. The [earlier two-versus-three comparison](outputs/forecast_pilot/atlantic_three_scenario_v1/REPORT.md) now supplies development evidence.
 - **Table 5.** [Contributions and attribution](CONTRIBUTIONS.md) and [code reading index](CODE_INDEX.md).
+
+### Verify the selection experiment offline
+
+From the root with the same requirements, run:
+
+```sh
+python -m forecast_agents.budget_receipts
+python -m forecast_agents.check_weighting
+python -m unittest forecast_agents.test_budget_estimators forecast_agents.test_budget_evaluation
+```
+
+To regenerate all results, including 10,000 paired bootstrap resamples, run `python -m forecast_agents.budget_evaluation` on a working copy. This writes the fresh study's results and Markdown report. [Protocol](outputs/forecast_pilot/atlantic_weighting_v1/protocol.json) · [Development controls](outputs/forecast_pilot/atlantic_weighting_v1/estimator_protocol.json) · [Audited measurements](outputs/forecast_pilot/atlantic_weighting_v1/decision_audit.json).
+
+For the complete prompt and image replay, install the pinned visual dependencies in a separate Python 3.12 environment and run `python -m forecast_agents.budget_decisions replay`. The archived model replies are reused without a key. The replay validates message text, schemas, exact image bytes, model settings and choices. The two decision rounds share fixed issue-time map readings. Model calls are stochastic, so new calls can give different answers.
+
+The full simulator check uses the [pinned Bluebird environment](requirements-bluebird.txt). Point `BLUEBIRD_PYTHON` to its Python executable. In the visual environment run `python -m forecast_agents.budget_inputs verify` and `python -m forecast_agents.budget_inputs outcomes --workers 3 --freeze-sha256 HASH`, substituting the `seal_sha256` field printed by the receipt audit. The command compares the recorded choices and complete issue-time prefixes before accepting results. The source grid fixes speeds, start distances, levels and seeds. The decision runner refuses new dispatch on an unblinded study.
 
 ### Rebuild the May inputs and rerun the endpoint experiment
 
