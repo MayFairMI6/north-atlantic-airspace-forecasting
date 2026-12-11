@@ -12,13 +12,14 @@
 \maketitle
 
 \begin{abstract}
-I tested forecasts fitted at Gander--Shanwick on recorded positions at Santa Maria--Shanwick. Both residual methods had lower error around the two-report velocity estimate. Resampling historical errors outperformed compact conditional flow at that center, and their mean ranking reversed at the three-report center. This interaction persisted under resampling by aircraft and date. Sparse observations limited verification at independently scheduled times. In fixed-clock Bluebird simulations, the best point forecast often differed from the best distribution. Verified development results changed some agent decisions without improving mean scenario-selection accuracy. Both map readers passed the ordered-frame test. On new profiles, the analyst sought advice on every optional turn and map advice gave no average selection gain over numerical evidence.
+When aircraft reports are sparse, which forecast errors can a researcher anticipate, and which flights should a small simulation study include? I adapted FlowATC to forecast positions near North Atlantic airspace boundaries. On 1,286 recorded windows, the choice of velocity estimate reversed the ranking of conditional flow and historical error resampling. A separate Bay Area experiment tested how far that finding travels. In Bluebird, I asked specialists to select scenarios before seeing outcomes. Additional visual advice changed one of eight selections at each budget. The analyst's pairs came closer than its triplets to the average effect of a reporting gap on a turn. Random selection showed the opposite pattern.
 \end{abstract}
 
-\section{Motivation}
-A researcher following an aircraft toward an oceanic boundary can observe its position at successive reports. Where was it between them, and how much airspace should a forecast region cover? Xapelli et al. documented the sparse ocean coverage of crowdsourced ground receivers and showed how satellite contract reports extend the public research record~\cite{xapelli,opensky15}. FlowATC showed how to draw plausible future paths from irregular observations in the San Francisco Bay Area~\cite{flowatc}. That result leaves open whether the spread learned at one oceanic boundary remains useful at another. I tested that question on recorded traffic, scoring both where each forecast placed the aircraft and how much area its region occupied.
+\section{Introduction and research question}
+How accurately can a model fitted at one oceanic boundary locate an aircraft at another at the time of its next report? And when only a few simulated flights can be examined, can specialist agents select cases that capture the effect of missing reports on a turn? I test both questions by measuring errors against positions hidden from the forecaster and the agents.
 
-Gaps in the archive also affect which forecasts a researcher can verify. Bluebird provides a second setting in which the aircraft's trajectory is known between reports and the observation schedule can be varied~\cite{bluebird}. This raises a question about the choice of simulations themselves. Andriu\v{s}kevi\v{c}ius and Sun used an experience library to guide an agent solving simulated traffic conflicts~\cite{experience}. Here the decision comes before the simulation. I tested whether retrieving verified earlier experiments helps specialists choose a flight that represents the range of outcomes in a new scenario panel.
+\paragraph{Related work.}
+Xapelli et al. showed how satellite reports extend coverage over oceans where ground receivers are sparse~\cite{xapelli,opensky15}. FlowATC generates paths from irregular Bay Area observations~\cite{flowatc}. I use its learning objective at a different scale, where three successive reports may span minutes. Bluebird supplies a known aircraft position between reports~\cite{bluebird}. Andriu\v{s}kevi\v{c}ius and Sun retrieved experience to resolve traffic conflicts~\cite{experience}. I test retrieval earlier in the process, when researchers choose which experiments to run.
 
 \section{Forecast methods}
 \subsection{From FlowATC trajectories to one endpoint}
@@ -33,7 +34,7 @@ Let $c_j=h\mathbf{v}_j$ denote the endpoint obtained by extending the velocity e
 For center $c_j$, each source flight contributes the velocity error $(\mathbf{y}-c_j)/h$ to the archive. For a target flight, I sample 32 such errors with replacement, multiply each by its requested horizon and add it to the corresponding extrapolated endpoint. The source residuals are recomputed for each choice of center.
 
 \paragraph{Heading-aligned flow.}
-For the same $c_j$, the network learns the displacement error $\mathbf{y}-c_j$, normalized by a scale fitted to the source residuals. Two 64-unit SiLU layers receive the history, query time, current flow state and synthetic time $\tau$. Given normalized residual $\mathbf{r}$ and $\mathbf{z}\sim\mathcal N(\mathbf{0},I_2)$, the model learns $\mathbf{r}-\mathbf{z}$ at $(1-\tau)\mathbf{z}+\tau\mathbf{r}$ for $\tau$ uniform on $[0,1]$~\cite{lipman}. Each center gets the same training budget of 900 updates per seed. I use seeds 17, 29 and 41, generate 32 endpoints per fit with 20 Euler steps, and restore the residual scale before adding $c_j$.
+For the same $c_j$, the network learns the displacement error $\mathbf{y}-c_j$, divided by the source 75th percentile of residual length, floored at 100 m. I scale report times by 1,800 s and positions by 200 km. Two 64-unit SiLU layers receive the history, query time, current flow state and synthetic time $\tau$. Given normalized residual $\mathbf{r}$ and $\mathbf{z}\sim\mathcal N(\mathbf{0},I_2)$, the model learns $\mathbf{r}-\mathbf{z}$ at $(1-\tau)\mathbf{z}+\tau\mathbf{r}$ for $\tau$ uniform on $[0,1]$~\cite{lipman}. Each fit uses AdamW (step size $10^{-3}$), batches of 64 and 900 updates on CPU. I use seeds 17, 29 and 41, generate 32 endpoints per fit with 20 Euler steps, and restore the residual scale before adding $c_j$.
 
 \subsection{Scoring and calibration}
 For $K$ endpoint draws $\mathbf{z}_k$ and target $\mathbf{y}$, horizontal point error is $\|\bar{\mathbf{z}}-\mathbf{y}\|_2$. The energy score uses the mean target distance less half the mean pairwise distance between draws~\cite{gneiting}:
@@ -46,11 +47,11 @@ Both scores are reported in kilometres. The one-draw constant-velocity forecast 
 
 I set the nominal 80\% horizontal disk radius for each method and fit to the $\lceil 0.8(n+1)\rceil$-th ordered error in $n=73$ development-independent calibration windows~\cite{lei}. Each test disk is centered on that fit's predicted mean, with area $\pi r^2$. I report its empirical hit rate alongside area, averaging the three seed-level evaluations for flow. Coverage and uncertainty on the transferred dataset are empirical. Changing geography or report timing can change the error distribution used to calibrate the disks.
 
-\section{Recorded forecast transfer}
+\section{Recorded transfer experiments}
 \subsection{Source, target, and forecast clock}
 The source fit used 273 Gander--Shanwick windows from July--August 2023 and the source calibration used a later 73-window block, both from the original ADS-C release~\cite{opensky1}. I measured transfer on the Santa Maria--Shanwick segment at $45^\circ$N from $29^\circ$W to $14^\circ$W. Its sampled extent shares Shanwick with the source and changes boundary orientation. The 2025 protocol was committed as \texttt{08cf743} before extracting or scoring target reports. It used the checksum-verified OpenSky ADS-C release 1.5 and a January 16 through April 23 UTC screening interval~\cite{opensky15}.
 
-I grouped reports by aircraft session. Reports met the configured altitude range of 28,500--42,000 ft, and sessions split at gaps above 30 minutes or implied speeds outside 110--380 m/s. I issued a forecast at the first qualifying three-report history within 180 km of the boundary, with all three positions on the same side and moving toward it. The next eligible report supplied both the observed position and, retrospectively, the elapsed time given to each method. The cohort spanned 74 dates; aircraft identifiers could recur across dates.
+I grouped reports by aircraft session. Reports met the configured altitude range of 28,500--42,000 ft, and sessions split at gaps above 30 minutes or implied speeds outside 110--380 m/s. I issued a forecast at the first qualifying three-report history within 180 km of the boundary, with all three positions on the same side and moving toward it. The next eligible report supplied both the observed position and, retrospectively, the elapsed time given to each method. The median lead was 6.57 minutes. Aircraft could recur across the 74 issue dates.
 
 \begin{table}[t]
 \centering
@@ -76,33 +77,38 @@ Conditional flow & 7.08 & 5.56 & 94.6 & 1,832 \\
 \end{table}
 
 \subsection{Results and representation}
-At the two-report center, flow's mean point error exceeded resampling's by 0.62 km (paired 95\% issue-day interval 0.44 to 0.79 km). At the three-report center, flow's mean error was 0.45 km lower (0.13 to 0.78 km). Changing centers shifted the flow-minus-resampling difference by $-1.07$ km ($-1.36$ to $-0.80$ km). Energy score showed the same reversal. Two-report resampling also gave the smallest mean disk (Table~\ref{tab:observed}). All original forecast draws and scores reproduced exactly.
+At the two-report center, flow's mean point error exceeded resampling's by 0.62 km (paired 95\% issue-day interval 0.44 to 0.79 km). At the three-report center, flow's mean error was 0.45 km lower (0.13 to 0.78 km). Changing centers shifted the flow-minus-resampling difference by $-1.07$ km ($-1.36$ to $-0.80$ km). Energy score showed the same reversal. Two-report resampling also gave the smallest mean disk (Table~\ref{tab:observed}). Across the three fits, sample standard deviations for point error were 0.125 and 0.096 km at the two- and three-report centers. For energy score they were 0.097 and 0.033 km. The intervals above instead resample whole issue days 4,000 times.
 
 Resampling both aircraft and issue days kept the interaction below zero for both scores, although the separate three-report comparison then included zero. The interaction also persisted among the 1,028 windows from aircraft absent from source fitting and calibration.
 
-In an earlier retrospective test, aligning motion with the aircraft's heading improved transfer relative to fixed geographic axes. I froze the heading frame before the 2025 evaluation and used it for every arm of the matched comparison.
+\subsection{Bay Area benchmark against FlowATC}
+I implemented the horizontal displacement metrics of FlowATC Table~3~\cite{flowatc}. The authors' April windows and weights were unavailable. I used separate May 2026 adsb.lol traces within 60 nautical miles of the Bay Area study center~\cite{adsblol}. Aircraft and dates were disjoint across training (May 4 and 7), validation (May 9) and test (May 12--15). Each window contained 43 observed and 43 future reports. The median future span was 159 seconds. Constant velocity extended the last broadcast velocity to each recorded query time.
 
-Recorded crossings fall between the last origin-side report and the first destination-side report. Over the crossing times compatible with those brackets, the two-report linear predictor had lower mean absolute timing error than the three-report predictor. Controller handoffs require separate records.
-
-\section{Independent fixed-horizon feasibility}
-For a forecast whose target time is chosen at issue, I screened the two shared boundaries in the six-area study overlay that involve neither source authority. These were New York Oceanic East--Santa Maria and Reykjavik--Bod\o{}. The archive screen covered October 2023 through April 2025. The frozen evaluation required at least 50 eligible windows on at least five issue days for a given boundary and horizon.
-
-I accepted an exact-time position or geodesic interpolation between consecutive post-issue reports at most 120 s apart, within the same session and date block. Neither boundary reached the eligibility threshold (Table~\ref{tab:eligibility}). At New York Oceanic East--Santa Maria, the archive often placed reports on both sides of the scheduled target time, but usually too far apart to verify the intervening position. Widening the allowable gap would make the target depend more heavily on the assumed flight path. I therefore kept the original timing rule and used simulation to study fixed-horizon behavior.
+I trained one five-block, four-head Transformer (width 128, seed 42) on 51,916 windows using standardized position and velocity, block-causal attention and 2,000 AdamW updates (batch 32, peak rate $10^{-4}$) on an Apple M5 Pro GPU. I integrated 20 noise draws for 20 Euler steps each. For each window I minimized the path-average and final horizontal distances separately over nested draws (Table~\ref{tab:bay}). These minima use hindsight. A single draw had higher error than constant velocity on both measures. At 20 draws, final error fell by 38.4\% while path error rose by 36.2\% relative to velocity. The direction of each difference held on all four dates. The published model improved both measures. Differences in sampling and training budget limit direct comparison.
 
 \begin{table}[t]
 \centering
-\caption{Eligible fixed-horizon windows from recorded traffic. Each horizon requires 50 windows on at least five issue days. New York East denotes New York Oceanic East.}
-\label{tab:eligibility}
+\caption{Horizontal errors in metres. April values come from FlowATC Table~3 (63,016 windows)~\cite{flowatc}. May uses 56,478 overlapping windows from 907 held-out aircraft. Path averages distances over 43 times. Final uses the last time.}
+\label{tab:bay}
 \small
-\begin{tabular}{@{}lrrr@{}}
+\begin{tabular}{@{}lrrrr@{}}
 \toprule
-Boundary & $+5$ min & $+10$ min & $+15$ min \\
+& \multicolumn{2}{c}{April, published} & \multicolumn{2}{c}{May, this study}\\
+Forecast & Path & Final & Path & Final \\
 \midrule
-New York East--Santa Maria & 1 & 10 & 3 \\
-Reykjavik--Bod\o{} & 0 & 0 & 2 \\
+Constant velocity & 1,343.6 & 3,480.2 & 2,562.2 & 6,674.1 \\
+Flow Tiny, one draw & 1,313.5 & 3,147.7 & 9,965.3 & 15,308.2 \\
+Best of five & 614.5 & 1,302.7 & 5,289.3 & 7,525.8 \\
+Best of twenty & 390.5 & 686.1 & 3,489.5 & 4,113.0 \\
 \bottomrule
 \end{tabular}
 \end{table}
+
+\paragraph{Does the Atlantic reversal recur?}
+I separately refit the six endpoint methods on 27,482 Bay Area windows and calibrated on 6,139. At 120 seconds, 57 test endpoints were exact and 30,432 used interpolation across gaps of at most 12 seconds. Pooling 32 draws per seed, flow improved energy score over resampling by 340 m at the two-report center and 418 m at the three-report center. The ranking held with equal weight per aircraft. At the three-report center, flow reduced mean position error from 4.266 to 3.754 km, with a 25.95 km$^2$ smaller disk. Coverage fell by 0.18 percentage points across windows and 1.42 points when weighting aircraft equally. I classified turns after scoring by summing the absolute heading changes between three successive 40-second displacements. At $30^\circ$ or more, three-report flow cut point error from 7.545 to 5.797 km relative to its velocity baseline. All six nominal 80\% regions undercovered turns (47.8--54.9\%).
+
+\subsection{Why simulate a scheduled forecast?}
+At two boundaries sharing neither source region, I sought a recorded target exactly ten minutes after issue or a pair of post-issue positions bracketing it by at most 120 seconds. From October 2023 to April 2025, New York Oceanic East--Santa Maria yielded ten eligible windows and Reykjavik--Bod\o{} yielded none. Both fell below 50 windows across five days. Simulation lets me fix the forecast clock and observe the target directly.
 
 \section{Controlled forecasts in Bluebird}
 \begin{figure*}[t]
@@ -113,9 +119,7 @@ Reykjavik--Bod\o{} & 0 & 0 & 2 \\
 \end{figure*}
 
 \subsection{Cadence at a fixed issue time}
-Bluebird provides time-synchronized simulated trajectories~\cite{bluebird}. I scripted eight route, starting-distance, and speed profiles at each of Gander--Shanwick and New York Oceanic East--Santa Maria. Each ran with steady wind and paired seeded gusts and contained four aircraft. The forecasts issued at minute 20. The latest report was always at issue, and three positions were sampled at one-, five-, or ten-minute spacing. The scorer read the exact simulator positions at $+5$, $+10$, and $+15$ minutes. All fitting, empirical resampling and disk calibration used the original recorded Gander--Shanwick blocks. The design produced 32 simulator runs and 1,152 matched windows, with 64 windows per boundary, cadence and horizon. The same aircraft and underlying trajectories recur across cadences and horizons.
-
-In the cadence experiment, constant velocity most often had the smallest point error, while flow most often had the lowest energy score. Table~\ref{tab:sim} shows how the two rankings can arise on the same flights. The velocity extrapolation located the aircraft more accurately on average, while the flow draws better described the range of possible endpoints. At the same ten-minute horizon, wider spacing between reports reduced flow's disk coverage without changing its mean area. The accompanying change in point error varied across profiles, including its direction.
+I scripted eight flight profiles at each of Gander--Shanwick and New York Oceanic East--Santa Maria. Each contained four aircraft and ran under steady wind and seeded gusts. At minute 20 the latest position was current. I varied the spacing of three reports (1, 5 or 10 minutes) and scored exact positions 5, 10 and 15 minutes ahead. The 32 runs yielded 1,152 overlapping windows. I kept the Atlantic fits and radii fixed. In Table~\ref{tab:sim}, extrapolation gives the closest point while flow gives the lowest energy score.
 
 \begin{table}[t]
 \centering
@@ -140,17 +144,15 @@ I then held the five-minute spacing and minute-20 issue fixed while withholding 
 With older reports, flow's mean horizontal error increased even as its error in distance perpendicular to the boundary decreased. An aircraft can be close to its predicted distance from the boundary and still be far from the predicted position along that boundary. Figure~\ref{fig:case} shows one missed endpoint, with the observed simulator endpoint outside the forecast disk. The boundary outlines come from the published geometry and the aircraft positions from Bluebird.
 
 \section{Agents for experimental decisions}
-\subsection{From evidence audit to specialist decisions}
-In the initial evidence audit, a three-agent team and a single GPT-6 Luna agent passed every structured check on the tested profiles, including the holdouts. The team took longer. Both workflows used the same evidence order, lookup tools and spending limit.
-
-I then gave the specialists control over the experiment. An airspace specialist chose the boundary, aircraft and wind. A surveillance specialist independently chose the long-gap threshold. Their analyst read both proposals, challenged a specialist if needed, and selected a loss and any sensitivity check before seeing outcomes. A single agent and a fixed protocol supplied comparators. Holding tools and model constant follows Kim et al.'s approach to evaluating coordination~\cite{kim}. Because the earlier specialists could select different metrics and scenarios, their results describe different experiments. The paired test below holds the selection task fixed.
+\subsection{Agent orchestration and decision flow}
+The airspace and surveillance specialists propose candidates independently, considering geometry and report timing respectively. A lead analyst sees both proposals and commits a choice before the scorer reveals outcomes. Following Kim et al.~\cite{kim}, I hold evidence and tools fixed within a comparison. For map decisions the analyst can receive a visual specialist's reading through the OpenAI Agents SDK. Python computes exact intersections and all forecast scores.
 
 \paragraph{Verified external memory.}
-All roles use the same frozen model and retrieve reviewed sources. Initial proposals are private until the analyst receives both. A separate experience store admits development results only after an independent process reproduces them. It is read-only during testing. Reusing a cached API response adds no experimental finding to memory.
+In the memory experiment all three roles use frozen GPT-6 Luna and retrieve reviewed sources. Initial proposals are private until the analyst receives both. A separate experience store admits development results only after an independent process reproduces them. It is read-only during testing. Reusing a cached API response adds no experimental finding to memory.
 
 \subsection{Paired memory ablation}
 \label{sec:memory}
-I froze an eight-profile experiment to test whether those records improve scenario selection. The cases use fresh Bluebird routes, speeds and starting distances, with four profiles at each of the two simulated boundaries. For each profile, the same specialist team chose one of eight scenarios defined by aircraft and wind condition. I ran the team twice with identical model settings, prompts, menu order, and four reviewed sources per role. In one run I also supplied three verified results from earlier development experiments. Within each arm, the airspace and surveillance specialists independently nominated one candidate. The analyst received both proposals, directed one challenge back to a specialist, read the reply and committed one candidate. The runner froze all 16 choices before it computed any candidate outcomes.
+On eight new Bluebird profiles, four per boundary, I offered four aircraft under two winds. Both teams read the same four sources per role. One also received three verified development results. Each specialist nominated one case. The analyst challenged one specialist, read its reply and chose one case. I sealed all 16 choices before computing outcomes.
 
 \paragraph{Forecast interaction.}
 For every candidate I scored heading-aligned flow on a matched straight and 20-degree turning route. They used the same pre-issue track and identical report schedules. Each uses three positions with the newest at issue minute 25 and scores the target at minute 35. Each profile supplies eight matched pairs of typical-gap and long-gap histories drawn from recorded Gander--Shanwick development times. The typical band is the 40th--60th percentile, the long-gap group is the upper quartile, and the preceding intervals of a matched pair differ by at most 30 s. Thus the treatments change the interval ending at issue while holding report age constant. The signed interaction in kilometre-valued horizontal error is
@@ -161,33 +163,15 @@ For every candidate I scored heading-aligned flow on a matched straight and 20-d
 A positive interaction means the change associated with the long gap is larger on the turning route. The engine averages forecast errors within each route and gap condition. Recorded times define the reports. The tracks and endpoint positions come from simulation.
 
 \paragraph{Selection loss.}
-For each profile $i$, the reference $\bar\Delta_i$ is the equally weighted mean of the eight candidate interactions. The loss for selecting candidate $c$ is $|\Delta_{ic}-\bar\Delta_i|$. The equal weights define the simulator panel target. The lower the loss, the closer the candidate is to that mean. This measures a decision about which simulation to run. Each profile contributes one paired comparison, regardless of how many forecasts went into its reference. The prespecified advantage criterion required a lower mean loss with memory and a two-sided exact sign-test $p<0.05$ across non-ties.
+Let $S_i$ contain the selected cases for profile $i$. I measure how closely their mean interaction estimates the equally weighted mean over all eight:
+\[
+ L_i=\left|\frac{1}{|S_i|}\sum_{c\in S_i}\Delta_{ic}
+            -\frac{1}{8}\sum_{c=1}^8\Delta_{ic}\right|.
+\]
+The unit of comparison is a profile. The loss measures error in the estimated effect of a longer gap, not aircraft position error.
 
-\begin{table}[t]
-\centering
-\caption{Effect of access to past results on scenario selection. On each Bluebird profile, both runs of the same team chose from the same aircraft and wind combinations. Lower loss means the choice was closer to the full panel mean.}
-\label{tab:ablation}
-\small
-\begin{tabular}{@{}lr@{}}
-\toprule
-Evidence available to specialists & Mean loss (km) \\
-\midrule
-Reviewed sources only & 0.30378 \\
-Reviewed sources and verified past results & 0.30541 \\
-\midrule
-Comparison & Value \\
-\midrule
-Change after adding past results (km) & $+0.00163$ \\
-Memory improved / worsened / tied & 1 / 2 / 5 \\
-Exact sign test (two-sided, three non-ties) & $p=1.00$ \\
-Uniform random choice, expected loss (km) & 0.30236 \\
-Best in hindsight, mean loss (km) & 0.26045 \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\paragraph{Measured decisions.}
-Every final explanation in the experience arm cited a development finding. Reading that finding sometimes changed the aircraft choice, but both teams selected steady wind on every profile even though gust scenarios made up half of each panel. Neither team beat the expected loss of a uniform draw on these menus (Table~\ref{tab:ablation}). The comparison did not establish a selection advantage from verified memory. The small number of differing decisions also limits what it can say about the size of a possible benefit.
+\paragraph{Memory result.}
+With one choice, mean loss rose from 303.8 to 305.4 m after retrieval. One profile improved, two worsened and five tied (two-sided sign test on non-ties, $p=1$). Both teams always chose steady wind. Neither beat the 302.4 m expected loss of uniform selection. Consulting past results changed some recommendations without broadening wind coverage.
 
 \subsection{Reading pre-issue forecast maps}
 \label{sec:maps}
@@ -200,14 +184,14 @@ From the issue frame alone, Luna placed NAT6906 west of the meridian (Fig.~\ref{
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=.94\textwidth]{visual_issue_frame.png}
+\includegraphics[width=.63\textwidth]{visual_issue_frame.png}
 \caption{Bluebird simulation, Gander--Shanwick. The issue frame from case V11 shows the latest position of NAT6906 east of the dashed boundary. The three outlines are forecasts, and the actual future position is withheld. The source archive includes the two earlier frames that precede this view.}
 \label{fig:visualreader}
 \end{figure*}
 
 \subsection{Using map readings to select simulations}
 \label{sec:consultation}
-Each of 12 fresh Bluebird profiles supplied eight aircraft--wind combinations. The analyst selected two to estimate the full-panel mean gap-by-turn interaction (Section~\ref{sec:memory}). I scored the absolute difference between the two means.
+Each of 12 fresh Bluebird profiles supplied eight aircraft--wind combinations. The analyst selected two to estimate the full-panel mean gap-by-turn interaction (Section~\ref{sec:memory}). I scored the absolute difference between the two means and compared it with a wind-stratified draw~\cite{neyman}.
 
 Within each of two rounds, all four conditions shared the initial specialist proposals. A Luna analyst could call a Luna advisor through the OpenAI Agents SDK before committing. I crossed mandatory or optional advice with three ordered maps per wind or their numerical values. The last map, at minute 25, added forecast regions. I froze all 96 decisions before revealing the minute-35 positions, then averaged both rounds within each profile.
 
@@ -215,12 +199,45 @@ The analyst consulted on all optional turns. Maps and numbers each gave lower lo
 
 The advisor correctly cited every boundary side and distance trend it mentioned from maps. Only 27 of its 49 intersection claims were correct. All 22 errors described a region crossing the meridian when it fell short. With numbers, 26 of 27 intersection claims were correct. Because the advisor chose its claims, these fractions describe its replies on the tested menus.
 
-\section{Discussion and reproduction}
-The observed source and target boundaries share Shanwick. Crossing the methods isolates their differences on a previously scored cohort. Whether the interaction persists at a wholly independent boundary remains open. Each underlying simulator flight also recurs across timing conditions, and each agent panel scores both decisions.
+\subsection{Selective visual review}
+For a meridian at easting $b$, a forecast region centered at easting $c$ with eastward radius $a$ has signed clearance $g=|c-b|-a$. A nonpositive value means the region touches or overlaps the line. An overlap describes forecast uncertainty. The aircraft may still remain on its original side.
 
-\paragraph{Reproduction.}
-The source archive includes runnable code and inputs for the matched-center comparison. Its \texttt{README.md} links each results section to its protocols, evidence files and reproduction commands.
+I chose eight further profiles with both intersections and separations. At each boundary I took the two profiles closest to tangency and the two farthest away, ranked by minimum absolute clearance in pixels. Luna read all 64 regions and found all 29 intersections but added three false ones. I requested an independent Astra reading if Luna disagreed with the geometry or the absolute clearance was within half the combined stroke widths plus one pixel. Two profiles qualified. Both readers made the same three errors. Both final analysts received the exact geometry and correctly classified all regions. Only the selective analyst received Astra's recommendation.
 
+\subsection{Ablation: two or three choices}
+Two choices allow a contrast across winds. A third can add an opposite direction while keeping one aircraft under both winds. I compared each budget with uniform selection by enumerating every distinct set. After the original pair experiment, I asked Luna to select three jointly from the same eight menus. It could replace every earlier suggestion. I reused the issue-time maps, initial pair proposals, routing decisions and specialist replies. The analysts saw no realized errors. For six profiles that triggered no review, each budget used a shared decision across policies.
+
+\begin{table}[t]
+\centering
+\caption{Mean selection loss $L_i$ in metres over eight Bluebird profiles. Lower values indicate a closer estimate of the panel's gap-by-turn effect. The random estimates average over 28 pairs or 56 triplets per profile.}
+\label{tab:budget}
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Selection policy & Two of eight & Three of eight \\
+\midrule
+Uniform random & 143.9 & 135.3 \\
+Luna analyst and first reader & 89.4 & 129.0 \\
+With selective Astra review & 42.2 & 97.0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In Table~\ref{tab:budget}, a larger random set helped on average. The analyst's pairs performed better than its triplets. At either budget, review changed only one Gander--Shanwick selection. The initial triplet included only westbound aircraft. Replacing one gust case with an eastbound flight reduced loss from 371.1 to 114.5 m on that profile. Across eight profiles, the mean reduction was 32.1 m (exploratory 95\% interval 0--96.2 m, resampling profiles within boundary). Seven ties leave little evidence of a general review benefit.
+
+\paragraph{What the third choice bought.}
+The selective triplets covered both winds and flight directions on all eight menus. Only one included the same aircraft under both winds. The recommendations therefore gave the analyst geographic variety more often than a matched wind comparison. Adding a uniformly random third case to the original reviewed pair would have averaged 111.1 m loss. Choosing three jointly lowered that figure to 97.0 m, yet the original pair alone averaged 42.2 m. A case can add diversity and still move a small set's mean away from the target.
+
+\section{Limitations and failure analysis}
+The two recorded Atlantic boundaries share Shanwick and the next report determines the query time. Sparse observations leave uncertainty about turns between reports. The Bay Area check spans four test days and a single calibration day. A pooled radius can cover many straight flights while missing turns. Future tests could condition the radius on heading changes measured before issue and check coverage on later dates.
+
+At 20 draws the closest endpoint beat velocity on 60.4\% of May windows, but the lowest path error beat it on only 28.9\%. Neither hindsight minimum selects a path at issue.
+
+The three-choice run reused pair advice and changed the analyst prompt. I would repeat both budgets on fresh profiles, varying the budget for every role. Validation on recorded traffic needs independent, precisely timed positions~\cite{nats}.
+
+A fixed pair with signed error $d$ gains a third case with deviation $u$ from the panel mean. Its new loss is $|2d+u|/3$. Thus even a diverse addition can worsen a close estimate. This identity describes the random-addition control. The analyst could replace the entire pair.
+
+\section{Contributions and reproducibility}
 \begin{center}
 \begin{minipage}{\columnwidth}
 \centering
@@ -233,25 +250,18 @@ The source archive includes runnable code and inputs for the matched-center comp
 \toprule
 Component & Starting point & Project contribution \\
 \midrule
-Forecast methods & FlowATC and velocity extrapolation & Matched velocity and residual comparisons \\
-Recorded transfer & OpenSky ADS-C and historical airspace geometry & Source-frozen transfer assessment and independent fixed-horizon label screen \\
-Simulation & Bluebird & Matched cadence and report-age studies at a fixed issue time \\
-Research agents & OpenAI models, Agents SDK and local scores & Blinded scenario choices, verified memory and map-reading comparison \\
+Forecast methods & FlowATC and velocity extrapolation & Independent Bay Area fit and matched Atlantic residual tests \\
+Recorded transfer & OpenSky ADS-C and historical airspace geometry & Transfer and fixed-time verification \\
+Simulation & Bluebird \texttt{d25de6c} & Matched cadence and report-age tests \\
+Research agents & OpenAI models, Agents SDK and local scores & Memory, map review and selection-budget tests \\
 \bottomrule
 \end{tabular}
 \end{minipage}
 \end{center}
-
-\newpage
-\section{Future work}
-\paragraph{Verify a scheduled forecast.}
-Neither independent boundary met the ten-minute verification rule (Table~\ref{tab:eligibility}). A search of historical ADS-B broadcasts~\cite{adsblol} yielded no additional positions matching the original aircraft and target times. NATS documents higher-frequency North Atlantic satellite surveillance~\cite{nats}. With matched access, I would evaluate the frozen methods at times chosen at issue and report the fraction verifiable under the original two-minute interpolation limit.
-
-\paragraph{Verify spatial advice before commitment.}
-The two-choice experiment applied the stratified comparator motivated by the steady-wind bias in Section~\ref{sec:memory}~\cite{neyman}. A next test would give the advisor a geometry check for each claimed intersection, then compare selection accuracy and corrections with and without that tool on unfamiliar boundaries. I would also include cases where the initial proposals agree and a consultation can reasonably be skipped, to test whether advice earns its cost.
+The repository records the sources in Table~\ref{tab:contribution}. Its offline check recomputes interactions from four error cells and enumerates all subsets using archived decisions.
 
 \section{Conclusion}
-The latest two reports with source residual resampling gave the strongest recorded transfer benchmark. The relative advantage changed with the velocity estimate. In Bluebird, scoring both position and uncertainty exposed differences that a single ranking concealed. Ordered reports corrected a map-reading error, yet map advice did not improve average scenario selection over numerical evidence. On these profiles, verifying forecast-region intersections is the more consequential use of geometry.
+Which correction worked best in the Atlantic depended on how I estimated velocity. In the Bay Area, flow improved the two-minute distribution at both centers, yet its regions often missed turns. In Bluebird, exact geometry corrected false intersections. In both budget tests, the only improvement from a second reading came when the analyst included both directions. I would first compare a new advisor with a rule that samples both flight directions, then ask which ambiguous cases still benefit from review.
 
 \clearpage
 {\raggedright
@@ -276,5 +286,5 @@ The latest two reports with source residual resampling gave the strongest record
 }
 
 \section*{AI tool declaration}
-I used Codex and ChatGPT to support implementation, evidence review, drafting and reproduction checks. The separately reported API agents performed the recorded research-workflow roles. The numerical forecasting, simulation and scoring tools supplied positions, draws and scores, with saved inputs and receipts for reproduction.
+I used Codex and ChatGPT to write and debug training and evaluation code, analyze results, edit the manuscript and check reproducibility. Claude assisted with earlier code review and presentation materials. The separately reported API agents performed the recorded research-workflow roles. The numerical forecasting, simulation and scoring tools supplied positions, draws and scores, with saved inputs and receipts for reproduction.
 \end{document}

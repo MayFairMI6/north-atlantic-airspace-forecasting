@@ -9,6 +9,16 @@
 
 [Source articles and data attribution](report/north_atlantic/Venkatesan_report.pdf) · [Source data descriptions](docs/data.md)
 
+## December 11 additions
+
+The starting release was [2407e5b](https://github.com/MayFairMI6/aircraft-video-context-compaction/commit/2407e5bc2511c360e53681a9274ec60bf4df7962). The [Bluebird simulator](https://github.com/project-bluebird/BluebirdATC/tree/d25de6ced993f0e3e1b0a9e07d3b57d9fdd38959) is pinned in requirements-bluebird.txt.
+
+| Component | Origin | Work in this release |
+|---|---|---|
+| Bay Area paths | [FlowATC, Table 3](https://arxiv.org/abs/2609.16528), [adsb.lol](https://www.adsb.lol/docs/open-data/historical) via [adsb.exposed](https://github.com/ClickHouse/adsb.exposed) | Implemented the six-state Transformer locally, trained a May checkpoint and compared nested draw minima against broadcast velocity. Original April weights and split were unavailable. |
+| Fixed two-minute controls | Atlantic six-arm study | Refit at both centers with date- and aircraft-disjoint Bay Area data, then audited interpolation, coverage, and motion strata. |
+| Multi-agent decisions | OpenAI Agents SDK, simulated Bluebird profiles | Built clearance routing, paired review and three-choice selection, recomputed losses from archived responses, and limited future live concurrency. |
+
 ## Earlier project components
 
 # Contributions

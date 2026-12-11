@@ -1,6 +1,6 @@
 # Forecasting Aircraft Positions Across North Atlantic Airspace Boundaries
 
-[Read the paper](report/north_atlantic/Venkatesan_report.pdf) · [Manuscript source](report/north_atlantic/Venkatesan_report.tex) · [Source and evidence bundle](report/north_atlantic/Venkatesan_report.zip) · [Contributions](CONTRIBUTIONS.md)
+[Read the paper](report/north_atlantic/Venkatesan_report.pdf) · [Manuscript source](report/north_atlantic/Venkatesan_report.tex) · [LaTeX source and figures](report/north_atlantic/Venkatesan_report.zip) · [Contributions](CONTRIBUTIONS.md)
 
 This release evaluates oceanic forecasts on recorded aircraft positions, uses the Bluebird simulator to study missing observations, and tests whether specialist agents can choose representative scenarios and interpret changing maps. The current decision task belongs to an aviation researcher selecting simulation scenarios. The study measures forecast errors and agent decisions in controlled tasks; evidence of human decision benefit requires a separate evaluation.
 
@@ -17,6 +17,33 @@ python scripts/score_oceanic_center_factorial.py --output reproduced/center_comp
 ```
 
 The smoke command uses 16 source windows and four target windows. The full command recomputes Table 1 on all 1,286 recorded windows and writes a readable table to `reproduced/center_comparison/REPORT.md`. It checks the archived calibration and test predictions before interpreting the matched comparisons. All inputs for these two commands are included. Both run on CPU without a cluster login or model-provider credentials. The [full comparison](outputs/forecast_pilot/oceanic_center_factorial_v1/REPORT.md) and its [aircraft and date sensitivity analysis](outputs/forecast_pilot/oceanic_center_factorial_v1/audit/REPORT.md) distinguish the effect of velocity estimation from residual modeling.
+
+## Reproduce the benchmark and agent ablation
+
+After the installation above, run these from the repository root. Both use saved numerical results or provider receipts without network access.
+
+```sh
+python scripts/check_release_studies.py
+python scripts/atlantic_fit_variation.py
+```
+
+- **Table 1.** The Atlantic scorer retrains compact flow on CPU at seeds 17, 29 and 41. The second command above measures variation between these fits.
+- **Table 2.** The first command reads all 56,478 independent May test windows from saved score batches. The 20-draw minima are 3,489.5 m path error and 4,113.0 m final error. April entries are transcribed from [FlowATC Table 3](https://arxiv.org/html/2609.16528v1). The [independent model](outputs/forecast_pilot/sfo_anchor_v1/protocol.md) uses a smaller training budget. The [recorded May inputs](outputs/forecast_pilot/sfo_independent_v1/data_protocol.md) come from adsb.lol contributors via adsb.exposed under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). The seven filtered archives, queries and receipts are included under that license.
+- **Table 3.** The [Bluebird cadence study](outputs/forecast_pilot/oceanic_twin_cadence_v1/REPORT.md) uses simulator outcomes at fixed times. See the [pinned simulator version](requirements-bluebird.txt).
+- **Table 4.** The first command recomputes the effect of a longer reporting gap on turns, then scores all 28 pairs and 56 triplets for each of eight profiles. The same selective review policy yielded 42.2 and 97.0 m respectively. The [retrospective comparison](outputs/forecast_pilot/atlantic_three_scenario_v1/REPORT.md) reuses original specialist advice. This loss measures how closely a selected subset estimates the full-panel effect.
+- **Table 5.** [Contributions and attribution](CONTRIBUTIONS.md) and [code reading index](CODE_INDEX.md).
+
+### Rebuild the May inputs and rerun the endpoint experiment
+
+```sh
+python scripts/prepare_sfo_independent_windows.py
+python scripts/audit_sfo_native_scores.py
+python scripts/score_sfo_matched.py --output local-results/bay-area-matched
+python scripts/score_sfo_aircraft_sensitivity.py --directory local-results/bay-area-matched
+python scripts/audit_sfo_matched.py --directory local-results/bay-area-matched
+```
+
+The native audit checks every score row and replays one forecast on CPU for each date. See the [native scoring protocol](outputs/forecast_pilot/sfo_anchor_v1/native_time_scoring_protocol.md) for full accelerator scoring. The May Transformer used an Apple M5 Pro GPU. Compact endpoint fits used CPU. The [two-minute test](outputs/forecast_pilot/sfo_matched_v1/REPORT.md) refits on Bay Area development windows. Its 188 MB draw file is regenerated locally. The archived manifest paths identify the original run. The portable checks resolve files relative to the checkout.
 
 ## Inspect the map and specialist decisions
 
@@ -36,8 +63,8 @@ With the dependencies in `forecast_agents/visual_sdk_requirements.txt` installed
 python -m forecast_agents.verify_visual_study --chronology outputs/forecast_pilot/atlantic_visual_decisions_v1/visual_decisions_chronology.json
 ```
 
-Git recreates file modification times on checkout. The portable verifier uses a hash-bound record of original nanosecond file times to validate decision and scoring order. It compares actual provider receipt completion times with the saved selection freeze, then checks when each outcome panel and the results were saved. This check is local and free. The paper PDF and source ZIP in this branch are byte-identical to the reviewed Downloads files. Use the command above for the portable visual audit.
+Git recreates file modification times on checkout. The portable verifier uses a hash-bound record of original nanosecond file times to validate decision and scoring order. It compares actual provider receipt completion times with the saved selection freeze, then checks when each outcome panel and the results were saved. This check is local and free. Run `python -m forecast_agents.three_scenario_selection replay` in that environment to validate the ten archived analyst replies. The three-choice run reused the prior visual evidence. Live forecast workflows share three local dispatch slots per user across worker processes. Each sequential advisor exchange holds a single slot. Offline checks require no provider key.
 
 The archive folders contain recorded scores and research exchanges. This release omits opaque provider-encrypted fields from older intermediate API logs. The [digest map](docs/archived_response_hashes.json) identifies both versions of each affected file. Comparisons that specifically require the original byte hashes of those intermediate replies require the owner's archived copies. The headline forecasting scorer and the two-stage visual verifier use unchanged evidence.
 
-The submitted simulations and reusable code cite their providers in [the source package](report/north_atlantic/Venkatesan_report.zip). The scientific report comprises six main-text pages and one bibliography/disclosure page.
+Build the paper with `tectonic Venkatesan_report.tex` from `report/north_atlantic`. The scientific report comprises six main-text pages and one bibliography/disclosure page.

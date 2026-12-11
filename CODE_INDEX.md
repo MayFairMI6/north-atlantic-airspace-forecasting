@@ -1,5 +1,16 @@
 # Code index
 
+## December submission reading order
+
+| SUBSTANTIVE | What to inspect | PROCEDURAL |
+|---|---|---|
+| [Atlantic comparison](scripts/score_oceanic_center_factorial.py) · [fit variation](scripts/atlantic_fit_variation.py) | Cross the two velocity estimates with empirical errors and conditional flow. | [Smoke test](scripts/smoke_north_atlantic.py) |
+| [Training](scripts/benchmark_sfo_flow_tiny.py) · [native scoring](scripts/score_sfo_flow_tiny.py) | Block-causal attention, noise-to-future training, nested integration and horizontal errors. | [Archive acquisition](scripts/acquire_sfo_independent_adsb.py) |
+| [Windows](scripts/prepare_sfo_independent_windows.py) · [matched endpoint scoring](scripts/score_sfo_matched.py) | Geofence, aircraft and date split, interpolation and scoring on identical verified positions. | [Results text](scripts/report_sfo_matched.py) |
+| [Visual review](forecast_agents/mixed_panel_routing.py) · [three choices](forecast_agents/three_scenario_selection.py) | Independent proposals, exact clearance, selective advice and hidden outcome separation. | [Local concurrency](forecast_agents/concurrency.py) |
+| [Triplet audit](forecast_agents/audit_three_scenarios.py) · [pair audit](forecast_agents/mixed_panel_archive_check.py) | Enumerate subsets and reconstruct panel losses. | [One-command check](scripts/check_release_studies.py) |
+
+
 **SUBSTANTIVE** code implements a method, experimental control or evaluation used for a study result. **PROCEDURAL** code supports acquisition, packaging, tests or replays. The archived 2D source keeps its original bytes. A separate [annotated reading copy](docs/forecast_flow_pilot_annotated.py) explains the conditioning and integration.
 
 | Classification | Files | Role |
