@@ -1,26 +1,27 @@
 # North Atlantic Aircraft Forecasting and Multi-Agent Scenario Selection
 
-[Read the paper](https://github.com/MayFairMI6/north-atlantic-airspace-forecasting/blob/87be8b6a44014586708a9d5049a1df654a02bda9/report/north_atlantic/Venkatesan_report.pdf) · [Browse the study](https://github.com/MayFairMI6/north-atlantic-airspace-forecasting/tree/submission/atlantic-weighting-2026-12-11) · [Reproduce the results](https://github.com/MayFairMI6/north-atlantic-airspace-forecasting/blob/87be8b6a44014586708a9d5049a1df654a02bda9/docs/REPRODUCING.md)
+[Paper (PDF)](https://github.com/MayFairMI6/north-atlantic-airspace-forecasting/blob/87be8b6a44014586708a9d5049a1df654a02bda9/report/north_atlantic/Venkatesan_report.pdf) · [Full study and data](https://github.com/MayFairMI6/north-atlantic-airspace-forecasting/tree/submission/atlantic-weighting-2026-12-11) · [Helper scripts](helper_scripts/README.md)
 
-An aircraft can turn between two position reports over the Atlantic. How much does that gap affect a forecast? If you can simulate only three flights, which three should you choose?
+An aircraft can turn between two position reports over the Atlantic. I trained a forecaster near the Gander–Shanwick boundary and tested it on 1,286 recorded observation windows farther south at Santa Maria–Shanwick. In Bluebird I could ask a question the recorded flights leave open: how much does a reporting gap matter if an aircraft turns instead of continuing straight?
 
-I trained a forecaster on aircraft approaching the Gander–Shanwick boundary and tested it on 1,286 recorded flight windows farther south, at Santa Maria–Shanwick. I then used Bluebird to compare flights with identical histories up to the forecast time. One continued straight. The other turned.
+The agent experiment asks which flights to simulate when a researcher can examine only three of eight cases. On 24 fresh profiles, weighting the same three choices by the proportion of traffic in each direction reduced the average error in estimating the effect of a reporting gap from **88.50 m to 10.63 m**. A fixed sampling rule reached **10.52 m**. [Results by profile](https://github.com/MayFairMI6/north-atlantic-airspace-forecasting/blob/87be8b6a44014586708a9d5049a1df654a02bda9/outputs/forecast_pilot/atlantic_weighting_v1/REPORT.md)
 
-## Three flights, two estimates
+## Research code
 
-In one test, the analyst picked two eastbound flights and one westbound flight from a menu with equal traffic in each direction. Averaging those choices gave eastbound traffic two-thirds of the weight. Giving each direction half the weight corrected that imbalance.
+| Question | Where to start |
+|---|---|
+| How does the model learn a correction to a velocity forecast? | [Flow-matching training loop](forecasting/run_oceanic_report_forecasts.py) · [Matched Atlantic comparison](forecasting/score_oceanic_center_factorial.py) |
+| How was the model compared with FlowATC? | [Bay Area Transformer](forecasting/benchmark_sfo_flow_tiny.py) · [Trajectory scoring](forecasting/score_sfo_flow_tiny.py) |
+| How are boundary crossings and uncertain map readings handled? | [Bluebird profiles](airspace_geometry/budget_profiles.py) · [Signed clearance](airspace_geometry/clearance_challenge.py) · [Second-reader rule](airspace_geometry/geometry_router.py) |
+| Who picks the cases, and how is their choice judged? | [Agent decisions](scenario_selection/budget_decisions.py) · [Direction and geometry weights](scenario_selection/budget_estimators.py) · [Paired evaluation](scenario_selection/budget_evaluation.py) |
 
-Across 24 new simulated profiles, weighting the same three choices by the actual traffic mix reduced the average error in estimating the effect of a reporting gap from **88.50 m to 10.63 m**. A simple rule that balanced directions when choosing flights achieved **10.52 m**. At this budget, how the flights were combined mattered more than who chose them.
+## Run it
 
-[Selection experiment](https://github.com/MayFairMI6/north-atlantic-airspace-forecasting/blob/87be8b6a44014586708a9d5049a1df654a02bda9/outputs/forecast_pilot/atlantic_weighting_v1/REPORT.md) · [Forecast comparison](https://github.com/MayFairMI6/north-atlantic-airspace-forecasting/blob/87be8b6a44014586708a9d5049a1df654a02bda9/outputs/forecast_pilot/oceanic_center_factorial_v1/REPORT.md) · [Geometry and weighting](https://github.com/MayFairMI6/north-atlantic-airspace-forecasting/blob/87be8b6a44014586708a9d5049a1df654a02bda9/docs/SCENARIO_GEOMETRY.md)
-
-## Run the study
-
-The forecasting code and data are on the study branch. With Python 3.12 on macOS or Linux, run the following to install the dependencies and check the archived results on CPU.
+The folders above contain the research sources. The setup helper assembles them with the pinned environment, archived data and supporting modules in a new directory. From a clone of this repository, use Python 3.12 on macOS or Linux:
 
 ```sh
-git clone --branch submission/atlantic-weighting-2026-12-11 --single-branch https://github.com/MayFairMI6/north-atlantic-airspace-forecasting.git
-cd north-atlantic-airspace-forecasting
+python3.12 helper_scripts/prepare_study.py ../atlantic-study
+cd ../atlantic-study
 python3.12 -m venv .venv
 . .venv/bin/activate
 python -m pip install -r requirements.txt
@@ -28,6 +29,4 @@ python scripts/smoke_north_atlantic.py
 python scripts/check_release_studies.py
 ```
 
-## Earlier work
-
-The files on `main` document an earlier experiment on how a video assistant recalls aircraft and events from previous frames. [Aircraft video study and setup](AIRCRAFT_VIDEO.md)
+Both checks run on CPU using saved data and agent responses. The [reproduction guide](https://github.com/MayFairMI6/north-atlantic-airspace-forecasting/blob/87be8b6a44014586708a9d5049a1df654a02bda9/docs/REPRODUCING.md) also covers retraining and regenerating the simulated flights. The earlier [aircraft video-memory study](https://github.com/MayFairMI6/north-atlantic-airspace-forecasting/blob/archive/aircraft-video/AIRCRAFT_VIDEO.md) has its own archive branch.
