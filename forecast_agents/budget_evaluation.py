@@ -365,7 +365,7 @@ def _failure_diagnostics(rows):
 def _score_profile(out, menu, ratio, features, choices, rounds):
     case_id = menu.case_id
     by_id = {candidate.candidate_id: candidate for candidate in menu.candidates}
-    plans = {budget: estimators.plan_budget(menu, budget, features) for budget in BUDGETS}
+    plans = {budget: estimators.plan_budget(menu, budget, features) for budget in estimators.BUDGETS}
     outcomes = estimators.load_outcomes(out, menu)
     record = {
         "case_id": case_id, "boundary_id": menu.boundary_id, "direction_ratio": ratio,
@@ -375,10 +375,10 @@ def _score_profile(out, menu, ratio, features, choices, rounds):
         "panel_coverage": _coverage(menu.candidates),
         "budgets": {},
     }
-    for budget in BUDGETS:
-        result = estimators.score_budget(plans[budget], outcomes)
+    for budget, plan in plans.items():
+        result = estimators.score_budget(plan, outcomes)
         decisions = {}
-        for repeat in rounds:
+        for repeat in (rounds if budget in BUDGETS else ()):
             decisions[str(repeat)] = {}
             for arm in ARMS:
                 frozen = choices[case_id, budget, repeat, arm]
@@ -442,10 +442,10 @@ def evaluate(out):
                        for weight in WEIGHTS}
             for selector in SELECTORS
         }
-        for budget in BUDGETS
+        for budget in estimators.BUDGETS
     }
     hindsight = {str(budget): 1_000 * fmean(row["budgets"][str(budget)]["hindsight"]["loss_km"] for row in rows)
-                 for budget in BUDGETS}
+                 for budget in estimators.BUDGETS}
     return {
         "analysis": {
             "unit": "m", "target": "Arithmetic mean of the eight signed report-gap-by-turn interactions",
@@ -499,14 +499,14 @@ def report(result):
     first = primary["round_1"]
     rounds = summary["complete_rounds"]
     sections = [
-        "# Direction-weighted scenario selection in the North Atlantic replay",
+        "# Direction-weighted scenario selection in the North Atlantic",
         "",
         "The holdout comprised 24 fresh Bluebird simulation profiles at the Gander–Shanwick and New York–Santa Maria "
         "boundaries. Each boundary contributed eight profiles with a 2:2 eastbound-to-westbound aircraft ratio and two "
         "profiles each with 3:1 and 1:3 ratios. Each aircraft contributed a steady-wind and a gust case to its eight-case "
         "panel. The simulator used report clocks from recorded development histories.",
         "",
-        "The target for each profile was the mean of the eight signed FLOW interactions. Each interaction subtracted the "
+        "The target for each profile was the mean of the eight signed flow interactions. Each interaction subtracted the "
         "straight-flight long-minus-short report-gap error from the corresponding long-minus-short error during a turn. "
         "Forecast errors and selection loss use horizontal distances. Selection loss is the absolute gap between the "
         "subset estimate and the eight-case mean, in metres.",
@@ -695,6 +695,17 @@ def report(result):
         "[Choice freeze](frozen_choices.json) · [Outcome release](outcome_manifest.json) · [Results](results.json)",
         "",
     ])
+    sections.extend(["", "## Exact finite-menu controls", "",
+        "The five- and six-case budgets use statistical controls only. Every value below averages absolute loss over eligible sets before averaging profiles. The geometry selector uses nearest-representative weights.", "",
+        "| Cases | All sets | Uniform (m) | Direction-balanced, equal (m) | Direction-balanced, weighted (m) | Geometry (m) |", 
+        "|---:|---:|---:|---:|---:|---:|"])
+    for k, controls in summary["control_mean_loss_m"].items():
+        count = result["profiles"][0]["budgets"][k]["controls"]["uniform"]["equal"]["subset_count"]
+        sections.append(f"| {k} | {count} | {controls['uniform']['equal']:.2f} | "
+                        f"{controls['direction_balanced']['equal']:.2f} | "
+                        f"{controls['direction_balanced']['direction']:.2f} | "
+                        f"{controls['geometry_kmedoids']['geometry']:.2f} |")
+    sections.extend(["", "[Geometry derivations](../../../docs/SCENARIO_GEOMETRY.md) · [Usage and timing](decision_audit.json)", ""])
     return "\n".join(sections)
 
 

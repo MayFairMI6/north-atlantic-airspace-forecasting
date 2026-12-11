@@ -10,6 +10,7 @@ sys.path.insert(0, str(ROOT))
 
 from audit_sfo_matched import DEFAULT_RESULTS, DEFAULT_SOURCE, audit as audit_matched
 from audit_sfo_native_scores import archived_scores
+from forecast_agents.check_weighting import verify as verify_weighting
 from forecast_agents.audit_three_scenarios import BASE, audit as audit_triplets
 from forecast_agents.mixed_panel_archive_check import recalculate as audit_pairs
 
@@ -20,6 +21,7 @@ def main():
     pairs = audit_pairs(BASE)
     triplets = audit_triplets()
     summary = {
+        'Fresh Bluebird profiles, first round mean loss in metres': verify_weighting(),
         'Bay Area matched 120-second endpoints': matched,
         'Bay Area native-time paths': {
             'held_out_windows': native['windows'],
