@@ -1,0 +1,104 @@
+{
+  "version": 1,
+  "request_id": "weight-v1:budget_santa_maria_03:4:2:surveillance",
+  "request_sha256": "eb32eff15353d38d6c3f29c25f27a13bd6d8707df1f532194503ec81bcadf6da",
+  "request": {
+    "agent_name": "surveillance",
+    "model": "gpt-6-luna",
+    "reasoning_effort": "low",
+    "max_output_tokens": 2048,
+    "prompt_sha256": "161848fa98e81e334fc586b77e31f5ca5621c3556995b91f862238f57c2ac0ab",
+    "instructions_sha256": "cfcda0737838f905afff81a5552ac4b1164c95ade57fcc3aba0bb8d643817399",
+    "output_schema_sha256": "4351a9f8e6199909d06c8db45656b701c857e497d9b8a4022896c4dbf500fb81",
+    "images": []
+  },
+  "runtime": {
+    "openai-agents": "0.26.2",
+    "openai": "3.63.0",
+    "pydantic": "2.14.4"
+  },
+  "pricing_source": "https://developers.openai.com/api/docs/pricing?latest-pricing=standard&latest-pricing-expanded=true",
+  "pricing_verified_on": "2026-12-04",
+  "endpoint": "https://api.openai.com/v1/responses",
+  "service_tier": "default",
+  "status": "completed",
+  "started_at": "2026-12-11T16:26:32.338297+00:00",
+  "provider_calls": [
+    {
+      "sequence": 1,
+      "role": "executor",
+      "status": "completed",
+      "requested_model": "gpt-6-luna",
+      "model": "gpt-6-luna",
+      "reasoning_effort": "low",
+      "max_output_tokens": 2048,
+      "service_tier": "default",
+      "wire_request_sha256": "f790ae86c9cc74f0d0f20656566061af6692f718aa973823dd732ade47ad6e99",
+      "input_images": [],
+      "image_count": 0,
+      "client_request_id": "560f2379-157b-4cd4-8b4e-3e5aeb523e24",
+      "started_at": "2026-12-11T16:26:32.342024+00:00",
+      "token_counts": {
+        "input_tokens": 976,
+        "output_tokens": 339,
+        "total_tokens": 1315,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": 292,
+        "image_input_tokens": null
+      },
+      "estimated_cost_usd": 0.0002671,
+      "elapsed_s": 3.0646,
+      "http_status": 200,
+      "openai_request_id": "req_a79ef9944ea9484d9f879255b29a1318",
+      "response_id": "resp_05b0333897b0d10c016b1c243874f487d2a7c91dbaf080b82b",
+      "cost_nanodollars": 267100,
+      "reason": null,
+      "error_code": null
+    }
+  ],
+  "advisor_calls": [],
+  "output": {
+    "indices": "2457",
+    "rationale": "One case per aircraft and an even split between gusty and steady conditions balances coverage, though it cannot resolve within-aircraft wind differences."
+  },
+  "executor_output": {
+    "indices": "2457",
+    "rationale": "One case per aircraft and an even split between gusty and steady conditions balances coverage, though it cannot resolve within-aircraft wind differences."
+  },
+  "cache_hit": false,
+  "usage": {
+    "calls": 1,
+    "priced_calls": 1,
+    "unpriced_calls": 0,
+    "input_tokens": 976,
+    "output_tokens": 339,
+    "total_tokens": 1315,
+    "cached_input_tokens": 0,
+    "cache_write_tokens": 0,
+    "reasoning_tokens": 292,
+    "image_input_tokens": null,
+    "known_estimated_cost_usd": 0.0002671,
+    "estimated_cost_usd": 0.0002671,
+    "by_model": {
+      "gpt-6-luna": {
+        "calls": 1,
+        "priced_calls": 1,
+        "unpriced_calls": 0,
+        "input_tokens": 976,
+        "output_tokens": 339,
+        "total_tokens": 1315,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": 292,
+        "image_input_tokens": null,
+        "known_estimated_cost_usd": 0.0002671,
+        "estimated_cost_usd": 0.0002671
+      }
+    }
+  },
+  "known_estimated_cost_usd": 0.0002671,
+  "estimated_cost_usd": 0.0002671,
+  "finished_at": "2026-12-11T16:26:35.412250+00:00",
+  "elapsed_s": 3.0733
+}

@@ -1,0 +1,104 @@
+{
+  "version": 1,
+  "request_id": "weight-v1:budget_santa_maria_11:4:1:airspace",
+  "request_sha256": "b48c98c3d3230f0b0510025245a719a1e71f0b2a976d2c74a2668f67486c7739",
+  "request": {
+    "agent_name": "airspace",
+    "model": "gpt-6-luna",
+    "reasoning_effort": "low",
+    "max_output_tokens": 2048,
+    "prompt_sha256": "fbe35b3dffb7ab2e42e82e40606317b516db748de735956509bde733892b6769",
+    "instructions_sha256": "bf463b9d4d639c13db77400d2c2379dd62d99f5f612aa68f9fd51ac43ce858a4",
+    "output_schema_sha256": "4351a9f8e6199909d06c8db45656b701c857e497d9b8a4022896c4dbf500fb81",
+    "images": []
+  },
+  "runtime": {
+    "openai-agents": "0.26.2",
+    "openai": "3.63.0",
+    "pydantic": "2.14.4"
+  },
+  "pricing_source": "https://developers.openai.com/api/docs/pricing?latest-pricing=standard&latest-pricing-expanded=true",
+  "pricing_verified_on": "2026-12-04",
+  "endpoint": "https://api.openai.com/v1/responses",
+  "service_tier": "default",
+  "status": "completed",
+  "started_at": "2026-12-11T16:19:46.431674+00:00",
+  "provider_calls": [
+    {
+      "sequence": 1,
+      "role": "executor",
+      "status": "completed",
+      "requested_model": "gpt-6-luna",
+      "model": "gpt-6-luna",
+      "reasoning_effort": "low",
+      "max_output_tokens": 2048,
+      "service_tier": "default",
+      "wire_request_sha256": "94822d94e059b01b5f44e93693656cacf224b356c0769ee4601bb5ec4794ea7e",
+      "input_images": [],
+      "image_count": 0,
+      "client_request_id": "061a2064-3324-4028-a0a7-b1c11fe7b14c",
+      "started_at": "2026-12-11T16:19:46.436127+00:00",
+      "token_counts": {
+        "input_tokens": 979,
+        "output_tokens": 429,
+        "total_tokens": 1408,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": 365,
+        "image_input_tokens": null
+      },
+      "estimated_cost_usd": 0.0003124,
+      "elapsed_s": 4.4839,
+      "http_status": 200,
+      "openai_request_id": "req_a53cb0d908d14b7b8aa3121427008abe",
+      "response_id": "resp_045699eecb4d86f5016b1c22a288b087d2986ceb1c31cadd6c",
+      "cost_nanodollars": 312400,
+      "reason": null,
+      "error_code": null
+    }
+  ],
+  "advisor_calls": [],
+  "output": {
+    "indices": "2467",
+    "rationale": "Including both westbound A1 cases captures the distinctive near-conflict geometry; a gusty A2 and steady A4 add opposite wind conditions across the eastbound altitude range, at the cost of omitting A3."
+  },
+  "executor_output": {
+    "indices": "2467",
+    "rationale": "Including both westbound A1 cases captures the distinctive near-conflict geometry; a gusty A2 and steady A4 add opposite wind conditions across the eastbound altitude range, at the cost of omitting A3."
+  },
+  "cache_hit": false,
+  "usage": {
+    "calls": 1,
+    "priced_calls": 1,
+    "unpriced_calls": 0,
+    "input_tokens": 979,
+    "output_tokens": 429,
+    "total_tokens": 1408,
+    "cached_input_tokens": 0,
+    "cache_write_tokens": 0,
+    "reasoning_tokens": 365,
+    "image_input_tokens": null,
+    "known_estimated_cost_usd": 0.0003124,
+    "estimated_cost_usd": 0.0003124,
+    "by_model": {
+      "gpt-6-luna": {
+        "calls": 1,
+        "priced_calls": 1,
+        "unpriced_calls": 0,
+        "input_tokens": 979,
+        "output_tokens": 429,
+        "total_tokens": 1408,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": 365,
+        "image_input_tokens": null,
+        "known_estimated_cost_usd": 0.0003124,
+        "estimated_cost_usd": 0.0003124
+      }
+    }
+  },
+  "known_estimated_cost_usd": 0.0003124,
+  "estimated_cost_usd": 0.0003124,
+  "finished_at": "2026-12-11T16:19:50.925969+00:00",
+  "elapsed_s": 4.4934
+}

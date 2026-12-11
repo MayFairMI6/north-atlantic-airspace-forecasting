@@ -1,0 +1,104 @@
+{
+  "version": 1,
+  "request_id": "weight-v1:budget_santa_maria_11:4:2:airspace",
+  "request_sha256": "b48c98c3d3230f0b0510025245a719a1e71f0b2a976d2c74a2668f67486c7739",
+  "request": {
+    "agent_name": "airspace",
+    "model": "gpt-6-luna",
+    "reasoning_effort": "low",
+    "max_output_tokens": 2048,
+    "prompt_sha256": "fbe35b3dffb7ab2e42e82e40606317b516db748de735956509bde733892b6769",
+    "instructions_sha256": "bf463b9d4d639c13db77400d2c2379dd62d99f5f612aa68f9fd51ac43ce858a4",
+    "output_schema_sha256": "4351a9f8e6199909d06c8db45656b701c857e497d9b8a4022896c4dbf500fb81",
+    "images": []
+  },
+  "runtime": {
+    "openai-agents": "0.26.2",
+    "openai": "3.63.0",
+    "pydantic": "2.14.4"
+  },
+  "pricing_source": "https://developers.openai.com/api/docs/pricing?latest-pricing=standard&latest-pricing-expanded=true",
+  "pricing_verified_on": "2026-12-04",
+  "endpoint": "https://api.openai.com/v1/responses",
+  "service_tier": "default",
+  "status": "completed",
+  "started_at": "2026-12-11T16:29:03.879230+00:00",
+  "provider_calls": [
+    {
+      "sequence": 1,
+      "role": "executor",
+      "status": "completed",
+      "requested_model": "gpt-6-luna",
+      "model": "gpt-6-luna",
+      "reasoning_effort": "low",
+      "max_output_tokens": 2048,
+      "service_tier": "default",
+      "wire_request_sha256": "8fe031961b948e972f00b2b7c30ee8fec182a2dea1eb66189bcf5fcfb92fa2fd",
+      "input_images": [],
+      "image_count": 0,
+      "client_request_id": "1c5084e1-765d-4737-bbe1-c3c3c09b0c46",
+      "started_at": "2026-12-11T16:29:03.882686+00:00",
+      "token_counts": {
+        "input_tokens": 979,
+        "output_tokens": 446,
+        "total_tokens": 1425,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": 402,
+        "image_input_tokens": null
+      },
+      "estimated_cost_usd": 0.0003209,
+      "elapsed_s": 4.2402,
+      "http_status": 200,
+      "openai_request_id": "req_01754181425548e8973c3e76cb2986b5",
+      "response_id": "resp_09bb5d6912facf6f016b1c24cfffe487d2956b526b940b8121",
+      "cost_nanodollars": 320900,
+      "reason": null,
+      "error_code": null
+    }
+  ],
+  "advisor_calls": [],
+  "output": {
+    "indices": "1236",
+    "rationale": "This selects one scenario per aircraft and balances gusts versus steady winds, while spanning the listed flight levels and both headings."
+  },
+  "executor_output": {
+    "indices": "1236",
+    "rationale": "This selects one scenario per aircraft and balances gusts versus steady winds, while spanning the listed flight levels and both headings."
+  },
+  "cache_hit": false,
+  "usage": {
+    "calls": 1,
+    "priced_calls": 1,
+    "unpriced_calls": 0,
+    "input_tokens": 979,
+    "output_tokens": 446,
+    "total_tokens": 1425,
+    "cached_input_tokens": 0,
+    "cache_write_tokens": 0,
+    "reasoning_tokens": 402,
+    "image_input_tokens": null,
+    "known_estimated_cost_usd": 0.0003209,
+    "estimated_cost_usd": 0.0003209,
+    "by_model": {
+      "gpt-6-luna": {
+        "calls": 1,
+        "priced_calls": 1,
+        "unpriced_calls": 0,
+        "input_tokens": 979,
+        "output_tokens": 446,
+        "total_tokens": 1425,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": 402,
+        "image_input_tokens": null,
+        "known_estimated_cost_usd": 0.0003209,
+        "estimated_cost_usd": 0.0003209
+      }
+    }
+  },
+  "known_estimated_cost_usd": 0.0003209,
+  "estimated_cost_usd": 0.0003209,
+  "finished_at": "2026-12-11T16:29:08.125807+00:00",
+  "elapsed_s": 4.246
+}

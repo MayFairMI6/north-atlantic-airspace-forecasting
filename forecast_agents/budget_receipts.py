@@ -38,6 +38,14 @@ def audit(out=OUT):
     require(set(receipts) == set(charged), 'Incomplete request ledger')
     require(len(receipts)==choices['calls']==len({r['provider_response_id'] for r in receipts.values()}),
             'Repeated or missing responses')
+    rejected = list((out/'rejected').glob('*/reserve.json'))
+    margin = 0
+    for record_path in rejected:
+        rejected_request = read(record_path)
+        attempt, = read(record_path.with_name('receipt.json'))['provider_calls']
+        require(attempt['http_status']==400 and attempt['error_code']=='invalid_response'
+                and attempt['response_id'] is None, 'Check unresolved attempt')
+        margin += rejected_request['reserve']
     total, elapsed = defaultdict(int), defaultdict(float)
     responses = {}
     events = []
@@ -52,7 +60,7 @@ def audit(out=OUT):
         require(call['cost_nanodollars']==bill['held']<=bill['reserve'], 'Cost reservation exceeded')
         total[bill['bucket']] += bill['held']
         elapsed[bill['bucket']] += record['elapsed_s']
-        events.extend([(call['started_at'],1),(call['finished_at'],-1)])
+        events.extend([(call['started_at'],1),(record['finished_at'],-1)])
         responses[rid] = record['output']
     count = peak = 0
     for stamp, delta in sorted(events):
@@ -60,6 +68,7 @@ def audit(out=OUT):
         peak = max(peak,count)
     require(count==0 and peak<=3, 'Concurrency exceeded')
     require(sum(total.values())/1e9==choices['total_cost_usd']<=10, 'Unexpected spend')
+    require(sum(total.values())+margin<=10_000_000_000,'Total spend and unpriced reserves exceed cap')
     for key, amount in {'base':3,'review':5,'repeat':2}.items():
         require(total[key] <= amount*1e9, 'Allocation exceeded')
     # Charge each actual receipt once. Shared readings are amortized equally
@@ -123,7 +132,8 @@ def audit(out=OUT):
         per_decision[arm] = dict(standalone_calls=len(ids),
             amortized_usd=sum(charged[r]['held'] for r in sorted(ids))/1e9/n,
             summed_request_s_per_decision=sum(receipts[r]['elapsed_s'] for r in sorted(ids))/n)
-    return dict(by_role=by_role, standalone_policy=per_decision, seal_sha256=digest(out/'frozen_choices.json'), decision_count=len(choices['decisions']),
+    return dict(rejected_requests=len(rejected), rejected_reserve_usd=margin/1e9,
+                maximum_accounted_usd=(sum(total.values())+margin)/1e9, by_role=by_role, standalone_policy=per_decision, seal_sha256=digest(out/'frozen_choices.json'), decision_count=len(choices['decisions']),
                 api_calls=len(receipts), last_api_completion=max(events)[0], peak_concurrent=peak,
                 total_usd=sum(total.values())/1e9, cost_usd={k:v/1e9 for k,v in total.items()},
                 summed_request_seconds=dict(elapsed), routed_profiles=sum(routes.values()),
