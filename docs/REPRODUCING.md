@@ -1,0 +1,76 @@
+# Reproducing the North Atlantic study
+
+Start with the [installation and smoke test](../README.md#run-the-analysis). Run the commands below from the repository root. The first two sections use the standard Python environment. The later sections cover the optional simulator and visual replay environments.
+
+| Paper | Experiment | Evidence |
+|---|---|---|
+| Table 1 | Recorded Atlantic forecasts | [Scores](../outputs/forecast_pilot/oceanic_center_factorial_v1/REPORT.md) and [sensitivity to repeated aircraft and dates](../outputs/forecast_pilot/oceanic_center_factorial_v1/audit/REPORT.md) |
+| Table 2 | Bay Area trajectories | [Published and independent results](../outputs/forecast_pilot/sfo_anchor_v1/REPORT.md) and [two-minute endpoint study](../outputs/forecast_pilot/sfo_matched_v1/REPORT.md) |
+| Table 3 | Bluebird flight simulations | [Reporting intervals and forecast horizons](../outputs/forecast_pilot/oceanic_twin_cadence_v1/REPORT.md) |
+| Table 4 | Scenario selection | [Fresh profiles](../outputs/forecast_pilot/atlantic_weighting_v1/REPORT.md) and [earlier development profiles](../outputs/forecast_pilot/atlantic_three_scenario_v1/REPORT.md) |
+| Table 5 | Implementation and sources | [Contributions](../CONTRIBUTIONS.md) and [code index](../CODE_INDEX.md) |
+
+## Recorded flights
+
+The [Atlantic scorer](../scripts/score_oceanic_center_factorial.py) retrains the endpoint model on CPU with seeds 17, 29 and 41. The smoke test uses 16 training windows and four test windows. To inspect variation across the three full fits, run `python scripts/atlantic_fit_variation.py`.
+
+The April figures in Table 2 come from [FlowATC Table 3](https://arxiv.org/html/2609.16528v1). I trained a separate Transformer on May flights using an Apple M5 Pro GPU and a [smaller training budget](../outputs/forecast_pilot/sfo_anchor_v1/protocol.md). The seven filtered [adsb.lol extracts and queries](../outputs/forecast_pilot/sfo_independent_v1/data_protocol.md) came through adsb.exposed under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/).
+
+```sh
+python scripts/prepare_sfo_independent_windows.py
+python scripts/audit_sfo_native_scores.py
+python scripts/score_sfo_matched.py --output local-results/bay-area-matched
+python scripts/score_sfo_aircraft_sensitivity.py --directory local-results/bay-area-matched
+python scripts/audit_sfo_matched.py --directory local-results/bay-area-matched
+```
+
+The native-time audit checks 56,478 saved score rows and regenerates one forecast per test date on CPU. The [full scoring procedure](../outputs/forecast_pilot/sfo_anchor_v1/native_time_scoring_protocol.md) covers all windows. The separate two-minute fit regenerates a 188 MB file of forecast draws locally. Paths in historical manifests record the original run. The checks resolve input files relative to this checkout.
+
+## Scenario decisions
+
+The first eight profiles informed the [statistical controls](../outputs/forecast_pilot/atlantic_weighting_v1/estimator_protocol.json). The [registered comparison](../outputs/forecast_pilot/atlantic_weighting_v1/protocol.json) used 24 fresh profiles and two rounds of decisions, with the same map readings in both rounds.
+
+```sh
+python -m forecast_agents.budget_receipts
+python -m forecast_agents.check_weighting
+python -m unittest forecast_agents.test_budget_estimators forecast_agents.test_budget_evaluation
+```
+
+The [receipt audit](../outputs/forecast_pilot/atlantic_weighting_v1/decision_audit.json) checks 628 completed calls and accounts separately for one rejected attempt. The weighting check reconstructs the four error measurements behind each interaction and enumerates every subset of two to six cases. See the [derivations](SCENARIO_GEOMETRY.md) for the boundary test, direction weights and nearest representatives.
+
+To regenerate the report and its 10,000 paired bootstrap resamples, run `python -m forecast_agents.budget_evaluation` in a working copy. This rewrites the study’s `results.json` and `REPORT.md`.
+
+## Replay the specialist exchanges
+
+Use a separate Python 3.12 environment. These commands read saved replies and verify prompts, image bytes, model settings and selections offline.
+
+```sh
+python3.12 -m venv .venv-visual
+. .venv-visual/bin/activate
+python -m pip install -r forecast_agents/visual_sdk_requirements.txt
+python -m forecast_agents.budget_decisions replay
+python -m forecast_agents.three_scenario_selection replay
+python -m forecast_agents.verify_visual_study --chronology outputs/forecast_pilot/atlantic_visual_decisions_v1/visual_decisions_chronology.json
+```
+
+The chronology file preserves original timestamps because a fresh checkout assigns new file times. The [digest map](archived_response_hashes.json) records the removal of provider-encrypted fields from older intermediate logs. Two interrupted requests in the earlier map study have unknown billing status. The fresh experiment has its own ledger.
+
+[Map frames and captions](../outputs/forecast_pilot/atlantic_visual_reading_v1/CAPTIONS.md) · [Map reading](../outputs/forecast_pilot/atlantic_visual_reading_v1/REPORT.md) · [Consultation study](../outputs/forecast_pilot/atlantic_visual_decisions_v1/scoring/REPORT.md) · [Specialist roles](../forecast_agents/SPECIALIST_GUIDE.md)
+
+## Regenerate Bluebird flights
+
+With the visual environment active, install the [pinned simulator](../requirements-bluebird.txt) separately. Set `BLUEBIRD_PYTHON` to its interpreter. Replace `HASH` with the `seal_sha256` printed by the receipt audit.
+
+```sh
+python3.12 -m venv .venv-bluebird
+.venv-bluebird/bin/python -m pip install -r requirements-bluebird.txt
+export BLUEBIRD_PYTHON="$PWD/.venv-bluebird/bin/python"
+python -m forecast_agents.budget_inputs verify
+python -m forecast_agents.budget_inputs outcomes --workers 3 --freeze-sha256 HASH
+```
+
+The simulator checks that the straight and turning flights have identical histories through the issue time. The [Unity project](../unity/NorthAtlanticReplay/README.md) shows an archived crossing. The [fixed-horizon screen](../outputs/forecast_pilot/oceanic_center_factorial_v1/fixed_horizon_status.md) explains the gaps in recorded coverage.
+
+## Manuscript
+
+Run `tectonic Venkatesan_report.tex` inside `report/north_atlantic`. The [source archive](../report/north_atlantic/Venkatesan_report.zip) includes both figures and the style file. The PDF has six body pages and one page of references and disclosure.
