@@ -1,6 +1,6 @@
 # Direction-weighted scenario selection in the North Atlantic
 
-The holdout comprised 24 fresh Bluebird simulation profiles at the Gander–Shanwick and New York–Santa Maria boundaries. Each boundary contributed eight profiles with a 2:2 eastbound-to-westbound aircraft ratio and two profiles each with 3:1 and 1:3 ratios. Each aircraft contributed a steady-wind and a gust case to its eight-case panel. The simulator used report clocks from recorded development histories.
+The holdout comprised 24 fresh Bluebird simulation profiles at the Gander–Shanwick and New York Oceanic East–Santa Maria boundaries. Each boundary contributed eight profiles with a 2:2 eastbound-to-westbound aircraft ratio and two profiles each with 3:1 and 1:3 ratios. Each aircraft contributed a steady-wind and a gust case to its eight-case panel. The simulator used report clocks from recorded development histories.
 
 The target for each profile was the mean of the eight signed flow interactions. Each interaction subtracted the straight-flight long-minus-short report-gap error from the corresponding long-minus-short error during a turn. Forecast errors and selection loss use horizontal distances. Selection loss is the absolute gap between the subset estimate and the eight-case mean, in metres.
 
@@ -16,8 +16,8 @@ Bracketed values are 95% percentile intervals from 10,000 paired profile resampl
 
 | Boundary or roster group | Profiles | Round one difference [95% interval] (m) | Both rounds (m) |
 |---|---:|---:|---:|
-| Gander shanwick | 12 | -88.13 [-96.64, -77.87] | -87.08 [-94.66, -77.32] |
-| New york santa maria | 12 | -67.62 [-73.05, -62.29] | -67.73 [-72.69, -62.86] |
+| Gander–Shanwick | 12 | -88.13 [-96.64, -77.87] | -87.08 [-94.66, -77.32] |
+| New York Oceanic East–Santa Maria | 12 | -67.62 [-73.05, -62.29] | -67.73 [-72.69, -62.86] |
 | 2:2 | 16 | -95.88 [-101.32, -89.56] | -94.29 [-99.60, -87.61] |
 | 3:1 | 4 | -38.28 [-53.87, -22.69] | -42.43 [-53.89, -30.98] |
 | 1:3 | 4 | -45.44 [-50.62, -40.27] | -44.82 [-45.00, -44.63] |

@@ -477,6 +477,10 @@ def evaluate(out):
 
 
 def _name(identifier):
+    if identifier == "gander_shanwick":
+        return "Gander–Shanwick"
+    if identifier == "new_york_santa_maria":
+        return "New York Oceanic East–Santa Maria"
     return identifier.replace("_", " ").replace("kmedoids", "k-medoids").capitalize()
 
 
@@ -501,7 +505,7 @@ def report(result):
     sections = [
         "# Direction-weighted scenario selection in the North Atlantic",
         "",
-        "The holdout comprised 24 fresh Bluebird simulation profiles at the Gander–Shanwick and New York–Santa Maria "
+        "The holdout comprised 24 fresh Bluebird simulation profiles at the Gander–Shanwick and New York Oceanic East–Santa Maria "
         "boundaries. Each boundary contributed eight profiles with a 2:2 eastbound-to-westbound aircraft ratio and two "
         "profiles each with 3:1 and 1:3 ratios. Each aircraft contributed a steady-wind and a gust case to its eight-case "
         "panel. The simulator used report clocks from recorded development histories.",
@@ -697,7 +701,7 @@ def report(result):
     ])
     sections.extend(["", "## Exact finite-menu controls", "",
         "The five- and six-case budgets use statistical controls only. Every value below averages absolute loss over eligible sets before averaging profiles. The geometry selector uses nearest-representative weights.", "",
-        "| Cases | All sets | Uniform (m) | Direction-balanced, equal (m) | Direction-balanced, weighted (m) | Geometry (m) |", 
+        "| Cases | All sets | Uniform (m) | Direction-balanced, equal (m) | Direction-balanced, weighted (m) | Geometry (m) |",
         "|---:|---:|---:|---:|---:|---:|"])
     for k, controls in summary["control_mean_loss_m"].items():
         count = result["profiles"][0]["budgets"][k]["controls"]["uniform"]["equal"]["subset_count"]
