@@ -1,43 +1,36 @@
 # North Atlantic Aircraft Forecasting and Multi-Agent Scenario Selection
 
-[Paper](report/north_atlantic/Venkatesan_report.pdf) · [Reproduction guide](docs/REPRODUCING.md) · [Code index](CODE_INDEX.md) · [Contributions](CONTRIBUTIONS.md)
+[Paper (PDF)](Venkatesan_report.pdf) · [Reproduction guide](helper_scripts/study/docs/REPRODUCING.md) · [Contributions](helper_scripts/study/CONTRIBUTIONS.md)
 
-An aircraft reports its position, turns, then reports again several minutes later. How much did the gap matter? And if you could run only three of eight possible simulations, which three would you choose?
+An aircraft can turn between two position reports over the Atlantic. I trained a forecaster near the Gander–Shanwick boundary and tested it on 1,286 recorded observation windows farther south at Santa Maria–Shanwick. In Bluebird I could ask a question the recorded flights leave open: how much does a reporting gap matter if an aircraft turns instead of continuing straight?
 
-I used recorded North Atlantic flights to test a forecaster and the Bluebird simulator to vary when a flight turned and how often it reported its position.
+The agent experiment asks which flights to simulate when a researcher can examine only three of eight cases. On 24 fresh profiles, weighting the same three choices by the proportion of traffic in each direction reduced the average error in estimating the effect of a reporting gap from **88.50 m to 10.63 m**. A fixed sampling rule reached **10.52 m**. [Results by profile](helper_scripts/study/outputs/forecast_pilot/atlantic_weighting_v1/REPORT.md)
 
-## What changed when I weighted the flights
+## Research code
 
-Suppose the eight scenarios split evenly between eastbound and westbound traffic. A selection of three has to favor one direction. Giving each flight an equal vote can make that direction count twice as much as the other. I tested what happens when each direction gets its share of the original traffic.
+| Question | Where to start |
+|---|---|
+| How does the model learn a correction to a velocity forecast? | [Flow-matching training loop](forecasting/run_oceanic_report_forecasts.py) · [Matched Atlantic comparison](forecasting/score_oceanic_center_factorial.py) |
+| How was the model compared with FlowATC? | [Bay Area Transformer](forecasting/benchmark_sfo_flow_tiny.py) · [Trajectory scoring](forecasting/score_sfo_flow_tiny.py) |
+| How are boundary crossings and uncertain map readings handled? | [Bluebird profiles](airspace_geometry/budget_profiles.py) · [Signed clearance](airspace_geometry/clearance_challenge.py) · [Second-reader rule](airspace_geometry/geometry_router.py) |
+| Who picks the cases, and how is their choice judged? | [Agent decisions](scenario_selection/budget_decisions.py) · [Direction and geometry weights](scenario_selection/budget_estimators.py) · [Paired evaluation](scenario_selection/budget_evaluation.py) |
 
-Across 24 new Bluebird profiles, the agents’ three choices missed the full experiment’s average by **88.50 metres** with equal weights and **10.63 metres** with direction weights. A simple rule that balanced directions before choosing flights reached **10.52 metres**. In one case a second map reader correctly identified an overlap that the first reader described as tangency. The analyst kept the same three flights.
+## Run it
 
-The error here measures how well three cases estimate the effect of a reporting gap on a turn. Aircraft position error is a separate measurement.
+The three research folders contain the methods used in the paper. [Helper scripts](helper_scripts/README.md) covers setup, tests and exports. The complete runnable study, including its inputs and saved agent responses, is bundled in this repository and the submission ZIP.
 
-[Scenario results](outputs/forecast_pilot/atlantic_weighting_v1/REPORT.md) · [Weighting and geometry](docs/SCENARIO_GEOMETRY.md)
-
-## Forecasting across boundaries
-
-I trained a compact adaptation of [FlowATC](https://arxiv.org/abs/2609.16528) near Gander–Shanwick and evaluated it on 1,286 recorded windows at Santa Maria–Shanwick. When the last two reports supplied velocity, sampling historical errors gave a better forecast than learning the correction with conditional flow. Fitting velocity to three reports reversed that ranking.
-
-[Atlantic forecasts](outputs/forecast_pilot/oceanic_center_factorial_v1/REPORT.md) · [Independent Bay Area benchmark](outputs/forecast_pilot/sfo_anchor_v1/REPORT.md) · [Bluebird experiments](outputs/forecast_pilot/oceanic_twin_cadence_v1/REPORT.md)
-
-## Run the analysis
-
-Use Python 3.12 on macOS or Linux. The following commands run on CPU with the included data and saved agent responses. No API key is needed.
+From the repository root or the extracted `FlowATC` folder, run the following with Python 3.12 on macOS or Linux:
 
 ```sh
+cd helper_scripts/study
 python3.12 -m venv .venv
 . .venv/bin/activate
 python -m pip install -r requirements.txt
 python scripts/smoke_north_atlantic.py
-```
-
-Rebuild the Atlantic comparison in Table 1 and check the Bay Area and agent results in Tables 2 and 4.
-
-```sh
 python scripts/score_oceanic_center_factorial.py --output reproduced/center_comparison
 python scripts/check_release_studies.py
 ```
 
-The first command writes `reproduced/center_comparison/REPORT.md`. The second prints the results as JSON. For the full simulation, data preparation and model settings, see the [reproduction guide](docs/REPRODUCING.md).
+The first check runs on a small subset. The next command rebuilds the Atlantic comparison in Table 1. The final command checks the Bay Area and scenario-selection results in Tables 2 and 4. After installing the dependencies, all three run offline on CPU.
+
+If you edit the research files, run `python3.12 helper_scripts/prepare_study.py ../atlantic-study` from the repository root. This creates a runnable copy with your edits. The [source map](helper_scripts/source_paths.json) lists the execution path of each file.
