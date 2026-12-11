@@ -1,0 +1,89 @@
+{
+  "study": "Direction weighting and advisory value in eight-scenario Bluebird panels",
+  "budgets": [
+    2,
+    3,
+    4
+  ],
+  "arms": [
+    "single",
+    "team",
+    "selective"
+  ],
+  "maximum_rounds": 2,
+  "profile_order": [
+    "budget_gander_01",
+    "budget_gander_02",
+    "budget_gander_03",
+    "budget_gander_04",
+    "budget_gander_05",
+    "budget_gander_06",
+    "budget_gander_07",
+    "budget_gander_08",
+    "budget_gander_09",
+    "budget_gander_10",
+    "budget_gander_11",
+    "budget_gander_12",
+    "budget_santa_maria_01",
+    "budget_santa_maria_02",
+    "budget_santa_maria_03",
+    "budget_santa_maria_04",
+    "budget_santa_maria_05",
+    "budget_santa_maria_06",
+    "budget_santa_maria_07",
+    "budget_santa_maria_08",
+    "budget_santa_maria_09",
+    "budget_santa_maria_10",
+    "budget_santa_maria_11",
+    "budget_santa_maria_12"
+  ],
+  "primary": "Round 1 paired absolute loss, selective three-case direction weighting minus equal weighting",
+  "secondary": "Profile averages over both rounds, fixed development comparator and routed advice effect",
+  "sampling": "10000 paired profile bootstrap replicates by boundary and composition; seed 1211",
+  "masks": "Independent recommendations per budget and round. Hold visual readings fixed across budgets and rounds.",
+  "routing": "Any Luna classification disagreement or ambiguous outline. Reuse the team response if no trigger.",
+  "instructions": {
+    "airspace": "Independently propose a subset from airspace geometry, flight directions, altitudes and winds.",
+    "surveillance": "Independently propose a subset considering observation timing, coverage and uncertainty.",
+    "analyst": "You are the lead analyst. Choose your own subset. You may accept or replace any suggestions."
+  },
+  "goal": "Which scenarios represent the eight-case mean effect of a longer reporting gap on a turn? For each case the effect is (turn error with long gap minus turn error with typical gap) minus the same contrast on a straight route. The target is the equally weighted mean signed effect over the entire panel. Minimize the absolute discrepancy from that target. Actual outcomes are hidden. Any distinct subset of the requested size is allowed. Use issue-time evidence only.",
+  "reader_prompt": "Independently interpret these ordered Bluebird maps. For each candidate, does its closed forecast region touch or span the meridian in the last frame of its wind condition? True includes tangency. Give one short observation citing issue time and visible evidence about where scenario diversity matters. Do not infer a realized flight maneuver. No outcomes are available.",
+  "luna": [
+    "gpt-6-luna",
+    "low"
+  ],
+  "astra": [
+    "gpt-6.2-astra",
+    "medium"
+  ],
+  "limit_usd": 10,
+  "max_concurrency": 3,
+  "max_output_tokens": 2048,
+  "pricing": "Standard, 2026-12-11, input/cached/write30m/output USD per million",
+  "rates": {
+    "luna": [
+      0.1,
+      0.01,
+      0.125,
+      0.5
+    ],
+    "astra": [
+      8,
+      0.4,
+      10,
+      40
+    ]
+  },
+  "inputs": {
+    "input_manifest.json": "d1cfb4c4354404f709616351f6b7759468bf1c34ecab9f580acfacb70d9c6ddd",
+    "estimator_protocol.json": "ebf9b5c519c3926ada8945bdd751e3b2d119e3a8787cd360fd5841ca3e5ec4dc",
+    "grid_registration.json": "5e86b595fcfc85bbb94e7522a36f12e2643e13a2b55bf34816485a8c0c54b751"
+  },
+  "code": {
+    "budget_decisions.py": "7d374311167cc5d092ed6cd7a368d1ea20baa508ff7bbcf6ed38004c613e7925",
+    "geometry_router.py": "5347de0357dd249631d9be8b7687e2aef159ee57adfdc41c530d34b8efb318b4",
+    "visual_sdk.py": "8c5ab2149a06a8846747223504e236c9d81c0db4b75fea01807c4ed62052a86b",
+    "budget_estimators.py": "8e04b35bf71c6411f8d966e3191f7f51f031d87e218a47fe11b1ac54950464f7"
+  }
+}
