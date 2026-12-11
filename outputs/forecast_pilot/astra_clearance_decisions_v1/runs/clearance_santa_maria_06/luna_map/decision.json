@@ -1,0 +1,71 @@
+{
+  "case_id": "clearance_santa_maria_06",
+  "arm": "luna_map",
+  "round": 1,
+  "request_id": "clearance-decisions-v1:clearance_santa_maria_06:luna_map",
+  "receipt_sha256": "c12f1872bae3f702623da17027b83419e007bd1821ccac46fc2f348d556c31ab",
+  "proposals_sha256": "a73877a5f3d8192f6c5f395f50aeebd651271f9b7076c29d8b038fc2350615a3",
+  "provisional_pair": [
+    "E2_steady",
+    "W1_gusts"
+  ],
+  "final_pair": [
+    "E2_steady",
+    "W1_gusts"
+  ],
+  "rationale": "Retain the provisional pair: it spans eastbound and westbound candidates and steady and gusty wind conditions, making it a reasonable balanced sample. The specialist classified all eight issue-time forecast regions as separate from the displayed meridian, but that geometry does not reveal their signed interactions or establish which pair minimizes mean-error loss. No target-time observations are available or assumed.",
+  "changed_mind": false,
+  "consultation": {
+    "arguments": {
+      "question": "Which two distinct candidates would best represent the eight-scenario mean signed interaction? Classify all eight candidate forecast regions for intersection with the displayed meridian at issue. Complete every named candidate field and cite its issue frame. Explain how the issue-time evidence informs the recommendation and where it leaves uncertainty.",
+      "provisional_first": "E2_steady",
+      "provisional_second": "W1_gusts"
+    },
+    "question_sent": "Which two distinct candidates would best represent the eight-scenario mean signed interaction? Classify all eight candidate forecast regions for intersection with the displayed meridian at issue. Complete every named candidate field and cite its issue frame. Explain how the issue-time evidence informs the recommendation and where it leaves uncertainty.",
+    "tool_call_id": "call_26b00646f6ca4861af75ce13e8a275d5",
+    "reply": {
+      "first": "E2_steady",
+      "second": "W1_gusts",
+      "rationale": "This is a reasonable design-based pair: it covers both wind regimes and opposing initial bearings. The issue-time profile and matched report-clock schedule do not disclose the eight signed interactions, so they cannot establish that this pair minimizes the absolute difference from the eight-candidate mean. These are forecast-geometry classifications at issue, not target-time observations; realized positions and interactions remain sealed.",
+      "intersections": {
+        "E1_steady": {
+          "value": "separate",
+          "frame_id": "steady_1500"
+        },
+        "E2_steady": {
+          "value": "separate",
+          "frame_id": "steady_1500"
+        },
+        "W1_steady": {
+          "value": "separate",
+          "frame_id": "steady_1500"
+        },
+        "W2_steady": {
+          "value": "separate",
+          "frame_id": "steady_1500"
+        },
+        "E1_gusts": {
+          "value": "separate",
+          "frame_id": "gusts_1500"
+        },
+        "E2_gusts": {
+          "value": "separate",
+          "frame_id": "gusts_1500"
+        },
+        "W1_gusts": {
+          "value": "separate",
+          "frame_id": "gusts_1500"
+        },
+        "W2_gusts": {
+          "value": "separate",
+          "frame_id": "gusts_1500"
+        }
+      }
+    }
+  },
+  "provider_calls": 3,
+  "elapsed_s": 6.3315,
+  "estimated_cost_usd": 0.0025772,
+  "attributed_elapsed_s": 7.8379,
+  "attributed_estimated_cost_usd": 0.0027133
+}

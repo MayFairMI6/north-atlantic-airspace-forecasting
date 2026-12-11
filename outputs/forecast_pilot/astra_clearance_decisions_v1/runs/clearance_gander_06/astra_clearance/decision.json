@@ -1,0 +1,71 @@
+{
+  "case_id": "clearance_gander_06",
+  "arm": "astra_clearance",
+  "round": 1,
+  "request_id": "clearance-decisions-v1:clearance_gander_06:astra_clearance",
+  "receipt_sha256": "108ead06487402f19945ee7c155df4915a8903005fd8760590d0bc28e051b8b7",
+  "proposals_sha256": "d3c3697efb03e2f8037457494334d7d2c407e1b302ada6c95c626f47c5a8fd13",
+  "provisional_pair": [
+    "W1_steady",
+    "E2_gusts"
+  ],
+  "final_pair": [
+    "W1_steady",
+    "E2_gusts"
+  ],
+  "rationale": "Retain the provisional pair: it spans both route directions and both wind conditions, giving balanced coverage of the eight-candidate profile. The specialist reports that all eight issue-time forecast regions are separate from the displayed meridian in their respective 1500 s frames; those forecasts are not observations at the 2100 s target and do not reveal the sealed signed interactions. Thus the pair is a reasonable design-based representative, but its closeness to the eight-candidate mean cannot be established from the available evidence.",
+  "changed_mind": false,
+  "consultation": {
+    "arguments": {
+      "question": "Which two distinct candidates would best represent the eight-scenario mean signed interaction? Classify all eight candidate forecast regions for intersection with the displayed meridian at issue. Complete every named candidate field and cite its issue frame. Explain how the issue-time evidence informs the recommendation and where it leaves uncertainty.",
+      "provisional_first": "W1_steady",
+      "provisional_second": "E2_gusts"
+    },
+    "question_sent": "Which two distinct candidates would best represent the eight-scenario mean signed interaction? Classify all eight candidate forecast regions for intersection with the displayed meridian at issue. Complete every named candidate field and cite its issue frame. Explain how the issue-time evidence informs the recommendation and where it leaves uncertainty.",
+    "tool_call_id": "call_91cf8c2a626c4e4fbf31c37975a234c7",
+    "reply": {
+      "first": "W1_steady",
+      "second": "E2_gusts",
+      "rationale": "This pair gives equal weight to both route directions and both wind conditions, as the full profile does. Its mean projected clearance is 62.42 km, close to the eight-candidate mean of 62.38 km. All eight clearances are positive, so no forecast region touches the meridian. Clearance is a selection aid, not the signed interaction: the regions are predictions issued at 1500 s, not observations at 2100 s. Without the realized maneuver and target errors, the pair that minimizes interaction loss cannot be identified.",
+      "intersections": {
+        "E1_steady": {
+          "value": "separate",
+          "frame_id": "steady_1500"
+        },
+        "E2_steady": {
+          "value": "separate",
+          "frame_id": "steady_1500"
+        },
+        "W1_steady": {
+          "value": "separate",
+          "frame_id": "steady_1500"
+        },
+        "W2_steady": {
+          "value": "separate",
+          "frame_id": "steady_1500"
+        },
+        "E1_gusts": {
+          "value": "separate",
+          "frame_id": "gusts_1500"
+        },
+        "E2_gusts": {
+          "value": "separate",
+          "frame_id": "gusts_1500"
+        },
+        "W1_gusts": {
+          "value": "separate",
+          "frame_id": "gusts_1500"
+        },
+        "W2_gusts": {
+          "value": "separate",
+          "frame_id": "gusts_1500"
+        }
+      }
+    }
+  },
+  "provider_calls": 3,
+  "elapsed_s": 12.8273,
+  "estimated_cost_usd": 0.177062775,
+  "attributed_elapsed_s": 14.3796,
+  "attributed_estimated_cost_usd": 0.1772043
+}

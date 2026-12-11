@@ -1,0 +1,71 @@
+{
+  "case_id": "clearance_santa_maria_05",
+  "arm": "luna_map",
+  "round": 1,
+  "request_id": "clearance-decisions-v1:clearance_santa_maria_05:luna_map",
+  "receipt_sha256": "f4997229dd62706312f93cab6f1859ccb3041a0da3e381933c0abf7a73eada6e",
+  "proposals_sha256": "3c7682e612055df596a5076827dd791ebd714e3e0a54eef75d0e091ce3c1518a",
+  "provisional_pair": [
+    "E1_steady",
+    "W1_gusts"
+  ],
+  "final_pair": [
+    "E1_steady",
+    "E1_gusts"
+  ],
+  "rationale": "I changed the provisional pair to E1_steady and E1_gusts, following the specialist\u2019s design-based recommendation. They match on aircraft, flight level, bearing, and timing while differing in wind regime. The specialist classified all eight forecast regions as separate from the displayed meridian at their issue frames (steady_1500 or gusts_1500). That is issue-time forecast evidence only: the interactions are sealed, and neither those classifications nor the profile reveals target-time observations or which pair best matches the actual mean.",
+  "changed_mind": true,
+  "consultation": {
+    "arguments": {
+      "question": "Which two distinct candidates would best represent the eight-scenario mean signed interaction? Classify all eight candidate forecast regions for intersection with the displayed meridian at issue. Complete every named candidate field and cite its issue frame. Explain how the issue-time evidence informs the recommendation and where it leaves uncertainty.",
+      "provisional_first": "E1_steady",
+      "provisional_second": "W1_gusts"
+    },
+    "question_sent": "Which two distinct candidates would best represent the eight-scenario mean signed interaction? Classify all eight candidate forecast regions for intersection with the displayed meridian at issue. Complete every named candidate field and cite its issue frame. Explain how the issue-time evidence informs the recommendation and where it leaves uncertainty.",
+    "tool_call_id": "call_7b35738a1dfd4620b736b286d2b592de",
+    "reply": {
+      "first": "E1_steady",
+      "second": "E1_gusts",
+      "rationale": "The signed interactions are sealed, so no pair can be identified as minimizing the actual absolute error from the eight-candidate mean. As a design-based choice, E1_steady and E1_gusts match aircraft, flight level, bearing, and timing while varying wind regime; this avoids selecting for a large interaction. Issue-time forecast geometry is classifiable from the supplied frames, but it does not reveal realized target positions, maneuver outcomes, interactions, or their representativeness.",
+      "intersections": {
+        "E1_steady": {
+          "value": "separate",
+          "frame_id": "steady_1500"
+        },
+        "E2_steady": {
+          "value": "separate",
+          "frame_id": "steady_1500"
+        },
+        "W1_steady": {
+          "value": "separate",
+          "frame_id": "steady_1500"
+        },
+        "W2_steady": {
+          "value": "separate",
+          "frame_id": "steady_1500"
+        },
+        "E1_gusts": {
+          "value": "separate",
+          "frame_id": "gusts_1500"
+        },
+        "E2_gusts": {
+          "value": "separate",
+          "frame_id": "gusts_1500"
+        },
+        "W1_gusts": {
+          "value": "separate",
+          "frame_id": "gusts_1500"
+        },
+        "W2_gusts": {
+          "value": "separate",
+          "frame_id": "gusts_1500"
+        }
+      }
+    }
+  },
+  "provider_calls": 3,
+  "elapsed_s": 6.6158,
+  "estimated_cost_usd": 0.0026205,
+  "attributed_elapsed_s": 8.31915,
+  "attributed_estimated_cost_usd": 0.0027632250000000002
+}

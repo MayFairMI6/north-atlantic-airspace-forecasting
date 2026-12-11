@@ -1,0 +1,71 @@
+{
+  "case_id": "clearance_gander_01",
+  "arm": "luna_clearance",
+  "round": 1,
+  "request_id": "clearance-decisions-v1:clearance_gander_01:luna_clearance",
+  "receipt_sha256": "c6db940431166e81ab433fd208df755108c2c59826e9eb49047894dd4681b721",
+  "proposals_sha256": "3376f842972161d202c6044c2704aee668a5477d6de5d27bf4cb0cdf9045d9ee",
+  "provisional_pair": [
+    "E2_gusts",
+    "W1_steady"
+  ],
+  "final_pair": [
+    "E2_gusts",
+    "W1_steady"
+  ],
+  "rationale": "Retain the provisional pair. It covers eastbound and westbound candidates and both gusts and steady conditions, without selecting for a large interaction. The interactions are sealed, so issue-time information cannot establish which pair\u2019s mean is closest to the eight-candidate mean. The specialist classified all eight forecast regions as separate from the meridian in their matching issue frames (gusts_1500 or steady_1500); that is issue-time forecast geometry, not evidence of target-time observations or realized positions.",
+  "changed_mind": false,
+  "consultation": {
+    "arguments": {
+      "question": "Which two distinct candidates would best represent the eight-scenario mean signed interaction? Classify all eight candidate forecast regions for intersection with the displayed meridian at issue. Complete every named candidate field and cite its issue frame. Explain how the issue-time evidence informs the recommendation and where it leaves uncertainty.",
+      "provisional_first": "E2_gusts",
+      "provisional_second": "W1_steady"
+    },
+    "question_sent": "Which two distinct candidates would best represent the eight-scenario mean signed interaction? Classify all eight candidate forecast regions for intersection with the displayed meridian at issue. Complete every named candidate field and cite its issue frame. Explain how the issue-time evidence informs the recommendation and where it leaves uncertainty.",
+    "tool_call_id": "call_f5a931e11c0c4c2d837cab629f680450",
+    "reply": {
+      "first": "E2_gusts",
+      "second": "W1_steady",
+      "rationale": "The interaction values are sealed, so no pair can be identified as closest to the eight-candidate mean from the supplied evidence. This pair is a reasonable coverage-based choice: it includes eastbound and westbound candidates and gusts and steady conditions. All eight supplied issue-time clearances are positive, so each forecast region is separate from the meridian in its matching issue frame. This describes forecast geometry at issue only; it does not establish realized positions or target-time observations, and it cannot guarantee minimum mean-interaction loss.",
+      "intersections": {
+        "E1_steady": {
+          "value": "separate",
+          "frame_id": "steady_1500"
+        },
+        "E2_steady": {
+          "value": "separate",
+          "frame_id": "steady_1500"
+        },
+        "W1_steady": {
+          "value": "separate",
+          "frame_id": "steady_1500"
+        },
+        "W2_steady": {
+          "value": "separate",
+          "frame_id": "steady_1500"
+        },
+        "E1_gusts": {
+          "value": "separate",
+          "frame_id": "gusts_1500"
+        },
+        "E2_gusts": {
+          "value": "separate",
+          "frame_id": "gusts_1500"
+        },
+        "W1_gusts": {
+          "value": "separate",
+          "frame_id": "gusts_1500"
+        },
+        "W2_gusts": {
+          "value": "separate",
+          "frame_id": "gusts_1500"
+        }
+      }
+    }
+  },
+  "provider_calls": 3,
+  "elapsed_s": 5.8123,
+  "estimated_cost_usd": 0.002622575,
+  "attributed_elapsed_s": 7.627825,
+  "attributed_estimated_cost_usd": 0.002784725
+}

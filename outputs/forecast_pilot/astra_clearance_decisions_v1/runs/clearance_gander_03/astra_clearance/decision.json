@@ -1,0 +1,71 @@
+{
+  "case_id": "clearance_gander_03",
+  "arm": "astra_clearance",
+  "round": 1,
+  "request_id": "clearance-decisions-v1:clearance_gander_03:astra_clearance",
+  "receipt_sha256": "31e804d4d23b1f872fccc801564331133e49b96399cbd7afd571116149fa3678",
+  "proposals_sha256": "d39868140d09c7c2b85e91e6d5ce3cb4f7ed49a175c4c9fbc54078a72bd25d96",
+  "provisional_pair": [
+    "E2_steady",
+    "W1_gusts"
+  ],
+  "final_pair": [
+    "E1_steady",
+    "W2_gusts"
+  ],
+  "rationale": "Changed to the specialist\u2019s pair, which spans eastbound and westbound flights and steady and gusty winds; its issue-time mean clearance (56.38 km) is also close to the eight-candidate mean clearance (56.35 km). The issue frames classify all eight forecast regions as separate from the meridian. Clearance is not the signed turn-minus-straight interaction, however, and the interactions are sealed, so this is a balanced design-based choice\u2014not a verified minimum-loss pair. No target-time observations are available.",
+  "changed_mind": true,
+  "consultation": {
+    "arguments": {
+      "question": "Which two distinct candidates would best represent the eight-scenario mean signed interaction? Classify all eight candidate forecast regions for intersection with the displayed meridian at issue. Complete every named candidate field and cite its issue frame. Explain how the issue-time evidence informs the recommendation and where it leaves uncertainty.",
+      "provisional_first": "E2_steady",
+      "provisional_second": "W1_gusts"
+    },
+    "question_sent": "Which two distinct candidates would best represent the eight-scenario mean signed interaction? Classify all eight candidate forecast regions for intersection with the displayed meridian at issue. Complete every named candidate field and cite its issue frame. Explain how the issue-time evidence informs the recommendation and where it leaves uncertainty.",
+    "tool_call_id": "call_a1b5d208425e45bfa6f5ff561b521fc5",
+    "reply": {
+      "first": "E1_steady",
+      "second": "W2_gusts",
+      "rationale": "This pair matches the menu\u2019s equal weighting of eastbound and westbound flights and of steady and gusty winds. As a tie-breaker, its mean issue-time clearance is 56.38 km, close to the eight-candidate mean of 56.35 km. All eight clearances are positive, so every forecast region is separate from the meridian. Clearance describes predicted geometry, not the turn-minus-straight report-gap penalty. With no target observations at 2100 s and all interactions sealed, this is a balanced recommendation, not a verified minimum-loss pair.",
+      "intersections": {
+        "E1_steady": {
+          "value": "separate",
+          "frame_id": "steady_1500"
+        },
+        "E2_steady": {
+          "value": "separate",
+          "frame_id": "steady_1500"
+        },
+        "W1_steady": {
+          "value": "separate",
+          "frame_id": "steady_1500"
+        },
+        "W2_steady": {
+          "value": "separate",
+          "frame_id": "steady_1500"
+        },
+        "E1_gusts": {
+          "value": "separate",
+          "frame_id": "gusts_1500"
+        },
+        "E2_gusts": {
+          "value": "separate",
+          "frame_id": "gusts_1500"
+        },
+        "W1_gusts": {
+          "value": "separate",
+          "frame_id": "gusts_1500"
+        },
+        "W2_gusts": {
+          "value": "separate",
+          "frame_id": "gusts_1500"
+        }
+      }
+    }
+  },
+  "provider_calls": 3,
+  "elapsed_s": 13.1116,
+  "estimated_cost_usd": 0.1782269,
+  "attributed_elapsed_s": 15.359575,
+  "attributed_estimated_cost_usd": 0.17836079999999999
+}

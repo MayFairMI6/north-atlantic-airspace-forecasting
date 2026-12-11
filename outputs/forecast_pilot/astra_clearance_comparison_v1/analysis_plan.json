@@ -1,0 +1,11 @@
+{
+  "question": "Do exact signed clearances improve intersection reading and downstream scenario selection for the tested Astra and Luna configurations?",
+  "models": {"gpt-6.2-astra":"medium","gpt-6-luna":"low"},
+  "arms": ["ordered map evidence", "identical map evidence plus signed issue-time clearance"],
+  "challenge": "Evaluate geometric discrimination at frozen issue-time marks, with examples on both sides and from both intersection classes. Explicitly report scores at small clearances. Artificial tangencies used to test the predicate are distinct from sampled positions.",
+  "decision": "12 fresh simulated profiles, six per boundary. Each profile has eight candidates. Freeze one two-candidate choice per workflow before releasing scores.",
+  "decision_endpoint": "Absolute difference between selected pair mean gap-by-turn effect and full eight-candidate mean, in kilometres. Smaller values are better.",
+  "primary_contrast": "Within a profile, average the checked-minus-map loss across the two advisor configurations. Summarize across 12 profiles. Negative favors the geometry check.",
+  "secondary": "Report each model's paired clearance contrast, between-configuration contrasts and the difference in their clearance effects. Resample whole profiles within boundary for descriptive intervals; report two-sided exact sign tests on non-tied profiles. No multiplicity correction. Do not pool challenge prevalence with representative profiles.",
+  "repeatability": "One consultation per arm per decision profile. Claims apply to the tested models, reasoning efforts, scenarios and prompting. No update to fitted model weights."
+}

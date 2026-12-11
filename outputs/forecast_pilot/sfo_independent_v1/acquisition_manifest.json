@@ -1,0 +1,168 @@
+{
+  "archive": "https://github.com/adsblol/globe_history_2026",
+  "historical_data_documentation": "https://www.adsb.lol/docs/open-data/historical",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "mirror": "https://github.com/ClickHouse/adsb.exposed",
+  "paper": "https://arxiv.org/html/2609.16528v1",
+  "center_deg": [
+    37.75,
+    -122.25
+  ],
+  "radius_m": 111120,
+  "split_utc_dates": {
+    "train": [
+      "2026-05-04",
+      "2026-05-07"
+    ],
+    "val": [
+      "2026-05-09"
+    ],
+    "test": [
+      "2026-05-12",
+      "2026-05-13",
+      "2026-05-14",
+      "2026-05-15"
+    ]
+  },
+  "aircraft_bucket_bounds": {
+    "train": [
+      0,
+      64
+    ],
+    "val": [
+      65,
+      79
+    ],
+    "test": [
+      80,
+      99
+    ]
+  },
+  "columns": [
+    "icao",
+    "t_ms",
+    "lat",
+    "lon",
+    "altitude",
+    "ground_speed",
+    "track_degrees",
+    "vertical_rate",
+    "flags",
+    "aircraft_flight",
+    "t"
+  ],
+  "slices": [
+    {
+      "dataset_slice_utc": "2026-05-04",
+      "split": "train",
+      "retrieved_utc": "2026-12-05T08:38:41.609000+00:00",
+      "endpoint": "https://kvzqttvc2n.eu-west-1.aws.clickhouse-staging.com/",
+      "query": "SELECT icao, toUnixTimestamp64Milli(time) AS t_ms, lat, lon, altitude,\n    ground_speed, track_degrees, vertical_rate, flags, trimBoth(aircraft_flight) AS aircraft_flight, t\nFROM planes_mercator\nWHERE mercator_x BETWEEN 673594036 AND 704374638\n  AND mercator_y BETWEEN 1645125221 AND 1675607836\n  AND lat BETWEEN 36.74 AND 38.76 AND lon BETWEEN -123.54 AND -120.96\n  AND greatCircleDistance(lon, lat, -122.25, 37.75) <= 111120\n  AND date = '2026-05-04'\n  AND time >= toDateTime64('2026-05-04 00:00:00', 3, 'UTC')\n  AND time < toDateTime64('2026-05-05 00:00:00', 3, 'UTC')\n  AND data_source = 'adsb.lol' AND source = 'adsb_icao'\n  AND cityHash64(concat('sfo-independent-v1/', icao)) % 100 BETWEEN 0 AND 64\nORDER BY icao, t_ms, flags, aircraft_flight, lat, lon, altitude, ground_speed, track_degrees, vertical_rate, t\nSETTINGS output_format_json_quote_64bit_integers = 0\nFORMAT JSONCompact",
+      "path": "source_extracts/2026-05-04.json.gz",
+      "reports": 747584,
+      "statistics": {
+        "elapsed": 4.729506891,
+        "rows_read": 5775317340,
+        "bytes_read": 18843043242
+      },
+      "source_sha256": "877e12c285b04ae476471e8bfe1d4f8cf8578eb7a0944e37460d7b183577ac68",
+      "compressed_sha256": "79d3f1bf6321ca1b3712f77f97739265906d1a7de7e32d8e618aae0401673ffb"
+    },
+    {
+      "dataset_slice_utc": "2026-05-07",
+      "split": "train",
+      "retrieved_utc": "2026-12-05T08:38:38.735371+00:00",
+      "endpoint": "https://kvzqttvc2n.eu-west-1.aws.clickhouse-staging.com/",
+      "query": "SELECT icao, toUnixTimestamp64Milli(time) AS t_ms, lat, lon, altitude,\n    ground_speed, track_degrees, vertical_rate, flags, trimBoth(aircraft_flight) AS aircraft_flight, t\nFROM planes_mercator\nWHERE mercator_x BETWEEN 673594036 AND 704374638\n  AND mercator_y BETWEEN 1645125221 AND 1675607836\n  AND lat BETWEEN 36.74 AND 38.76 AND lon BETWEEN -123.54 AND -120.96\n  AND greatCircleDistance(lon, lat, -122.25, 37.75) <= 111120\n  AND date = '2026-05-07'\n  AND time >= toDateTime64('2026-05-07 00:00:00', 3, 'UTC')\n  AND time < toDateTime64('2026-05-08 00:00:00', 3, 'UTC')\n  AND data_source = 'adsb.lol' AND source = 'adsb_icao'\n  AND cityHash64(concat('sfo-independent-v1/', icao)) % 100 BETWEEN 0 AND 64\nORDER BY icao, t_ms, flags, aircraft_flight, lat, lon, altitude, ground_speed, track_degrees, vertical_rate, t\nSETTINGS output_format_json_quote_64bit_integers = 0\nFORMAT JSONCompact",
+      "path": "source_extracts/2026-05-07.json.gz",
+      "reports": 378944,
+      "statistics": {
+        "elapsed": 5.290219847,
+        "rows_read": 5775317340,
+        "bytes_read": 18829494348
+      },
+      "source_sha256": "2b900024300be934a8c237defb9ec65b68e07a961c19e56de2e8af43bae63978",
+      "compressed_sha256": "2612c91367846c701516518785fe7ee90ca39bff4442ae4cbaae6840d008fb0a"
+    },
+    {
+      "dataset_slice_utc": "2026-05-09",
+      "split": "val",
+      "retrieved_utc": "2026-12-05T08:38:37.928177+00:00",
+      "endpoint": "https://kvzqttvc2n.eu-west-1.aws.clickhouse-staging.com/",
+      "query": "SELECT icao, toUnixTimestamp64Milli(time) AS t_ms, lat, lon, altitude,\n    ground_speed, track_degrees, vertical_rate, flags, trimBoth(aircraft_flight) AS aircraft_flight, t\nFROM planes_mercator\nWHERE mercator_x BETWEEN 673594036 AND 704374638\n  AND mercator_y BETWEEN 1645125221 AND 1675607836\n  AND lat BETWEEN 36.74 AND 38.76 AND lon BETWEEN -123.54 AND -120.96\n  AND greatCircleDistance(lon, lat, -122.25, 37.75) <= 111120\n  AND date = '2026-05-09'\n  AND time >= toDateTime64('2026-05-09 00:00:00', 3, 'UTC')\n  AND time < toDateTime64('2026-05-10 00:00:00', 3, 'UTC')\n  AND data_source = 'adsb.lol' AND source = 'adsb_icao'\n  AND cityHash64(concat('sfo-independent-v1/', icao)) % 100 BETWEEN 65 AND 79\nORDER BY icao, t_ms, flags, aircraft_flight, lat, lon, altitude, ground_speed, track_degrees, vertical_rate, t\nSETTINGS output_format_json_quote_64bit_integers = 0\nFORMAT JSONCompact",
+      "path": "source_extracts/2026-05-09.json.gz",
+      "reports": 231063,
+      "statistics": {
+        "elapsed": 4.302438453,
+        "rows_read": 5775317340,
+        "bytes_read": 18818443605
+      },
+      "source_sha256": "b14362d3b216f6e54ebe6cc07d2cca91a64d9b91de32b982f253d9ef3edeefed",
+      "compressed_sha256": "734e67f10cd1c14b16637f5847f15262a4b2c17f67e483cd8ee95b3ddc651329"
+    },
+    {
+      "dataset_slice_utc": "2026-05-12",
+      "split": "test",
+      "retrieved_utc": "2026-12-05T08:38:47.889247+00:00",
+      "endpoint": "https://kvzqttvc2n.eu-west-1.aws.clickhouse-staging.com/",
+      "query": "SELECT icao, toUnixTimestamp64Milli(time) AS t_ms, lat, lon, altitude,\n    ground_speed, track_degrees, vertical_rate, flags, trimBoth(aircraft_flight) AS aircraft_flight, t\nFROM planes_mercator\nWHERE mercator_x BETWEEN 673594036 AND 704374638\n  AND mercator_y BETWEEN 1645125221 AND 1675607836\n  AND lat BETWEEN 36.74 AND 38.76 AND lon BETWEEN -123.54 AND -120.96\n  AND greatCircleDistance(lon, lat, -122.25, 37.75) <= 111120\n  AND date = '2026-05-12'\n  AND time >= toDateTime64('2026-05-12 00:00:00', 3, 'UTC')\n  AND time < toDateTime64('2026-05-13 00:00:00', 3, 'UTC')\n  AND data_source = 'adsb.lol' AND source = 'adsb_icao'\n  AND cityHash64(concat('sfo-independent-v1/', icao)) % 100 BETWEEN 80 AND 99\nORDER BY icao, t_ms, flags, aircraft_flight, lat, lon, altitude, ground_speed, track_degrees, vertical_rate, t\nSETTINGS output_format_json_quote_64bit_integers = 0\nFORMAT JSONCompact",
+      "path": "source_extracts/2026-05-12.json.gz",
+      "reports": 279276,
+      "statistics": {
+        "elapsed": 7.112395002,
+        "rows_read": 5775317340,
+        "bytes_read": 18823149923
+      },
+      "source_sha256": "b549cefd1c0fd3b7a4d541e80560c2aaeca614116873b1cc38700f11f4d6fff2",
+      "compressed_sha256": "95616d8596cb739c140744f9478cb783828a0e592950d0af754bcd1b50d64e48"
+    },
+    {
+      "dataset_slice_utc": "2026-05-13",
+      "split": "test",
+      "retrieved_utc": "2026-12-05T08:38:47.826936+00:00",
+      "endpoint": "https://kvzqttvc2n.eu-west-1.aws.clickhouse-staging.com/",
+      "query": "SELECT icao, toUnixTimestamp64Milli(time) AS t_ms, lat, lon, altitude,\n    ground_speed, track_degrees, vertical_rate, flags, trimBoth(aircraft_flight) AS aircraft_flight, t\nFROM planes_mercator\nWHERE mercator_x BETWEEN 673594036 AND 704374638\n  AND mercator_y BETWEEN 1645125221 AND 1675607836\n  AND lat BETWEEN 36.74 AND 38.76 AND lon BETWEEN -123.54 AND -120.96\n  AND greatCircleDistance(lon, lat, -122.25, 37.75) <= 111120\n  AND date = '2026-05-13'\n  AND time >= toDateTime64('2026-05-13 00:00:00', 3, 'UTC')\n  AND time < toDateTime64('2026-05-14 00:00:00', 3, 'UTC')\n  AND data_source = 'adsb.lol' AND source = 'adsb_icao'\n  AND cityHash64(concat('sfo-independent-v1/', icao)) % 100 BETWEEN 80 AND 99\nORDER BY icao, t_ms, flags, aircraft_flight, lat, lon, altitude, ground_speed, track_degrees, vertical_rate, t\nSETTINGS output_format_json_quote_64bit_integers = 0\nFORMAT JSONCompact",
+      "path": "source_extracts/2026-05-13.json.gz",
+      "reports": 281523,
+      "statistics": {
+        "elapsed": 6.584165672,
+        "rows_read": 5775317340,
+        "bytes_read": 18823251706
+      },
+      "source_sha256": "a5d2526c455b7d7a2ed8264566d2da03de7172fb549712d44570f13182f552ea",
+      "compressed_sha256": "22b035eb7375c467215e110b2e27f211047372a17cc5c8c9aa802efb746c5457"
+    },
+    {
+      "dataset_slice_utc": "2026-05-14",
+      "split": "test",
+      "retrieved_utc": "2026-12-05T08:38:51.796911+00:00",
+      "endpoint": "https://kvzqttvc2n.eu-west-1.aws.clickhouse-staging.com/",
+      "query": "SELECT icao, toUnixTimestamp64Milli(time) AS t_ms, lat, lon, altitude,\n    ground_speed, track_degrees, vertical_rate, flags, trimBoth(aircraft_flight) AS aircraft_flight, t\nFROM planes_mercator\nWHERE mercator_x BETWEEN 673594036 AND 704374638\n  AND mercator_y BETWEEN 1645125221 AND 1675607836\n  AND lat BETWEEN 36.74 AND 38.76 AND lon BETWEEN -123.54 AND -120.96\n  AND greatCircleDistance(lon, lat, -122.25, 37.75) <= 111120\n  AND date = '2026-05-14'\n  AND time >= toDateTime64('2026-05-14 00:00:00', 3, 'UTC')\n  AND time < toDateTime64('2026-05-15 00:00:00', 3, 'UTC')\n  AND data_source = 'adsb.lol' AND source = 'adsb_icao'\n  AND cityHash64(concat('sfo-independent-v1/', icao)) % 100 BETWEEN 80 AND 99\nORDER BY icao, t_ms, flags, aircraft_flight, lat, lon, altitude, ground_speed, track_degrees, vertical_rate, t\nSETTINGS output_format_json_quote_64bit_integers = 0\nFORMAT JSONCompact",
+      "path": "source_extracts/2026-05-14.json.gz",
+      "reports": 314900,
+      "statistics": {
+        "elapsed": 4.784427138,
+        "rows_read": 5775317340,
+        "bytes_read": 18825319473
+      },
+      "source_sha256": "bff0dfd6dc7aea72937b5d25f34d11215994b57d7dadccbea6799b7506255126",
+      "compressed_sha256": "8e63154bdcf34e150657638383c76f0339b09c7c066c483aac3180cc3b04cae5"
+    },
+    {
+      "dataset_slice_utc": "2026-05-15",
+      "split": "test",
+      "retrieved_utc": "2026-12-05T08:38:54.735230+00:00",
+      "endpoint": "https://kvzqttvc2n.eu-west-1.aws.clickhouse-staging.com/",
+      "query": "SELECT icao, toUnixTimestamp64Milli(time) AS t_ms, lat, lon, altitude,\n    ground_speed, track_degrees, vertical_rate, flags, trimBoth(aircraft_flight) AS aircraft_flight, t\nFROM planes_mercator\nWHERE mercator_x BETWEEN 673594036 AND 704374638\n  AND mercator_y BETWEEN 1645125221 AND 1675607836\n  AND lat BETWEEN 36.74 AND 38.76 AND lon BETWEEN -123.54 AND -120.96\n  AND greatCircleDistance(lon, lat, -122.25, 37.75) <= 111120\n  AND date = '2026-05-15'\n  AND time >= toDateTime64('2026-05-15 00:00:00', 3, 'UTC')\n  AND time < toDateTime64('2026-05-16 00:00:00', 3, 'UTC')\n  AND data_source = 'adsb.lol' AND source = 'adsb_icao'\n  AND cityHash64(concat('sfo-independent-v1/', icao)) % 100 BETWEEN 80 AND 99\nORDER BY icao, t_ms, flags, aircraft_flight, lat, lon, altitude, ground_speed, track_degrees, vertical_rate, t\nSETTINGS output_format_json_quote_64bit_integers = 0\nFORMAT JSONCompact",
+      "path": "source_extracts/2026-05-15.json.gz",
+      "reports": 321560,
+      "statistics": {
+        "elapsed": 4.548806251,
+        "rows_read": 5775317340,
+        "bytes_read": 18826804475
+      },
+      "source_sha256": "fdc5343ac412c2e366ce99eedbd00fa3d2b192073d19fc14db774f51d207601e",
+      "compressed_sha256": "1cfb5c863ad88f99496cc62cd6dab68c74bf672f793a5e74bef2269006b25efd"
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "case_id": "clearance_santa_maria_01",
+  "arm": "luna_clearance",
+  "round": 1,
+  "request_id": "clearance-decisions-v1:clearance_santa_maria_01:luna_clearance",
+  "receipt_sha256": "f17fec3b6bd5228e29cfef3e678ee9902c6ee9ef387ba1f013bab81b20b551ec",
+  "proposals_sha256": "07ea53b6fbb84f701843ebb9fcf941550b9e109daf02fbd5743351d1b6872769",
+  "provisional_pair": [
+    "W1_steady",
+    "E2_gusts"
+  ],
+  "final_pair": [
+    "W1_steady",
+    "E2_gusts"
+  ],
+  "rationale": "Retain the provisional pair. It spans opposing initial bearings, nearby flight levels, and both wind regimes. The specialist\u2019s issue-frame classifications were \u201cseparate\u201d for all eight candidates, which describes forecast geometry at issue but does not reveal the signed interactions or target-time observations. With those outcomes sealed, the pair is a reasonable design-based choice, not a verified minimizer of the mean-error loss.",
+  "changed_mind": false,
+  "consultation": {
+    "arguments": {
+      "question": "Which two distinct candidates would best represent the eight-scenario mean signed interaction? Classify all eight candidate forecast regions for intersection with the displayed meridian at issue. Complete every named candidate field and cite its issue frame. Explain how the issue-time evidence informs the recommendation and where it leaves uncertainty.",
+      "provisional_first": "W1_steady",
+      "provisional_second": "E2_gusts"
+    },
+    "question_sent": "Which two distinct candidates would best represent the eight-scenario mean signed interaction? Classify all eight candidate forecast regions for intersection with the displayed meridian at issue. Complete every named candidate field and cite its issue frame. Explain how the issue-time evidence informs the recommendation and where it leaves uncertainty.",
+    "tool_call_id": "call_819b86e31f8f4469b723738cd4ee9674",
+    "reply": {
+      "first": "W1_steady",
+      "second": "E2_gusts",
+      "rationale": "These two candidates provide opposing initial bearings, nearby flight levels, and coverage of both wind regimes, making them a reasonable design-based pair for representing the equally weighted profile. The issue-time evidence describes forecast geometry only: every supplied signed clearance is positive, so all eight forecast regions are separate from the meridian in their matching issue frame. The signed interactions and target-time observations are sealed, however, so this pair cannot be verified as minimizing the absolute difference from the eight-candidate mean.",
+      "intersections": {
+        "E1_steady": {
+          "value": "separate",
+          "frame_id": "steady_1500"
+        },
+        "E2_steady": {
+          "value": "separate",
+          "frame_id": "steady_1500"
+        },
+        "W1_steady": {
+          "value": "separate",
+          "frame_id": "steady_1500"
+        },
+        "W2_steady": {
+          "value": "separate",
+          "frame_id": "steady_1500"
+        },
+        "E1_gusts": {
+          "value": "separate",
+          "frame_id": "gusts_1500"
+        },
+        "E2_gusts": {
+          "value": "separate",
+          "frame_id": "gusts_1500"
+        },
+        "W1_gusts": {
+          "value": "separate",
+          "frame_id": "gusts_1500"
+        },
+        "W2_gusts": {
+          "value": "separate",
+          "frame_id": "gusts_1500"
+        }
+      }
+    }
+  },
+  "provider_calls": 3,
+  "elapsed_s": 5.4584,
+  "estimated_cost_usd": 0.002604375,
+  "attributed_elapsed_s": 7.027075,
+  "attributed_estimated_cost_usd": 0.002736475
+}

@@ -1,0 +1,317 @@
+{
+  "study": "paired mixed-panel scenario selection with selective Astra review",
+  "manifest_sha256": "84129f16e1b58713d7106a348115c27f3481febfa011b1494e18c63970454a59",
+  "grid_registration_sha256": "93bbc0d9581e6da37b759717546e06b2c6efc0889960aad6c2f21a26b5f83d44",
+  "profile_order": [
+    "mixed_gander_00",
+    "mixed_gander_01",
+    "mixed_gander_05",
+    "mixed_gander_06",
+    "mixed_santa_maria_00",
+    "mixed_santa_maria_01",
+    "mixed_santa_maria_05",
+    "mixed_santa_maria_06"
+  ],
+  "profile_conditions": {
+    "mixed_gander_00": {
+      "boundary": "gander_shanwick",
+      "start_distance_km": 415.625,
+      "speed_kt": 442.875,
+      "simulation_seed": 4091,
+      "schedule_seed": 26141
+    },
+    "mixed_gander_01": {
+      "boundary": "gander_shanwick",
+      "start_distance_km": 417.125,
+      "speed_kt": 443.125,
+      "simulation_seed": 4001,
+      "schedule_seed": 26003
+    },
+    "mixed_gander_05": {
+      "boundary": "gander_shanwick",
+      "start_distance_km": 430.125,
+      "speed_kt": 452.125,
+      "simulation_seed": 4019,
+      "schedule_seed": 26041
+    },
+    "mixed_gander_06": {
+      "boundary": "gander_shanwick",
+      "start_distance_km": 433.375,
+      "speed_kt": 454.375,
+      "simulation_seed": 4021,
+      "schedule_seed": 26053
+    },
+    "mixed_santa_maria_00": {
+      "boundary": "new_york_santa_maria",
+      "start_distance_km": 416.375,
+      "speed_kt": 443.375,
+      "simulation_seed": 4093,
+      "schedule_seed": 26153
+    },
+    "mixed_santa_maria_01": {
+      "boundary": "new_york_santa_maria",
+      "start_distance_km": 417.625,
+      "speed_kt": 443.625,
+      "simulation_seed": 4027,
+      "schedule_seed": 26083
+    },
+    "mixed_santa_maria_05": {
+      "boundary": "new_york_santa_maria",
+      "start_distance_km": 430.625,
+      "speed_kt": 452.625,
+      "simulation_seed": 4073,
+      "schedule_seed": 26113
+    },
+    "mixed_santa_maria_06": {
+      "boundary": "new_york_santa_maria",
+      "start_distance_km": 433.875,
+      "speed_kt": 454.875,
+      "simulation_seed": 4079,
+      "schedule_seed": 26119
+    }
+  },
+  "arm_order": {
+    "mixed_gander_00": [
+      "luna_only",
+      "selective_astra"
+    ],
+    "mixed_gander_01": [
+      "selective_astra",
+      "luna_only"
+    ],
+    "mixed_gander_05": [
+      "luna_only",
+      "selective_astra"
+    ],
+    "mixed_gander_06": [
+      "selective_astra",
+      "luna_only"
+    ],
+    "mixed_santa_maria_00": [
+      "luna_only",
+      "selective_astra"
+    ],
+    "mixed_santa_maria_01": [
+      "selective_astra",
+      "luna_only"
+    ],
+    "mixed_santa_maria_05": [
+      "luna_only",
+      "selective_astra"
+    ],
+    "mixed_santa_maria_06": [
+      "selective_astra",
+      "luna_only"
+    ]
+  },
+  "clock": {
+    "issue_s": 1500,
+    "target_s": 2100,
+    "horizon_s": 600,
+    "latest_report_age_s": 0,
+    "report_count": 3
+  },
+  "map_report_clocks_s": [
+    1380,
+    1440,
+    1500
+  ],
+  "forecast_method": "source_heading_aligned_flow",
+  "selection": "Within each boundary, retain profiles with at least one strictly negative clearance and one positive clearance in the eight-candidate menu. Require that all eight closed regions are wholly in the fixed camera. Order eligible profiles by the minimum absolute signed clearance in native renderer pixels, breaking ties by case ID. Select the two nearest and two farthest profiles from that order per boundary. The Bluebird prefix integrator stops at issue. No realized target states or panel scores are computed.",
+  "scoring": {
+    "primary": "Absolute gap between a selected pair's mean signed report-gap by turn interaction and the full eight-candidate panel mean, km.",
+    "contrast": "Selective Astra minus Luna only, paired within profile. Negative favors selective Astra.",
+    "secondary": "Per-reader and final geometry confusion counts and routed-profile outcomes are descriptive.",
+    "baselines": "Exact expected loss over all 16 cross-wind or all 28 distinct pairs, and the best attainable pair after unblinding.",
+    "uncertainty": "Exact enumeration of 4^4 paired resamples per boundary, exact two-sided sign test excluding ties. Exploratory.",
+    "blinding": "All 16 final choices and request receipts are verified and frozen before the first hidden panel is generated."
+  },
+  "common_evidence": "Identical image bytes and order, profile menu, two independent proposals and first Luna map-only read. Both final Luna analysts receive the identical exact signed clearance for each candidate.",
+  "routing": "One independent Astra map-only reply if any Luna map classification disagrees with signed geometry or any region is within the native archived ambiguity band. The selective final Luna analyst receives the Astra reply. When there is no trigger the same Luna answer serves both arms.",
+  "reading_model": [
+    "gpt-6-luna",
+    "low"
+  ],
+  "review_model": [
+    "gpt-6.2-astra",
+    "medium"
+  ],
+  "analyst_model": [
+    "gpt-6-luna",
+    "low"
+  ],
+  "pricing": {
+    "url": "https://developers.openai.com/api/docs/pricing?latest-pricing=standard&latest-pricing-expanded=true",
+    "rate_date": "2026-12-04"
+  },
+  "maximum_calls": 48,
+  "maximum_calls_per_case": 6,
+  "maximum_output_tokens_per_call": 4096,
+  "map_question": "Classify all eight closed forecast regions as intersects or separate for the displayed meridian at issue. Use the issue frame for the candidate's matching wind. Tangency counts as intersection. Use the ordered maps and shared proposals to recommend two distinct exact candidate IDs. Explain why this pair might represent the panel, including what the issue evidence leaves uncertain.",
+  "map_instructions": "Act as an independent aviation map reader. Distinguish flight positions and forecast region outlines. Complete every required candidate-named field with its matching issue frame. Treat unknown future positions and score values as sealed. Return one brief reasoned pair recommendation.",
+  "final_instructions": "You own the final pair in this simulated study. Use the exact signed-clearance check as authoritative for classifying every region, including if a map reader differs. A negative value spans the meridian, zero touches it, and a positive value is separate. A region intersection neither confirms a realized crossing nor determines the signed report-gap-by-turn interaction. Integrate the independent proposals and any map-reading recommendations. Pick two different exact candidate IDs and explain why they might approximate the panel interaction, keeping your rationale brief. Complete all eight classifications using their issue-frame IDs.",
+  "selection_goal": "Select two different candidate IDs whose mean signed forecast interaction will best represent the equally weighted mean of all eight candidates in this simulated profile. The primary loss is the absolute difference between these means in kilometres. You may choose two from the same wind, or one from each. The signed interaction is the long-minus-short report-gap horizontal-error penalty for a planned 20-degree turn after issue, minus the matching penalty for the straight route. The eight candidate interactions are sealed. A large absolute interaction is not the goal. Distinguish issue-time evidence and predictions from observations at the target.",
+  "schemas": {
+    "proposal": {
+      "additionalProperties": false,
+      "properties": {
+        "first": {
+          "title": "First",
+          "type": "string"
+        },
+        "second": {
+          "title": "Second",
+          "type": "string"
+        },
+        "rationale": {
+          "title": "Rationale",
+          "type": "string"
+        }
+      },
+      "required": [
+        "first",
+        "second",
+        "rationale"
+      ],
+      "title": "Proposal",
+      "type": "object"
+    },
+    "map_reader_and_final_analyst": {
+      "$defs": {
+        "GustsIssueIntersection": {
+          "additionalProperties": false,
+          "properties": {
+            "value": {
+              "enum": [
+                "intersects",
+                "separate"
+              ],
+              "title": "Value",
+              "type": "string"
+            },
+            "frame_id": {
+              "const": "gusts_1500",
+              "title": "Frame Id",
+              "type": "string"
+            }
+          },
+          "required": [
+            "value",
+            "frame_id"
+          ],
+          "title": "GustsIssueIntersection",
+          "type": "object"
+        },
+        "RegionIntersectionClassifications": {
+          "additionalProperties": false,
+          "properties": {
+            "E1_steady": {
+              "$ref": "#/$defs/SteadyIssueIntersection"
+            },
+            "E2_steady": {
+              "$ref": "#/$defs/SteadyIssueIntersection"
+            },
+            "W1_steady": {
+              "$ref": "#/$defs/SteadyIssueIntersection"
+            },
+            "W2_steady": {
+              "$ref": "#/$defs/SteadyIssueIntersection"
+            },
+            "E1_gusts": {
+              "$ref": "#/$defs/GustsIssueIntersection"
+            },
+            "E2_gusts": {
+              "$ref": "#/$defs/GustsIssueIntersection"
+            },
+            "W1_gusts": {
+              "$ref": "#/$defs/GustsIssueIntersection"
+            },
+            "W2_gusts": {
+              "$ref": "#/$defs/GustsIssueIntersection"
+            }
+          },
+          "required": [
+            "E1_steady",
+            "E2_steady",
+            "W1_steady",
+            "W2_steady",
+            "E1_gusts",
+            "E2_gusts",
+            "W1_gusts",
+            "W2_gusts"
+          ],
+          "title": "RegionIntersectionClassifications",
+          "type": "object"
+        },
+        "SteadyIssueIntersection": {
+          "additionalProperties": false,
+          "properties": {
+            "value": {
+              "enum": [
+                "intersects",
+                "separate"
+              ],
+              "title": "Value",
+              "type": "string"
+            },
+            "frame_id": {
+              "const": "steady_1500",
+              "title": "Frame Id",
+              "type": "string"
+            }
+          },
+          "required": [
+            "value",
+            "frame_id"
+          ],
+          "title": "SteadyIssueIntersection",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "properties": {
+        "first": {
+          "title": "First",
+          "type": "string"
+        },
+        "second": {
+          "title": "Second",
+          "type": "string"
+        },
+        "rationale": {
+          "title": "Rationale",
+          "type": "string"
+        },
+        "intersections": {
+          "$ref": "#/$defs/RegionIntersectionClassifications"
+        }
+      },
+      "required": [
+        "first",
+        "second",
+        "rationale",
+        "intersections"
+      ],
+      "title": "ClearanceRecommendation",
+      "type": "object"
+    }
+  },
+  "source_sha256": {
+    "mixed_panel_routing.py": "57daec20711628443d064913cee5bf129d30d040ba6234a7e0d03387e3e9450c",
+    "mixed_panel_inputs.py": "23fbaa8c6761fefee8ec3c005e743d33ce137a06810491bb79445234aae86e4a",
+    "mixed_panel_profiles.py": "7f2e8ff82b2842dadacbad3792449fae92b90dd097ed1f3a3f796e78554185dd",
+    "clearance_decisions.py": "af48afbd9aaa506c6cde522b369b7bb6d4908f8d3250c4a35bf9a35acb2a286b",
+    "clearance_challenge.py": "e2c42af212ce864e33bc32ac9c7b2b09adbba191e96a00131a11c78892655bc0",
+    "visual_decisions.py": "8e0ad1f3362c59de83810426cd3f6e28f1308d3cbd07a81ccb049b28494ca250",
+    "visual_decisions_lab.py": "d0ad396328dc5d849db2f4e37d3370409aa1a950b53ef8dcb10355eb01ecb19a",
+    "scenario_lab.py": "e8a4d8004793ed0def9406479c6751e6ac348ee3518203a56db0839efb3d8dc5",
+    "visual_frames.py": "97f35f3636b026ec2c3ea114341cd87a17d744b05829acaca1382b7093c0efa9",
+    "visual_decisions_score.py": "4f3aad88e29da09994d07ab30c3f2dd5555c112e0e096dbdb36ae52c611da152",
+    "visual_sdk.py": "8c5ab2149a06a8846747223504e236c9d81c0db4b75fea01807c4ed62052a86b",
+    "simulate_oceanic_twin_cadence.py": "f79707f314b01304feb5fae587a2d686120ba0a24e9eab2c600f2a7028d2fbaf",
+    "run_jfk_weather_scenarios.py": "51976d2c2c348da41e55807d045018b4cded810a3c0f962dbe2af4f95acb5c1f",
+    "visual_frames_render.py": "1a40acd9c94454904351998347117868775021ee437da929f053ceb463737ddb",
+    "map_reading.py": "59735c2d99782647965bd5f834cd6ddfdc6c8d1a3d855a7e0ddf35ac9b1bdb40"
+  },
+  "route_function_sha256": "c872d0b3c4e42e3398ed42caefd7e8ad0c0f24038b3cb67b575b20e348d1d7a8"
+}

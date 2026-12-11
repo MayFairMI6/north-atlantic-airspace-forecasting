@@ -1,0 +1,71 @@
+{
+  "case_id": "clearance_santa_maria_01",
+  "arm": "astra_clearance",
+  "round": 1,
+  "request_id": "clearance-decisions-v1:clearance_santa_maria_01:astra_clearance",
+  "receipt_sha256": "0dacdcafe7df5e6d76a8f797d65a56cd9ebe80d110772356e53a75ed582579f5",
+  "proposals_sha256": "07ea53b6fbb84f701843ebb9fcf941550b9e109daf02fbd5743351d1b6872769",
+  "provisional_pair": [
+    "W1_steady",
+    "E2_gusts"
+  ],
+  "final_pair": [
+    "W1_steady",
+    "E1_gusts"
+  ],
+  "rationale": "I changed the second candidate to E1_gusts based on the specialist\u2019s issue-time classification: W1_steady represents a westbound case and E1_gusts an eastbound case, with one case from each wind regime. The specialist reports their issue-time forecast-region clearances as giving a mean close to the eight-case mean clearance. This is a geometric proxy, not evidence that the pair minimizes the loss on signed interactions. The interactions and target-time outcomes are sealed, so the actual mean-interaction match cannot be verified.",
+  "changed_mind": true,
+  "consultation": {
+    "arguments": {
+      "question": "Which two distinct candidates would best represent the eight-scenario mean signed interaction? Classify all eight candidate forecast regions for intersection with the displayed meridian at issue. Complete every named candidate field and cite its issue frame. Explain how the issue-time evidence informs the recommendation and where it leaves uncertainty.",
+      "provisional_first": "W1_steady",
+      "provisional_second": "E2_gusts"
+    },
+    "question_sent": "Which two distinct candidates would best represent the eight-scenario mean signed interaction? Classify all eight candidate forecast regions for intersection with the displayed meridian at issue. Complete every named candidate field and cite its issue frame. Explain how the issue-time evidence informs the recommendation and where it leaves uncertainty.",
+    "tool_call_id": "call_97942eb274c445278b737f818c2519c8",
+    "reply": {
+      "first": "W1_steady",
+      "second": "E1_gusts",
+      "rationale": "W1_steady represents the four westbound cases, whose forecast regions lie about 18 km from the meridian; E1_gusts represents the four eastbound cases, whose regions lie about 92 km away. The pair also includes one case from each wind regime. Its mean issue-time clearance is 55.33 km, close to the eight-case mean of 55.30 km. That is a geometric reason to prefer the pair, not an estimate of its mean signed interaction. The regions are forecasts issued at 1500 s, not observations at 2100 s. With target positions, maneuver realization and interaction values sealed, the pair that minimizes the stated loss cannot be verified.",
+      "intersections": {
+        "E1_steady": {
+          "value": "separate",
+          "frame_id": "steady_1500"
+        },
+        "E2_steady": {
+          "value": "separate",
+          "frame_id": "steady_1500"
+        },
+        "W1_steady": {
+          "value": "separate",
+          "frame_id": "steady_1500"
+        },
+        "W2_steady": {
+          "value": "separate",
+          "frame_id": "steady_1500"
+        },
+        "E1_gusts": {
+          "value": "separate",
+          "frame_id": "gusts_1500"
+        },
+        "E2_gusts": {
+          "value": "separate",
+          "frame_id": "gusts_1500"
+        },
+        "W1_gusts": {
+          "value": "separate",
+          "frame_id": "gusts_1500"
+        },
+        "W2_gusts": {
+          "value": "separate",
+          "frame_id": "gusts_1500"
+        }
+      }
+    }
+  },
+  "provider_calls": 3,
+  "elapsed_s": 15.5488,
+  "estimated_cost_usd": 0.181840325,
+  "attributed_elapsed_s": 17.117475,
+  "attributed_estimated_cost_usd": 0.181972425
+}

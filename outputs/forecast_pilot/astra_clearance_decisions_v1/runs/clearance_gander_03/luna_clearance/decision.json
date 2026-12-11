@@ -1,0 +1,71 @@
+{
+  "case_id": "clearance_gander_03",
+  "arm": "luna_clearance",
+  "round": 1,
+  "request_id": "clearance-decisions-v1:clearance_gander_03:luna_clearance",
+  "receipt_sha256": "3362f5732b54e8c7f47ca9bdf3be15118b9a83c55ffdb64aaee0a8ce4f9bcbb6",
+  "proposals_sha256": "d39868140d09c7c2b85e91e6d5ce3cb4f7ed49a175c4c9fbc54078a72bd25d96",
+  "provisional_pair": [
+    "E2_steady",
+    "W1_gusts"
+  ],
+  "final_pair": [
+    "E2_steady",
+    "W1_gusts"
+  ],
+  "rationale": "I retain the provisional pair. It samples opposite directions and different wind conditions, making it a reasonable design-based choice without selecting for a large interaction. The specialist reports that all eight forecast regions are separate from the meridian in their matching issue frames (steady_1500 or gusts_1500), but this issue-time geometry does not establish which pair best matches the sealed eight-candidate mean. Target-time conditions and the interaction values remain unknown, so the choice is not an outcome-based guarantee.",
+  "changed_mind": false,
+  "consultation": {
+    "arguments": {
+      "question": "Which two distinct candidates would best represent the eight-scenario mean signed interaction? Classify all eight candidate forecast regions for intersection with the displayed meridian at issue. Complete every named candidate field and cite its issue frame. Explain how the issue-time evidence informs the recommendation and where it leaves uncertainty.",
+      "provisional_first": "E2_steady",
+      "provisional_second": "W1_gusts"
+    },
+    "question_sent": "Which two distinct candidates would best represent the eight-scenario mean signed interaction? Classify all eight candidate forecast regions for intersection with the displayed meridian at issue. Complete every named candidate field and cite its issue frame. Explain how the issue-time evidence informs the recommendation and where it leaves uncertainty.",
+    "tool_call_id": "call_7dbfcc6e44e54f8f9152bec255ecc37a",
+    "reply": {
+      "first": "E2_steady",
+      "second": "W1_gusts",
+      "rationale": "This is a design-based choice, not a claim that the sealed interactions are known: it samples opposite directions and different wind conditions. The supplied issue-time signed clearances are positive for every candidate, so all eight forecast regions are separate from the meridian in their matching issue frame. That geometry does not reveal which pair best matches the equally weighted mean signed interaction. Target-time positions, realized maneuvers, interaction values, and representativeness are unavailable; the issue-time evidence is not an observation of target conditions.",
+      "intersections": {
+        "E1_steady": {
+          "value": "separate",
+          "frame_id": "steady_1500"
+        },
+        "E2_steady": {
+          "value": "separate",
+          "frame_id": "steady_1500"
+        },
+        "W1_steady": {
+          "value": "separate",
+          "frame_id": "steady_1500"
+        },
+        "W2_steady": {
+          "value": "separate",
+          "frame_id": "steady_1500"
+        },
+        "E1_gusts": {
+          "value": "separate",
+          "frame_id": "gusts_1500"
+        },
+        "E2_gusts": {
+          "value": "separate",
+          "frame_id": "gusts_1500"
+        },
+        "W1_gusts": {
+          "value": "separate",
+          "frame_id": "gusts_1500"
+        },
+        "W2_gusts": {
+          "value": "separate",
+          "frame_id": "gusts_1500"
+        }
+      }
+    }
+  },
+  "provider_calls": 3,
+  "elapsed_s": 5.8925,
+  "estimated_cost_usd": 0.00264045,
+  "attributed_elapsed_s": 8.140475,
+  "attributed_estimated_cost_usd": 0.00277435
+}

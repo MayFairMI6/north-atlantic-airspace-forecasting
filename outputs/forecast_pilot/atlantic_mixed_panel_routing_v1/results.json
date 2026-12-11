@@ -1,0 +1,4048 @@
+{
+  "choice_freeze_sha256": "ed6435b6a4030975bfa7146d79d25f649189d223c93d0295d96e9c18d11ef661",
+  "analysis_source_sha256": "2169030d2b6eba12b3b4b650cf9bd6b87fd76ae49285b4c417fd870c2c4c2376",
+  "profiles": [
+    {
+      "case_id": "mixed_gander_00",
+      "boundary_id": "gander_shanwick",
+      "routed": true,
+      "panel_sha256": "a4961154f880f95a18e8cae079ea660d835c9d2de0e7a4e149113b2bdc225705",
+      "panel_mean_interaction_km": 0.29963188314535416,
+      "candidate_interactions_km": {
+        "W1_steady": 0.6556411690406012,
+        "E1_steady": -0.05950044948578648,
+        "W2_gusts": 0.6534106417811989,
+        "E2_steady": -0.060819486831741765,
+        "W2_steady": 0.6509757248378754,
+        "E1_gusts": -0.06433308331558596,
+        "E2_gusts": -0.0838255962554153,
+        "W1_gusts": 0.7055061453916873
+      },
+      "arms": {
+        "luna_only": {
+          "score": {
+            "pair": [
+              "W1_steady",
+              "W1_gusts"
+            ],
+            "pair_mean_km": 0.6805736572161443,
+            "loss_km": 0.3809417740707901,
+            "wind_conditions": [
+              "gusts",
+              "steady"
+            ],
+            "covers_both_winds": true
+          },
+          "claims": [
+            {
+              "candidate_id": "E1_gusts",
+              "frame_id": "gusts_1500",
+              "band": "far",
+              "expected_value": "separate",
+              "value": "separate"
+            },
+            {
+              "candidate_id": "E1_steady",
+              "frame_id": "steady_1500",
+              "band": "far",
+              "expected_value": "separate",
+              "value": "separate"
+            },
+            {
+              "candidate_id": "E2_gusts",
+              "frame_id": "gusts_1500",
+              "band": "far",
+              "expected_value": "separate",
+              "value": "separate"
+            },
+            {
+              "candidate_id": "E2_steady",
+              "frame_id": "steady_1500",
+              "band": "far",
+              "expected_value": "separate",
+              "value": "separate"
+            },
+            {
+              "candidate_id": "W1_gusts",
+              "frame_id": "gusts_1500",
+              "band": "ambiguous",
+              "expected_value": "intersects",
+              "value": "intersects"
+            },
+            {
+              "candidate_id": "W1_steady",
+              "frame_id": "steady_1500",
+              "band": "ambiguous",
+              "expected_value": "intersects",
+              "value": "intersects"
+            },
+            {
+              "candidate_id": "W2_gusts",
+              "frame_id": "gusts_1500",
+              "band": "ambiguous",
+              "expected_value": "separate",
+              "value": "separate"
+            },
+            {
+              "candidate_id": "W2_steady",
+              "frame_id": "steady_1500",
+              "band": "ambiguous",
+              "expected_value": "intersects",
+              "value": "intersects"
+            }
+          ],
+          "per_profile_cost_usd": 0.002195925,
+          "estimated_cost_if_run_alone_usd": 0.00486875
+        },
+        "selective_astra": {
+          "score": {
+            "pair": [
+              "W1_steady",
+              "E1_gusts"
+            ],
+            "pair_mean_km": 0.2956540428625076,
+            "loss_km": 0.003977840282846534,
+            "wind_conditions": [
+              "gusts",
+              "steady"
+            ],
+            "covers_both_winds": true
+          },
+          "claims": [
+            {
+              "candidate_id": "E1_gusts",
+              "frame_id": "gusts_1500",
+              "band": "far",
+              "expected_value": "separate",
+              "value": "separate"
+            },
+            {
+              "candidate_id": "E1_steady",
+              "frame_id": "steady_1500",
+              "band": "far",
+              "expected_value": "separate",
+              "value": "separate"
+            },
+            {
+              "candidate_id": "E2_gusts",
+              "frame_id": "gusts_1500",
+              "band": "far",
+              "expected_value": "separate",
+              "value": "separate"
+            },
+            {
+              "candidate_id": "E2_steady",
+              "frame_id": "steady_1500",
+              "band": "far",
+              "expected_value": "separate",
+              "value": "separate"
+            },
+            {
+              "candidate_id": "W1_gusts",
+              "frame_id": "gusts_1500",
+              "band": "ambiguous",
+              "expected_value": "intersects",
+              "value": "intersects"
+            },
+            {
+              "candidate_id": "W1_steady",
+              "frame_id": "steady_1500",
+              "band": "ambiguous",
+              "expected_value": "intersects",
+              "value": "intersects"
+            },
+            {
+              "candidate_id": "W2_gusts",
+              "frame_id": "gusts_1500",
+              "band": "ambiguous",
+              "expected_value": "separate",
+              "value": "separate"
+            },
+            {
+              "candidate_id": "W2_steady",
+              "frame_id": "steady_1500",
+              "band": "ambiguous",
+              "expected_value": "intersects",
+              "value": "intersects"
+            }
+          ],
+          "per_profile_cost_usd": 0.002296925,
+          "estimated_cost_if_run_alone_usd": 0.17669775
+        }
+      },
+      "paired_loss_difference_km": -0.3769639337879436,
+      "pair_changed": true,
+      "luna_claims": [
+        {
+          "candidate_id": "E1_gusts",
+          "frame_id": "gusts_1500",
+          "band": "far",
+          "expected_value": "separate",
+          "value": "separate"
+        },
+        {
+          "candidate_id": "E1_steady",
+          "frame_id": "steady_1500",
+          "band": "far",
+          "expected_value": "separate",
+          "value": "separate"
+        },
+        {
+          "candidate_id": "E2_gusts",
+          "frame_id": "gusts_1500",
+          "band": "far",
+          "expected_value": "separate",
+          "value": "separate"
+        },
+        {
+          "candidate_id": "E2_steady",
+          "frame_id": "steady_1500",
+          "band": "far",
+          "expected_value": "separate",
+          "value": "separate"
+        },
+        {
+          "candidate_id": "W1_gusts",
+          "frame_id": "gusts_1500",
+          "band": "ambiguous",
+          "expected_value": "intersects",
+          "value": "intersects"
+        },
+        {
+          "candidate_id": "W1_steady",
+          "frame_id": "steady_1500",
+          "band": "ambiguous",
+          "expected_value": "intersects",
+          "value": "intersects"
+        },
+        {
+          "candidate_id": "W2_gusts",
+          "frame_id": "gusts_1500",
+          "band": "ambiguous",
+          "expected_value": "separate",
+          "value": "intersects"
+        },
+        {
+          "candidate_id": "W2_steady",
+          "frame_id": "steady_1500",
+          "band": "ambiguous",
+          "expected_value": "intersects",
+          "value": "intersects"
+        }
+      ],
+      "astra_claims": [
+        {
+          "candidate_id": "E1_gusts",
+          "frame_id": "gusts_1500",
+          "band": "far",
+          "expected_value": "separate",
+          "value": "separate"
+        },
+        {
+          "candidate_id": "E1_steady",
+          "frame_id": "steady_1500",
+          "band": "far",
+          "expected_value": "separate",
+          "value": "separate"
+        },
+        {
+          "candidate_id": "E2_gusts",
+          "frame_id": "gusts_1500",
+          "band": "far",
+          "expected_value": "separate",
+          "value": "separate"
+        },
+        {
+          "candidate_id": "E2_steady",
+          "frame_id": "steady_1500",
+          "band": "far",
+          "expected_value": "separate",
+          "value": "separate"
+        },
+        {
+          "candidate_id": "W1_gusts",
+          "frame_id": "gusts_1500",
+          "band": "ambiguous",
+          "expected_value": "intersects",
+          "value": "intersects"
+        },
+        {
+          "candidate_id": "W1_steady",
+          "frame_id": "steady_1500",
+          "band": "ambiguous",
+          "expected_value": "intersects",
+          "value": "intersects"
+        },
+        {
+          "candidate_id": "W2_gusts",
+          "frame_id": "gusts_1500",
+          "band": "ambiguous",
+          "expected_value": "separate",
+          "value": "intersects"
+        },
+        {
+          "candidate_id": "W2_steady",
+          "frame_id": "steady_1500",
+          "band": "ambiguous",
+          "expected_value": "intersects",
+          "value": "intersects"
+        }
+      ],
+      "routing": [
+        {
+          "candidate_id": "E1_gusts",
+          "frame_id": "gusts_1500",
+          "signed_clearance_km": 73.137809,
+          "visible": true,
+          "pixels_per_km": 3.411662222222223,
+          "signed_clearance_px": 249.52149998140453,
+          "band": "far",
+          "geometry_intersects": false,
+          "verified_intersects": false,
+          "clearance_px": 249.52149998140453,
+          "ambiguous": false,
+          "escalate": false,
+          "escalation_reasons": [],
+          "visual_status": "confirmed_luna",
+          "visual_intersects": false,
+          "visual_abstention_reason": null,
+          "luna_intersects": false,
+          "astra_intersects": false
+        },
+        {
+          "candidate_id": "E1_steady",
+          "frame_id": "steady_1500",
+          "signed_clearance_km": 73.917756,
+          "visible": true,
+          "pixels_per_km": 3.411662222222223,
+          "signed_clearance_px": 252.18241569664005,
+          "band": "far",
+          "geometry_intersects": false,
+          "verified_intersects": false,
+          "clearance_px": 252.18241569664005,
+          "ambiguous": false,
+          "escalate": false,
+          "escalation_reasons": [],
+          "visual_status": "confirmed_luna",
+          "visual_intersects": false,
+          "visual_abstention_reason": null,
+          "luna_intersects": false,
+          "astra_intersects": false
+        },
+        {
+          "candidate_id": "E2_gusts",
+          "frame_id": "gusts_1500",
+          "signed_clearance_km": 74.502395,
+          "visible": true,
+          "pixels_per_km": 3.411662222222223,
+          "signed_clearance_px": 254.17700648657785,
+          "band": "far",
+          "geometry_intersects": false,
+          "verified_intersects": false,
+          "clearance_px": 254.17700648657785,
+          "ambiguous": false,
+          "escalate": false,
+          "escalation_reasons": [],
+          "visual_status": "confirmed_luna",
+          "visual_intersects": false,
+          "visual_abstention_reason": null,
+          "luna_intersects": false,
+          "astra_intersects": false
+        },
+        {
+          "candidate_id": "E2_steady",
+          "frame_id": "steady_1500",
+          "signed_clearance_km": 74.616981,
+          "visible": true,
+          "pixels_per_km": 3.411662222222223,
+          "signed_clearance_px": 254.56793521397339,
+          "band": "far",
+          "geometry_intersects": false,
+          "verified_intersects": false,
+          "clearance_px": 254.56793521397339,
+          "ambiguous": false,
+          "escalate": false,
+          "escalation_reasons": [],
+          "visual_status": "confirmed_luna",
+          "visual_intersects": false,
+          "visual_abstention_reason": null,
+          "luna_intersects": false,
+          "astra_intersects": false
+        },
+        {
+          "candidate_id": "W1_gusts",
+          "frame_id": "gusts_1500",
+          "signed_clearance_km": -0.116014,
+          "visible": true,
+          "pixels_per_km": 3.411662222222223,
+          "signed_clearance_px": -0.395800581048889,
+          "band": "ambiguous",
+          "geometry_intersects": true,
+          "verified_intersects": true,
+          "clearance_px": -0.395800581048889,
+          "ambiguous": true,
+          "escalate": true,
+          "escalation_reasons": [
+            "pixel_ambiguity"
+          ],
+          "visual_status": "confirmed_astra",
+          "visual_intersects": true,
+          "visual_abstention_reason": null,
+          "luna_intersects": true,
+          "astra_intersects": true
+        },
+        {
+          "candidate_id": "W1_steady",
+          "frame_id": "steady_1500",
+          "signed_clearance_km": -0.001864,
+          "visible": true,
+          "pixels_per_km": 3.411662222222223,
+          "signed_clearance_px": -0.0063593383822222235,
+          "band": "ambiguous",
+          "geometry_intersects": true,
+          "verified_intersects": true,
+          "clearance_px": -0.0063593383822222235,
+          "ambiguous": true,
+          "escalate": true,
+          "escalation_reasons": [
+            "pixel_ambiguity"
+          ],
+          "visual_status": "confirmed_astra",
+          "visual_intersects": true,
+          "visual_abstention_reason": null,
+          "luna_intersects": true,
+          "astra_intersects": true
+        },
+        {
+          "candidate_id": "W2_gusts",
+          "frame_id": "gusts_1500",
+          "signed_clearance_km": 0.062577,
+          "visible": true,
+          "pixels_per_km": 3.411662222222223,
+          "signed_clearance_px": 0.21349158688000003,
+          "band": "ambiguous",
+          "geometry_intersects": false,
+          "verified_intersects": false,
+          "clearance_px": 0.21349158688000003,
+          "ambiguous": true,
+          "escalate": true,
+          "escalation_reasons": [
+            "pixel_ambiguity",
+            "luna_disagrees_with_geometry"
+          ],
+          "visual_status": "abstained",
+          "visual_intersects": null,
+          "visual_abstention_reason": "astra_disagrees_with_geometry",
+          "luna_intersects": true,
+          "astra_intersects": true
+        },
+        {
+          "candidate_id": "W2_steady",
+          "frame_id": "steady_1500",
+          "signed_clearance_km": -0.010098,
+          "visible": true,
+          "pixels_per_km": 3.411662222222223,
+          "signed_clearance_px": -0.03445096512,
+          "band": "ambiguous",
+          "geometry_intersects": true,
+          "verified_intersects": true,
+          "clearance_px": -0.03445096512,
+          "ambiguous": true,
+          "escalate": true,
+          "escalation_reasons": [
+            "pixel_ambiguity"
+          ],
+          "visual_status": "confirmed_astra",
+          "visual_intersects": true,
+          "visual_abstention_reason": null,
+          "luna_intersects": true,
+          "astra_intersects": true
+        }
+      ],
+      "astra_elapsed_s": 8.2581,
+      "baseline_loss_km": {
+        "cross_wind": 0.18913606992652013,
+        "any_pair": 0.1627681909259009
+      },
+      "oracle": {
+        "pair": [
+          "W1_steady",
+          "E1_steady"
+        ],
+        "pair_mean_km": 0.29807035977740737,
+        "loss_km": 0.0015615233679467933,
+        "wind_conditions": [
+          "steady"
+        ],
+        "covers_both_winds": false
+      },
+      "cross_wind_oracle": {
+        "pair": [
+          "E1_steady",
+          "W2_gusts"
+        ],
+        "pair_mean_km": 0.2969550961477062,
+        "loss_km": 0.002676786997647951,
+        "wind_conditions": [
+          "gusts",
+          "steady"
+        ],
+        "covers_both_winds": true
+      },
+      "proposal_scores": {
+        "scenario": {
+          "pair": [
+            "W1_steady",
+            "E1_gusts"
+          ],
+          "pair_mean_km": 0.2956540428625076,
+          "loss_km": 0.003977840282846534,
+          "wind_conditions": [
+            "gusts",
+            "steady"
+          ],
+          "covers_both_winds": true
+        },
+        "surveillance": {
+          "pair": [
+            "W1_steady",
+            "W1_gusts"
+          ],
+          "pair_mean_km": 0.6805736572161443,
+          "loss_km": 0.3809417740707901,
+          "wind_conditions": [
+            "gusts",
+            "steady"
+          ],
+          "covers_both_winds": true
+        }
+      },
+      "reader_scores": {
+        "luna": {
+          "pair": [
+            "W1_steady",
+            "W1_gusts"
+          ],
+          "pair_mean_km": 0.6805736572161443,
+          "loss_km": 0.3809417740707901,
+          "wind_conditions": [
+            "gusts",
+            "steady"
+          ],
+          "covers_both_winds": true
+        },
+        "astra": {
+          "pair": [
+            "W1_steady",
+            "E1_gusts"
+          ],
+          "pair_mean_km": 0.2956540428625076,
+          "loss_km": 0.003977840282846534,
+          "wind_conditions": [
+            "gusts",
+            "steady"
+          ],
+          "covers_both_winds": true
+        }
+      }
+    },
+    {
+      "case_id": "mixed_gander_01",
+      "boundary_id": "gander_shanwick",
+      "routed": false,
+      "panel_sha256": "d6d9060a6038a48220cb4251fa5fbba6c91e3e8943c01d9240302906a7ad48ff",
+      "panel_mean_interaction_km": 0.3413849467927421,
+      "candidate_interactions_km": {
+        "W1_gusts": 0.7234953607940164,
+        "W2_steady": 0.7254569519108905,
+        "W1_steady": 0.7285387261076349,
+        "E2_gusts": -0.0864427981002498,
+        "E1_steady": -0.0651520920075166,
+        "E1_gusts": 0.0038619517830078554,
+        "W2_gusts": 0.7677880942331032,
+        "E2_steady": -0.06646662037894968
+      },
+      "arms": {
+        "luna_only": {
+          "score": {
+            "pair": [
+              "W1_gusts",
+              "E1_steady"
+            ],
+            "pair_mean_km": 0.3291716343932499,
+            "loss_km": 0.012213312399492193,
+            "wind_conditions": [
+              "gusts",
+              "steady"
+            ],
+            "covers_both_winds": true
+          },
+          "claims": [
+            {
+              "candidate_id": "E1_gusts",
+              "frame_id": "gusts_1500",
+              "band": "far",
+              "expected_value": "separate",
+              "value": "separate"
+            },
+            {
+              "candidate_id": "E1_steady",
+              "frame_id": "steady_1500",
+              "band": "far",
+              "expected_value": "separate",
+              "value": "separate"
+            },
+            {
+              "candidate_id": "E2_gusts",
+              "frame_id": "gusts_1500",
+              "band": "far",
+              "expected_value": "separate",
+              "value": "separate"
+            },
+            {
+              "candidate_id": "E2_steady",
+              "frame_id": "steady_1500",
+              "band": "far",
+              "expected_value": "separate",
+              "value": "separate"
+            },
+            {
+              "candidate_id": "W1_gusts",
+              "frame_id": "gusts_1500",
+              "band": "near",
+              "expected_value": "intersects",
+              "value": "intersects"
+            },
+            {
+              "candidate_id": "W1_steady",
+              "frame_id": "steady_1500",
+              "band": "near",
+              "expected_value": "intersects",
+              "value": "intersects"
+            },
+            {
+              "candidate_id": "W2_gusts",
+              "frame_id": "gusts_1500",
+              "band": "near",
+              "expected_value": "intersects",
+              "value": "intersects"
+            },
+            {
+              "candidate_id": "W2_steady",
+              "frame_id": "steady_1500",
+              "band": "near",
+              "expected_value": "intersects",
+              "value": "intersects"
+            }
+          ],
+          "per_profile_cost_usd": 0.002243925,
+          "estimated_cost_if_run_alone_usd": 0.004955
+        },
+        "selective_astra": {
+          "score": {
+            "pair": [
+              "W1_gusts",
+              "E1_steady"
+            ],
+            "pair_mean_km": 0.3291716343932499,
+            "loss_km": 0.012213312399492193,
+            "wind_conditions": [
+              "gusts",
+              "steady"
+            ],
+            "covers_both_winds": true
+          },
+          "claims": [
+            {
+              "candidate_id": "E1_gusts",
+              "frame_id": "gusts_1500",
+              "band": "far",
+              "expected_value": "separate",
+              "value": "separate"
+            },
+            {
+              "candidate_id": "E1_steady",
+              "frame_id": "steady_1500",
+              "band": "far",
+              "expected_value": "separate",
+              "value": "separate"
+            },
+            {
+              "candidate_id": "E2_gusts",
+              "frame_id": "gusts_1500",
+              "band": "far",
+              "expected_value": "separate",
+              "value": "separate"
+            },
+            {
+              "candidate_id": "E2_steady",
+              "frame_id": "steady_1500",
+              "band": "far",
+              "expected_value": "separate",
+              "value": "separate"
+            },
+            {
+              "candidate_id": "W1_gusts",
+              "frame_id": "gusts_1500",
+              "band": "near",
+              "expected_value": "intersects",
+              "value": "intersects"
+            },
+            {
+              "candidate_id": "W1_steady",
+              "frame_id": "steady_1500",
+              "band": "near",
+              "expected_value": "intersects",
+              "value": "intersects"
+            },
+            {
+              "candidate_id": "W2_gusts",
+              "frame_id": "gusts_1500",
+              "band": "near",
+              "expected_value": "intersects",
+              "value": "intersects"
+            },
+            {
+              "candidate_id": "W2_steady",
+              "frame_id": "steady_1500",
+              "band": "near",
+              "expected_value": "intersects",
+              "value": "intersects"
+            }
+          ],
+          "per_profile_cost_usd": 0.002243925,
+          "estimated_cost_if_run_alone_usd": 0.004955
+        }
+      },
+      "paired_loss_difference_km": 0.0,
+      "pair_changed": false,
+      "luna_claims": [
+        {
+          "candidate_id": "E1_gusts",
+          "frame_id": "gusts_1500",
+          "band": "far",
+          "expected_value": "separate",
+          "value": "separate"
+        },
+        {
+          "candidate_id": "E1_steady",
+          "frame_id": "steady_1500",
+          "band": "far",
+          "expected_value": "separate",
+          "value": "separate"
+        },
+        {
+          "candidate_id": "E2_gusts",
+          "frame_id": "gusts_1500",
+          "band": "far",
+          "expected_value": "separate",
+          "value": "separate"
+        },
+        {
+          "candidate_id": "E2_steady",
+          "frame_id": "steady_1500",
+          "band": "far",
+          "expected_value": "separate",
+          "value": "separate"
+        },
+        {
+          "candidate_id": "W1_gusts",
+          "frame_id": "gusts_1500",
+          "band": "near",
+          "expected_value": "intersects",
+          "value": "intersects"
+        },
+        {
+          "candidate_id": "W1_steady",
+          "frame_id": "steady_1500",
+          "band": "near",
+          "expected_value": "intersects",
+          "value": "intersects"
+        },
+        {
+          "candidate_id": "W2_gusts",
+          "frame_id": "gusts_1500",
+          "band": "near",
+          "expected_value": "intersects",
+          "value": "intersects"
+        },
+        {
+          "candidate_id": "W2_steady",
+          "frame_id": "steady_1500",
+          "band": "near",
+          "expected_value": "intersects",
+          "value": "intersects"
+        }
+      ],
+      "astra_claims": [],
+      "routing": [
+        {
+          "candidate_id": "E1_gusts",
+          "frame_id": "gusts_1500",
+          "signed_clearance_km": 72.18701,
+          "visible": true,
+          "pixels_per_km": 3.411662222222223,
+          "signed_clearance_px": 246.27769495217785,
+          "band": "far",
+          "geometry_intersects": false,
+          "verified_intersects": false,
+          "clearance_px": 246.27769495217785,
+          "ambiguous": false,
+          "escalate": false,
+          "escalation_reasons": [],
+          "visual_status": "confirmed_luna",
+          "visual_intersects": false,
+          "visual_abstention_reason": null,
+          "luna_intersects": false,
+          "astra_intersects": null
+        },
+        {
+          "candidate_id": "E1_steady",
+          "frame_id": "steady_1500",
+          "signed_clearance_km": 72.704262,
+          "visible": true,
+          "pixels_per_km": 3.411662222222223,
+          "signed_clearance_px": 248.04238405994673,
+          "band": "far",
+          "geometry_intersects": false,
+          "verified_intersects": false,
+          "clearance_px": 248.04238405994673,
+          "ambiguous": false,
+          "escalate": false,
+          "escalation_reasons": [],
+          "visual_status": "confirmed_luna",
+          "visual_intersects": false,
+          "visual_abstention_reason": null,
+          "luna_intersects": false,
+          "astra_intersects": null
+        },
+        {
+          "candidate_id": "E2_gusts",
+          "frame_id": "gusts_1500",
+          "signed_clearance_km": 72.884585,
+          "visible": true,
+          "pixels_per_km": 3.411662222222223,
+          "signed_clearance_px": 248.6575852268445,
+          "band": "far",
+          "geometry_intersects": false,
+          "verified_intersects": false,
+          "clearance_px": 248.6575852268445,
+          "ambiguous": false,
+          "escalate": false,
+          "escalation_reasons": [],
+          "visual_status": "confirmed_luna",
+          "visual_intersects": false,
+          "visual_abstention_reason": null,
+          "luna_intersects": false,
+          "astra_intersects": null
+        },
+        {
+          "candidate_id": "E2_steady",
+          "frame_id": "steady_1500",
+          "signed_clearance_km": 73.391735,
+          "visible": true,
+          "pixels_per_km": 3.411662222222223,
+          "signed_clearance_px": 250.3878097228445,
+          "band": "far",
+          "geometry_intersects": false,
+          "verified_intersects": false,
+          "clearance_px": 250.3878097228445,
+          "ambiguous": false,
+          "escalate": false,
+          "escalation_reasons": [],
+          "visual_status": "confirmed_luna",
+          "visual_intersects": false,
+          "visual_abstention_reason": null,
+          "luna_intersects": false,
+          "astra_intersects": null
+        },
+        {
+          "candidate_id": "W1_gusts",
+          "frame_id": "gusts_1500",
+          "signed_clearance_km": -1.274197,
+          "visible": true,
+          "pixels_per_km": 3.411662222222223,
+          "signed_clearance_px": -4.34712976856889,
+          "band": "near",
+          "geometry_intersects": true,
+          "verified_intersects": true,
+          "clearance_px": -4.34712976856889,
+          "ambiguous": false,
+          "escalate": false,
+          "escalation_reasons": [],
+          "visual_status": "confirmed_luna",
+          "visual_intersects": true,
+          "visual_abstention_reason": null,
+          "luna_intersects": true,
+          "astra_intersects": null
+        },
+        {
+          "candidate_id": "W1_steady",
+          "frame_id": "steady_1500",
+          "signed_clearance_km": -1.238371,
+          "visible": true,
+          "pixels_per_km": 3.411662222222223,
+          "signed_clearance_px": -4.224903557795557,
+          "band": "near",
+          "geometry_intersects": true,
+          "verified_intersects": true,
+          "clearance_px": -4.224903557795557,
+          "ambiguous": false,
+          "escalate": false,
+          "escalation_reasons": [],
+          "visual_status": "confirmed_luna",
+          "visual_intersects": true,
+          "visual_abstention_reason": null,
+          "luna_intersects": true,
+          "astra_intersects": null
+        },
+        {
+          "candidate_id": "W2_gusts",
+          "frame_id": "gusts_1500",
+          "signed_clearance_km": -2.140963,
+          "visible": true,
+          "pixels_per_km": 3.411662222222223,
+          "signed_clearance_px": -7.304242586275558,
+          "band": "near",
+          "geometry_intersects": true,
+          "verified_intersects": true,
+          "clearance_px": -7.304242586275558,
+          "ambiguous": false,
+          "escalate": false,
+          "escalation_reasons": [],
+          "visual_status": "confirmed_luna",
+          "visual_intersects": true,
+          "visual_abstention_reason": null,
+          "luna_intersects": true,
+          "astra_intersects": null
+        },
+        {
+          "candidate_id": "W2_steady",
+          "frame_id": "steady_1500",
+          "signed_clearance_km": -1.258926,
+          "visible": true,
+          "pixels_per_km": 3.411662222222223,
+          "signed_clearance_px": -4.295030274773334,
+          "band": "near",
+          "geometry_intersects": true,
+          "verified_intersects": true,
+          "clearance_px": -4.295030274773334,
+          "ambiguous": false,
+          "escalate": false,
+          "escalation_reasons": [],
+          "visual_status": "confirmed_luna",
+          "visual_intersects": true,
+          "visual_abstention_reason": null,
+          "luna_intersects": true,
+          "astra_intersects": null
+        }
+      ],
+      "astra_elapsed_s": null,
+      "baseline_loss_km": {
+        "cross_wind": 0.20587976094198113,
+        "any_pair": 0.1788315390131622
+      },
+      "oracle": {
+        "pair": [
+          "E2_gusts",
+          "W2_gusts"
+        ],
+        "pair_mean_km": 0.3406726480664267,
+        "loss_km": 0.0007122987263153968,
+        "wind_conditions": [
+          "gusts"
+        ],
+        "covers_both_winds": false
+      },
+      "cross_wind_oracle": {
+        "pair": [
+          "W2_gusts",
+          "E2_steady"
+        ],
+        "pair_mean_km": 0.3506607369270768,
+        "loss_km": 0.00927579013433466,
+        "wind_conditions": [
+          "gusts",
+          "steady"
+        ],
+        "covers_both_winds": true
+      },
+      "proposal_scores": {
+        "scenario": {
+          "pair": [
+            "W1_gusts",
+            "E1_steady"
+          ],
+          "pair_mean_km": 0.3291716343932499,
+          "loss_km": 0.012213312399492193,
+          "wind_conditions": [
+            "gusts",
+            "steady"
+          ],
+          "covers_both_winds": true
+        },
+        "surveillance": {
+          "pair": [
+            "W1_gusts",
+            "E1_steady"
+          ],
+          "pair_mean_km": 0.3291716343932499,
+          "loss_km": 0.012213312399492193,
+          "wind_conditions": [
+            "gusts",
+            "steady"
+          ],
+          "covers_both_winds": true
+        }
+      },
+      "reader_scores": {
+        "luna": {
+          "pair": [
+            "W1_gusts",
+            "E1_steady"
+          ],
+          "pair_mean_km": 0.3291716343932499,
+          "loss_km": 0.012213312399492193,
+          "wind_conditions": [
+            "gusts",
+            "steady"
+          ],
+          "covers_both_winds": true
+        },
+        "astra": null
+      }
+    },
+    {
+      "case_id": "mixed_gander_05",
+      "boundary_id": "gander_shanwick",
+      "routed": false,
+      "panel_sha256": "a086b940c37d19b4ce4d4844f3e7042a40f6b45b8316fc1dae11665e08380c28",
+      "panel_mean_interaction_km": 0.2820083496350775,
+      "candidate_interactions_km": {
+        "E1_steady": -0.06607079876774191,
+        "W1_gusts": 0.6365069873303756,
+        "W2_gusts": 0.5988760370297033,
+        "E1_gusts": -0.07861201163274634,
+        "W1_steady": 0.648441085553815,
+        "W2_steady": 0.643508912958558,
+        "E2_steady": -0.06733665372025233,
+        "E2_gusts": -0.05924676167109133
+      },
+      "arms": {
+        "luna_only": {
+          "score": {
+            "pair": [
+              "E1_steady",
+              "W1_gusts"
+            ],
+            "pair_mean_km": 0.28521809428131684,
+            "loss_km": 0.003209744646239354,
+            "wind_conditions": [
+              "gusts",
+              "steady"
+            ],
+            "covers_both_winds": true
+          },
+          "claims": [
+            {
+              "candidate_id": "E1_gusts",
+              "frame_id": "gusts_1500",
+              "band": "far",
+              "expected_value": "separate",
+              "value": "separate"
+            },
+            {
+              "candidate_id": "E1_steady",
+              "frame_id": "steady_1500",
+              "band": "far",
+              "expected_value": "separate",
+              "value": "separate"
+            },
+            {
+              "candidate_id": "E2_gusts",
+              "frame_id": "gusts_1500",
+              "band": "far",
+              "expected_value": "separate",
+              "value": "separate"
+            },
+            {
+              "candidate_id": "E2_steady",
+              "frame_id": "steady_1500",
+              "band": "far",
+              "expected_value": "separate",
+              "value": "separate"
+            },
+            {
+              "candidate_id": "W1_gusts",
+              "frame_id": "gusts_1500",
+              "band": "far",
+              "expected_value": "intersects",
+              "value": "intersects"
+            },
+            {
+              "candidate_id": "W1_steady",
+              "frame_id": "steady_1500",
+              "band": "far",
+              "expected_value": "intersects",
+              "value": "intersects"
+            },
+            {
+              "candidate_id": "W2_gusts",
+              "frame_id": "gusts_1500",
+              "band": "far",
+              "expected_value": "intersects",
+              "value": "intersects"
+            },
+            {
+              "candidate_id": "W2_steady",
+              "frame_id": "steady_1500",
+              "band": "far",
+              "expected_value": "intersects",
+              "value": "intersects"
+            }
+          ],
+          "per_profile_cost_usd": 0.002183925,
+          "estimated_cost_if_run_alone_usd": 0.004882875
+        },
+        "selective_astra": {
+          "score": {
+            "pair": [
+              "E1_steady",
+              "W1_gusts"
+            ],
+            "pair_mean_km": 0.28521809428131684,
+            "loss_km": 0.003209744646239354,
+            "wind_conditions": [
+              "gusts",
+              "steady"
+            ],
+            "covers_both_winds": true
+          },
+          "claims": [
+            {
+              "candidate_id": "E1_gusts",
+              "frame_id": "gusts_1500",
+              "band": "far",
+              "expected_value": "separate",
+              "value": "separate"
+            },
+            {
+              "candidate_id": "E1_steady",
+              "frame_id": "steady_1500",
+              "band": "far",
+              "expected_value": "separate",
+              "value": "separate"
+            },
+            {
+              "candidate_id": "E2_gusts",
+              "frame_id": "gusts_1500",
+              "band": "far",
+              "expected_value": "separate",
+              "value": "separate"
+            },
+            {
+              "candidate_id": "E2_steady",
+              "frame_id": "steady_1500",
+              "band": "far",
+              "expected_value": "separate",
+              "value": "separate"
+            },
+            {
+              "candidate_id": "W1_gusts",
+              "frame_id": "gusts_1500",
+              "band": "far",
+              "expected_value": "intersects",
+              "value": "intersects"
+            },
+            {
+              "candidate_id": "W1_steady",
+              "frame_id": "steady_1500",
+              "band": "far",
+              "expected_value": "intersects",
+              "value": "intersects"
+            },
+            {
+              "candidate_id": "W2_gusts",
+              "frame_id": "gusts_1500",
+              "band": "far",
+              "expected_value": "intersects",
+              "value": "intersects"
+            },
+            {
+              "candidate_id": "W2_steady",
+              "frame_id": "steady_1500",
+              "band": "far",
+              "expected_value": "intersects",
+              "value": "intersects"
+            }
+          ],
+          "per_profile_cost_usd": 0.002183925,
+          "estimated_cost_if_run_alone_usd": 0.004882875
+        }
+      },
+      "paired_loss_difference_km": 0.0,
+      "pair_changed": false,
+      "luna_claims": [
+        {
+          "candidate_id": "E1_gusts",
+          "frame_id": "gusts_1500",
+          "band": "far",
+          "expected_value": "separate",
+          "value": "separate"
+        },
+        {
+          "candidate_id": "E1_steady",
+          "frame_id": "steady_1500",
+          "band": "far",
+          "expected_value": "separate",
+          "value": "separate"
+        },
+        {
+          "candidate_id": "E2_gusts",
+          "frame_id": "gusts_1500",
+          "band": "far",
+          "expected_value": "separate",
+          "value": "separate"
+        },
+        {
+          "candidate_id": "E2_steady",
+          "frame_id": "steady_1500",
+          "band": "far",
+          "expected_value": "separate",
+          "value": "separate"
+        },
+        {
+          "candidate_id": "W1_gusts",
+          "frame_id": "gusts_1500",
+          "band": "far",
+          "expected_value": "intersects",
+          "value": "intersects"
+        },
+        {
+          "candidate_id": "W1_steady",
+          "frame_id": "steady_1500",
+          "band": "far",
+          "expected_value": "intersects",
+          "value": "intersects"
+        },
+        {
+          "candidate_id": "W2_gusts",
+          "frame_id": "gusts_1500",
+          "band": "far",
+          "expected_value": "intersects",
+          "value": "intersects"
+        },
+        {
+          "candidate_id": "W2_steady",
+          "frame_id": "steady_1500",
+          "band": "far",
+          "expected_value": "intersects",
+          "value": "intersects"
+        }
+      ],
+      "astra_claims": [],
+      "routing": [
+        {
+          "candidate_id": "E1_gusts",
+          "frame_id": "gusts_1500",
+          "signed_clearance_km": 69.669953,
+          "visible": true,
+          "pixels_per_km": 3.411662222222223,
+          "signed_clearance_px": 237.69034667409787,
+          "band": "far",
+          "geometry_intersects": false,
+          "verified_intersects": false,
+          "clearance_px": 237.69034667409787,
+          "ambiguous": false,
+          "escalate": false,
+          "escalation_reasons": [],
+          "visual_status": "confirmed_luna",
+          "visual_intersects": false,
+          "visual_abstention_reason": null,
+          "luna_intersects": false,
+          "astra_intersects": null
+        },
+        {
+          "candidate_id": "E1_steady",
+          "frame_id": "steady_1500",
+          "signed_clearance_km": 69.528267,
+          "visible": true,
+          "pixels_per_km": 3.411662222222223,
+          "signed_clearance_px": 237.20696190048005,
+          "band": "far",
+          "geometry_intersects": false,
+          "verified_intersects": false,
+          "clearance_px": 237.20696190048005,
+          "ambiguous": false,
+          "escalate": false,
+          "escalation_reasons": [],
+          "visual_status": "confirmed_luna",
+          "visual_intersects": false,
+          "visual_abstention_reason": null,
+          "luna_intersects": false,
+          "astra_intersects": null
+        },
+        {
+          "candidate_id": "E2_gusts",
+          "frame_id": "gusts_1500",
+          "signed_clearance_km": 69.428656,
+          "visible": true,
+          "pixels_per_km": 3.411662222222223,
+          "signed_clearance_px": 236.86712281486228,
+          "band": "far",
+          "geometry_intersects": false,
+          "verified_intersects": false,
+          "clearance_px": 236.86712281486228,
+          "ambiguous": false,
+          "escalate": false,
+          "escalation_reasons": [],
+          "visual_status": "confirmed_luna",
+          "visual_intersects": false,
+          "visual_abstention_reason": null,
+          "luna_intersects": false,
+          "astra_intersects": null
+        },
+        {
+          "candidate_id": "E2_steady",
+          "frame_id": "steady_1500",
+          "signed_clearance_km": 70.185064,
+          "visible": true,
+          "pixels_per_km": 3.411662222222223,
+          "signed_clearance_px": 239.44773141304893,
+          "band": "far",
+          "geometry_intersects": false,
+          "verified_intersects": false,
+          "clearance_px": 239.44773141304893,
+          "ambiguous": false,
+          "escalate": false,
+          "escalation_reasons": [],
+          "visual_status": "confirmed_luna",
+          "visual_intersects": false,
+          "visual_abstention_reason": null,
+          "luna_intersects": false,
+          "astra_intersects": null
+        },
+        {
+          "candidate_id": "W1_gusts",
+          "frame_id": "gusts_1500",
+          "signed_clearance_km": -5.129861,
+          "visible": true,
+          "pixels_per_km": 3.411662222222223,
+          "signed_clearance_px": -17.501352978951115,
+          "band": "far",
+          "geometry_intersects": true,
+          "verified_intersects": true,
+          "clearance_px": -17.501352978951115,
+          "ambiguous": false,
+          "escalate": false,
+          "escalation_reasons": [],
+          "visual_status": "confirmed_luna",
+          "visual_intersects": true,
+          "visual_abstention_reason": null,
+          "luna_intersects": true,
+          "astra_intersects": null
+        },
+        {
+          "candidate_id": "W1_steady",
+          "frame_id": "steady_1500",
+          "signed_clearance_km": -4.511601,
+          "visible": true,
+          "pixels_per_km": 3.411662222222223,
+          "signed_clearance_px": -15.392058693440003,
+          "band": "far",
+          "geometry_intersects": true,
+          "verified_intersects": true,
+          "clearance_px": -15.392058693440003,
+          "ambiguous": false,
+          "escalate": false,
+          "escalation_reasons": [],
+          "visual_status": "confirmed_luna",
+          "visual_intersects": true,
+          "visual_abstention_reason": null,
+          "luna_intersects": true,
+          "astra_intersects": null
+        },
+        {
+          "candidate_id": "W2_gusts",
+          "frame_id": "gusts_1500",
+          "signed_clearance_km": -4.475231,
+          "visible": true,
+          "pixels_per_km": 3.411662222222223,
+          "signed_clearance_px": -15.26797653841778,
+          "band": "far",
+          "geometry_intersects": true,
+          "verified_intersects": true,
+          "clearance_px": -15.26797653841778,
+          "ambiguous": false,
+          "escalate": false,
+          "escalation_reasons": [],
+          "visual_status": "confirmed_luna",
+          "visual_intersects": true,
+          "visual_abstention_reason": null,
+          "luna_intersects": true,
+          "astra_intersects": null
+        },
+        {
+          "candidate_id": "W2_steady",
+          "frame_id": "steady_1500",
+          "signed_clearance_km": -4.564955,
+          "visible": true,
+          "pixels_per_km": 3.411662222222223,
+          "signed_clearance_px": -15.57408451964445,
+          "band": "far",
+          "geometry_intersects": true,
+          "verified_intersects": true,
+          "clearance_px": -15.57408451964445,
+          "ambiguous": false,
+          "escalate": false,
+          "escalation_reasons": [],
+          "visual_status": "confirmed_luna",
+          "visual_intersects": true,
+          "visual_abstention_reason": null,
+          "luna_intersects": true,
+          "astra_intersects": null
+        }
+      ],
+      "astra_elapsed_s": null,
+      "baseline_loss_km": {
+        "cross_wind": 0.17889300160207386,
+        "any_pair": 0.15485176683294966
+      },
+      "oracle": {
+        "pair": [
+          "E1_gusts",
+          "W2_steady"
+        ],
+        "pair_mean_km": 0.28244845066290586,
+        "loss_km": 0.0004401010278283768,
+        "wind_conditions": [
+          "gusts",
+          "steady"
+        ],
+        "covers_both_winds": true
+      },
+      "cross_wind_oracle": {
+        "pair": [
+          "E1_gusts",
+          "W2_steady"
+        ],
+        "pair_mean_km": 0.28244845066290586,
+        "loss_km": 0.0004401010278283768,
+        "wind_conditions": [
+          "gusts",
+          "steady"
+        ],
+        "covers_both_winds": true
+      },
+      "proposal_scores": {
+        "scenario": {
+          "pair": [
+            "E1_steady",
+            "W1_gusts"
+          ],
+          "pair_mean_km": 0.28521809428131684,
+          "loss_km": 0.003209744646239354,
+          "wind_conditions": [
+            "gusts",
+            "steady"
+          ],
+          "covers_both_winds": true
+        },
+        "surveillance": {
+          "pair": [
+            "E1_steady",
+            "W1_gusts"
+          ],
+          "pair_mean_km": 0.28521809428131684,
+          "loss_km": 0.003209744646239354,
+          "wind_conditions": [
+            "gusts",
+            "steady"
+          ],
+          "covers_both_winds": true
+        }
+      },
+      "reader_scores": {
+        "luna": {
+          "pair": [
+            "E1_steady",
+            "W1_gusts"
+          ],
+          "pair_mean_km": 0.28521809428131684,
+          "loss_km": 0.003209744646239354,
+          "wind_conditions": [
+            "gusts",
+            "steady"
+          ],
+          "covers_both_winds": true
+        },
+        "astra": null
+      }
+    },
+    {
+      "case_id": "mixed_gander_06",
+      "boundary_id": "gander_shanwick",
+      "routed": false,
+      "panel_sha256": "b9f196d14091357aab4e27571a86a6548cdc0a063c819b0b14fcd813fab71a3c",
+      "panel_mean_interaction_km": 0.286512731180674,
+      "candidate_interactions_km": {
+        "W1_gusts": 0.6477462715949289,
+        "E1_steady": -0.067742863452534,
+        "W2_steady": 0.620525421583763,
+        "E2_gusts": -0.013263557006105153,
+        "W1_steady": 0.6253134050896325,
+        "W2_gusts": 0.6106600714493137,
+        "E1_gusts": -0.06217229220759146,
+        "E2_steady": -0.06896460760601564
+      },
+      "arms": {
+        "luna_only": {
+          "score": {
+            "pair": [
+              "W1_gusts",
+              "E1_steady"
+            ],
+            "pair_mean_km": 0.29000170407119746,
+            "loss_km": 0.0034889728905234674,
+            "wind_conditions": [
+              "gusts",
+              "steady"
+            ],
+            "covers_both_winds": true
+          },
+          "claims": [
+            {
+              "candidate_id": "E1_gusts",
+              "frame_id": "gusts_1500",
+              "band": "far",
+              "expected_value": "separate",
+              "value": "separate"
+            },
+            {
+              "candidate_id": "E1_steady",
+              "frame_id": "steady_1500",
+              "band": "far",
+              "expected_value": "separate",
+              "value": "separate"
+            },
+            {
+              "candidate_id": "E2_gusts",
+              "frame_id": "gusts_1500",
+              "band": "far",
+              "expected_value": "separate",
+              "value": "separate"
+            },
+            {
+              "candidate_id": "E2_steady",
+              "frame_id": "steady_1500",
+              "band": "far",
+              "expected_value": "separate",
+              "value": "separate"
+            },
+            {
+              "candidate_id": "W1_gusts",
+              "frame_id": "gusts_1500",
+              "band": "far",
+              "expected_value": "intersects",
+              "value": "intersects"
+            },
+            {
+              "candidate_id": "W1_steady",
+              "frame_id": "steady_1500",
+              "band": "far",
+              "expected_value": "intersects",
+              "value": "intersects"
+            },
+            {
+              "candidate_id": "W2_gusts",
+              "frame_id": "gusts_1500",
+              "band": "far",
+              "expected_value": "intersects",
+              "value": "intersects"
+            },
+            {
+              "candidate_id": "W2_steady",
+              "frame_id": "steady_1500",
+              "band": "far",
+              "expected_value": "intersects",
+              "value": "intersects"
+            }
+          ],
+          "per_profile_cost_usd": 0.002235175,
+          "estimated_cost_if_run_alone_usd": 0.004866125
+        },
+        "selective_astra": {
+          "score": {
+            "pair": [
+              "W1_gusts",
+              "E1_steady"
+            ],
+            "pair_mean_km": 0.29000170407119746,
+            "loss_km": 0.0034889728905234674,
+            "wind_conditions": [
+              "gusts",
+              "steady"
+            ],
+            "covers_both_winds": true
+          },
+          "claims": [
+            {
+              "candidate_id": "E1_gusts",
+              "frame_id": "gusts_1500",
+              "band": "far",
+              "expected_value": "separate",
+              "value": "separate"
+            },
+            {
+              "candidate_id": "E1_steady",
+              "frame_id": "steady_1500",
+              "band": "far",
+              "expected_value": "separate",
+              "value": "separate"
+            },
+            {
+              "candidate_id": "E2_gusts",
+              "frame_id": "gusts_1500",
+              "band": "far",
+              "expected_value": "separate",
+              "value": "separate"
+            },
+            {
+              "candidate_id": "E2_steady",
+              "frame_id": "steady_1500",
+              "band": "far",
+              "expected_value": "separate",
+              "value": "separate"
+            },
+            {
+              "candidate_id": "W1_gusts",
+              "frame_id": "gusts_1500",
+              "band": "far",
+              "expected_value": "intersects",
+              "value": "intersects"
+            },
+            {
+              "candidate_id": "W1_steady",
+              "frame_id": "steady_1500",
+              "band": "far",
+              "expected_value": "intersects",
+              "value": "intersects"
+            },
+            {
+              "candidate_id": "W2_gusts",
+              "frame_id": "gusts_1500",
+              "band": "far",
+              "expected_value": "intersects",
+              "value": "intersects"
+            },
+            {
+              "candidate_id": "W2_steady",
+              "frame_id": "steady_1500",
+              "band": "far",
+              "expected_value": "intersects",
+              "value": "intersects"
+            }
+          ],
+          "per_profile_cost_usd": 0.002235175,
+          "estimated_cost_if_run_alone_usd": 0.004866125
+        }
+      },
+      "paired_loss_difference_km": 0.0,
+      "pair_changed": false,
+      "luna_claims": [
+        {
+          "candidate_id": "E1_gusts",
+          "frame_id": "gusts_1500",
+          "band": "far",
+          "expected_value": "separate",
+          "value": "separate"
+        },
+        {
+          "candidate_id": "E1_steady",
+          "frame_id": "steady_1500",
+          "band": "far",
+          "expected_value": "separate",
+          "value": "separate"
+        },
+        {
+          "candidate_id": "E2_gusts",
+          "frame_id": "gusts_1500",
+          "band": "far",
+          "expected_value": "separate",
+          "value": "separate"
+        },
+        {
+          "candidate_id": "E2_steady",
+          "frame_id": "steady_1500",
+          "band": "far",
+          "expected_value": "separate",
+          "value": "separate"
+        },
+        {
+          "candidate_id": "W1_gusts",
+          "frame_id": "gusts_1500",
+          "band": "far",
+          "expected_value": "intersects",
+          "value": "intersects"
+        },
+        {
+          "candidate_id": "W1_steady",
+          "frame_id": "steady_1500",
+          "band": "far",
+          "expected_value": "intersects",
+          "value": "intersects"
+        },
+        {
+          "candidate_id": "W2_gusts",
+          "frame_id": "gusts_1500",
+          "band": "far",
+          "expected_value": "intersects",
+          "value": "intersects"
+        },
+        {
+          "candidate_id": "W2_steady",
+          "frame_id": "steady_1500",
+          "band": "far",
+          "expected_value": "intersects",
+          "value": "intersects"
+        }
+      ],
+      "astra_claims": [],
+      "routing": [
+        {
+          "candidate_id": "E1_gusts",
+          "frame_id": "gusts_1500",
+          "signed_clearance_km": 67.67541,
+          "visible": true,
+          "pixels_per_km": 3.411662222222223,
+          "signed_clearance_px": 230.88563967040005,
+          "band": "far",
+          "geometry_intersects": false,
+          "verified_intersects": false,
+          "clearance_px": 230.88563967040005,
+          "ambiguous": false,
+          "escalate": false,
+          "escalation_reasons": [],
+          "visual_status": "confirmed_luna",
+          "visual_intersects": false,
+          "visual_abstention_reason": null,
+          "luna_intersects": false,
+          "astra_intersects": null
+        },
+        {
+          "candidate_id": "E1_steady",
+          "frame_id": "steady_1500",
+          "signed_clearance_km": 68.606107,
+          "visible": true,
+          "pixels_per_km": 3.411662222222223,
+          "signed_clearance_px": 234.0608634656356,
+          "band": "far",
+          "geometry_intersects": false,
+          "verified_intersects": false,
+          "clearance_px": 234.0608634656356,
+          "ambiguous": false,
+          "escalate": false,
+          "escalation_reasons": [],
+          "visual_status": "confirmed_luna",
+          "visual_intersects": false,
+          "visual_abstention_reason": null,
+          "luna_intersects": false,
+          "astra_intersects": null
+        },
+        {
+          "candidate_id": "E2_gusts",
+          "frame_id": "gusts_1500",
+          "signed_clearance_km": 67.923176,
+          "visible": true,
+          "pixels_per_km": 3.411662222222223,
+          "signed_clearance_px": 231.73093357255115,
+          "band": "far",
+          "geometry_intersects": false,
+          "verified_intersects": false,
+          "clearance_px": 231.73093357255115,
+          "ambiguous": false,
+          "escalate": false,
+          "escalation_reasons": [],
+          "visual_status": "confirmed_luna",
+          "visual_intersects": false,
+          "visual_abstention_reason": null,
+          "luna_intersects": false,
+          "astra_intersects": null
+        },
+        {
+          "candidate_id": "E2_steady",
+          "frame_id": "steady_1500",
+          "signed_clearance_km": 69.253367,
+          "visible": true,
+          "pixels_per_km": 3.411662222222223,
+          "signed_clearance_px": 236.26909595559115,
+          "band": "far",
+          "geometry_intersects": false,
+          "verified_intersects": false,
+          "clearance_px": 236.26909595559115,
+          "ambiguous": false,
+          "escalate": false,
+          "escalation_reasons": [],
+          "visual_status": "confirmed_luna",
+          "visual_intersects": false,
+          "visual_abstention_reason": null,
+          "luna_intersects": false,
+          "astra_intersects": null
+        },
+        {
+          "candidate_id": "W1_gusts",
+          "frame_id": "gusts_1500",
+          "signed_clearance_km": -6.500866,
+          "visible": true,
+          "pixels_per_km": 3.411662222222223,
+          "signed_clearance_px": -22.178758943928894,
+          "band": "far",
+          "geometry_intersects": true,
+          "verified_intersects": true,
+          "clearance_px": -22.178758943928894,
+          "ambiguous": false,
+          "escalate": false,
+          "escalation_reasons": [],
+          "visual_status": "confirmed_luna",
+          "visual_intersects": true,
+          "visual_abstention_reason": null,
+          "luna_intersects": true,
+          "astra_intersects": null
+        },
+        {
+          "candidate_id": "W1_steady",
+          "frame_id": "steady_1500",
+          "signed_clearance_km": -5.410272,
+          "visible": true,
+          "pixels_per_km": 3.411662222222223,
+          "signed_clearance_px": -18.45802059434667,
+          "band": "far",
+          "geometry_intersects": true,
+          "verified_intersects": true,
+          "clearance_px": -18.45802059434667,
+          "ambiguous": false,
+          "escalate": false,
+          "escalation_reasons": [],
+          "visual_status": "confirmed_luna",
+          "visual_intersects": true,
+          "visual_abstention_reason": null,
+          "luna_intersects": true,
+          "astra_intersects": null
+        },
+        {
+          "candidate_id": "W2_gusts",
+          "frame_id": "gusts_1500",
+          "signed_clearance_km": -5.7415,
+          "visible": true,
+          "pixels_per_km": 3.411662222222223,
+          "signed_clearance_px": -19.588058648888893,
+          "band": "far",
+          "geometry_intersects": true,
+          "verified_intersects": true,
+          "clearance_px": -19.588058648888893,
+          "ambiguous": false,
+          "escalate": false,
+          "escalation_reasons": [],
+          "visual_status": "confirmed_luna",
+          "visual_intersects": true,
+          "visual_abstention_reason": null,
+          "luna_intersects": true,
+          "astra_intersects": null
+        },
+        {
+          "candidate_id": "W2_steady",
+          "frame_id": "steady_1500",
+          "signed_clearance_km": -5.472809,
+          "visible": true,
+          "pixels_per_km": 3.411662222222223,
+          "signed_clearance_px": -18.67137571473778,
+          "band": "far",
+          "geometry_intersects": true,
+          "verified_intersects": true,
+          "clearance_px": -18.67137571473778,
+          "ambiguous": false,
+          "escalate": false,
+          "escalation_reasons": [],
+          "visual_status": "confirmed_luna",
+          "visual_intersects": true,
+          "visual_abstention_reason": null,
+          "luna_intersects": true,
+          "astra_intersects": null
+        }
+      ],
+      "astra_elapsed_s": null,
+      "baseline_loss_km": {
+        "cross_wind": 0.17514896408356162,
+        "any_pair": 0.15210551755954477
+      },
+      "oracle": {
+        "pair": [
+          "W1_gusts",
+          "E2_steady"
+        ],
+        "pair_mean_km": 0.28939083199445664,
+        "loss_km": 0.002878100813782647,
+        "wind_conditions": [
+          "gusts",
+          "steady"
+        ],
+        "covers_both_winds": true
+      },
+      "cross_wind_oracle": {
+        "pair": [
+          "W1_gusts",
+          "E2_steady"
+        ],
+        "pair_mean_km": 0.28939083199445664,
+        "loss_km": 0.002878100813782647,
+        "wind_conditions": [
+          "gusts",
+          "steady"
+        ],
+        "covers_both_winds": true
+      },
+      "proposal_scores": {
+        "scenario": {
+          "pair": [
+            "W1_gusts",
+            "E1_steady"
+          ],
+          "pair_mean_km": 0.29000170407119746,
+          "loss_km": 0.0034889728905234674,
+          "wind_conditions": [
+            "gusts",
+            "steady"
+          ],
+          "covers_both_winds": true
+        },
+        "surveillance": {
+          "pair": [
+            "W1_gusts",
+            "E1_steady"
+          ],
+          "pair_mean_km": 0.29000170407119746,
+          "loss_km": 0.0034889728905234674,
+          "wind_conditions": [
+            "gusts",
+            "steady"
+          ],
+          "covers_both_winds": true
+        }
+      },
+      "reader_scores": {
+        "luna": {
+          "pair": [
+            "W1_gusts",
+            "E1_steady"
+          ],
+          "pair_mean_km": 0.29000170407119746,
+          "loss_km": 0.0034889728905234674,
+          "wind_conditions": [
+            "gusts",
+            "steady"
+          ],
+          "covers_both_winds": true
+        },
+        "astra": null
+      }
+    },
+    {
+      "case_id": "mixed_santa_maria_00",
+      "boundary_id": "new_york_santa_maria",
+      "routed": true,
+      "panel_sha256": "b3073abcb1887916993d50971cac11adb882331e6869ced19caf447a1f71589e",
+      "panel_mean_interaction_km": 0.22623421760315215,
+      "candidate_interactions_km": {
+        "E2_steady": -0.020810923899512668,
+        "E2_gusts": -0.06338450529937045,
+        "E1_gusts": -0.009237895665428875,
+        "W1_steady": 0.5098663143599033,
+        "W2_gusts": 0.5104802355156266,
+        "E1_steady": -0.019835871110206127,
+        "W2_steady": 0.515864165615439,
+        "W1_gusts": 0.38693222130876653
+      },
+      "arms": {
+        "luna_only": {
+          "score": {
+            "pair": [
+              "E1_gusts",
+              "W1_steady"
+            ],
+            "pair_mean_km": 0.2503142093472372,
+            "loss_km": 0.02407999174408504,
+            "wind_conditions": [
+              "gusts",
+              "steady"
+            ],
+            "covers_both_winds": true
+          },
+          "claims": [
+            {
+              "candidate_id": "E1_gusts",
+              "frame_id": "gusts_1500",
+              "band": "far",
+              "expected_value": "separate",
+              "value": "separate"
+            },
+            {
+              "candidate_id": "E1_steady",
+              "frame_id": "steady_1500",
+              "band": "far",
+              "expected_value": "separate",
+              "value": "separate"
+            },
+            {
+              "candidate_id": "E2_gusts",
+              "frame_id": "gusts_1500",
+              "band": "far",
+              "expected_value": "separate",
+              "value": "separate"
+            },
+            {
+              "candidate_id": "E2_steady",
+              "frame_id": "steady_1500",
+              "band": "far",
+              "expected_value": "separate",
+              "value": "separate"
+            },
+            {
+              "candidate_id": "W1_gusts",
+              "frame_id": "gusts_1500",
+              "band": "ambiguous",
+              "expected_value": "intersects",
+              "value": "intersects"
+            },
+            {
+              "candidate_id": "W1_steady",
+              "frame_id": "steady_1500",
+              "band": "ambiguous",
+              "expected_value": "separate",
+              "value": "separate"
+            },
+            {
+              "candidate_id": "W2_gusts",
+              "frame_id": "gusts_1500",
+              "band": "ambiguous",
+              "expected_value": "intersects",
+              "value": "intersects"
+            },
+            {
+              "candidate_id": "W2_steady",
+              "frame_id": "steady_1500",
+              "band": "ambiguous",
+              "expected_value": "separate",
+              "value": "separate"
+            }
+          ],
+          "per_profile_cost_usd": 0.002197175,
+          "estimated_cost_if_run_alone_usd": 0.00492005
+        },
+        "selective_astra": {
+          "score": {
+            "pair": [
+              "E1_gusts",
+              "W1_steady"
+            ],
+            "pair_mean_km": 0.2503142093472372,
+            "loss_km": 0.02407999174408504,
+            "wind_conditions": [
+              "gusts",
+              "steady"
+            ],
+            "covers_both_winds": true
+          },
+          "claims": [
+            {
+              "candidate_id": "E1_gusts",
+              "frame_id": "gusts_1500",
+              "band": "far",
+              "expected_value": "separate",
+              "value": "separate"
+            },
+            {
+              "candidate_id": "E1_steady",
+              "frame_id": "steady_1500",
+              "band": "far",
+              "expected_value": "separate",
+              "value": "separate"
+            },
+            {
+              "candidate_id": "E2_gusts",
+              "frame_id": "gusts_1500",
+              "band": "far",
+              "expected_value": "separate",
+              "value": "separate"
+            },
+            {
+              "candidate_id": "E2_steady",
+              "frame_id": "steady_1500",
+              "band": "far",
+              "expected_value": "separate",
+              "value": "separate"
+            },
+            {
+              "candidate_id": "W1_gusts",
+              "frame_id": "gusts_1500",
+              "band": "ambiguous",
+              "expected_value": "intersects",
+              "value": "intersects"
+            },
+            {
+              "candidate_id": "W1_steady",
+              "frame_id": "steady_1500",
+              "band": "ambiguous",
+              "expected_value": "separate",
+              "value": "separate"
+            },
+            {
+              "candidate_id": "W2_gusts",
+              "frame_id": "gusts_1500",
+              "band": "ambiguous",
+              "expected_value": "intersects",
+              "value": "intersects"
+            },
+            {
+              "candidate_id": "W2_steady",
+              "frame_id": "steady_1500",
+              "band": "ambiguous",
+              "expected_value": "separate",
+              "value": "separate"
+            }
+          ],
+          "per_profile_cost_usd": 0.002275675,
+          "estimated_cost_if_run_alone_usd": 0.17650654999999998
+        }
+      },
+      "paired_loss_difference_km": 0.0,
+      "pair_changed": false,
+      "luna_claims": [
+        {
+          "candidate_id": "E1_gusts",
+          "frame_id": "gusts_1500",
+          "band": "far",
+          "expected_value": "separate",
+          "value": "separate"
+        },
+        {
+          "candidate_id": "E1_steady",
+          "frame_id": "steady_1500",
+          "band": "far",
+          "expected_value": "separate",
+          "value": "separate"
+        },
+        {
+          "candidate_id": "E2_gusts",
+          "frame_id": "gusts_1500",
+          "band": "far",
+          "expected_value": "separate",
+          "value": "separate"
+        },
+        {
+          "candidate_id": "E2_steady",
+          "frame_id": "steady_1500",
+          "band": "far",
+          "expected_value": "separate",
+          "value": "separate"
+        },
+        {
+          "candidate_id": "W1_gusts",
+          "frame_id": "gusts_1500",
+          "band": "ambiguous",
+          "expected_value": "intersects",
+          "value": "intersects"
+        },
+        {
+          "candidate_id": "W1_steady",
+          "frame_id": "steady_1500",
+          "band": "ambiguous",
+          "expected_value": "separate",
+          "value": "intersects"
+        },
+        {
+          "candidate_id": "W2_gusts",
+          "frame_id": "gusts_1500",
+          "band": "ambiguous",
+          "expected_value": "intersects",
+          "value": "intersects"
+        },
+        {
+          "candidate_id": "W2_steady",
+          "frame_id": "steady_1500",
+          "band": "ambiguous",
+          "expected_value": "separate",
+          "value": "intersects"
+        }
+      ],
+      "astra_claims": [
+        {
+          "candidate_id": "E1_gusts",
+          "frame_id": "gusts_1500",
+          "band": "far",
+          "expected_value": "separate",
+          "value": "separate"
+        },
+        {
+          "candidate_id": "E1_steady",
+          "frame_id": "steady_1500",
+          "band": "far",
+          "expected_value": "separate",
+          "value": "separate"
+        },
+        {
+          "candidate_id": "E2_gusts",
+          "frame_id": "gusts_1500",
+          "band": "far",
+          "expected_value": "separate",
+          "value": "separate"
+        },
+        {
+          "candidate_id": "E2_steady",
+          "frame_id": "steady_1500",
+          "band": "far",
+          "expected_value": "separate",
+          "value": "separate"
+        },
+        {
+          "candidate_id": "W1_gusts",
+          "frame_id": "gusts_1500",
+          "band": "ambiguous",
+          "expected_value": "intersects",
+          "value": "intersects"
+        },
+        {
+          "candidate_id": "W1_steady",
+          "frame_id": "steady_1500",
+          "band": "ambiguous",
+          "expected_value": "separate",
+          "value": "intersects"
+        },
+        {
+          "candidate_id": "W2_gusts",
+          "frame_id": "gusts_1500",
+          "band": "ambiguous",
+          "expected_value": "intersects",
+          "value": "intersects"
+        },
+        {
+          "candidate_id": "W2_steady",
+          "frame_id": "steady_1500",
+          "band": "ambiguous",
+          "expected_value": "separate",
+          "value": "intersects"
+        }
+      ],
+      "routing": [
+        {
+          "candidate_id": "E1_gusts",
+          "frame_id": "gusts_1500",
+          "signed_clearance_km": 73.568029,
+          "visible": true,
+          "pixels_per_km": 3.411662222222223,
+          "signed_clearance_px": 250.98926530264893,
+          "band": "far",
+          "geometry_intersects": false,
+          "verified_intersects": false,
+          "clearance_px": 250.98926530264893,
+          "ambiguous": false,
+          "escalate": false,
+          "escalation_reasons": [],
+          "visual_status": "confirmed_luna",
+          "visual_intersects": false,
+          "visual_abstention_reason": null,
+          "luna_intersects": false,
+          "astra_intersects": false
+        },
+        {
+          "candidate_id": "E1_steady",
+          "frame_id": "steady_1500",
+          "signed_clearance_km": 74.558648,
+          "visible": true,
+          "pixels_per_km": 3.411662222222223,
+          "signed_clearance_px": 254.36892272156453,
+          "band": "far",
+          "geometry_intersects": false,
+          "verified_intersects": false,
+          "clearance_px": 254.36892272156453,
+          "ambiguous": false,
+          "escalate": false,
+          "escalation_reasons": [],
+          "visual_status": "confirmed_luna",
+          "visual_intersects": false,
+          "visual_abstention_reason": null,
+          "luna_intersects": false,
+          "astra_intersects": false
+        },
+        {
+          "candidate_id": "E2_gusts",
+          "frame_id": "gusts_1500",
+          "signed_clearance_km": 75.099515,
+          "visible": true,
+          "pixels_per_km": 3.411662222222223,
+          "signed_clearance_px": 256.21417823271116,
+          "band": "far",
+          "geometry_intersects": false,
+          "verified_intersects": false,
+          "clearance_px": 256.21417823271116,
+          "ambiguous": false,
+          "escalate": false,
+          "escalation_reasons": [],
+          "visual_status": "confirmed_luna",
+          "visual_intersects": false,
+          "visual_abstention_reason": null,
+          "luna_intersects": false,
+          "astra_intersects": false
+        },
+        {
+          "candidate_id": "E2_steady",
+          "frame_id": "steady_1500",
+          "signed_clearance_km": 74.943697,
+          "visible": true,
+          "pixels_per_km": 3.411662222222223,
+          "signed_clearance_px": 255.68257984856896,
+          "band": "far",
+          "geometry_intersects": false,
+          "verified_intersects": false,
+          "clearance_px": 255.68257984856896,
+          "ambiguous": false,
+          "escalate": false,
+          "escalation_reasons": [],
+          "visual_status": "confirmed_luna",
+          "visual_intersects": false,
+          "visual_abstention_reason": null,
+          "luna_intersects": false,
+          "astra_intersects": false
+        },
+        {
+          "candidate_id": "W1_gusts",
+          "frame_id": "gusts_1500",
+          "signed_clearance_km": -0.04183,
+          "visible": true,
+          "pixels_per_km": 3.411662222222223,
+          "signed_clearance_px": -0.1427098307555556,
+          "band": "ambiguous",
+          "geometry_intersects": true,
+          "verified_intersects": true,
+          "clearance_px": -0.1427098307555556,
+          "ambiguous": true,
+          "escalate": true,
+          "escalation_reasons": [
+            "pixel_ambiguity"
+          ],
+          "visual_status": "confirmed_astra",
+          "visual_intersects": true,
+          "visual_abstention_reason": null,
+          "luna_intersects": true,
+          "astra_intersects": true
+        },
+        {
+          "candidate_id": "W1_steady",
+          "frame_id": "steady_1500",
+          "signed_clearance_km": 0.015478,
+          "visible": true,
+          "pixels_per_km": 3.411662222222223,
+          "signed_clearance_px": 0.05280570787555557,
+          "band": "ambiguous",
+          "geometry_intersects": false,
+          "verified_intersects": false,
+          "clearance_px": 0.05280570787555557,
+          "ambiguous": true,
+          "escalate": true,
+          "escalation_reasons": [
+            "pixel_ambiguity",
+            "luna_disagrees_with_geometry"
+          ],
+          "visual_status": "abstained",
+          "visual_intersects": null,
+          "visual_abstention_reason": "astra_disagrees_with_geometry",
+          "luna_intersects": true,
+          "astra_intersects": true
+        },
+        {
+          "candidate_id": "W2_gusts",
+          "frame_id": "gusts_1500",
+          "signed_clearance_km": -0.546046,
+          "visible": true,
+          "pixels_per_km": 3.411662222222223,
+          "signed_clearance_px": -1.862924509795556,
+          "band": "ambiguous",
+          "geometry_intersects": true,
+          "verified_intersects": true,
+          "clearance_px": -1.862924509795556,
+          "ambiguous": true,
+          "escalate": true,
+          "escalation_reasons": [
+            "pixel_ambiguity"
+          ],
+          "visual_status": "confirmed_astra",
+          "visual_intersects": true,
+          "visual_abstention_reason": null,
+          "luna_intersects": true,
+          "astra_intersects": true
+        },
+        {
+          "candidate_id": "W2_steady",
+          "frame_id": "steady_1500",
+          "signed_clearance_km": 0.011385,
+          "visible": true,
+          "pixels_per_km": 3.411662222222223,
+          "signed_clearance_px": 0.03884177440000001,
+          "band": "ambiguous",
+          "geometry_intersects": false,
+          "verified_intersects": false,
+          "clearance_px": 0.03884177440000001,
+          "ambiguous": true,
+          "escalate": true,
+          "escalation_reasons": [
+            "pixel_ambiguity",
+            "luna_disagrees_with_geometry"
+          ],
+          "visual_status": "abstained",
+          "visual_intersects": null,
+          "visual_abstention_reason": "astra_disagrees_with_geometry",
+          "luna_intersects": true,
+          "astra_intersects": true
+        }
+      ],
+      "astra_elapsed_s": 7.3495,
+      "baseline_loss_km": {
+        "cross_wind": 0.13838237385780122,
+        "any_pair": 0.12290684220935247
+      },
+      "oracle": {
+        "pair": [
+          "E2_gusts",
+          "W2_steady"
+        ],
+        "pair_mean_km": 0.22623983015803428,
+        "loss_km": 5.612554882128418e-06,
+        "wind_conditions": [
+          "gusts",
+          "steady"
+        ],
+        "covers_both_winds": true
+      },
+      "cross_wind_oracle": {
+        "pair": [
+          "E2_gusts",
+          "W2_steady"
+        ],
+        "pair_mean_km": 0.22623983015803428,
+        "loss_km": 5.612554882128418e-06,
+        "wind_conditions": [
+          "gusts",
+          "steady"
+        ],
+        "covers_both_winds": true
+      },
+      "proposal_scores": {
+        "scenario": {
+          "pair": [
+            "E1_gusts",
+            "W1_steady"
+          ],
+          "pair_mean_km": 0.2503142093472372,
+          "loss_km": 0.02407999174408504,
+          "wind_conditions": [
+            "gusts",
+            "steady"
+          ],
+          "covers_both_winds": true
+        },
+        "surveillance": {
+          "pair": [
+            "E1_gusts",
+            "W1_steady"
+          ],
+          "pair_mean_km": 0.2503142093472372,
+          "loss_km": 0.02407999174408504,
+          "wind_conditions": [
+            "gusts",
+            "steady"
+          ],
+          "covers_both_winds": true
+        }
+      },
+      "reader_scores": {
+        "luna": {
+          "pair": [
+            "E1_gusts",
+            "W1_steady"
+          ],
+          "pair_mean_km": 0.2503142093472372,
+          "loss_km": 0.02407999174408504,
+          "wind_conditions": [
+            "gusts",
+            "steady"
+          ],
+          "covers_both_winds": true
+        },
+        "astra": {
+          "pair": [
+            "E1_gusts",
+            "W1_steady"
+          ],
+          "pair_mean_km": 0.2503142093472372,
+          "loss_km": 0.02407999174408504,
+          "wind_conditions": [
+            "gusts",
+            "steady"
+          ],
+          "covers_both_winds": true
+        }
+      }
+    },
+    {
+      "case_id": "mixed_santa_maria_01",
+      "boundary_id": "new_york_santa_maria",
+      "routed": false,
+      "panel_sha256": "c53f8538fb01f6d9a9160d4ea0eadc007b42bbfd395b96ea6893cb4c93587356",
+      "panel_mean_interaction_km": 0.26989892606690885,
+      "candidate_interactions_km": {
+        "E2_gusts": 0.009857562638183825,
+        "W2_gusts": 0.5775368015265467,
+        "E2_steady": -0.019329453023866683,
+        "W2_steady": 0.5294168568583584,
+        "E1_steady": -0.018314288176770943,
+        "E1_gusts": 0.06788967826764214,
+        "W1_steady": 0.5233870235490639,
+        "W1_gusts": 0.4887472268961136
+      },
+      "arms": {
+        "luna_only": {
+          "score": {
+            "pair": [
+              "E1_steady",
+              "W1_gusts"
+            ],
+            "pair_mean_km": 0.23521646935967133,
+            "loss_km": 0.03468245670723752,
+            "wind_conditions": [
+              "gusts",
+              "steady"
+            ],
+            "covers_both_winds": true
+          },
+          "claims": [
+            {
+              "candidate_id": "E1_gusts",
+              "frame_id": "gusts_1500",
+              "band": "far",
+              "expected_value": "separate",
+              "value": "separate"
+            },
+            {
+              "candidate_id": "E1_steady",
+              "frame_id": "steady_1500",
+              "band": "far",
+              "expected_value": "separate",
+              "value": "separate"
+            },
+            {
+              "candidate_id": "E2_gusts",
+              "frame_id": "gusts_1500",
+              "band": "far",
+              "expected_value": "separate",
+              "value": "separate"
+            },
+            {
+              "candidate_id": "E2_steady",
+              "frame_id": "steady_1500",
+              "band": "far",
+              "expected_value": "separate",
+              "value": "separate"
+            },
+            {
+              "candidate_id": "W1_gusts",
+              "frame_id": "gusts_1500",
+              "band": "near",
+              "expected_value": "intersects",
+              "value": "intersects"
+            },
+            {
+              "candidate_id": "W1_steady",
+              "frame_id": "steady_1500",
+              "band": "near",
+              "expected_value": "intersects",
+              "value": "intersects"
+            },
+            {
+              "candidate_id": "W2_gusts",
+              "frame_id": "gusts_1500",
+              "band": "near",
+              "expected_value": "intersects",
+              "value": "intersects"
+            },
+            {
+              "candidate_id": "W2_steady",
+              "frame_id": "steady_1500",
+              "band": "near",
+              "expected_value": "intersects",
+              "value": "intersects"
+            }
+          ],
+          "per_profile_cost_usd": 0.002235675,
+          "estimated_cost_if_run_alone_usd": 0.0050018
+        },
+        "selective_astra": {
+          "score": {
+            "pair": [
+              "E1_steady",
+              "W1_gusts"
+            ],
+            "pair_mean_km": 0.23521646935967133,
+            "loss_km": 0.03468245670723752,
+            "wind_conditions": [
+              "gusts",
+              "steady"
+            ],
+            "covers_both_winds": true
+          },
+          "claims": [
+            {
+              "candidate_id": "E1_gusts",
+              "frame_id": "gusts_1500",
+              "band": "far",
+              "expected_value": "separate",
+              "value": "separate"
+            },
+            {
+              "candidate_id": "E1_steady",
+              "frame_id": "steady_1500",
+              "band": "far",
+              "expected_value": "separate",
+              "value": "separate"
+            },
+            {
+              "candidate_id": "E2_gusts",
+              "frame_id": "gusts_1500",
+              "band": "far",
+              "expected_value": "separate",
+              "value": "separate"
+            },
+            {
+              "candidate_id": "E2_steady",
+              "frame_id": "steady_1500",
+              "band": "far",
+              "expected_value": "separate",
+              "value": "separate"
+            },
+            {
+              "candidate_id": "W1_gusts",
+              "frame_id": "gusts_1500",
+              "band": "near",
+              "expected_value": "intersects",
+              "value": "intersects"
+            },
+            {
+              "candidate_id": "W1_steady",
+              "frame_id": "steady_1500",
+              "band": "near",
+              "expected_value": "intersects",
+              "value": "intersects"
+            },
+            {
+              "candidate_id": "W2_gusts",
+              "frame_id": "gusts_1500",
+              "band": "near",
+              "expected_value": "intersects",
+              "value": "intersects"
+            },
+            {
+              "candidate_id": "W2_steady",
+              "frame_id": "steady_1500",
+              "band": "near",
+              "expected_value": "intersects",
+              "value": "intersects"
+            }
+          ],
+          "per_profile_cost_usd": 0.002235675,
+          "estimated_cost_if_run_alone_usd": 0.0050018
+        }
+      },
+      "paired_loss_difference_km": 0.0,
+      "pair_changed": false,
+      "luna_claims": [
+        {
+          "candidate_id": "E1_gusts",
+          "frame_id": "gusts_1500",
+          "band": "far",
+          "expected_value": "separate",
+          "value": "separate"
+        },
+        {
+          "candidate_id": "E1_steady",
+          "frame_id": "steady_1500",
+          "band": "far",
+          "expected_value": "separate",
+          "value": "separate"
+        },
+        {
+          "candidate_id": "E2_gusts",
+          "frame_id": "gusts_1500",
+          "band": "far",
+          "expected_value": "separate",
+          "value": "separate"
+        },
+        {
+          "candidate_id": "E2_steady",
+          "frame_id": "steady_1500",
+          "band": "far",
+          "expected_value": "separate",
+          "value": "separate"
+        },
+        {
+          "candidate_id": "W1_gusts",
+          "frame_id": "gusts_1500",
+          "band": "near",
+          "expected_value": "intersects",
+          "value": "intersects"
+        },
+        {
+          "candidate_id": "W1_steady",
+          "frame_id": "steady_1500",
+          "band": "near",
+          "expected_value": "intersects",
+          "value": "intersects"
+        },
+        {
+          "candidate_id": "W2_gusts",
+          "frame_id": "gusts_1500",
+          "band": "near",
+          "expected_value": "intersects",
+          "value": "intersects"
+        },
+        {
+          "candidate_id": "W2_steady",
+          "frame_id": "steady_1500",
+          "band": "near",
+          "expected_value": "intersects",
+          "value": "intersects"
+        }
+      ],
+      "astra_claims": [],
+      "routing": [
+        {
+          "candidate_id": "E1_gusts",
+          "frame_id": "gusts_1500",
+          "signed_clearance_km": 73.179058,
+          "visible": true,
+          "pixels_per_km": 3.411662222222223,
+          "signed_clearance_px": 249.66222763640894,
+          "band": "far",
+          "geometry_intersects": false,
+          "verified_intersects": false,
+          "clearance_px": 249.66222763640894,
+          "ambiguous": false,
+          "escalate": false,
+          "escalation_reasons": [],
+          "visual_status": "confirmed_luna",
+          "visual_intersects": false,
+          "visual_abstention_reason": null,
+          "luna_intersects": false,
+          "astra_intersects": null
+        },
+        {
+          "candidate_id": "E1_steady",
+          "frame_id": "steady_1500",
+          "signed_clearance_km": 73.586289,
+          "visible": true,
+          "pixels_per_km": 3.411662222222223,
+          "signed_clearance_px": 251.0515622548267,
+          "band": "far",
+          "geometry_intersects": false,
+          "verified_intersects": false,
+          "clearance_px": 251.0515622548267,
+          "ambiguous": false,
+          "escalate": false,
+          "escalation_reasons": [],
+          "visual_status": "confirmed_luna",
+          "visual_intersects": false,
+          "visual_abstention_reason": null,
+          "luna_intersects": false,
+          "astra_intersects": null
+        },
+        {
+          "candidate_id": "E2_gusts",
+          "frame_id": "gusts_1500",
+          "signed_clearance_km": 72.856208,
+          "visible": true,
+          "pixels_per_km": 3.411662222222223,
+          "signed_clearance_px": 248.5607724879645,
+          "band": "far",
+          "geometry_intersects": false,
+          "verified_intersects": false,
+          "clearance_px": 248.5607724879645,
+          "ambiguous": false,
+          "escalate": false,
+          "escalation_reasons": [],
+          "visual_status": "confirmed_luna",
+          "visual_intersects": false,
+          "visual_abstention_reason": null,
+          "luna_intersects": false,
+          "astra_intersects": null
+        },
+        {
+          "candidate_id": "E2_steady",
+          "frame_id": "steady_1500",
+          "signed_clearance_km": 73.966216,
+          "visible": true,
+          "pixels_per_km": 3.411662222222223,
+          "signed_clearance_px": 252.34774484792896,
+          "band": "far",
+          "geometry_intersects": false,
+          "verified_intersects": false,
+          "clearance_px": 252.34774484792896,
+          "ambiguous": false,
+          "escalate": false,
+          "escalation_reasons": [],
+          "visual_status": "confirmed_luna",
+          "visual_intersects": false,
+          "visual_abstention_reason": null,
+          "luna_intersects": false,
+          "astra_intersects": null
+        },
+        {
+          "candidate_id": "W1_gusts",
+          "frame_id": "gusts_1500",
+          "signed_clearance_km": -1.125151,
+          "visible": true,
+          "pixels_per_km": 3.411662222222223,
+          "signed_clearance_px": -3.8386351609955565,
+          "band": "near",
+          "geometry_intersects": true,
+          "verified_intersects": true,
+          "clearance_px": -3.8386351609955565,
+          "ambiguous": false,
+          "escalate": false,
+          "escalation_reasons": [],
+          "visual_status": "confirmed_luna",
+          "visual_intersects": true,
+          "visual_abstention_reason": null,
+          "luna_intersects": true,
+          "astra_intersects": null
+        },
+        {
+          "candidate_id": "W1_steady",
+          "frame_id": "steady_1500",
+          "signed_clearance_km": -0.967109,
+          "visible": true,
+          "pixels_per_km": 3.411662222222223,
+          "signed_clearance_px": -3.299449240071112,
+          "band": "near",
+          "geometry_intersects": true,
+          "verified_intersects": true,
+          "clearance_px": -3.299449240071112,
+          "ambiguous": false,
+          "escalate": false,
+          "escalation_reasons": [],
+          "visual_status": "confirmed_luna",
+          "visual_intersects": true,
+          "visual_abstention_reason": null,
+          "luna_intersects": true,
+          "astra_intersects": null
+        },
+        {
+          "candidate_id": "W2_gusts",
+          "frame_id": "gusts_1500",
+          "signed_clearance_km": -1.722025,
+          "visible": true,
+          "pixels_per_km": 3.411662222222223,
+          "signed_clearance_px": -5.874967638222223,
+          "band": "near",
+          "geometry_intersects": true,
+          "verified_intersects": true,
+          "clearance_px": -5.874967638222223,
+          "ambiguous": false,
+          "escalate": false,
+          "escalation_reasons": [],
+          "visual_status": "confirmed_luna",
+          "visual_intersects": true,
+          "visual_abstention_reason": null,
+          "luna_intersects": true,
+          "astra_intersects": null
+        },
+        {
+          "candidate_id": "W2_steady",
+          "frame_id": "steady_1500",
+          "signed_clearance_km": -0.976537,
+          "visible": true,
+          "pixels_per_km": 3.411662222222223,
+          "signed_clearance_px": -3.331614391502223,
+          "band": "near",
+          "geometry_intersects": true,
+          "verified_intersects": true,
+          "clearance_px": -3.331614391502223,
+          "ambiguous": false,
+          "escalate": false,
+          "escalation_reasons": [],
+          "visual_status": "confirmed_luna",
+          "visual_intersects": true,
+          "visual_abstention_reason": null,
+          "luna_intersects": true,
+          "astra_intersects": null
+        }
+      ],
+      "astra_elapsed_s": null,
+      "baseline_loss_km": {
+        "cross_wind": 0.1391128812115491,
+        "any_pair": 0.1226915177381591
+      },
+      "oracle": {
+        "pair": [
+          "E2_gusts",
+          "W2_steady"
+        ],
+        "pair_mean_km": 0.2696372097482711,
+        "loss_km": 0.00026171631863775024,
+        "wind_conditions": [
+          "gusts",
+          "steady"
+        ],
+        "covers_both_winds": true
+      },
+      "cross_wind_oracle": {
+        "pair": [
+          "E2_gusts",
+          "W2_steady"
+        ],
+        "pair_mean_km": 0.2696372097482711,
+        "loss_km": 0.00026171631863775024,
+        "wind_conditions": [
+          "gusts",
+          "steady"
+        ],
+        "covers_both_winds": true
+      },
+      "proposal_scores": {
+        "scenario": {
+          "pair": [
+            "E1_steady",
+            "W1_gusts"
+          ],
+          "pair_mean_km": 0.23521646935967133,
+          "loss_km": 0.03468245670723752,
+          "wind_conditions": [
+            "gusts",
+            "steady"
+          ],
+          "covers_both_winds": true
+        },
+        "surveillance": {
+          "pair": [
+            "E2_gusts",
+            "W2_steady"
+          ],
+          "pair_mean_km": 0.2696372097482711,
+          "loss_km": 0.00026171631863775024,
+          "wind_conditions": [
+            "gusts",
+            "steady"
+          ],
+          "covers_both_winds": true
+        }
+      },
+      "reader_scores": {
+        "luna": {
+          "pair": [
+            "E1_steady",
+            "W1_gusts"
+          ],
+          "pair_mean_km": 0.23521646935967133,
+          "loss_km": 0.03468245670723752,
+          "wind_conditions": [
+            "gusts",
+            "steady"
+          ],
+          "covers_both_winds": true
+        },
+        "astra": null
+      }
+    },
+    {
+      "case_id": "mixed_santa_maria_05",
+      "boundary_id": "new_york_santa_maria",
+      "routed": false,
+      "panel_sha256": "f5776916ff467d5fe7060af629d918aaa775401fbff16d176c2f2ace4ff034a3",
+      "panel_mean_interaction_km": 0.24479677042164255,
+      "candidate_interactions_km": {
+        "W1_steady": 0.5231593930590615,
+        "W1_gusts": 0.5449999079459049,
+        "W2_steady": 0.5292411379171846,
+        "E2_steady": -0.03017019247447328,
+        "E2_gusts": -0.012074193013073886,
+        "E1_gusts": -0.10320176086528632,
+        "W2_gusts": 0.5356496369608281,
+        "E1_steady": -0.029229766157005233
+      },
+      "arms": {
+        "luna_only": {
+          "score": {
+            "pair": [
+              "W1_steady",
+              "E2_gusts"
+            ],
+            "pair_mean_km": 0.2555426000229938,
+            "loss_km": 0.010745829601351231,
+            "wind_conditions": [
+              "gusts",
+              "steady"
+            ],
+            "covers_both_winds": true
+          },
+          "claims": [
+            {
+              "candidate_id": "E1_gusts",
+              "frame_id": "gusts_1500",
+              "band": "far",
+              "expected_value": "separate",
+              "value": "separate"
+            },
+            {
+              "candidate_id": "E1_steady",
+              "frame_id": "steady_1500",
+              "band": "far",
+              "expected_value": "separate",
+              "value": "separate"
+            },
+            {
+              "candidate_id": "E2_gusts",
+              "frame_id": "gusts_1500",
+              "band": "far",
+              "expected_value": "separate",
+              "value": "separate"
+            },
+            {
+              "candidate_id": "E2_steady",
+              "frame_id": "steady_1500",
+              "band": "far",
+              "expected_value": "separate",
+              "value": "separate"
+            },
+            {
+              "candidate_id": "W1_gusts",
+              "frame_id": "gusts_1500",
+              "band": "near",
+              "expected_value": "intersects",
+              "value": "intersects"
+            },
+            {
+              "candidate_id": "W1_steady",
+              "frame_id": "steady_1500",
+              "band": "near",
+              "expected_value": "intersects",
+              "value": "intersects"
+            },
+            {
+              "candidate_id": "W2_gusts",
+              "frame_id": "gusts_1500",
+              "band": "far",
+              "expected_value": "intersects",
+              "value": "intersects"
+            },
+            {
+              "candidate_id": "W2_steady",
+              "frame_id": "steady_1500",
+              "band": "near",
+              "expected_value": "intersects",
+              "value": "intersects"
+            }
+          ],
+          "per_profile_cost_usd": 0.00225855,
+          "estimated_cost_if_run_alone_usd": 0.0049355499999999995
+        },
+        "selective_astra": {
+          "score": {
+            "pair": [
+              "W1_steady",
+              "E2_gusts"
+            ],
+            "pair_mean_km": 0.2555426000229938,
+            "loss_km": 0.010745829601351231,
+            "wind_conditions": [
+              "gusts",
+              "steady"
+            ],
+            "covers_both_winds": true
+          },
+          "claims": [
+            {
+              "candidate_id": "E1_gusts",
+              "frame_id": "gusts_1500",
+              "band": "far",
+              "expected_value": "separate",
+              "value": "separate"
+            },
+            {
+              "candidate_id": "E1_steady",
+              "frame_id": "steady_1500",
+              "band": "far",
+              "expected_value": "separate",
+              "value": "separate"
+            },
+            {
+              "candidate_id": "E2_gusts",
+              "frame_id": "gusts_1500",
+              "band": "far",
+              "expected_value": "separate",
+              "value": "separate"
+            },
+            {
+              "candidate_id": "E2_steady",
+              "frame_id": "steady_1500",
+              "band": "far",
+              "expected_value": "separate",
+              "value": "separate"
+            },
+            {
+              "candidate_id": "W1_gusts",
+              "frame_id": "gusts_1500",
+              "band": "near",
+              "expected_value": "intersects",
+              "value": "intersects"
+            },
+            {
+              "candidate_id": "W1_steady",
+              "frame_id": "steady_1500",
+              "band": "near",
+              "expected_value": "intersects",
+              "value": "intersects"
+            },
+            {
+              "candidate_id": "W2_gusts",
+              "frame_id": "gusts_1500",
+              "band": "far",
+              "expected_value": "intersects",
+              "value": "intersects"
+            },
+            {
+              "candidate_id": "W2_steady",
+              "frame_id": "steady_1500",
+              "band": "near",
+              "expected_value": "intersects",
+              "value": "intersects"
+            }
+          ],
+          "per_profile_cost_usd": 0.00225855,
+          "estimated_cost_if_run_alone_usd": 0.0049355499999999995
+        }
+      },
+      "paired_loss_difference_km": 0.0,
+      "pair_changed": false,
+      "luna_claims": [
+        {
+          "candidate_id": "E1_gusts",
+          "frame_id": "gusts_1500",
+          "band": "far",
+          "expected_value": "separate",
+          "value": "separate"
+        },
+        {
+          "candidate_id": "E1_steady",
+          "frame_id": "steady_1500",
+          "band": "far",
+          "expected_value": "separate",
+          "value": "separate"
+        },
+        {
+          "candidate_id": "E2_gusts",
+          "frame_id": "gusts_1500",
+          "band": "far",
+          "expected_value": "separate",
+          "value": "separate"
+        },
+        {
+          "candidate_id": "E2_steady",
+          "frame_id": "steady_1500",
+          "band": "far",
+          "expected_value": "separate",
+          "value": "separate"
+        },
+        {
+          "candidate_id": "W1_gusts",
+          "frame_id": "gusts_1500",
+          "band": "near",
+          "expected_value": "intersects",
+          "value": "intersects"
+        },
+        {
+          "candidate_id": "W1_steady",
+          "frame_id": "steady_1500",
+          "band": "near",
+          "expected_value": "intersects",
+          "value": "intersects"
+        },
+        {
+          "candidate_id": "W2_gusts",
+          "frame_id": "gusts_1500",
+          "band": "far",
+          "expected_value": "intersects",
+          "value": "intersects"
+        },
+        {
+          "candidate_id": "W2_steady",
+          "frame_id": "steady_1500",
+          "band": "near",
+          "expected_value": "intersects",
+          "value": "intersects"
+        }
+      ],
+      "astra_claims": [],
+      "routing": [
+        {
+          "candidate_id": "E1_gusts",
+          "frame_id": "gusts_1500",
+          "signed_clearance_km": 69.876268,
+          "visible": true,
+          "pixels_per_km": 3.411662222222223,
+          "signed_clearance_px": 238.3942237654756,
+          "band": "far",
+          "geometry_intersects": false,
+          "verified_intersects": false,
+          "clearance_px": 238.3942237654756,
+          "ambiguous": false,
+          "escalate": false,
+          "escalation_reasons": [],
+          "visual_status": "confirmed_luna",
+          "visual_intersects": false,
+          "visual_abstention_reason": null,
+          "luna_intersects": false,
+          "astra_intersects": null
+        },
+        {
+          "candidate_id": "E1_steady",
+          "frame_id": "steady_1500",
+          "signed_clearance_km": 70.761845,
+          "visible": true,
+          "pixels_per_km": 3.411662222222223,
+          "signed_clearance_px": 241.41551336124448,
+          "band": "far",
+          "geometry_intersects": false,
+          "verified_intersects": false,
+          "clearance_px": 241.41551336124448,
+          "ambiguous": false,
+          "escalate": false,
+          "escalation_reasons": [],
+          "visual_status": "confirmed_luna",
+          "visual_intersects": false,
+          "visual_abstention_reason": null,
+          "luna_intersects": false,
+          "astra_intersects": null
+        },
+        {
+          "candidate_id": "E2_gusts",
+          "frame_id": "gusts_1500",
+          "signed_clearance_km": 70.623905,
+          "visible": true,
+          "pixels_per_km": 3.411662222222223,
+          "signed_clearance_px": 240.94490867431114,
+          "band": "far",
+          "geometry_intersects": false,
+          "verified_intersects": false,
+          "clearance_px": 240.94490867431114,
+          "ambiguous": false,
+          "escalate": false,
+          "escalation_reasons": [],
+          "visual_status": "confirmed_luna",
+          "visual_intersects": false,
+          "visual_abstention_reason": null,
+          "luna_intersects": false,
+          "astra_intersects": null
+        },
+        {
+          "candidate_id": "E2_steady",
+          "frame_id": "steady_1500",
+          "signed_clearance_km": 71.127545,
+          "visible": true,
+          "pixels_per_km": 3.411662222222223,
+          "signed_clearance_px": 242.66315823591117,
+          "band": "far",
+          "geometry_intersects": false,
+          "verified_intersects": false,
+          "clearance_px": 242.66315823591117,
+          "ambiguous": false,
+          "escalate": false,
+          "escalation_reasons": [],
+          "visual_status": "confirmed_luna",
+          "visual_intersects": false,
+          "visual_abstention_reason": null,
+          "luna_intersects": false,
+          "astra_intersects": null
+        },
+        {
+          "candidate_id": "W1_gusts",
+          "frame_id": "gusts_1500",
+          "signed_clearance_km": -3.463244,
+          "visible": true,
+          "pixels_per_km": 3.411662222222223,
+          "signed_clearance_px": -11.81541872113778,
+          "band": "near",
+          "geometry_intersects": true,
+          "verified_intersects": true,
+          "clearance_px": -11.81541872113778,
+          "ambiguous": false,
+          "escalate": false,
+          "escalation_reasons": [],
+          "visual_status": "confirmed_luna",
+          "visual_intersects": true,
+          "visual_abstention_reason": null,
+          "luna_intersects": true,
+          "astra_intersects": null
+        },
+        {
+          "candidate_id": "W1_steady",
+          "frame_id": "steady_1500",
+          "signed_clearance_km": -3.989177,
+          "visible": true,
+          "pixels_per_km": 3.411662222222223,
+          "signed_clearance_px": -13.609724468657781,
+          "band": "near",
+          "geometry_intersects": true,
+          "verified_intersects": true,
+          "clearance_px": -13.609724468657781,
+          "ambiguous": false,
+          "escalate": false,
+          "escalation_reasons": [],
+          "visual_status": "confirmed_luna",
+          "visual_intersects": true,
+          "visual_abstention_reason": null,
+          "luna_intersects": true,
+          "astra_intersects": null
+        },
+        {
+          "candidate_id": "W2_gusts",
+          "frame_id": "gusts_1500",
+          "signed_clearance_km": -4.930954,
+          "visible": true,
+          "pixels_per_km": 3.411662222222223,
+          "signed_clearance_px": -16.822749481315558,
+          "band": "far",
+          "geometry_intersects": true,
+          "verified_intersects": true,
+          "clearance_px": -16.822749481315558,
+          "ambiguous": false,
+          "escalate": false,
+          "escalation_reasons": [],
+          "visual_status": "confirmed_luna",
+          "visual_intersects": true,
+          "visual_abstention_reason": null,
+          "luna_intersects": true,
+          "astra_intersects": null
+        },
+        {
+          "candidate_id": "W2_steady",
+          "frame_id": "steady_1500",
+          "signed_clearance_km": -4.016761,
+          "visible": true,
+          "pixels_per_km": 3.411662222222223,
+          "signed_clearance_px": -13.703831759395559,
+          "band": "near",
+          "geometry_intersects": true,
+          "verified_intersects": true,
+          "clearance_px": -13.703831759395559,
+          "ambiguous": false,
+          "escalate": false,
+          "escalation_reasons": [],
+          "visual_status": "confirmed_luna",
+          "visual_intersects": true,
+          "visual_abstention_reason": null,
+          "luna_intersects": true,
+          "astra_intersects": null
+        }
+      ],
+      "astra_elapsed_s": null,
+      "baseline_loss_km": {
+        "cross_wind": 0.15255725380210716,
+        "any_pair": 0.1321328611978762
+      },
+      "oracle": {
+        "pair": [
+          "W1_steady",
+          "E2_steady"
+        ],
+        "pair_mean_km": 0.24649460029229409,
+        "loss_km": 0.001697829870651535,
+        "wind_conditions": [
+          "steady"
+        ],
+        "covers_both_winds": false
+      },
+      "cross_wind_oracle": {
+        "pair": [
+          "E2_steady",
+          "W2_gusts"
+        ],
+        "pair_mean_km": 0.2527397222431774,
+        "loss_km": 0.007942951821534872,
+        "wind_conditions": [
+          "gusts",
+          "steady"
+        ],
+        "covers_both_winds": true
+      },
+      "proposal_scores": {
+        "scenario": {
+          "pair": [
+            "W1_steady",
+            "E2_gusts"
+          ],
+          "pair_mean_km": 0.2555426000229938,
+          "loss_km": 0.010745829601351231,
+          "wind_conditions": [
+            "gusts",
+            "steady"
+          ],
+          "covers_both_winds": true
+        },
+        "surveillance": {
+          "pair": [
+            "W1_steady",
+            "E1_gusts"
+          ],
+          "pair_mean_km": 0.20997881609688757,
+          "loss_km": 0.034817954324754985,
+          "wind_conditions": [
+            "gusts",
+            "steady"
+          ],
+          "covers_both_winds": true
+        }
+      },
+      "reader_scores": {
+        "luna": {
+          "pair": [
+            "W1_steady",
+            "E2_gusts"
+          ],
+          "pair_mean_km": 0.2555426000229938,
+          "loss_km": 0.010745829601351231,
+          "wind_conditions": [
+            "gusts",
+            "steady"
+          ],
+          "covers_both_winds": true
+        },
+        "astra": null
+      }
+    },
+    {
+      "case_id": "mixed_santa_maria_06",
+      "boundary_id": "new_york_santa_maria",
+      "routed": false,
+      "panel_sha256": "63735e2518063bd2af44133ad12636fb73cc8b8179c0d9638aa98e9d3b9d7942",
+      "panel_mean_interaction_km": 0.24961031321973612,
+      "candidate_interactions_km": {
+        "W1_gusts": 0.4661470417089514,
+        "W2_gusts": 0.5650700618640454,
+        "E1_steady": -0.03183699817319907,
+        "W2_steady": 0.5301136379968401,
+        "W1_steady": 0.5240217191985876,
+        "E2_steady": -0.032761252219897896,
+        "E2_gusts": -0.02120141283825161,
+        "E1_gusts": -0.002670291779186984
+      },
+      "arms": {
+        "luna_only": {
+          "score": {
+            "pair": [
+              "W1_gusts",
+              "W1_steady"
+            ],
+            "pair_mean_km": 0.4950843804537695,
+            "loss_km": 0.2454740672340334,
+            "wind_conditions": [
+              "gusts",
+              "steady"
+            ],
+            "covers_both_winds": true
+          },
+          "claims": [
+            {
+              "candidate_id": "E1_gusts",
+              "frame_id": "gusts_1500",
+              "band": "far",
+              "expected_value": "separate",
+              "value": "separate"
+            },
+            {
+              "candidate_id": "E1_steady",
+              "frame_id": "steady_1500",
+              "band": "far",
+              "expected_value": "separate",
+              "value": "separate"
+            },
+            {
+              "candidate_id": "E2_gusts",
+              "frame_id": "gusts_1500",
+              "band": "far",
+              "expected_value": "separate",
+              "value": "separate"
+            },
+            {
+              "candidate_id": "E2_steady",
+              "frame_id": "steady_1500",
+              "band": "far",
+              "expected_value": "separate",
+              "value": "separate"
+            },
+            {
+              "candidate_id": "W1_gusts",
+              "frame_id": "gusts_1500",
+              "band": "far",
+              "expected_value": "intersects",
+              "value": "intersects"
+            },
+            {
+              "candidate_id": "W1_steady",
+              "frame_id": "steady_1500",
+              "band": "far",
+              "expected_value": "intersects",
+              "value": "intersects"
+            },
+            {
+              "candidate_id": "W2_gusts",
+              "frame_id": "gusts_1500",
+              "band": "far",
+              "expected_value": "intersects",
+              "value": "intersects"
+            },
+            {
+              "candidate_id": "W2_steady",
+              "frame_id": "steady_1500",
+              "band": "far",
+              "expected_value": "intersects",
+              "value": "intersects"
+            }
+          ],
+          "per_profile_cost_usd": 0.002289925,
+          "estimated_cost_if_run_alone_usd": 0.0051023
+        },
+        "selective_astra": {
+          "score": {
+            "pair": [
+              "W1_gusts",
+              "W1_steady"
+            ],
+            "pair_mean_km": 0.4950843804537695,
+            "loss_km": 0.2454740672340334,
+            "wind_conditions": [
+              "gusts",
+              "steady"
+            ],
+            "covers_both_winds": true
+          },
+          "claims": [
+            {
+              "candidate_id": "E1_gusts",
+              "frame_id": "gusts_1500",
+              "band": "far",
+              "expected_value": "separate",
+              "value": "separate"
+            },
+            {
+              "candidate_id": "E1_steady",
+              "frame_id": "steady_1500",
+              "band": "far",
+              "expected_value": "separate",
+              "value": "separate"
+            },
+            {
+              "candidate_id": "E2_gusts",
+              "frame_id": "gusts_1500",
+              "band": "far",
+              "expected_value": "separate",
+              "value": "separate"
+            },
+            {
+              "candidate_id": "E2_steady",
+              "frame_id": "steady_1500",
+              "band": "far",
+              "expected_value": "separate",
+              "value": "separate"
+            },
+            {
+              "candidate_id": "W1_gusts",
+              "frame_id": "gusts_1500",
+              "band": "far",
+              "expected_value": "intersects",
+              "value": "intersects"
+            },
+            {
+              "candidate_id": "W1_steady",
+              "frame_id": "steady_1500",
+              "band": "far",
+              "expected_value": "intersects",
+              "value": "intersects"
+            },
+            {
+              "candidate_id": "W2_gusts",
+              "frame_id": "gusts_1500",
+              "band": "far",
+              "expected_value": "intersects",
+              "value": "intersects"
+            },
+            {
+              "candidate_id": "W2_steady",
+              "frame_id": "steady_1500",
+              "band": "far",
+              "expected_value": "intersects",
+              "value": "intersects"
+            }
+          ],
+          "per_profile_cost_usd": 0.002289925,
+          "estimated_cost_if_run_alone_usd": 0.0051023
+        }
+      },
+      "paired_loss_difference_km": 0.0,
+      "pair_changed": false,
+      "luna_claims": [
+        {
+          "candidate_id": "E1_gusts",
+          "frame_id": "gusts_1500",
+          "band": "far",
+          "expected_value": "separate",
+          "value": "separate"
+        },
+        {
+          "candidate_id": "E1_steady",
+          "frame_id": "steady_1500",
+          "band": "far",
+          "expected_value": "separate",
+          "value": "separate"
+        },
+        {
+          "candidate_id": "E2_gusts",
+          "frame_id": "gusts_1500",
+          "band": "far",
+          "expected_value": "separate",
+          "value": "separate"
+        },
+        {
+          "candidate_id": "E2_steady",
+          "frame_id": "steady_1500",
+          "band": "far",
+          "expected_value": "separate",
+          "value": "separate"
+        },
+        {
+          "candidate_id": "W1_gusts",
+          "frame_id": "gusts_1500",
+          "band": "far",
+          "expected_value": "intersects",
+          "value": "intersects"
+        },
+        {
+          "candidate_id": "W1_steady",
+          "frame_id": "steady_1500",
+          "band": "far",
+          "expected_value": "intersects",
+          "value": "intersects"
+        },
+        {
+          "candidate_id": "W2_gusts",
+          "frame_id": "gusts_1500",
+          "band": "far",
+          "expected_value": "intersects",
+          "value": "intersects"
+        },
+        {
+          "candidate_id": "W2_steady",
+          "frame_id": "steady_1500",
+          "band": "far",
+          "expected_value": "intersects",
+          "value": "intersects"
+        }
+      ],
+      "astra_claims": [],
+      "routing": [
+        {
+          "candidate_id": "E1_gusts",
+          "frame_id": "gusts_1500",
+          "signed_clearance_km": 69.22316,
+          "visible": true,
+          "pixels_per_km": 3.411662222222223,
+          "signed_clearance_px": 236.16603987484447,
+          "band": "far",
+          "geometry_intersects": false,
+          "verified_intersects": false,
+          "clearance_px": 236.16603987484447,
+          "ambiguous": false,
+          "escalate": false,
+          "escalation_reasons": [],
+          "visual_status": "confirmed_luna",
+          "visual_intersects": false,
+          "visual_abstention_reason": null,
+          "luna_intersects": false,
+          "astra_intersects": null
+        },
+        {
+          "candidate_id": "E1_steady",
+          "frame_id": "steady_1500",
+          "signed_clearance_km": 69.941162,
+          "visible": true,
+          "pixels_per_km": 3.411662222222223,
+          "signed_clearance_px": 238.61562017372452,
+          "band": "far",
+          "geometry_intersects": false,
+          "verified_intersects": false,
+          "clearance_px": 238.61562017372452,
+          "ambiguous": false,
+          "escalate": false,
+          "escalation_reasons": [],
+          "visual_status": "confirmed_luna",
+          "visual_intersects": false,
+          "visual_abstention_reason": null,
+          "luna_intersects": false,
+          "astra_intersects": null
+        },
+        {
+          "candidate_id": "E2_gusts",
+          "frame_id": "gusts_1500",
+          "signed_clearance_km": 69.417954,
+          "visible": true,
+          "pixels_per_km": 3.411662222222223,
+          "signed_clearance_px": 236.83061120576005,
+          "band": "far",
+          "geometry_intersects": false,
+          "verified_intersects": false,
+          "clearance_px": 236.83061120576005,
+          "ambiguous": false,
+          "escalate": false,
+          "escalation_reasons": [],
+          "visual_status": "confirmed_luna",
+          "visual_intersects": false,
+          "visual_abstention_reason": null,
+          "luna_intersects": false,
+          "astra_intersects": null
+        },
+        {
+          "candidate_id": "E2_steady",
+          "frame_id": "steady_1500",
+          "signed_clearance_km": 70.302502,
+          "visible": true,
+          "pixels_per_km": 3.411662222222223,
+          "signed_clearance_px": 239.8483902011023,
+          "band": "far",
+          "geometry_intersects": false,
+          "verified_intersects": false,
+          "clearance_px": 239.8483902011023,
+          "ambiguous": false,
+          "escalate": false,
+          "escalation_reasons": [],
+          "visual_status": "confirmed_luna",
+          "visual_intersects": false,
+          "visual_abstention_reason": null,
+          "luna_intersects": false,
+          "astra_intersects": null
+        },
+        {
+          "candidate_id": "W1_gusts",
+          "frame_id": "gusts_1500",
+          "signed_clearance_km": -5.275748,
+          "visible": true,
+          "pixels_per_km": 3.411662222222223,
+          "signed_clearance_px": -17.99907014556445,
+          "band": "far",
+          "geometry_intersects": true,
+          "verified_intersects": true,
+          "clearance_px": -17.99907014556445,
+          "ambiguous": false,
+          "escalate": false,
+          "escalation_reasons": [],
+          "visual_status": "confirmed_luna",
+          "visual_intersects": true,
+          "visual_abstention_reason": null,
+          "luna_intersects": true,
+          "astra_intersects": null
+        },
+        {
+          "candidate_id": "W1_steady",
+          "frame_id": "steady_1500",
+          "signed_clearance_km": -4.820232,
+          "visible": true,
+          "pixels_per_km": 3.411662222222223,
+          "signed_clearance_px": -16.44500341674667,
+          "band": "far",
+          "geometry_intersects": true,
+          "verified_intersects": true,
+          "clearance_px": -16.44500341674667,
+          "ambiguous": false,
+          "escalate": false,
+          "escalation_reasons": [],
+          "visual_status": "confirmed_luna",
+          "visual_intersects": true,
+          "visual_abstention_reason": null,
+          "luna_intersects": true,
+          "astra_intersects": null
+        },
+        {
+          "candidate_id": "W2_gusts",
+          "frame_id": "gusts_1500",
+          "signed_clearance_km": -5.842445,
+          "visible": true,
+          "pixels_per_km": 3.411662222222223,
+          "signed_clearance_px": -19.932448891911115,
+          "band": "far",
+          "geometry_intersects": true,
+          "verified_intersects": true,
+          "clearance_px": -19.932448891911115,
+          "ambiguous": false,
+          "escalate": false,
+          "escalation_reasons": [],
+          "visual_status": "confirmed_luna",
+          "visual_intersects": true,
+          "visual_abstention_reason": null,
+          "luna_intersects": true,
+          "astra_intersects": null
+        },
+        {
+          "candidate_id": "W2_steady",
+          "frame_id": "steady_1500",
+          "signed_clearance_km": -4.85238,
+          "visible": true,
+          "pixels_per_km": 3.411662222222223,
+          "signed_clearance_px": -16.55468153386667,
+          "band": "far",
+          "geometry_intersects": true,
+          "verified_intersects": true,
+          "clearance_px": -16.55468153386667,
+          "ambiguous": false,
+          "escalate": false,
+          "escalation_reasons": [],
+          "visual_status": "confirmed_luna",
+          "visual_intersects": true,
+          "visual_abstention_reason": null,
+          "luna_intersects": true,
+          "astra_intersects": null
+        }
+      ],
+      "astra_elapsed_s": null,
+      "baseline_loss_km": {
+        "cross_wind": 0.14403548972706867,
+        "any_pair": 0.12497522177693879
+      },
+      "oracle": {
+        "pair": [
+          "E1_steady",
+          "W2_steady"
+        ],
+        "pair_mean_km": 0.2491383199118205,
+        "loss_km": 0.00047199330791561356,
+        "wind_conditions": [
+          "steady"
+        ],
+        "covers_both_winds": false
+      },
+      "cross_wind_oracle": {
+        "pair": [
+          "W1_steady",
+          "E2_gusts"
+        ],
+        "pair_mean_km": 0.251410153180168,
+        "loss_km": 0.0017998399604318982,
+        "wind_conditions": [
+          "gusts",
+          "steady"
+        ],
+        "covers_both_winds": true
+      },
+      "proposal_scores": {
+        "scenario": {
+          "pair": [
+            "W1_gusts",
+            "E2_steady"
+          ],
+          "pair_mean_km": 0.21669289474452674,
+          "loss_km": 0.032917418475209376,
+          "wind_conditions": [
+            "gusts",
+            "steady"
+          ],
+          "covers_both_winds": true
+        },
+        "surveillance": {
+          "pair": [
+            "W1_gusts",
+            "W1_steady"
+          ],
+          "pair_mean_km": 0.4950843804537695,
+          "loss_km": 0.2454740672340334,
+          "wind_conditions": [
+            "gusts",
+            "steady"
+          ],
+          "covers_both_winds": true
+        }
+      },
+      "reader_scores": {
+        "luna": {
+          "pair": [
+            "W1_gusts",
+            "W1_steady"
+          ],
+          "pair_mean_km": 0.4950843804537695,
+          "loss_km": 0.2454740672340334,
+          "wind_conditions": [
+            "gusts",
+            "steady"
+          ],
+          "covers_both_winds": true
+        },
+        "astra": null
+      }
+    }
+  ],
+  "summary": {
+    "profiles": 8,
+    "paired_decisions": 16,
+    "routed_profiles": 2,
+    "changed_pairs": 1,
+    "by_arm": {
+      "luna_only": {
+        "mean_loss_km": 0.08935451866171903,
+        "cross_wind_pairs": 8,
+        "final_classifications": {
+          "claims": 64,
+          "correct": 64,
+          "accuracy": 1.0,
+          "eligible_intersections": 29,
+          "eligible_separations": 35,
+          "true_crossings": 29,
+          "misses": 0,
+          "true_separations": 35,
+          "false_crossings": 0,
+          "sensitivity": 1.0,
+          "specificity": 1.0,
+          "always_separate_accuracy": 0.546875,
+          "exact_rule_accuracy": 1.0
+        },
+        "estimated_standalone_cost_usd": 0.03953245
+      },
+      "selective_astra": {
+        "mean_loss_km": 0.04223402693822609,
+        "cross_wind_pairs": 8,
+        "final_classifications": {
+          "claims": 64,
+          "correct": 64,
+          "accuracy": 1.0,
+          "eligible_intersections": 29,
+          "eligible_separations": 35,
+          "true_crossings": 29,
+          "misses": 0,
+          "true_separations": 35,
+          "false_crossings": 0,
+          "sensitivity": 1.0,
+          "specificity": 1.0,
+          "always_separate_accuracy": 0.546875,
+          "exact_rule_accuracy": 1.0
+        },
+        "estimated_standalone_cost_usd": 0.38294795
+      }
+    },
+    "paired": {
+      "mean_difference_km": -0.04712049172349295,
+      "positive_profiles": 0,
+      "negative_profiles": 1,
+      "tied_profiles": 7,
+      "two_sided_exact_sign_p": 1.0,
+      "bootstrap_interval_95_km": [
+        -0.14136147517047884,
+        0.0
+      ],
+      "bootstrap_draws": 65536,
+      "by_boundary_mean_difference_km": {
+        "gander_shanwick": -0.0942409834469859,
+        "new_york_santa_maria": 0.0
+      }
+    },
+    "routed_profiles_paired": {
+      "mean_difference_km": -0.1884819668939718,
+      "positive_profiles": 0,
+      "negative_profiles": 1,
+      "tied_profiles": 1,
+      "two_sided_exact_sign_p": 1.0
+    },
+    "expected_loss_km": {
+      "cross_wind": 0.16539322439408286,
+      "any_pair": 0.1439079321567355,
+      "oracle": 0.0010036469984950301,
+      "cross_wind_oracle": 0.0031601124536350354
+    },
+    "classifications": {
+      "luna_all": {
+        "claims": 64,
+        "correct": 61,
+        "accuracy": 0.953125,
+        "eligible_intersections": 29,
+        "eligible_separations": 35,
+        "true_crossings": 29,
+        "misses": 0,
+        "true_separations": 32,
+        "false_crossings": 3,
+        "sensitivity": 1.0,
+        "specificity": 0.9142857142857143,
+        "always_separate_accuracy": 0.546875,
+        "exact_rule_accuracy": 1.0
+      },
+      "luna_routed": {
+        "claims": 16,
+        "correct": 13,
+        "accuracy": 0.8125,
+        "eligible_intersections": 5,
+        "eligible_separations": 11,
+        "true_crossings": 5,
+        "misses": 0,
+        "true_separations": 8,
+        "false_crossings": 3,
+        "sensitivity": 1.0,
+        "specificity": 0.7272727272727273,
+        "always_separate_accuracy": 0.6875,
+        "exact_rule_accuracy": 1.0
+      },
+      "astra_routed": {
+        "claims": 16,
+        "correct": 13,
+        "accuracy": 0.8125,
+        "eligible_intersections": 5,
+        "eligible_separations": 11,
+        "true_crossings": 5,
+        "misses": 0,
+        "true_separations": 8,
+        "false_crossings": 3,
+        "sensitivity": 1.0,
+        "specificity": 0.7272727272727273,
+        "always_separate_accuracy": 0.6875,
+        "exact_rule_accuracy": 1.0
+      }
+    },
+    "trigger_candidate_counts": {
+      "pixel_ambiguity": 8,
+      "luna_disagrees_with_geometry": 3
+    },
+    "trigger_profile_counts": {
+      "pixel_ambiguity": 2,
+      "luna_disagrees_with_geometry": 2
+    },
+    "ambiguous_regions": 8,
+    "provider": {
+      "calls": 36,
+      "estimated_cost_usd": 0.38734104999999996,
+      "by_model": {
+        "gpt-6-luna": {
+          "calls": 34,
+          "estimated_cost_usd": 0.04410505,
+          "input_tokens": 296808,
+          "output_tokens": 14480
+        },
+        "gpt-6.2-astra": {
+          "calls": 2,
+          "estimated_cost_usd": 0.343236,
+          "input_tokens": 31450,
+          "output_tokens": 724
+        }
+      },
+      "studio_workflow_elapsed_call_s": 133.5811,
+      "astra_total_elapsed_call_s": 15.607600000000001
+    }
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "version": 1,
+  "request_id": "clearance-decisions-v1:clearance_santa_maria_06:proposal:surveillance",
+  "request_sha256": "40adf038b11949232e20ec5551a5b389b429b14afa9826d03af317392ec39bf2",
+  "request": {
+    "agent_name": "surveillance proposer",
+    "model": "gpt-6-luna",
+    "reasoning_effort": "low",
+    "max_output_tokens": 4096,
+    "prompt_sha256": "ec459587978dacff37fabfa01ceaff09099c64dd5fb9636dec8ce6d01438360e",
+    "instructions_sha256": "79ecea6c4451c76161ab3a8ebae62934ad16dcb94ddc8d2cb18159bc40fab8ab",
+    "output_schema_sha256": "315f57a97513ddfd4984cfe4ae20352c13c334949819d89b271887b51028408b",
+    "images": []
+  },
+  "runtime": {
+    "openai-agents": "0.26.2",
+    "openai": "3.63.0",
+    "pydantic": "2.14.4"
+  },
+  "pricing_source": "https://developers.openai.com/api/docs/pricing?latest-pricing=standard&latest-pricing-expanded=true",
+  "pricing_verified_on": "2026-12-04",
+  "endpoint": "https://api.openai.com/v1/responses",
+  "service_tier": "default",
+  "status": "completed",
+  "started_at": "2026-12-05T06:47:04.029041+00:00",
+  "provider_calls": [
+    {
+      "sequence": 1,
+      "role": "executor",
+      "status": "completed",
+      "requested_model": "gpt-6-luna",
+      "model": "gpt-6-luna",
+      "reasoning_effort": "low",
+      "max_output_tokens": 4096,
+      "service_tier": "default",
+      "wire_request_sha256": "43fef4d58f82b835d24edc093b4d762d9b1a3fb6684abbc2d590b16f1e3df4c6",
+      "input_images": [],
+      "image_count": 0,
+      "client_request_id": "e2a6211a-8c9a-4009-92d8-ba79e4ae6e93",
+      "started_at": "2026-12-05T06:47:04.032477+00:00",
+      "token_counts": {
+        "input_tokens": 590,
+        "output_tokens": 507,
+        "total_tokens": 1097,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": 378,
+        "image_input_tokens": null
+      },
+      "estimated_cost_usd": 0.0003125,
+      "elapsed_s": 3.4564,
+      "http_status": 200,
+      "openai_request_id": "req_fe1934d00bda4f759eda3d5e53c77b15",
+      "response_id": "resp_000e18be1713b745016b13b368281087d2b704ae7cb923e628",
+      "cost_nanodollars": 312500,
+      "reason": null,
+      "error_code": null
+    }
+  ],
+  "advisor_calls": [],
+  "output": {
+    "first": "E2_steady",
+    "second": "W1_gusts",
+    "rationale": "I would use one eastbound and one westbound candidate, with one steady-wind and one gusts case, to balance direction and cover both wind regimes. Their nearby flight levels also make this a reasonable design-based sample. The matched report-clock schedule supports comparing the defined interaction on equal timing, but it does not reveal the sealed interactions or guarantee this pair’s mean is closest to the eight-candidate mean. This is an issue-time sampling choice, not a claim about observations at the target."
+  },
+  "executor_output": {
+    "first": "E2_steady",
+    "second": "W1_gusts",
+    "rationale": "I would use one eastbound and one westbound candidate, with one steady-wind and one gusts case, to balance direction and cover both wind regimes. Their nearby flight levels also make this a reasonable design-based sample. The matched report-clock schedule supports comparing the defined interaction on equal timing, but it does not reveal the sealed interactions or guarantee this pair’s mean is closest to the eight-candidate mean. This is an issue-time sampling choice, not a claim about observations at the target."
+  },
+  "cache_hit": false,
+  "usage": {
+    "calls": 1,
+    "priced_calls": 1,
+    "unpriced_calls": 0,
+    "input_tokens": 590,
+    "output_tokens": 507,
+    "total_tokens": 1097,
+    "cached_input_tokens": 0,
+    "cache_write_tokens": 0,
+    "reasoning_tokens": 378,
+    "image_input_tokens": null,
+    "known_estimated_cost_usd": 0.0003125,
+    "estimated_cost_usd": 0.0003125,
+    "by_model": {
+      "gpt-6-luna": {
+        "calls": 1,
+        "priced_calls": 1,
+        "unpriced_calls": 0,
+        "input_tokens": 590,
+        "output_tokens": 507,
+        "total_tokens": 1097,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": 378,
+        "image_input_tokens": null,
+        "known_estimated_cost_usd": 0.0003125,
+        "estimated_cost_usd": 0.0003125
+      }
+    }
+  },
+  "known_estimated_cost_usd": 0.0003125,
+  "estimated_cost_usd": 0.0003125,
+  "finished_at": "2026-12-05T06:47:07.491569+00:00",
+  "elapsed_s": 3.462
+}

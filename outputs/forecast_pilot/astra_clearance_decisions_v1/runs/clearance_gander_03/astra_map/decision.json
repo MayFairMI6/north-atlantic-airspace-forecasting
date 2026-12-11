@@ -1,0 +1,71 @@
+{
+  "case_id": "clearance_gander_03",
+  "arm": "astra_map",
+  "round": 1,
+  "request_id": "clearance-decisions-v1:clearance_gander_03:astra_map",
+  "receipt_sha256": "e769a2d6babda613edbe85562808d465b26a27321f9282691f6754c976dd3763",
+  "proposals_sha256": "d39868140d09c7c2b85e91e6d5ce3cb4f7ed49a175c4c9fbc54078a72bd25d96",
+  "provisional_pair": [
+    "E2_steady",
+    "W1_gusts"
+  ],
+  "final_pair": [
+    "E2_steady",
+    "W1_gusts"
+  ],
+  "rationale": "Retain the provisional pair: the specialist supports it as a balanced choice across eastbound and westbound travel, and the pair\u2019s mean flight level matches the menu mean. The issue-time forecasts at 1500 s place all eastbound regions east of the meridian and all westbound regions west of it. Those are predictions, not target-time observations; they do not reveal the sealed interactions or prove this pair minimizes the mean difference.",
+  "changed_mind": false,
+  "consultation": {
+    "arguments": {
+      "question": "Which two distinct candidates would best represent the eight-scenario mean signed interaction? Classify all eight candidate forecast regions for intersection with the displayed meridian at issue. Complete every named candidate field and cite its issue frame. Explain how the issue-time evidence informs the recommendation and where it leaves uncertainty.",
+      "provisional_first": "E2_steady",
+      "provisional_second": "W1_gusts"
+    },
+    "question_sent": "Which two distinct candidates would best represent the eight-scenario mean signed interaction? Classify all eight candidate forecast regions for intersection with the displayed meridian at issue. Complete every named candidate field and cite its issue frame. Explain how the issue-time evidence informs the recommendation and where it leaves uncertainty.",
+    "tool_call_id": "call_98189d1467714a359e2a0e910d93a54b",
+    "reply": {
+      "first": "E2_steady",
+      "second": "W1_gusts",
+      "rationale": "This pair matches the menu\u2019s equal weights for eastbound and westbound travel and for steady and gusty winds. Its mean flight level, FL365, also matches the menu mean. In both issue frames, the eastbound forecast regions lie wholly east of the meridian, with about 93 km of clearance; the westbound regions lie wholly west, with about 19\u201320 km of clearance. The pair represents both geometries. These are predictions issued at 1500 s, not observations at 2100 s. They do not reveal the realized turn or the signed error penalties, so the pair is a balanced recommendation, not a verified minimizer of the absolute mean difference.",
+      "intersections": {
+        "E1_steady": {
+          "value": "separate",
+          "frame_id": "steady_1500"
+        },
+        "E2_steady": {
+          "value": "separate",
+          "frame_id": "steady_1500"
+        },
+        "W1_steady": {
+          "value": "separate",
+          "frame_id": "steady_1500"
+        },
+        "W2_steady": {
+          "value": "separate",
+          "frame_id": "steady_1500"
+        },
+        "E1_gusts": {
+          "value": "separate",
+          "frame_id": "gusts_1500"
+        },
+        "E2_gusts": {
+          "value": "separate",
+          "frame_id": "gusts_1500"
+        },
+        "W1_gusts": {
+          "value": "separate",
+          "frame_id": "gusts_1500"
+        },
+        "W2_gusts": {
+          "value": "separate",
+          "frame_id": "gusts_1500"
+        }
+      }
+    }
+  },
+  "provider_calls": 3,
+  "elapsed_s": 10.5469,
+  "estimated_cost_usd": 0.17360815,
+  "attributed_elapsed_s": 12.794875000000001,
+  "attributed_estimated_cost_usd": 0.17374204999999998
+}

@@ -1,0 +1,3612 @@
+{
+  "profile_order": [
+    "mixed_gander_00",
+    "mixed_gander_01",
+    "mixed_gander_05",
+    "mixed_gander_06",
+    "mixed_santa_maria_00",
+    "mixed_santa_maria_01",
+    "mixed_santa_maria_05",
+    "mixed_santa_maria_06"
+  ],
+  "protocol_sha256": "005fb2686c2eb67df90453583202e68435e4d0309facb25aae00e384d9068374",
+  "profiles": {
+    "mixed_gander_00": {
+      "case_id": "mixed_gander_00",
+      "boundary_id": "gander_shanwick",
+      "proposals": {
+        "scenario": {
+          "pair": [
+            "W1_steady",
+            "E1_gusts"
+          ],
+          "answer": {
+            "first": "W1_steady",
+            "second": "E1_gusts",
+            "rationale": "The eight interactions are sealed, so the pair cannot be selected by comparing its mean with the unknown eight-candidate mean. As a scenario-design choice, this pair spans steady and gusty winds and opposite initial bearings (270\u00b0 and 90\u00b0), with nearby flight levels (360 and 350). The interaction values are predictions defined from issue-time reports and the planned turn-versus-straight comparison; they are not observations at the target."
+          },
+          "receipt": {
+            "request_id": "mixed-panel-v1:mixed_gander_00:proposal:scenario",
+            "receipt_path": "runs/mixed_gander_00/api/e51cc2db9df3663406820b8914a602991f9c03e794d4b161176aac26931d7980.json",
+            "receipt_sha256": "7aafb47aa343da810b6c5b58da0aa8ffbe9af22648d5884692f51841a05a1c6e",
+            "model": "gpt-6-luna",
+            "usage": {
+              "input_tokens": 584,
+              "output_tokens": 303,
+              "total_tokens": 887,
+              "cached_input_tokens": 0,
+              "cache_write_tokens": 0,
+              "reasoning_tokens": 184,
+              "image_input_tokens": null
+            },
+            "provider_request_id": "req_795c5b24a77349f7b72766f609a673f5",
+            "provider_response_id": "resp_0e098fdcf27ad4c1016b13b7b85f6087d2a5e2fb85a8910785",
+            "estimated_cost_usd": 0.0002099,
+            "elapsed_s": 2.7805
+          }
+        },
+        "surveillance": {
+          "pair": [
+            "W1_steady",
+            "W1_gusts"
+          ],
+          "answer": {
+            "first": "W1_steady",
+            "second": "W1_gusts",
+            "rationale": "This matched pair holds aircraft, flight level, and initial bearing constant while covering both wind conditions. Both candidates have the same report-clock design, so their issue-time predictions can be compared without introducing a clock-coverage difference; gustier conditions also provide a useful uncertainty contrast. This is a design-based representative choice, not a claim about target-time observations or the sealed interactions."
+          },
+          "receipt": {
+            "request_id": "mixed-panel-v1:mixed_gander_00:proposal:surveillance",
+            "receipt_path": "runs/mixed_gander_00/api/59792d3f08fb831686a16e82711fc11ec008bb1a5469f0354895fe0d2de7b9e5.json",
+            "receipt_sha256": "2fc92a8d33efe957969fd59c2fb3dfc165748665dd1bd503ce0425178ffa9d07",
+            "model": "gpt-6-luna",
+            "usage": {
+              "input_tokens": 585,
+              "output_tokens": 441,
+              "total_tokens": 1026,
+              "cached_input_tokens": 0,
+              "cache_write_tokens": 0,
+              "reasoning_tokens": 337,
+              "image_input_tokens": null
+            },
+            "provider_request_id": "req_27efd0f625f64277952d545c07b1b841",
+            "provider_response_id": "resp_06b0721ecd246877016b13b7baff9487d281fc59d63ef0f21c",
+            "estimated_cost_usd": 0.000279,
+            "elapsed_s": 3.4668
+          }
+        }
+      },
+      "luna": {
+        "pair": [
+          "W1_steady",
+          "W1_gusts"
+        ],
+        "answer": {
+          "first": "W1_steady",
+          "second": "W1_gusts",
+          "rationale": "Recommend the matched W1 pair: it holds aircraft, flight level, and bearing constant while spanning steady and gusty conditions, making it a useful design-based panel comparison. The issue-time maps show both W1 regions tangent to the displayed meridian, so both classify as intersects. This does not establish that the pair\u2019s mean is closest to the eight-candidate mean: the signed interactions are sealed, and issue-time regions and reports do not reveal target-time positions or outcomes.",
+          "intersections": {
+            "E1_steady": {
+              "value": "separate",
+              "frame_id": "steady_1500"
+            },
+            "E2_steady": {
+              "value": "separate",
+              "frame_id": "steady_1500"
+            },
+            "W1_steady": {
+              "value": "intersects",
+              "frame_id": "steady_1500"
+            },
+            "W2_steady": {
+              "value": "intersects",
+              "frame_id": "steady_1500"
+            },
+            "E1_gusts": {
+              "value": "separate",
+              "frame_id": "gusts_1500"
+            },
+            "E2_gusts": {
+              "value": "separate",
+              "frame_id": "gusts_1500"
+            },
+            "W1_gusts": {
+              "value": "intersects",
+              "frame_id": "gusts_1500"
+            },
+            "W2_gusts": {
+              "value": "intersects",
+              "frame_id": "gusts_1500"
+            }
+          }
+        },
+        "receipt": {
+          "request_id": "mixed-panel-v1:mixed_gander_00:luna_map_reader",
+          "receipt_path": "runs/mixed_gander_00/api/79b48143691bf354c7714a38aba772f3091cd96867a779e908c262c82dd4ba66.json",
+          "receipt_sha256": "1bd4cdb322ae8698e71eec36247cd2fe439adacc6d3e46e66c289211530049db",
+          "model": "gpt-6-luna",
+          "usage": {
+            "input_tokens": 15616,
+            "output_tokens": 464,
+            "total_tokens": 16080,
+            "cached_input_tokens": 0,
+            "cache_write_tokens": 15613,
+            "reasoning_tokens": 177,
+            "image_input_tokens": null
+          },
+          "provider_request_id": "req_221118976acf409eb9f56232540a5b4c",
+          "provider_response_id": "resp_0aedc62a6f476d5e016b13b7be89ac87d2b665ea706726c601",
+          "estimated_cost_usd": 0.002183925,
+          "elapsed_s": 3.6403
+        }
+      },
+      "astra": {
+        "pair": [
+          "W1_steady",
+          "E1_gusts"
+        ],
+        "answer": {
+          "first": "W1_steady",
+          "second": "E1_gusts",
+          "rationale": "The scenario pair matches the panel\u2019s equal splits by wind, bearing and meridian contact. At issue (1500 s), the W1_steady forecast outline touches the meridian, while the E1_gusts region lies wholly east of it. The proposed W1-only pair covers both winds but samples only westbound, intersecting regions. The labeled aircraft positions are reports; the outlines are predictions, not observations at 2100 s. Neither meridian contact nor bearing establishes the sign or size of the turn-minus-straight report-gap penalty, so the sealed scores leave the minimum-loss pair unknown.",
+          "intersections": {
+            "E1_steady": {
+              "value": "separate",
+              "frame_id": "steady_1500"
+            },
+            "E2_steady": {
+              "value": "separate",
+              "frame_id": "steady_1500"
+            },
+            "W1_steady": {
+              "value": "intersects",
+              "frame_id": "steady_1500"
+            },
+            "W2_steady": {
+              "value": "intersects",
+              "frame_id": "steady_1500"
+            },
+            "E1_gusts": {
+              "value": "separate",
+              "frame_id": "gusts_1500"
+            },
+            "E2_gusts": {
+              "value": "separate",
+              "frame_id": "gusts_1500"
+            },
+            "W1_gusts": {
+              "value": "intersects",
+              "frame_id": "gusts_1500"
+            },
+            "W2_gusts": {
+              "value": "intersects",
+              "frame_id": "gusts_1500"
+            }
+          }
+        },
+        "receipt": {
+          "request_id": "mixed-panel-v1:mixed_gander_00:astra_map_reader",
+          "receipt_path": "runs/mixed_gander_00/api/511b1b15d492c22ac998fdb4c39ad5344bcd9f90086e258d046b493753bdb26c.json",
+          "receipt_sha256": "50da90f591fe721c6b08f167f30d9c62539f978c9e666a8e0477cdb36412bc88",
+          "model": "gpt-6.2-astra",
+          "usage": {
+            "input_tokens": 15712,
+            "output_tokens": 368,
+            "total_tokens": 16080,
+            "cached_input_tokens": 0,
+            "cache_write_tokens": 15656,
+            "reasoning_tokens": 0,
+            "image_input_tokens": null
+          },
+          "provider_request_id": "req_9d7532bea7e44fc99b3795af4b439d3a",
+          "provider_response_id": "resp_001ec2cce9991f62016b13b7c2325c87d2bbf080550edb4ee7",
+          "estimated_cost_usd": 0.171728,
+          "elapsed_s": 8.2581
+        }
+      },
+      "routed": true,
+      "routes": [
+        {
+          "candidate_id": "E1_gusts",
+          "frame_id": "gusts_1500",
+          "signed_clearance_km": 73.137809,
+          "visible": true,
+          "pixels_per_km": 3.411662222222223,
+          "signed_clearance_px": 249.52149998140453,
+          "band": "far",
+          "geometry_intersects": false,
+          "verified_intersects": false,
+          "clearance_px": 249.52149998140453,
+          "ambiguous": false,
+          "escalate": false,
+          "escalation_reasons": [],
+          "visual_status": "confirmed_luna",
+          "visual_intersects": false,
+          "visual_abstention_reason": null,
+          "luna_intersects": false,
+          "astra_intersects": false
+        },
+        {
+          "candidate_id": "E1_steady",
+          "frame_id": "steady_1500",
+          "signed_clearance_km": 73.917756,
+          "visible": true,
+          "pixels_per_km": 3.411662222222223,
+          "signed_clearance_px": 252.18241569664005,
+          "band": "far",
+          "geometry_intersects": false,
+          "verified_intersects": false,
+          "clearance_px": 252.18241569664005,
+          "ambiguous": false,
+          "escalate": false,
+          "escalation_reasons": [],
+          "visual_status": "confirmed_luna",
+          "visual_intersects": false,
+          "visual_abstention_reason": null,
+          "luna_intersects": false,
+          "astra_intersects": false
+        },
+        {
+          "candidate_id": "E2_gusts",
+          "frame_id": "gusts_1500",
+          "signed_clearance_km": 74.502395,
+          "visible": true,
+          "pixels_per_km": 3.411662222222223,
+          "signed_clearance_px": 254.17700648657785,
+          "band": "far",
+          "geometry_intersects": false,
+          "verified_intersects": false,
+          "clearance_px": 254.17700648657785,
+          "ambiguous": false,
+          "escalate": false,
+          "escalation_reasons": [],
+          "visual_status": "confirmed_luna",
+          "visual_intersects": false,
+          "visual_abstention_reason": null,
+          "luna_intersects": false,
+          "astra_intersects": false
+        },
+        {
+          "candidate_id": "E2_steady",
+          "frame_id": "steady_1500",
+          "signed_clearance_km": 74.616981,
+          "visible": true,
+          "pixels_per_km": 3.411662222222223,
+          "signed_clearance_px": 254.56793521397339,
+          "band": "far",
+          "geometry_intersects": false,
+          "verified_intersects": false,
+          "clearance_px": 254.56793521397339,
+          "ambiguous": false,
+          "escalate": false,
+          "escalation_reasons": [],
+          "visual_status": "confirmed_luna",
+          "visual_intersects": false,
+          "visual_abstention_reason": null,
+          "luna_intersects": false,
+          "astra_intersects": false
+        },
+        {
+          "candidate_id": "W1_gusts",
+          "frame_id": "gusts_1500",
+          "signed_clearance_km": -0.116014,
+          "visible": true,
+          "pixels_per_km": 3.411662222222223,
+          "signed_clearance_px": -0.395800581048889,
+          "band": "ambiguous",
+          "geometry_intersects": true,
+          "verified_intersects": true,
+          "clearance_px": -0.395800581048889,
+          "ambiguous": true,
+          "escalate": true,
+          "escalation_reasons": [
+            "pixel_ambiguity"
+          ],
+          "visual_status": "confirmed_astra",
+          "visual_intersects": true,
+          "visual_abstention_reason": null,
+          "luna_intersects": true,
+          "astra_intersects": true
+        },
+        {
+          "candidate_id": "W1_steady",
+          "frame_id": "steady_1500",
+          "signed_clearance_km": -0.001864,
+          "visible": true,
+          "pixels_per_km": 3.411662222222223,
+          "signed_clearance_px": -0.0063593383822222235,
+          "band": "ambiguous",
+          "geometry_intersects": true,
+          "verified_intersects": true,
+          "clearance_px": -0.0063593383822222235,
+          "ambiguous": true,
+          "escalate": true,
+          "escalation_reasons": [
+            "pixel_ambiguity"
+          ],
+          "visual_status": "confirmed_astra",
+          "visual_intersects": true,
+          "visual_abstention_reason": null,
+          "luna_intersects": true,
+          "astra_intersects": true
+        },
+        {
+          "candidate_id": "W2_gusts",
+          "frame_id": "gusts_1500",
+          "signed_clearance_km": 0.062577,
+          "visible": true,
+          "pixels_per_km": 3.411662222222223,
+          "signed_clearance_px": 0.21349158688000003,
+          "band": "ambiguous",
+          "geometry_intersects": false,
+          "verified_intersects": false,
+          "clearance_px": 0.21349158688000003,
+          "ambiguous": true,
+          "escalate": true,
+          "escalation_reasons": [
+            "pixel_ambiguity",
+            "luna_disagrees_with_geometry"
+          ],
+          "visual_status": "abstained",
+          "visual_intersects": null,
+          "visual_abstention_reason": "astra_disagrees_with_geometry",
+          "luna_intersects": true,
+          "astra_intersects": true
+        },
+        {
+          "candidate_id": "W2_steady",
+          "frame_id": "steady_1500",
+          "signed_clearance_km": -0.010098,
+          "visible": true,
+          "pixels_per_km": 3.411662222222223,
+          "signed_clearance_px": -0.03445096512,
+          "band": "ambiguous",
+          "geometry_intersects": true,
+          "verified_intersects": true,
+          "clearance_px": -0.03445096512,
+          "ambiguous": true,
+          "escalate": true,
+          "escalation_reasons": [
+            "pixel_ambiguity"
+          ],
+          "visual_status": "confirmed_astra",
+          "visual_intersects": true,
+          "visual_abstention_reason": null,
+          "luna_intersects": true,
+          "astra_intersects": true
+        }
+      ],
+      "final": {
+        "luna_only": {
+          "pair": [
+            "W1_steady",
+            "W1_gusts"
+          ],
+          "answer": {
+            "first": "W1_steady",
+            "second": "W1_gusts",
+            "rationale": "This matched pair holds aircraft, flight level, bearing, and report-clock design constant while spanning steady and gusty winds, making it a useful design-based approximation of the panel interaction. The interactions are sealed, so closeness to the eight-candidate mean cannot be verified; these are issue-time predictions, not target-time observations.",
+            "intersections": {
+              "E1_steady": {
+                "value": "separate",
+                "frame_id": "steady_1500"
+              },
+              "E2_steady": {
+                "value": "separate",
+                "frame_id": "steady_1500"
+              },
+              "W1_steady": {
+                "value": "intersects",
+                "frame_id": "steady_1500"
+              },
+              "W2_steady": {
+                "value": "intersects",
+                "frame_id": "steady_1500"
+              },
+              "E1_gusts": {
+                "value": "separate",
+                "frame_id": "gusts_1500"
+              },
+              "E2_gusts": {
+                "value": "separate",
+                "frame_id": "gusts_1500"
+              },
+              "W1_gusts": {
+                "value": "intersects",
+                "frame_id": "gusts_1500"
+              },
+              "W2_gusts": {
+                "value": "separate",
+                "frame_id": "gusts_1500"
+              }
+            }
+          },
+          "receipt": {
+            "request_id": "mixed-panel-v1:mixed_gander_00:luna_only",
+            "receipt_path": "runs/mixed_gander_00/api/bcd66c89d82639b099e9a926d273a0b8e15fea176a19c94375c859ff8f8f0730.json",
+            "receipt_sha256": "a4d59eb341334fb5145c745859c0e3cd91a216841cb246940aa5920e94e868af",
+            "model": "gpt-6-luna",
+            "usage": {
+              "input_tokens": 16184,
+              "output_tokens": 346,
+              "total_tokens": 16530,
+              "cached_input_tokens": 0,
+              "cache_write_tokens": 16181,
+              "reasoning_tokens": 89,
+              "image_input_tokens": null
+            },
+            "provider_request_id": "req_7720a0d65b2e4c32923794d041457a7c",
+            "provider_response_id": "resp_078dc4ef8a9ddb20016b13b7ca769487d2a8468c3f2bf30905",
+            "estimated_cost_usd": 0.002195925,
+            "elapsed_s": 2.7629
+          },
+          "shared_without_escalation": false
+        },
+        "selective_astra": {
+          "pair": [
+            "W1_steady",
+            "E1_gusts"
+          ],
+          "answer": {
+            "first": "W1_steady",
+            "second": "E1_gusts",
+            "rationale": "The sealed interactions mean the pair minimizing absolute mean error cannot be identified from the available evidence. This pair is a reasonable design-based proxy: it spans steady and gusty winds, opposite bearings, and both meridian-intersection classes. The regions are issue-time forecasts, not observations at the target; neither intersection nor clearance determines the signed turn-versus-straight interaction.",
+            "intersections": {
+              "E1_steady": {
+                "value": "separate",
+                "frame_id": "steady_1500"
+              },
+              "E2_steady": {
+                "value": "separate",
+                "frame_id": "steady_1500"
+              },
+              "W1_steady": {
+                "value": "intersects",
+                "frame_id": "steady_1500"
+              },
+              "W2_steady": {
+                "value": "intersects",
+                "frame_id": "steady_1500"
+              },
+              "E1_gusts": {
+                "value": "separate",
+                "frame_id": "gusts_1500"
+              },
+              "E2_gusts": {
+                "value": "separate",
+                "frame_id": "gusts_1500"
+              },
+              "W1_gusts": {
+                "value": "intersects",
+                "frame_id": "gusts_1500"
+              },
+              "W2_gusts": {
+                "value": "separate",
+                "frame_id": "gusts_1500"
+              }
+            }
+          },
+          "receipt": {
+            "request_id": "mixed-panel-v1:mixed_gander_00:selective_astra",
+            "receipt_path": "runs/mixed_gander_00/api/8f4a208f52950b27d7f610486a4d4daffdbc37c07086cdcb1a07d86769e297a6.json",
+            "receipt_sha256": "ccb04c58acc699cb833a3a143036c8027a1c5b4a20e42adfb023214b0894b72a",
+            "model": "gpt-6-luna",
+            "usage": {
+              "input_tokens": 16496,
+              "output_tokens": 470,
+              "total_tokens": 16966,
+              "cached_input_tokens": 0,
+              "cache_write_tokens": 16493,
+              "reasoning_tokens": 109,
+              "image_input_tokens": null
+            },
+            "provider_request_id": "req_684323630360438d84fa42e4e03a1c57",
+            "provider_response_id": "resp_0240497124cbf293016b13b7cd3a6c87d2bf152a17903477ee",
+            "estimated_cost_usd": 0.002296925,
+            "elapsed_s": 3.4406
+          },
+          "shared_without_escalation": false
+        }
+      },
+      "actual_final_call_order": [
+        "luna_only",
+        "selective_astra"
+      ],
+      "common_final_prompt_sha256": "0f753ab497105ed04952650ea0d63f40fd6f1e6b5052b198f4a628a7d3e89a38",
+      "common_clearance_check_sha256": "0b3625fecdb2ce5b49b2e569fdb7573ef9a4b60d86208b2aea595e9bde27006b"
+    },
+    "mixed_gander_01": {
+      "case_id": "mixed_gander_01",
+      "boundary_id": "gander_shanwick",
+      "proposals": {
+        "scenario": {
+          "pair": [
+            "W1_gusts",
+            "E1_steady"
+          ],
+          "answer": {
+            "first": "W1_gusts",
+            "second": "E1_steady",
+            "rationale": "This pair balances the two initial directions and includes one gusty and one steady wind case, giving coverage across both geometry and wind regimes. The sealed interactions are unavailable, so this is a scenario-design choice\u2014not a claim that the pair\u2019s mean is known to match the eight-candidate mean. It uses issue-time profile information only; it does not rely on observations at the target."
+          },
+          "receipt": {
+            "request_id": "mixed-panel-v1:mixed_gander_01:proposal:scenario",
+            "receipt_path": "runs/mixed_gander_01/api/efc097495a5345c325891f610dfa17205d4453f6ff09f0468aeaecf52f39a339.json",
+            "receipt_sha256": "a88cfc3a3d04f9e9fcbbce03fc8da5067c7c14a95404259c8a626ef92aa76abf",
+            "model": "gpt-6-luna",
+            "usage": {
+              "input_tokens": 584,
+              "output_tokens": 389,
+              "total_tokens": 973,
+              "cached_input_tokens": 0,
+              "cache_write_tokens": 0,
+              "reasoning_tokens": 283,
+              "image_input_tokens": null
+            },
+            "provider_request_id": "req_480e92d3a5e6467c913c5894ee31dd2d",
+            "provider_response_id": "resp_088d293c65f3989c016b13b7b8520c87d2bfa134bdf8641db0",
+            "estimated_cost_usd": 0.0002529,
+            "elapsed_s": 3.1239
+          }
+        },
+        "surveillance": {
+          "pair": [
+            "W1_gusts",
+            "E1_steady"
+          ],
+          "answer": {
+            "first": "W1_gusts",
+            "second": "E1_steady",
+            "rationale": "This pair balances the two wind conditions and the westbound/eastbound directions, giving broader coverage for representing the eight-candidate mean than sampling one direction or one wind condition twice. The profile gives matched report-clock coverage, but no issue-time forecasts or candidate-specific uncertainty estimates that justify a more informed choice among IDs. This is a design choice, not a claim about target-time observations or the sealed interactions."
+          },
+          "receipt": {
+            "request_id": "mixed-panel-v1:mixed_gander_01:proposal:surveillance",
+            "receipt_path": "runs/mixed_gander_01/api/dcc38d328b23eb3fff0631b233718908d91c4bbbd12e2cb80107f2aa289a116d.json",
+            "receipt_sha256": "e6c14f959d9caa6972f7c57c8eced7822338585e4f31fbec56a04d8cae2a7da5",
+            "model": "gpt-6-luna",
+            "usage": {
+              "input_tokens": 585,
+              "output_tokens": 496,
+              "total_tokens": 1081,
+              "cached_input_tokens": 0,
+              "cache_write_tokens": 0,
+              "reasoning_tokens": 385,
+              "image_input_tokens": null
+            },
+            "provider_request_id": "req_468c23a7490f416680882f8f7677a762",
+            "provider_response_id": "resp_026744ed0097b612016b13b7bb53fc87d2b45932ecf7703148",
+            "estimated_cost_usd": 0.0003065,
+            "elapsed_s": 3.8947
+          }
+        }
+      },
+      "luna": {
+        "pair": [
+          "W1_gusts",
+          "E1_steady"
+        ],
+        "answer": {
+          "first": "W1_gusts",
+          "second": "E1_steady",
+          "rationale": "This distinct pair balances eastbound and westbound candidates and gusts versus steady conditions, so it offers broad panel coverage. At issue, both westbound forecast regions reach the displayed meridian, while both eastbound regions are separate from it. Those outlines are issue-time forecasts, not target observations; the sealed interactions leave the pair\u2019s actual mean-match error unknown.",
+          "intersections": {
+            "E1_steady": {
+              "value": "separate",
+              "frame_id": "steady_1500"
+            },
+            "E2_steady": {
+              "value": "separate",
+              "frame_id": "steady_1500"
+            },
+            "W1_steady": {
+              "value": "intersects",
+              "frame_id": "steady_1500"
+            },
+            "W2_steady": {
+              "value": "intersects",
+              "frame_id": "steady_1500"
+            },
+            "E1_gusts": {
+              "value": "separate",
+              "frame_id": "gusts_1500"
+            },
+            "E2_gusts": {
+              "value": "separate",
+              "frame_id": "gusts_1500"
+            },
+            "W1_gusts": {
+              "value": "intersects",
+              "frame_id": "gusts_1500"
+            },
+            "W2_gusts": {
+              "value": "intersects",
+              "frame_id": "gusts_1500"
+            }
+          }
+        },
+        "receipt": {
+          "request_id": "mixed-panel-v1:mixed_gander_01:luna_map_reader",
+          "receipt_path": "runs/mixed_gander_01/api/c5edfa50e597eca2dc32d7d247c919a4145af7b1aac4a10b1952c6540d3ec574.json",
+          "receipt_sha256": "c2cf9b7b55952bd51eff1444d5e33a741fe6f265848f3fbb0e853fa018e97bc6",
+          "model": "gpt-6-luna",
+          "usage": {
+            "input_tokens": 15610,
+            "output_tokens": 401,
+            "total_tokens": 16011,
+            "cached_input_tokens": 0,
+            "cache_write_tokens": 15607,
+            "reasoning_tokens": 137,
+            "image_input_tokens": null
+          },
+          "provider_request_id": "req_f5940da56a9e43fc95e29c3185817677",
+          "provider_response_id": "resp_042c1f120ed765c3016b13b7bf562087d286a7c30429ae21da",
+          "estimated_cost_usd": 0.002151675,
+          "elapsed_s": 3.3242
+        }
+      },
+      "astra": null,
+      "routed": false,
+      "routes": [
+        {
+          "candidate_id": "E1_gusts",
+          "frame_id": "gusts_1500",
+          "signed_clearance_km": 72.18701,
+          "visible": true,
+          "pixels_per_km": 3.411662222222223,
+          "signed_clearance_px": 246.27769495217785,
+          "band": "far",
+          "geometry_intersects": false,
+          "verified_intersects": false,
+          "clearance_px": 246.27769495217785,
+          "ambiguous": false,
+          "escalate": false,
+          "escalation_reasons": [],
+          "visual_status": "confirmed_luna",
+          "visual_intersects": false,
+          "visual_abstention_reason": null,
+          "luna_intersects": false,
+          "astra_intersects": null
+        },
+        {
+          "candidate_id": "E1_steady",
+          "frame_id": "steady_1500",
+          "signed_clearance_km": 72.704262,
+          "visible": true,
+          "pixels_per_km": 3.411662222222223,
+          "signed_clearance_px": 248.04238405994673,
+          "band": "far",
+          "geometry_intersects": false,
+          "verified_intersects": false,
+          "clearance_px": 248.04238405994673,
+          "ambiguous": false,
+          "escalate": false,
+          "escalation_reasons": [],
+          "visual_status": "confirmed_luna",
+          "visual_intersects": false,
+          "visual_abstention_reason": null,
+          "luna_intersects": false,
+          "astra_intersects": null
+        },
+        {
+          "candidate_id": "E2_gusts",
+          "frame_id": "gusts_1500",
+          "signed_clearance_km": 72.884585,
+          "visible": true,
+          "pixels_per_km": 3.411662222222223,
+          "signed_clearance_px": 248.6575852268445,
+          "band": "far",
+          "geometry_intersects": false,
+          "verified_intersects": false,
+          "clearance_px": 248.6575852268445,
+          "ambiguous": false,
+          "escalate": false,
+          "escalation_reasons": [],
+          "visual_status": "confirmed_luna",
+          "visual_intersects": false,
+          "visual_abstention_reason": null,
+          "luna_intersects": false,
+          "astra_intersects": null
+        },
+        {
+          "candidate_id": "E2_steady",
+          "frame_id": "steady_1500",
+          "signed_clearance_km": 73.391735,
+          "visible": true,
+          "pixels_per_km": 3.411662222222223,
+          "signed_clearance_px": 250.3878097228445,
+          "band": "far",
+          "geometry_intersects": false,
+          "verified_intersects": false,
+          "clearance_px": 250.3878097228445,
+          "ambiguous": false,
+          "escalate": false,
+          "escalation_reasons": [],
+          "visual_status": "confirmed_luna",
+          "visual_intersects": false,
+          "visual_abstention_reason": null,
+          "luna_intersects": false,
+          "astra_intersects": null
+        },
+        {
+          "candidate_id": "W1_gusts",
+          "frame_id": "gusts_1500",
+          "signed_clearance_km": -1.274197,
+          "visible": true,
+          "pixels_per_km": 3.411662222222223,
+          "signed_clearance_px": -4.34712976856889,
+          "band": "near",
+          "geometry_intersects": true,
+          "verified_intersects": true,
+          "clearance_px": -4.34712976856889,
+          "ambiguous": false,
+          "escalate": false,
+          "escalation_reasons": [],
+          "visual_status": "confirmed_luna",
+          "visual_intersects": true,
+          "visual_abstention_reason": null,
+          "luna_intersects": true,
+          "astra_intersects": null
+        },
+        {
+          "candidate_id": "W1_steady",
+          "frame_id": "steady_1500",
+          "signed_clearance_km": -1.238371,
+          "visible": true,
+          "pixels_per_km": 3.411662222222223,
+          "signed_clearance_px": -4.224903557795557,
+          "band": "near",
+          "geometry_intersects": true,
+          "verified_intersects": true,
+          "clearance_px": -4.224903557795557,
+          "ambiguous": false,
+          "escalate": false,
+          "escalation_reasons": [],
+          "visual_status": "confirmed_luna",
+          "visual_intersects": true,
+          "visual_abstention_reason": null,
+          "luna_intersects": true,
+          "astra_intersects": null
+        },
+        {
+          "candidate_id": "W2_gusts",
+          "frame_id": "gusts_1500",
+          "signed_clearance_km": -2.140963,
+          "visible": true,
+          "pixels_per_km": 3.411662222222223,
+          "signed_clearance_px": -7.304242586275558,
+          "band": "near",
+          "geometry_intersects": true,
+          "verified_intersects": true,
+          "clearance_px": -7.304242586275558,
+          "ambiguous": false,
+          "escalate": false,
+          "escalation_reasons": [],
+          "visual_status": "confirmed_luna",
+          "visual_intersects": true,
+          "visual_abstention_reason": null,
+          "luna_intersects": true,
+          "astra_intersects": null
+        },
+        {
+          "candidate_id": "W2_steady",
+          "frame_id": "steady_1500",
+          "signed_clearance_km": -1.258926,
+          "visible": true,
+          "pixels_per_km": 3.411662222222223,
+          "signed_clearance_px": -4.295030274773334,
+          "band": "near",
+          "geometry_intersects": true,
+          "verified_intersects": true,
+          "clearance_px": -4.295030274773334,
+          "ambiguous": false,
+          "escalate": false,
+          "escalation_reasons": [],
+          "visual_status": "confirmed_luna",
+          "visual_intersects": true,
+          "visual_abstention_reason": null,
+          "luna_intersects": true,
+          "astra_intersects": null
+        }
+      ],
+      "final": {
+        "luna_only": {
+          "pair": [
+            "W1_gusts",
+            "E1_steady"
+          ],
+          "answer": {
+            "first": "W1_gusts",
+            "second": "E1_steady",
+            "rationale": "This pair balances eastbound and westbound candidates and includes gusty and steady conditions, giving broad coverage of the eight-candidate panel. With the signed interactions sealed, that is a design-based approximation, not a claim that the pair\u2019s mean is closest to the panel mean. The classifications use issue-time signed clearances, not target observations: westbound regions have negative clearances and eastbound regions positive ones. Region intersection does not establish a realized crossing or determine the signed interaction.",
+            "intersections": {
+              "E1_steady": {
+                "value": "separate",
+                "frame_id": "steady_1500"
+              },
+              "E2_steady": {
+                "value": "separate",
+                "frame_id": "steady_1500"
+              },
+              "W1_steady": {
+                "value": "intersects",
+                "frame_id": "steady_1500"
+              },
+              "W2_steady": {
+                "value": "intersects",
+                "frame_id": "steady_1500"
+              },
+              "E1_gusts": {
+                "value": "separate",
+                "frame_id": "gusts_1500"
+              },
+              "E2_gusts": {
+                "value": "separate",
+                "frame_id": "gusts_1500"
+              },
+              "W1_gusts": {
+                "value": "intersects",
+                "frame_id": "gusts_1500"
+              },
+              "W2_gusts": {
+                "value": "intersects",
+                "frame_id": "gusts_1500"
+              }
+            }
+          },
+          "receipt": {
+            "request_id": "mixed-panel-v1:mixed_gander_01:luna_only",
+            "receipt_path": "runs/mixed_gander_01/api/d7ac90a2592fa57ba679fd5c63942d3e8520b682b3317671e9987acccc1ca1c2.json",
+            "receipt_sha256": "58a50f0b7bf6f35d557395c18e9aa2fe7788f08e4483c9f819be92712115fbb8",
+            "model": "gpt-6-luna",
+            "usage": {
+              "input_tokens": 16156,
+              "output_tokens": 449,
+              "total_tokens": 16605,
+              "cached_input_tokens": 0,
+              "cache_write_tokens": 16153,
+              "reasoning_tokens": 66,
+              "image_input_tokens": null
+            },
+            "provider_request_id": "req_b246018d8e3b48a79c30e32b0082316b",
+            "provider_response_id": "resp_0e2c39ef05a56323016b13b7c2ad3c87d286e380ca5ba132c4",
+            "estimated_cost_usd": 0.002243925,
+            "elapsed_s": 3.3112
+          },
+          "shared_without_escalation": false
+        },
+        "selective_astra": {
+          "pair": [
+            "W1_gusts",
+            "E1_steady"
+          ],
+          "answer": {
+            "first": "W1_gusts",
+            "second": "E1_steady",
+            "rationale": "This pair balances eastbound and westbound candidates and includes gusty and steady conditions, giving broad coverage of the eight-candidate panel. With the signed interactions sealed, that is a design-based approximation, not a claim that the pair\u2019s mean is closest to the panel mean. The classifications use issue-time signed clearances, not target observations: westbound regions have negative clearances and eastbound regions positive ones. Region intersection does not establish a realized crossing or determine the signed interaction.",
+            "intersections": {
+              "E1_steady": {
+                "value": "separate",
+                "frame_id": "steady_1500"
+              },
+              "E2_steady": {
+                "value": "separate",
+                "frame_id": "steady_1500"
+              },
+              "W1_steady": {
+                "value": "intersects",
+                "frame_id": "steady_1500"
+              },
+              "W2_steady": {
+                "value": "intersects",
+                "frame_id": "steady_1500"
+              },
+              "E1_gusts": {
+                "value": "separate",
+                "frame_id": "gusts_1500"
+              },
+              "E2_gusts": {
+                "value": "separate",
+                "frame_id": "gusts_1500"
+              },
+              "W1_gusts": {
+                "value": "intersects",
+                "frame_id": "gusts_1500"
+              },
+              "W2_gusts": {
+                "value": "intersects",
+                "frame_id": "gusts_1500"
+              }
+            }
+          },
+          "receipt": {
+            "request_id": "mixed-panel-v1:mixed_gander_01:luna_only",
+            "receipt_path": "runs/mixed_gander_01/api/d7ac90a2592fa57ba679fd5c63942d3e8520b682b3317671e9987acccc1ca1c2.json",
+            "receipt_sha256": "58a50f0b7bf6f35d557395c18e9aa2fe7788f08e4483c9f819be92712115fbb8",
+            "model": "gpt-6-luna",
+            "usage": {
+              "input_tokens": 16156,
+              "output_tokens": 449,
+              "total_tokens": 16605,
+              "cached_input_tokens": 0,
+              "cache_write_tokens": 16153,
+              "reasoning_tokens": 66,
+              "image_input_tokens": null
+            },
+            "provider_request_id": "req_b246018d8e3b48a79c30e32b0082316b",
+            "provider_response_id": "resp_0e2c39ef05a56323016b13b7c2ad3c87d286e380ca5ba132c4",
+            "estimated_cost_usd": 0.002243925,
+            "elapsed_s": 3.3112
+          },
+          "shared_without_escalation": true
+        }
+      },
+      "actual_final_call_order": [
+        "luna_only"
+      ],
+      "common_final_prompt_sha256": "c32793a7355d91c60c9807ab91eddb72f0f0af7306b4ffa130ee1f490d026a12",
+      "common_clearance_check_sha256": "cf6bb4bcd1d8e694cdf02dd70823b82f0724c59795a65262b440e39086216aae"
+    },
+    "mixed_gander_05": {
+      "case_id": "mixed_gander_05",
+      "boundary_id": "gander_shanwick",
+      "proposals": {
+        "scenario": {
+          "pair": [
+            "E1_steady",
+            "W1_gusts"
+          ],
+          "answer": {
+            "first": "E1_steady",
+            "second": "W1_gusts",
+            "rationale": "This pair balances eastbound and westbound geometry and includes one steady-wind and one gusts profile. Their flight levels are also close (350 and 360), making them a reasonable scenario-design proxy for the equally weighted set. The interactions are sealed, so this is not an outcome-based estimate; no target-time observations are inferred."
+          },
+          "receipt": {
+            "request_id": "mixed-panel-v1:mixed_gander_05:proposal:scenario",
+            "receipt_path": "runs/mixed_gander_05/api/144a3ef5102988640b4df3eff7f1294e83c059f0aba1d1c2d49f256d1c80b869.json",
+            "receipt_sha256": "aa8dbed1c95b6ebf2a5e4c4c177d729b85dd6eff40179476801e9ef8916bfd22",
+            "model": "gpt-6-luna",
+            "usage": {
+              "input_tokens": 584,
+              "output_tokens": 353,
+              "total_tokens": 937,
+              "cached_input_tokens": 0,
+              "cache_write_tokens": 0,
+              "reasoning_tokens": 256,
+              "image_input_tokens": null
+            },
+            "provider_request_id": "req_5cf6a70762c34792bb5715809bbbfd06",
+            "provider_response_id": "resp_01ca2197cf12b84e016b13b7b8663087d2beb09d748cfdf298",
+            "estimated_cost_usd": 0.0002349,
+            "elapsed_s": 2.987
+          }
+        },
+        "surveillance": {
+          "pair": [
+            "E1_steady",
+            "W1_gusts"
+          ],
+          "answer": {
+            "first": "E1_steady",
+            "second": "W1_gusts",
+            "rationale": "This pair spans opposite travel directions and both wind regimes, giving a modestly balanced design for representing the full eight-candidate mean without selecting for a large interaction. Both are evaluated under the same issue-time clock and report schedule, so their observation coverage is comparable. The sealed interactions and target-time observations are unavailable; this is a design-based choice, not a claim about their realized values."
+          },
+          "receipt": {
+            "request_id": "mixed-panel-v1:mixed_gander_05:proposal:surveillance",
+            "receipt_path": "runs/mixed_gander_05/api/2bddc5d69587728eb12d5b64a23a799201f7f92ab8b2a79f71c776b16012d72b.json",
+            "receipt_sha256": "3f82789147a35e5f5f872f348bdca368b76dfd2af3efb9dbdc8202fa93b57019",
+            "model": "gpt-6-luna",
+            "usage": {
+              "input_tokens": 585,
+              "output_tokens": 458,
+              "total_tokens": 1043,
+              "cached_input_tokens": 0,
+              "cache_write_tokens": 0,
+              "reasoning_tokens": 351,
+              "image_input_tokens": null
+            },
+            "provider_request_id": "req_cb8ee92db393432092cb08f1aaf11539",
+            "provider_response_id": "resp_0ce22136df77fa55016b13b7bb35c887d2850444d7c17dcac5",
+            "estimated_cost_usd": 0.0002875,
+            "elapsed_s": 3.7116
+          }
+        }
+      },
+      "luna": {
+        "pair": [
+          "E1_steady",
+          "W1_gusts"
+        ],
+        "answer": {
+          "first": "E1_steady",
+          "second": "W1_gusts",
+          "rationale": "This distinct pair spans eastbound and westbound candidates and both wind regimes, providing a reasonable design-based proxy for the equally weighted panel without selecting for a large interaction. The signed interactions are sealed, so the issue-time maps cannot establish how closely this pair\u2019s mean matches the panel mean; nor do they show target-time observations.",
+          "intersections": {
+            "E1_steady": {
+              "value": "separate",
+              "frame_id": "steady_1500"
+            },
+            "E2_steady": {
+              "value": "separate",
+              "frame_id": "steady_1500"
+            },
+            "W1_steady": {
+              "value": "intersects",
+              "frame_id": "steady_1500"
+            },
+            "W2_steady": {
+              "value": "intersects",
+              "frame_id": "steady_1500"
+            },
+            "E1_gusts": {
+              "value": "separate",
+              "frame_id": "gusts_1500"
+            },
+            "E2_gusts": {
+              "value": "separate",
+              "frame_id": "gusts_1500"
+            },
+            "W1_gusts": {
+              "value": "intersects",
+              "frame_id": "gusts_1500"
+            },
+            "W2_gusts": {
+              "value": "intersects",
+              "frame_id": "gusts_1500"
+            }
+          }
+        },
+        "receipt": {
+          "request_id": "mixed-panel-v1:mixed_gander_05:luna_map_reader",
+          "receipt_path": "runs/mixed_gander_05/api/617def806e020351991533d621452ee41db68af53ac9c9ae9e6bf85643885bae.json",
+          "receipt_sha256": "d5ed45afb4d6ab7f9b33fe8bcd31a5e2d3b7daaa1bae956079616187887f7698",
+          "model": "gpt-6-luna",
+          "usage": {
+            "input_tokens": 15597,
+            "output_tokens": 454,
+            "total_tokens": 16051,
+            "cached_input_tokens": 0,
+            "cache_write_tokens": 15594,
+            "reasoning_tokens": 197,
+            "image_input_tokens": null
+          },
+          "provider_request_id": "req_7f71f0dd8f3b425c90c6e06a7cb3b2c4",
+          "provider_response_id": "resp_091d5221d5431372016b13b7befd5087d2ad2d5bd2456c4fd2",
+          "estimated_cost_usd": 0.00217655,
+          "elapsed_s": 3.6699
+        }
+      },
+      "astra": null,
+      "routed": false,
+      "routes": [
+        {
+          "candidate_id": "E1_gusts",
+          "frame_id": "gusts_1500",
+          "signed_clearance_km": 69.669953,
+          "visible": true,
+          "pixels_per_km": 3.411662222222223,
+          "signed_clearance_px": 237.69034667409787,
+          "band": "far",
+          "geometry_intersects": false,
+          "verified_intersects": false,
+          "clearance_px": 237.69034667409787,
+          "ambiguous": false,
+          "escalate": false,
+          "escalation_reasons": [],
+          "visual_status": "confirmed_luna",
+          "visual_intersects": false,
+          "visual_abstention_reason": null,
+          "luna_intersects": false,
+          "astra_intersects": null
+        },
+        {
+          "candidate_id": "E1_steady",
+          "frame_id": "steady_1500",
+          "signed_clearance_km": 69.528267,
+          "visible": true,
+          "pixels_per_km": 3.411662222222223,
+          "signed_clearance_px": 237.20696190048005,
+          "band": "far",
+          "geometry_intersects": false,
+          "verified_intersects": false,
+          "clearance_px": 237.20696190048005,
+          "ambiguous": false,
+          "escalate": false,
+          "escalation_reasons": [],
+          "visual_status": "confirmed_luna",
+          "visual_intersects": false,
+          "visual_abstention_reason": null,
+          "luna_intersects": false,
+          "astra_intersects": null
+        },
+        {
+          "candidate_id": "E2_gusts",
+          "frame_id": "gusts_1500",
+          "signed_clearance_km": 69.428656,
+          "visible": true,
+          "pixels_per_km": 3.411662222222223,
+          "signed_clearance_px": 236.86712281486228,
+          "band": "far",
+          "geometry_intersects": false,
+          "verified_intersects": false,
+          "clearance_px": 236.86712281486228,
+          "ambiguous": false,
+          "escalate": false,
+          "escalation_reasons": [],
+          "visual_status": "confirmed_luna",
+          "visual_intersects": false,
+          "visual_abstention_reason": null,
+          "luna_intersects": false,
+          "astra_intersects": null
+        },
+        {
+          "candidate_id": "E2_steady",
+          "frame_id": "steady_1500",
+          "signed_clearance_km": 70.185064,
+          "visible": true,
+          "pixels_per_km": 3.411662222222223,
+          "signed_clearance_px": 239.44773141304893,
+          "band": "far",
+          "geometry_intersects": false,
+          "verified_intersects": false,
+          "clearance_px": 239.44773141304893,
+          "ambiguous": false,
+          "escalate": false,
+          "escalation_reasons": [],
+          "visual_status": "confirmed_luna",
+          "visual_intersects": false,
+          "visual_abstention_reason": null,
+          "luna_intersects": false,
+          "astra_intersects": null
+        },
+        {
+          "candidate_id": "W1_gusts",
+          "frame_id": "gusts_1500",
+          "signed_clearance_km": -5.129861,
+          "visible": true,
+          "pixels_per_km": 3.411662222222223,
+          "signed_clearance_px": -17.501352978951115,
+          "band": "far",
+          "geometry_intersects": true,
+          "verified_intersects": true,
+          "clearance_px": -17.501352978951115,
+          "ambiguous": false,
+          "escalate": false,
+          "escalation_reasons": [],
+          "visual_status": "confirmed_luna",
+          "visual_intersects": true,
+          "visual_abstention_reason": null,
+          "luna_intersects": true,
+          "astra_intersects": null
+        },
+        {
+          "candidate_id": "W1_steady",
+          "frame_id": "steady_1500",
+          "signed_clearance_km": -4.511601,
+          "visible": true,
+          "pixels_per_km": 3.411662222222223,
+          "signed_clearance_px": -15.392058693440003,
+          "band": "far",
+          "geometry_intersects": true,
+          "verified_intersects": true,
+          "clearance_px": -15.392058693440003,
+          "ambiguous": false,
+          "escalate": false,
+          "escalation_reasons": [],
+          "visual_status": "confirmed_luna",
+          "visual_intersects": true,
+          "visual_abstention_reason": null,
+          "luna_intersects": true,
+          "astra_intersects": null
+        },
+        {
+          "candidate_id": "W2_gusts",
+          "frame_id": "gusts_1500",
+          "signed_clearance_km": -4.475231,
+          "visible": true,
+          "pixels_per_km": 3.411662222222223,
+          "signed_clearance_px": -15.26797653841778,
+          "band": "far",
+          "geometry_intersects": true,
+          "verified_intersects": true,
+          "clearance_px": -15.26797653841778,
+          "ambiguous": false,
+          "escalate": false,
+          "escalation_reasons": [],
+          "visual_status": "confirmed_luna",
+          "visual_intersects": true,
+          "visual_abstention_reason": null,
+          "luna_intersects": true,
+          "astra_intersects": null
+        },
+        {
+          "candidate_id": "W2_steady",
+          "frame_id": "steady_1500",
+          "signed_clearance_km": -4.564955,
+          "visible": true,
+          "pixels_per_km": 3.411662222222223,
+          "signed_clearance_px": -15.57408451964445,
+          "band": "far",
+          "geometry_intersects": true,
+          "verified_intersects": true,
+          "clearance_px": -15.57408451964445,
+          "ambiguous": false,
+          "escalate": false,
+          "escalation_reasons": [],
+          "visual_status": "confirmed_luna",
+          "visual_intersects": true,
+          "visual_abstention_reason": null,
+          "luna_intersects": true,
+          "astra_intersects": null
+        }
+      ],
+      "final": {
+        "luna_only": {
+          "pair": [
+            "E1_steady",
+            "W1_gusts"
+          ],
+          "answer": {
+            "first": "E1_steady",
+            "second": "W1_gusts",
+            "rationale": "This pair balances eastbound and westbound geometry, spans steady and gusts profiles, and was independently proposed as a design-based proxy for the equally weighted panel mean. The signed interactions are sealed, so this choice does not establish how closely their mean matches the panel mean. The classifications use exact issue-time signed clearances, not target-time observations; issue-time intersections do not imply a realized crossing or determine the signed interaction.",
+            "intersections": {
+              "E1_steady": {
+                "value": "separate",
+                "frame_id": "steady_1500"
+              },
+              "E2_steady": {
+                "value": "separate",
+                "frame_id": "steady_1500"
+              },
+              "W1_steady": {
+                "value": "intersects",
+                "frame_id": "steady_1500"
+              },
+              "W2_steady": {
+                "value": "intersects",
+                "frame_id": "steady_1500"
+              },
+              "E1_gusts": {
+                "value": "separate",
+                "frame_id": "gusts_1500"
+              },
+              "E2_gusts": {
+                "value": "separate",
+                "frame_id": "gusts_1500"
+              },
+              "W1_gusts": {
+                "value": "intersects",
+                "frame_id": "gusts_1500"
+              },
+              "W2_gusts": {
+                "value": "intersects",
+                "frame_id": "gusts_1500"
+              }
+            }
+          },
+          "receipt": {
+            "request_id": "mixed-panel-v1:mixed_gander_05:luna_only",
+            "receipt_path": "runs/mixed_gander_05/api/f1cd3c4e04efb2d9847b52b467cc2db310a7904f75b8be317812258a6ec66f95.json",
+            "receipt_sha256": "9eecfdcca5478d4bee5fb11289cc4a3f1b79822fe018d7794ede3cf240df8b94",
+            "model": "gpt-6-luna",
+            "usage": {
+              "input_tokens": 16136,
+              "output_tokens": 334,
+              "total_tokens": 16470,
+              "cached_input_tokens": 0,
+              "cache_write_tokens": 16133,
+              "reasoning_tokens": 58,
+              "image_input_tokens": null
+            },
+            "provider_request_id": "req_18d0e2548fc04e398428cb67cb0c410f",
+            "provider_response_id": "resp_093692b7cb26cfee016b13b7c2adb887d2bc8ebf34d1b6e080",
+            "estimated_cost_usd": 0.002183925,
+            "elapsed_s": 3.2605
+          },
+          "shared_without_escalation": false
+        },
+        "selective_astra": {
+          "pair": [
+            "E1_steady",
+            "W1_gusts"
+          ],
+          "answer": {
+            "first": "E1_steady",
+            "second": "W1_gusts",
+            "rationale": "This pair balances eastbound and westbound geometry, spans steady and gusts profiles, and was independently proposed as a design-based proxy for the equally weighted panel mean. The signed interactions are sealed, so this choice does not establish how closely their mean matches the panel mean. The classifications use exact issue-time signed clearances, not target-time observations; issue-time intersections do not imply a realized crossing or determine the signed interaction.",
+            "intersections": {
+              "E1_steady": {
+                "value": "separate",
+                "frame_id": "steady_1500"
+              },
+              "E2_steady": {
+                "value": "separate",
+                "frame_id": "steady_1500"
+              },
+              "W1_steady": {
+                "value": "intersects",
+                "frame_id": "steady_1500"
+              },
+              "W2_steady": {
+                "value": "intersects",
+                "frame_id": "steady_1500"
+              },
+              "E1_gusts": {
+                "value": "separate",
+                "frame_id": "gusts_1500"
+              },
+              "E2_gusts": {
+                "value": "separate",
+                "frame_id": "gusts_1500"
+              },
+              "W1_gusts": {
+                "value": "intersects",
+                "frame_id": "gusts_1500"
+              },
+              "W2_gusts": {
+                "value": "intersects",
+                "frame_id": "gusts_1500"
+              }
+            }
+          },
+          "receipt": {
+            "request_id": "mixed-panel-v1:mixed_gander_05:luna_only",
+            "receipt_path": "runs/mixed_gander_05/api/f1cd3c4e04efb2d9847b52b467cc2db310a7904f75b8be317812258a6ec66f95.json",
+            "receipt_sha256": "9eecfdcca5478d4bee5fb11289cc4a3f1b79822fe018d7794ede3cf240df8b94",
+            "model": "gpt-6-luna",
+            "usage": {
+              "input_tokens": 16136,
+              "output_tokens": 334,
+              "total_tokens": 16470,
+              "cached_input_tokens": 0,
+              "cache_write_tokens": 16133,
+              "reasoning_tokens": 58,
+              "image_input_tokens": null
+            },
+            "provider_request_id": "req_18d0e2548fc04e398428cb67cb0c410f",
+            "provider_response_id": "resp_093692b7cb26cfee016b13b7c2adb887d2bc8ebf34d1b6e080",
+            "estimated_cost_usd": 0.002183925,
+            "elapsed_s": 3.2605
+          },
+          "shared_without_escalation": true
+        }
+      },
+      "actual_final_call_order": [
+        "luna_only"
+      ],
+      "common_final_prompt_sha256": "0437bb6baf50384ed022584801de8174e13e04510c968e6d9d44ed7ea41bb63f",
+      "common_clearance_check_sha256": "8483df197295eea82ab5e6150ad12d017de9d5929a106008325f0cfdf0ffe061"
+    },
+    "mixed_gander_06": {
+      "case_id": "mixed_gander_06",
+      "boundary_id": "gander_shanwick",
+      "proposals": {
+        "scenario": {
+          "pair": [
+            "W1_gusts",
+            "E1_steady"
+          ],
+          "answer": {
+            "first": "W1_gusts",
+            "second": "E1_steady",
+            "rationale": "This pair covers opposite headings and both wind regimes, giving a simple geometry-and-wind-balanced sample of the eight candidates. The menu provides issue-time design information only; it does not reveal the sealed interactions, so this is a representative-design choice rather than a claim that the pair\u2019s mean is known to match the eight-candidate mean. No target-time observations are available."
+          },
+          "receipt": {
+            "request_id": "mixed-panel-v1:mixed_gander_06:proposal:scenario",
+            "receipt_path": "runs/mixed_gander_06/api/9f6ae4a6072a3f0f023a51710c9a11d4c92bd29ff3124b0273520ac5d61babf7.json",
+            "receipt_sha256": "f8499469b2c2766289cdf4a93e6d24a21de2349d208910a3303e26eb8b6088e0",
+            "model": "gpt-6-luna",
+            "usage": {
+              "input_tokens": 584,
+              "output_tokens": 353,
+              "total_tokens": 937,
+              "cached_input_tokens": 0,
+              "cache_write_tokens": 0,
+              "reasoning_tokens": 249,
+              "image_input_tokens": null
+            },
+            "provider_request_id": "req_15807ffa799d4eeb86daa94885d2f835",
+            "provider_response_id": "resp_07e6a682d7dce11a016b13b7b86ad087d298b9cd361f2204fb",
+            "estimated_cost_usd": 0.0002349,
+            "elapsed_s": 3.1279
+          }
+        },
+        "surveillance": {
+          "pair": [
+            "W1_gusts",
+            "E1_steady"
+          ],
+          "answer": {
+            "first": "W1_gusts",
+            "second": "E1_steady",
+            "rationale": "This pair spans both wind conditions and opposite travel directions, giving a simple stratified sample of the eight candidates. The profile provides matched report-clock coverage, but no candidate-specific issue-time interaction predictions or target observations that would justify a more informed choice; the pair is therefore a design-based choice, not a claim that its mean is known to be closest. Evaluate both using the same report schedule and distinguish issue-time evidence and predictions from observations at the target."
+          },
+          "receipt": {
+            "request_id": "mixed-panel-v1:mixed_gander_06:proposal:surveillance",
+            "receipt_path": "runs/mixed_gander_06/api/d0890219fe01a143cbe551ec837b159dbc9a33bde3b146f19e1708593e0f0bfd.json",
+            "receipt_sha256": "283f36252daefd39cbb7cac5728a2211070fbf363b4ae1c74f139671ed1b9643",
+            "model": "gpt-6-luna",
+            "usage": {
+              "input_tokens": 585,
+              "output_tokens": 399,
+              "total_tokens": 984,
+              "cached_input_tokens": 0,
+              "cache_write_tokens": 0,
+              "reasoning_tokens": 279,
+              "image_input_tokens": null
+            },
+            "provider_request_id": "req_112f8f4b5abb4c9abdd9ffca84b48c4c",
+            "provider_response_id": "resp_04c1ecf29279543a016b13b7bb59e487d28cd6be956b1cb79b",
+            "estimated_cost_usd": 0.000258,
+            "elapsed_s": 3.4473
+          }
+        }
+      },
+      "luna": {
+        "pair": [
+          "W1_gusts",
+          "E1_steady"
+        ],
+        "answer": {
+          "first": "W1_gusts",
+          "second": "E1_steady",
+          "rationale": "This pair samples opposite headings and both wind regimes, making it a reasonable balanced design for representing the panel. Issue-time outlines show W1_gusts intersects the displayed meridian while E1_steady is separate, but that geometry does not reveal the sealed signed interactions or establish that this pair\u2019s mean is closest to the eight-candidate mean. Target-time observations are unavailable.",
+          "intersections": {
+            "E1_steady": {
+              "value": "separate",
+              "frame_id": "steady_1500"
+            },
+            "E2_steady": {
+              "value": "separate",
+              "frame_id": "steady_1500"
+            },
+            "W1_steady": {
+              "value": "intersects",
+              "frame_id": "steady_1500"
+            },
+            "W2_steady": {
+              "value": "intersects",
+              "frame_id": "steady_1500"
+            },
+            "E1_gusts": {
+              "value": "separate",
+              "frame_id": "gusts_1500"
+            },
+            "E2_gusts": {
+              "value": "separate",
+              "frame_id": "gusts_1500"
+            },
+            "W1_gusts": {
+              "value": "intersects",
+              "frame_id": "gusts_1500"
+            },
+            "W2_gusts": {
+              "value": "intersects",
+              "frame_id": "gusts_1500"
+            }
+          }
+        },
+        "receipt": {
+          "request_id": "mixed-panel-v1:mixed_gander_06:luna_map_reader",
+          "receipt_path": "runs/mixed_gander_06/api/61d8fdb2e456d59c0fdc365ee90bfd18469bb7223fec34a090492fe877d76046.json",
+          "receipt_sha256": "445a9fd2f57442c279bbb7dcf27608a9539c4b8389f5d2bb32a8c071b188ae78",
+          "model": "gpt-6-luna",
+          "usage": {
+            "input_tokens": 15617,
+            "output_tokens": 372,
+            "total_tokens": 15989,
+            "cached_input_tokens": 0,
+            "cache_write_tokens": 15614,
+            "reasoning_tokens": 105,
+            "image_input_tokens": null
+          },
+          "provider_request_id": "req_b607eb835f2a417d93f460bbd0382a6c",
+          "provider_response_id": "resp_019245da19f0ee87016b13b7bedddc87d29ce6931d541fbe14",
+          "estimated_cost_usd": 0.00213805,
+          "elapsed_s": 3.2773
+        }
+      },
+      "astra": null,
+      "routed": false,
+      "routes": [
+        {
+          "candidate_id": "E1_gusts",
+          "frame_id": "gusts_1500",
+          "signed_clearance_km": 67.67541,
+          "visible": true,
+          "pixels_per_km": 3.411662222222223,
+          "signed_clearance_px": 230.88563967040005,
+          "band": "far",
+          "geometry_intersects": false,
+          "verified_intersects": false,
+          "clearance_px": 230.88563967040005,
+          "ambiguous": false,
+          "escalate": false,
+          "escalation_reasons": [],
+          "visual_status": "confirmed_luna",
+          "visual_intersects": false,
+          "visual_abstention_reason": null,
+          "luna_intersects": false,
+          "astra_intersects": null
+        },
+        {
+          "candidate_id": "E1_steady",
+          "frame_id": "steady_1500",
+          "signed_clearance_km": 68.606107,
+          "visible": true,
+          "pixels_per_km": 3.411662222222223,
+          "signed_clearance_px": 234.0608634656356,
+          "band": "far",
+          "geometry_intersects": false,
+          "verified_intersects": false,
+          "clearance_px": 234.0608634656356,
+          "ambiguous": false,
+          "escalate": false,
+          "escalation_reasons": [],
+          "visual_status": "confirmed_luna",
+          "visual_intersects": false,
+          "visual_abstention_reason": null,
+          "luna_intersects": false,
+          "astra_intersects": null
+        },
+        {
+          "candidate_id": "E2_gusts",
+          "frame_id": "gusts_1500",
+          "signed_clearance_km": 67.923176,
+          "visible": true,
+          "pixels_per_km": 3.411662222222223,
+          "signed_clearance_px": 231.73093357255115,
+          "band": "far",
+          "geometry_intersects": false,
+          "verified_intersects": false,
+          "clearance_px": 231.73093357255115,
+          "ambiguous": false,
+          "escalate": false,
+          "escalation_reasons": [],
+          "visual_status": "confirmed_luna",
+          "visual_intersects": false,
+          "visual_abstention_reason": null,
+          "luna_intersects": false,
+          "astra_intersects": null
+        },
+        {
+          "candidate_id": "E2_steady",
+          "frame_id": "steady_1500",
+          "signed_clearance_km": 69.253367,
+          "visible": true,
+          "pixels_per_km": 3.411662222222223,
+          "signed_clearance_px": 236.26909595559115,
+          "band": "far",
+          "geometry_intersects": false,
+          "verified_intersects": false,
+          "clearance_px": 236.26909595559115,
+          "ambiguous": false,
+          "escalate": false,
+          "escalation_reasons": [],
+          "visual_status": "confirmed_luna",
+          "visual_intersects": false,
+          "visual_abstention_reason": null,
+          "luna_intersects": false,
+          "astra_intersects": null
+        },
+        {
+          "candidate_id": "W1_gusts",
+          "frame_id": "gusts_1500",
+          "signed_clearance_km": -6.500866,
+          "visible": true,
+          "pixels_per_km": 3.411662222222223,
+          "signed_clearance_px": -22.178758943928894,
+          "band": "far",
+          "geometry_intersects": true,
+          "verified_intersects": true,
+          "clearance_px": -22.178758943928894,
+          "ambiguous": false,
+          "escalate": false,
+          "escalation_reasons": [],
+          "visual_status": "confirmed_luna",
+          "visual_intersects": true,
+          "visual_abstention_reason": null,
+          "luna_intersects": true,
+          "astra_intersects": null
+        },
+        {
+          "candidate_id": "W1_steady",
+          "frame_id": "steady_1500",
+          "signed_clearance_km": -5.410272,
+          "visible": true,
+          "pixels_per_km": 3.411662222222223,
+          "signed_clearance_px": -18.45802059434667,
+          "band": "far",
+          "geometry_intersects": true,
+          "verified_intersects": true,
+          "clearance_px": -18.45802059434667,
+          "ambiguous": false,
+          "escalate": false,
+          "escalation_reasons": [],
+          "visual_status": "confirmed_luna",
+          "visual_intersects": true,
+          "visual_abstention_reason": null,
+          "luna_intersects": true,
+          "astra_intersects": null
+        },
+        {
+          "candidate_id": "W2_gusts",
+          "frame_id": "gusts_1500",
+          "signed_clearance_km": -5.7415,
+          "visible": true,
+          "pixels_per_km": 3.411662222222223,
+          "signed_clearance_px": -19.588058648888893,
+          "band": "far",
+          "geometry_intersects": true,
+          "verified_intersects": true,
+          "clearance_px": -19.588058648888893,
+          "ambiguous": false,
+          "escalate": false,
+          "escalation_reasons": [],
+          "visual_status": "confirmed_luna",
+          "visual_intersects": true,
+          "visual_abstention_reason": null,
+          "luna_intersects": true,
+          "astra_intersects": null
+        },
+        {
+          "candidate_id": "W2_steady",
+          "frame_id": "steady_1500",
+          "signed_clearance_km": -5.472809,
+          "visible": true,
+          "pixels_per_km": 3.411662222222223,
+          "signed_clearance_px": -18.67137571473778,
+          "band": "far",
+          "geometry_intersects": true,
+          "verified_intersects": true,
+          "clearance_px": -18.67137571473778,
+          "ambiguous": false,
+          "escalate": false,
+          "escalation_reasons": [],
+          "visual_status": "confirmed_luna",
+          "visual_intersects": true,
+          "visual_abstention_reason": null,
+          "luna_intersects": true,
+          "astra_intersects": null
+        }
+      ],
+      "final": {
+        "luna_only": {
+          "pair": [
+            "W1_gusts",
+            "E1_steady"
+          ],
+          "answer": {
+            "first": "W1_gusts",
+            "second": "E1_steady",
+            "rationale": "This pair samples opposite headings and both wind regimes, providing a balanced design-based approximation to the eight-candidate mean. The sealed interactions are unavailable, so issue-time geometry and the matched report schedule cannot establish that this pair is closest under the absolute-error loss. No target-time observations are provided; this is a forecast-representation choice, not an observation-based conclusion.",
+            "intersections": {
+              "E1_steady": {
+                "value": "separate",
+                "frame_id": "steady_1500"
+              },
+              "E2_steady": {
+                "value": "separate",
+                "frame_id": "steady_1500"
+              },
+              "W1_steady": {
+                "value": "intersects",
+                "frame_id": "steady_1500"
+              },
+              "W2_steady": {
+                "value": "intersects",
+                "frame_id": "steady_1500"
+              },
+              "E1_gusts": {
+                "value": "separate",
+                "frame_id": "gusts_1500"
+              },
+              "E2_gusts": {
+                "value": "separate",
+                "frame_id": "gusts_1500"
+              },
+              "W1_gusts": {
+                "value": "intersects",
+                "frame_id": "gusts_1500"
+              },
+              "W2_gusts": {
+                "value": "intersects",
+                "frame_id": "gusts_1500"
+              }
+            }
+          },
+          "receipt": {
+            "request_id": "mixed-panel-v1:mixed_gander_06:luna_only",
+            "receipt_path": "runs/mixed_gander_06/api/50027f340e445f5b88107f56ee5c1716e0104e5db5f1b0648fcd30c9fbe90cc0.json",
+            "receipt_sha256": "f861e626a09cbf19fd9d2f39d0773ca03b84e9e6c332d4915a68381999274e8c",
+            "model": "gpt-6-luna",
+            "usage": {
+              "input_tokens": 16166,
+              "output_tokens": 429,
+              "total_tokens": 16595,
+              "cached_input_tokens": 0,
+              "cache_write_tokens": 16163,
+              "reasoning_tokens": 70,
+              "image_input_tokens": null
+            },
+            "provider_request_id": "req_8814e93cb199415f92ad464bd474d54f",
+            "provider_response_id": "resp_0787812049db2169016b13b7c22a3c87d29808fbf55f37c520",
+            "estimated_cost_usd": 0.002235175,
+            "elapsed_s": 3.2449
+          },
+          "shared_without_escalation": false
+        },
+        "selective_astra": {
+          "pair": [
+            "W1_gusts",
+            "E1_steady"
+          ],
+          "answer": {
+            "first": "W1_gusts",
+            "second": "E1_steady",
+            "rationale": "This pair samples opposite headings and both wind regimes, providing a balanced design-based approximation to the eight-candidate mean. The sealed interactions are unavailable, so issue-time geometry and the matched report schedule cannot establish that this pair is closest under the absolute-error loss. No target-time observations are provided; this is a forecast-representation choice, not an observation-based conclusion.",
+            "intersections": {
+              "E1_steady": {
+                "value": "separate",
+                "frame_id": "steady_1500"
+              },
+              "E2_steady": {
+                "value": "separate",
+                "frame_id": "steady_1500"
+              },
+              "W1_steady": {
+                "value": "intersects",
+                "frame_id": "steady_1500"
+              },
+              "W2_steady": {
+                "value": "intersects",
+                "frame_id": "steady_1500"
+              },
+              "E1_gusts": {
+                "value": "separate",
+                "frame_id": "gusts_1500"
+              },
+              "E2_gusts": {
+                "value": "separate",
+                "frame_id": "gusts_1500"
+              },
+              "W1_gusts": {
+                "value": "intersects",
+                "frame_id": "gusts_1500"
+              },
+              "W2_gusts": {
+                "value": "intersects",
+                "frame_id": "gusts_1500"
+              }
+            }
+          },
+          "receipt": {
+            "request_id": "mixed-panel-v1:mixed_gander_06:luna_only",
+            "receipt_path": "runs/mixed_gander_06/api/50027f340e445f5b88107f56ee5c1716e0104e5db5f1b0648fcd30c9fbe90cc0.json",
+            "receipt_sha256": "f861e626a09cbf19fd9d2f39d0773ca03b84e9e6c332d4915a68381999274e8c",
+            "model": "gpt-6-luna",
+            "usage": {
+              "input_tokens": 16166,
+              "output_tokens": 429,
+              "total_tokens": 16595,
+              "cached_input_tokens": 0,
+              "cache_write_tokens": 16163,
+              "reasoning_tokens": 70,
+              "image_input_tokens": null
+            },
+            "provider_request_id": "req_8814e93cb199415f92ad464bd474d54f",
+            "provider_response_id": "resp_0787812049db2169016b13b7c22a3c87d29808fbf55f37c520",
+            "estimated_cost_usd": 0.002235175,
+            "elapsed_s": 3.2449
+          },
+          "shared_without_escalation": true
+        }
+      },
+      "actual_final_call_order": [
+        "luna_only"
+      ],
+      "common_final_prompt_sha256": "45245a0e3261d484780669dac1288d59a9a913e20b9837e9c8e66215607325eb",
+      "common_clearance_check_sha256": "c1c05a5126115772d09acb023aa2c18f101002e1888d57cd60aef8a499f3c440"
+    },
+    "mixed_santa_maria_00": {
+      "case_id": "mixed_santa_maria_00",
+      "boundary_id": "new_york_santa_maria",
+      "proposals": {
+        "scenario": {
+          "pair": [
+            "E1_gusts",
+            "W1_steady"
+          ],
+          "answer": {
+            "first": "E1_gusts",
+            "second": "W1_steady",
+            "rationale": "This pair spans opposing eastbound and westbound geometry and includes one candidate from each wind regime. The aircraft levels are also close (350 and 360), making it a reasonable scenario-design sample of the menu rather than a choice based on seeking a large interaction. The signed interactions are sealed, so this is a proxy for the equally weighted mean, not a claim that the pair\u2019s mean is known to match it. The selection uses only issue-time profile information; it does not rely on observations at the target."
+          },
+          "receipt": {
+            "request_id": "mixed-panel-v1:mixed_santa_maria_00:proposal:scenario",
+            "receipt_path": "runs/mixed_santa_maria_00/api/1baf161fbf6d1fbe952a4e9cb71d5636bc2b89ed7d835f9ac1e7c7c79080a39e.json",
+            "receipt_sha256": "6fa50f61e5d7536baf814a1d3693226b9f0cc6aa95192c52612d610de4f90297",
+            "model": "gpt-6-luna",
+            "usage": {
+              "input_tokens": 588,
+              "output_tokens": 459,
+              "total_tokens": 1047,
+              "cached_input_tokens": 0,
+              "cache_write_tokens": 0,
+              "reasoning_tokens": 327,
+              "image_input_tokens": null
+            },
+            "provider_request_id": "req_2208f10618b94fae9cb3ae0514a05e4f",
+            "provider_response_id": "resp_09ef71c51d1a5a1b016b13b7c554ec87d29b941c07c6f0d750",
+            "estimated_cost_usd": 0.0002883,
+            "elapsed_s": 3.5058
+          }
+        },
+        "surveillance": {
+          "pair": [
+            "E1_gusts",
+            "W1_steady"
+          ],
+          "answer": {
+            "first": "E1_gusts",
+            "second": "W1_steady",
+            "rationale": "This pair spans opposite directions and includes one gusts and one steady condition, giving some coverage of both track and wind-regime variation. The candidates share the stated report-clock schedule and target timing, so the comparison is not based on unequal clock coverage. This is an issue-time design choice only: the interaction values are sealed, and there are no target observations or outcomes to justify a stronger prediction about representativeness."
+          },
+          "receipt": {
+            "request_id": "mixed-panel-v1:mixed_santa_maria_00:proposal:surveillance",
+            "receipt_path": "runs/mixed_santa_maria_00/api/3dea04381feb88ad62bd4e8a8f9790f2dddde210280656a7759f585b6a2361f0.json",
+            "receipt_sha256": "34d91dc2040461392d157db37277ac0e9028dea5cb72ab6675dc6a6961f68a6d",
+            "model": "gpt-6-luna",
+            "usage": {
+              "input_tokens": 589,
+              "output_tokens": 412,
+              "total_tokens": 1001,
+              "cached_input_tokens": 0,
+              "cache_write_tokens": 0,
+              "reasoning_tokens": 299,
+              "image_input_tokens": null
+            },
+            "provider_request_id": "req_f025e1ffdb2b4b59a017d3958c17343b",
+            "provider_response_id": "resp_07049c5bb4ed5834016b13b7c8d65087d2ac021019fe9f284d",
+            "estimated_cost_usd": 0.0002649,
+            "elapsed_s": 3.1594
+          }
+        }
+      },
+      "luna": {
+        "pair": [
+          "E1_gusts",
+          "W1_steady"
+        ],
+        "answer": {
+          "first": "E1_gusts",
+          "second": "W1_steady",
+          "rationale": "Recommend the shared proposal: it samples opposite directions and both wind regimes, with similar flight levels, without selecting for a large interaction. That makes it a reasonable panel-design proxy, not a known match to the sealed mean. The issue-time maps show the eastbound E1 forecast region separate from the meridian and the westbound W1 region tangent to it; these are forecast outlines, not aircraft positions or target observations. The map evidence cannot reveal the signed interactions or establish which pair minimizes mean error.",
+          "intersections": {
+            "E1_steady": {
+              "value": "separate",
+              "frame_id": "steady_1500"
+            },
+            "E2_steady": {
+              "value": "separate",
+              "frame_id": "steady_1500"
+            },
+            "W1_steady": {
+              "value": "intersects",
+              "frame_id": "steady_1500"
+            },
+            "W2_steady": {
+              "value": "intersects",
+              "frame_id": "steady_1500"
+            },
+            "E1_gusts": {
+              "value": "separate",
+              "frame_id": "gusts_1500"
+            },
+            "E2_gusts": {
+              "value": "separate",
+              "frame_id": "gusts_1500"
+            },
+            "W1_gusts": {
+              "value": "intersects",
+              "frame_id": "gusts_1500"
+            },
+            "W2_gusts": {
+              "value": "intersects",
+              "frame_id": "gusts_1500"
+            }
+          }
+        },
+        "receipt": {
+          "request_id": "mixed-panel-v1:mixed_santa_maria_00:luna_map_reader",
+          "receipt_path": "runs/mixed_santa_maria_00/api/45390ca8919493ecbbd1dc7329f552927ae4b9ba3dbaf679df8f3e221bde8369.json",
+          "receipt_sha256": "a4355661786a5d69a5d8e1552c54c67046c94d07aa172ed7b4527c8d4e16932f",
+          "model": "gpt-6-luna",
+          "usage": {
+            "input_tokens": 15642,
+            "output_tokens": 429,
+            "total_tokens": 16071,
+            "cached_input_tokens": 0,
+            "cache_write_tokens": 15639,
+            "reasoning_tokens": 137,
+            "image_input_tokens": null
+          },
+          "provider_request_id": "req_a80b0752b5da4bbfbad0ea007a05a48d",
+          "provider_response_id": "resp_07762a4dc2370573016b13b7cc17a487d2b3b1aee3c7bfa7f3",
+          "estimated_cost_usd": 0.002169675,
+          "elapsed_s": 3.5966
+        }
+      },
+      "astra": {
+        "pair": [
+          "E1_gusts",
+          "W1_steady"
+        ],
+        "answer": {
+          "first": "E1_gusts",
+          "second": "W1_steady",
+          "rationale": "This pair matches the panel\u2019s equal splits by wind, direction and meridian intersection. At issue (1500 s), the E1_gusts forecast region lies wholly east of the meridian, while the W1_steady region touches it from the west. Those classifications use the forecast outlines, not the reported aircraft positions. The balance makes the pair a reasonable proxy for the panel mean, but no target positions at 2100 s are shown. With all eight signed interactions sealed, the maps cannot establish which pair minimizes the absolute difference between means.",
+          "intersections": {
+            "E1_steady": {
+              "value": "separate",
+              "frame_id": "steady_1500"
+            },
+            "E2_steady": {
+              "value": "separate",
+              "frame_id": "steady_1500"
+            },
+            "W1_steady": {
+              "value": "intersects",
+              "frame_id": "steady_1500"
+            },
+            "W2_steady": {
+              "value": "intersects",
+              "frame_id": "steady_1500"
+            },
+            "E1_gusts": {
+              "value": "separate",
+              "frame_id": "gusts_1500"
+            },
+            "E2_gusts": {
+              "value": "separate",
+              "frame_id": "gusts_1500"
+            },
+            "W1_gusts": {
+              "value": "intersects",
+              "frame_id": "gusts_1500"
+            },
+            "W2_gusts": {
+              "value": "intersects",
+              "frame_id": "gusts_1500"
+            }
+          }
+        },
+        "receipt": {
+          "request_id": "mixed-panel-v1:mixed_santa_maria_00:astra_map_reader",
+          "receipt_path": "runs/mixed_santa_maria_00/api/cabf70dc7e0435871e78e700040ea475bccf50959080e24c14188e5847d9a5ea.json",
+          "receipt_sha256": "a6b6d06c9662aedde53e2c97919f5226b5495472b94724bf8e65818290801f0a",
+          "model": "gpt-6.2-astra",
+          "usage": {
+            "input_tokens": 15738,
+            "output_tokens": 356,
+            "total_tokens": 16094,
+            "cached_input_tokens": 0,
+            "cache_write_tokens": 15682,
+            "reasoning_tokens": 0,
+            "image_input_tokens": null
+          },
+          "provider_request_id": "req_a2b409fff4ff43fd830c0eef61895186",
+          "provider_response_id": "resp_0baf170f7e94fa0a016b13b7cfb77887d2a491ceea23ffed9a",
+          "estimated_cost_usd": 0.171508,
+          "elapsed_s": 7.3495
+        }
+      },
+      "routed": true,
+      "routes": [
+        {
+          "candidate_id": "E1_gusts",
+          "frame_id": "gusts_1500",
+          "signed_clearance_km": 73.568029,
+          "visible": true,
+          "pixels_per_km": 3.411662222222223,
+          "signed_clearance_px": 250.98926530264893,
+          "band": "far",
+          "geometry_intersects": false,
+          "verified_intersects": false,
+          "clearance_px": 250.98926530264893,
+          "ambiguous": false,
+          "escalate": false,
+          "escalation_reasons": [],
+          "visual_status": "confirmed_luna",
+          "visual_intersects": false,
+          "visual_abstention_reason": null,
+          "luna_intersects": false,
+          "astra_intersects": false
+        },
+        {
+          "candidate_id": "E1_steady",
+          "frame_id": "steady_1500",
+          "signed_clearance_km": 74.558648,
+          "visible": true,
+          "pixels_per_km": 3.411662222222223,
+          "signed_clearance_px": 254.36892272156453,
+          "band": "far",
+          "geometry_intersects": false,
+          "verified_intersects": false,
+          "clearance_px": 254.36892272156453,
+          "ambiguous": false,
+          "escalate": false,
+          "escalation_reasons": [],
+          "visual_status": "confirmed_luna",
+          "visual_intersects": false,
+          "visual_abstention_reason": null,
+          "luna_intersects": false,
+          "astra_intersects": false
+        },
+        {
+          "candidate_id": "E2_gusts",
+          "frame_id": "gusts_1500",
+          "signed_clearance_km": 75.099515,
+          "visible": true,
+          "pixels_per_km": 3.411662222222223,
+          "signed_clearance_px": 256.21417823271116,
+          "band": "far",
+          "geometry_intersects": false,
+          "verified_intersects": false,
+          "clearance_px": 256.21417823271116,
+          "ambiguous": false,
+          "escalate": false,
+          "escalation_reasons": [],
+          "visual_status": "confirmed_luna",
+          "visual_intersects": false,
+          "visual_abstention_reason": null,
+          "luna_intersects": false,
+          "astra_intersects": false
+        },
+        {
+          "candidate_id": "E2_steady",
+          "frame_id": "steady_1500",
+          "signed_clearance_km": 74.943697,
+          "visible": true,
+          "pixels_per_km": 3.411662222222223,
+          "signed_clearance_px": 255.68257984856896,
+          "band": "far",
+          "geometry_intersects": false,
+          "verified_intersects": false,
+          "clearance_px": 255.68257984856896,
+          "ambiguous": false,
+          "escalate": false,
+          "escalation_reasons": [],
+          "visual_status": "confirmed_luna",
+          "visual_intersects": false,
+          "visual_abstention_reason": null,
+          "luna_intersects": false,
+          "astra_intersects": false
+        },
+        {
+          "candidate_id": "W1_gusts",
+          "frame_id": "gusts_1500",
+          "signed_clearance_km": -0.04183,
+          "visible": true,
+          "pixels_per_km": 3.411662222222223,
+          "signed_clearance_px": -0.1427098307555556,
+          "band": "ambiguous",
+          "geometry_intersects": true,
+          "verified_intersects": true,
+          "clearance_px": -0.1427098307555556,
+          "ambiguous": true,
+          "escalate": true,
+          "escalation_reasons": [
+            "pixel_ambiguity"
+          ],
+          "visual_status": "confirmed_astra",
+          "visual_intersects": true,
+          "visual_abstention_reason": null,
+          "luna_intersects": true,
+          "astra_intersects": true
+        },
+        {
+          "candidate_id": "W1_steady",
+          "frame_id": "steady_1500",
+          "signed_clearance_km": 0.015478,
+          "visible": true,
+          "pixels_per_km": 3.411662222222223,
+          "signed_clearance_px": 0.05280570787555557,
+          "band": "ambiguous",
+          "geometry_intersects": false,
+          "verified_intersects": false,
+          "clearance_px": 0.05280570787555557,
+          "ambiguous": true,
+          "escalate": true,
+          "escalation_reasons": [
+            "pixel_ambiguity",
+            "luna_disagrees_with_geometry"
+          ],
+          "visual_status": "abstained",
+          "visual_intersects": null,
+          "visual_abstention_reason": "astra_disagrees_with_geometry",
+          "luna_intersects": true,
+          "astra_intersects": true
+        },
+        {
+          "candidate_id": "W2_gusts",
+          "frame_id": "gusts_1500",
+          "signed_clearance_km": -0.546046,
+          "visible": true,
+          "pixels_per_km": 3.411662222222223,
+          "signed_clearance_px": -1.862924509795556,
+          "band": "ambiguous",
+          "geometry_intersects": true,
+          "verified_intersects": true,
+          "clearance_px": -1.862924509795556,
+          "ambiguous": true,
+          "escalate": true,
+          "escalation_reasons": [
+            "pixel_ambiguity"
+          ],
+          "visual_status": "confirmed_astra",
+          "visual_intersects": true,
+          "visual_abstention_reason": null,
+          "luna_intersects": true,
+          "astra_intersects": true
+        },
+        {
+          "candidate_id": "W2_steady",
+          "frame_id": "steady_1500",
+          "signed_clearance_km": 0.011385,
+          "visible": true,
+          "pixels_per_km": 3.411662222222223,
+          "signed_clearance_px": 0.03884177440000001,
+          "band": "ambiguous",
+          "geometry_intersects": false,
+          "verified_intersects": false,
+          "clearance_px": 0.03884177440000001,
+          "ambiguous": true,
+          "escalate": true,
+          "escalation_reasons": [
+            "pixel_ambiguity",
+            "luna_disagrees_with_geometry"
+          ],
+          "visual_status": "abstained",
+          "visual_intersects": null,
+          "visual_abstention_reason": "astra_disagrees_with_geometry",
+          "luna_intersects": true,
+          "astra_intersects": true
+        }
+      ],
+      "final": {
+        "luna_only": {
+          "pair": [
+            "E1_gusts",
+            "W1_steady"
+          ],
+          "answer": {
+            "first": "E1_gusts",
+            "second": "W1_steady",
+            "rationale": "This pair follows the independent proposals and samples opposite directions and both wind regimes, with nearby flight levels. That makes it a reasonable issue-time design proxy for the equally weighted mean, not a guarantee of minimizing the sealed-mean error. The interaction values are unknown, and no target observations are used; issue-time region intersections do not establish realized crossings or determine the signed interaction.",
+            "intersections": {
+              "E1_steady": {
+                "value": "separate",
+                "frame_id": "steady_1500"
+              },
+              "E2_steady": {
+                "value": "separate",
+                "frame_id": "steady_1500"
+              },
+              "W1_steady": {
+                "value": "separate",
+                "frame_id": "steady_1500"
+              },
+              "W2_steady": {
+                "value": "separate",
+                "frame_id": "steady_1500"
+              },
+              "E1_gusts": {
+                "value": "separate",
+                "frame_id": "gusts_1500"
+              },
+              "E2_gusts": {
+                "value": "separate",
+                "frame_id": "gusts_1500"
+              },
+              "W1_gusts": {
+                "value": "intersects",
+                "frame_id": "gusts_1500"
+              },
+              "W2_gusts": {
+                "value": "intersects",
+                "frame_id": "gusts_1500"
+              }
+            }
+          },
+          "receipt": {
+            "request_id": "mixed-panel-v1:mixed_santa_maria_00:luna_only",
+            "receipt_path": "runs/mixed_santa_maria_00/api/51f45729cb5b15b0c8c3ef2cb0a28df270a55aa6077365c732d37de9d6cd5007.json",
+            "receipt_sha256": "0edb36b488cbe689682c2d96073deafc3cb1e62053c80e8f9e6a4c4b591b2c63",
+            "model": "gpt-6-luna",
+            "usage": {
+              "input_tokens": 16214,
+              "output_tokens": 341,
+              "total_tokens": 16555,
+              "cached_input_tokens": 0,
+              "cache_write_tokens": 16211,
+              "reasoning_tokens": 75,
+              "image_input_tokens": null
+            },
+            "provider_request_id": "req_50d8a75590af43418fa8e4645cf3d4a5",
+            "provider_response_id": "resp_09d788bcfaf6f630016b13b7d70d3c87d2a55da87cd7444a86",
+            "estimated_cost_usd": 0.002197175,
+            "elapsed_s": 2.9763
+          },
+          "shared_without_escalation": false
+        },
+        "selective_astra": {
+          "pair": [
+            "E1_gusts",
+            "W1_steady"
+          ],
+          "answer": {
+            "first": "E1_gusts",
+            "second": "W1_steady",
+            "rationale": "This pair samples opposite directions and both wind regimes, with similar flight levels, making it a balanced issue-time design proxy for the equally weighted panel mean. The signed interactions are sealed, so the pair cannot be known to minimize mean error; the issue-time forecast regions are not target observations and do not reveal realized crossings or interactions.",
+            "intersections": {
+              "E1_steady": {
+                "value": "separate",
+                "frame_id": "steady_1500"
+              },
+              "E2_steady": {
+                "value": "separate",
+                "frame_id": "steady_1500"
+              },
+              "W1_steady": {
+                "value": "separate",
+                "frame_id": "steady_1500"
+              },
+              "W2_steady": {
+                "value": "separate",
+                "frame_id": "steady_1500"
+              },
+              "E1_gusts": {
+                "value": "separate",
+                "frame_id": "gusts_1500"
+              },
+              "E2_gusts": {
+                "value": "separate",
+                "frame_id": "gusts_1500"
+              },
+              "W1_gusts": {
+                "value": "intersects",
+                "frame_id": "gusts_1500"
+              },
+              "W2_gusts": {
+                "value": "intersects",
+                "frame_id": "gusts_1500"
+              }
+            }
+          },
+          "receipt": {
+            "request_id": "mixed-panel-v1:mixed_santa_maria_00:selective_astra",
+            "receipt_path": "runs/mixed_santa_maria_00/api/ec7ff02d8b380cfb8683f561678c062755f892bb48b9d66421a6e9ce1a2a7598.json",
+            "receipt_sha256": "f5aa9f4ae28fd16d462160b8ef8dfba3c5a5b2769ed6f5f90a8c9c2a0f3d52f7",
+            "model": "gpt-6-luna",
+            "usage": {
+              "input_tokens": 16514,
+              "output_tokens": 423,
+              "total_tokens": 16937,
+              "cached_input_tokens": 0,
+              "cache_write_tokens": 16511,
+              "reasoning_tokens": 71,
+              "image_input_tokens": null
+            },
+            "provider_request_id": "req_e489940cc7be47168a3670e6f49956a9",
+            "provider_response_id": "resp_0bdf3c936671e6d5016b13b7da1e7087d2bc5b8c3699ef12e2",
+            "estimated_cost_usd": 0.002275675,
+            "elapsed_s": 3.1809
+          },
+          "shared_without_escalation": false
+        }
+      },
+      "actual_final_call_order": [
+        "luna_only",
+        "selective_astra"
+      ],
+      "common_final_prompt_sha256": "ee70597b2d371e0ab4014790e6a22847cc0fe5c1d327bf145cd43f69bd2b5fc3",
+      "common_clearance_check_sha256": "390d8a56138b551328ee8642179edfac14a4473d58290bf4509f5d4d6bb9c53c"
+    },
+    "mixed_santa_maria_01": {
+      "case_id": "mixed_santa_maria_01",
+      "boundary_id": "new_york_santa_maria",
+      "proposals": {
+        "scenario": {
+          "pair": [
+            "E1_steady",
+            "W1_gusts"
+          ],
+          "answer": {
+            "first": "E1_steady",
+            "second": "W1_gusts",
+            "rationale": "This pair spans opposite initial bearings and both wind regimes, giving a simple geometry-and-wind-balanced sample of the eight candidates. The profile provides issue-time setup information, not target-time observations or the sealed interactions, so this is a design-based choice rather than a claim that the pair\u2019s mean is known to match the eight-candidate mean."
+          },
+          "receipt": {
+            "request_id": "mixed-panel-v1:mixed_santa_maria_01:proposal:scenario",
+            "receipt_path": "runs/mixed_santa_maria_01/api/e5bf62173403c08d33c954bfbd97d7018162f417b9818ec70c13872ded707122.json",
+            "receipt_sha256": "a9f2d9596dab2cb65e87f5c65166ce26d57e43da06198566da8882c72007793f",
+            "model": "gpt-6-luna",
+            "usage": {
+              "input_tokens": 588,
+              "output_tokens": 369,
+              "total_tokens": 957,
+              "cached_input_tokens": 0,
+              "cache_write_tokens": 0,
+              "reasoning_tokens": 271,
+              "image_input_tokens": null
+            },
+            "provider_request_id": "req_b73481557a28428b9734ee7f530ef2dd",
+            "provider_response_id": "resp_0c8e436e661d08d9016b13b7c5dc5887d28a7601a79079c910",
+            "estimated_cost_usd": 0.0002433,
+            "elapsed_s": 4.6015
+          }
+        },
+        "surveillance": {
+          "pair": [
+            "E2_gusts",
+            "W2_steady"
+          ],
+          "answer": {
+            "first": "E2_gusts",
+            "second": "W2_steady",
+            "rationale": "This pair covers opposite initial bearings and both wind regimes, with similar flight levels, giving a compact design that spans important dimensions of the eight-candidate profile. The sealed interactions are unavailable, so this is a coverage-based proposal, not a claim that the pair\u2019s mean is known to match the full mean. Issue-time information describes the planned cases and report clocks; it is not an observation of outcomes at the target."
+          },
+          "receipt": {
+            "request_id": "mixed-panel-v1:mixed_santa_maria_01:proposal:surveillance",
+            "receipt_path": "runs/mixed_santa_maria_01/api/68089a8956db3b11836d4a57c3e11aa483105c19dfe24283edb58474c46b0704.json",
+            "receipt_sha256": "75bba0416b761d2bf7f977132c574bd8333e040c4e24323c294fd4ec5ac2c3c7",
+            "model": "gpt-6-luna",
+            "usage": {
+              "input_tokens": 589,
+              "output_tokens": 536,
+              "total_tokens": 1125,
+              "cached_input_tokens": 0,
+              "cache_write_tokens": 0,
+              "reasoning_tokens": 423,
+              "image_input_tokens": null
+            },
+            "provider_request_id": "req_b1f13c12bdea4f8e919d2551df2c3020",
+            "provider_response_id": "resp_0ef58556e18951d9016b13b7ca748487d297d654138762ef41",
+            "estimated_cost_usd": 0.0003269,
+            "elapsed_s": 4.0972
+          }
+        }
+      },
+      "luna": {
+        "pair": [
+          "E1_steady",
+          "W1_gusts"
+        ],
+        "answer": {
+          "first": "E1_steady",
+          "second": "W1_gusts",
+          "rationale": "This distinct, opposite-bearing pair spans steady and gusts conditions, offering a simple design-based sample across key panel dimensions. The issue-time maps show E1\u2019s matching region separate from the meridian and W1\u2019s intersecting it (including tangency as intersection). These outlines and the profile describe issue-time setup, not target-time observations; the sealed signed interactions are unknown, so this pair\u2019s mean cannot be confirmed as closest to the eight-candidate mean.",
+          "intersections": {
+            "E1_steady": {
+              "value": "separate",
+              "frame_id": "steady_1500"
+            },
+            "E2_steady": {
+              "value": "separate",
+              "frame_id": "steady_1500"
+            },
+            "W1_steady": {
+              "value": "intersects",
+              "frame_id": "steady_1500"
+            },
+            "W2_steady": {
+              "value": "intersects",
+              "frame_id": "steady_1500"
+            },
+            "E1_gusts": {
+              "value": "separate",
+              "frame_id": "gusts_1500"
+            },
+            "E2_gusts": {
+              "value": "separate",
+              "frame_id": "gusts_1500"
+            },
+            "W1_gusts": {
+              "value": "intersects",
+              "frame_id": "gusts_1500"
+            },
+            "W2_gusts": {
+              "value": "intersects",
+              "frame_id": "gusts_1500"
+            }
+          }
+        },
+        "receipt": {
+          "request_id": "mixed-panel-v1:mixed_santa_maria_01:luna_map_reader",
+          "receipt_path": "runs/mixed_santa_maria_01/api/187f8634d21caa109bf4e718c88dd20b184771590758909e3503d7a5900bd074.json",
+          "receipt_sha256": "0eb083cd48a318564c549f2464b9f7459a517de3baae282ca3b61b4a9648cd58",
+          "model": "gpt-6-luna",
+          "usage": {
+            "input_tokens": 15608,
+            "output_tokens": 490,
+            "total_tokens": 16098,
+            "cached_input_tokens": 0,
+            "cache_write_tokens": 15605,
+            "reasoning_tokens": 206,
+            "image_input_tokens": null
+          },
+          "provider_request_id": "req_44b32e0577cf42359b980128de400f1f",
+          "provider_response_id": "resp_01bc615f68e25c8d016b13b7cea4e087d288452cd225cec682",
+          "estimated_cost_usd": 0.002195925,
+          "elapsed_s": 4.0572
+        }
+      },
+      "astra": null,
+      "routed": false,
+      "routes": [
+        {
+          "candidate_id": "E1_gusts",
+          "frame_id": "gusts_1500",
+          "signed_clearance_km": 73.179058,
+          "visible": true,
+          "pixels_per_km": 3.411662222222223,
+          "signed_clearance_px": 249.66222763640894,
+          "band": "far",
+          "geometry_intersects": false,
+          "verified_intersects": false,
+          "clearance_px": 249.66222763640894,
+          "ambiguous": false,
+          "escalate": false,
+          "escalation_reasons": [],
+          "visual_status": "confirmed_luna",
+          "visual_intersects": false,
+          "visual_abstention_reason": null,
+          "luna_intersects": false,
+          "astra_intersects": null
+        },
+        {
+          "candidate_id": "E1_steady",
+          "frame_id": "steady_1500",
+          "signed_clearance_km": 73.586289,
+          "visible": true,
+          "pixels_per_km": 3.411662222222223,
+          "signed_clearance_px": 251.0515622548267,
+          "band": "far",
+          "geometry_intersects": false,
+          "verified_intersects": false,
+          "clearance_px": 251.0515622548267,
+          "ambiguous": false,
+          "escalate": false,
+          "escalation_reasons": [],
+          "visual_status": "confirmed_luna",
+          "visual_intersects": false,
+          "visual_abstention_reason": null,
+          "luna_intersects": false,
+          "astra_intersects": null
+        },
+        {
+          "candidate_id": "E2_gusts",
+          "frame_id": "gusts_1500",
+          "signed_clearance_km": 72.856208,
+          "visible": true,
+          "pixels_per_km": 3.411662222222223,
+          "signed_clearance_px": 248.5607724879645,
+          "band": "far",
+          "geometry_intersects": false,
+          "verified_intersects": false,
+          "clearance_px": 248.5607724879645,
+          "ambiguous": false,
+          "escalate": false,
+          "escalation_reasons": [],
+          "visual_status": "confirmed_luna",
+          "visual_intersects": false,
+          "visual_abstention_reason": null,
+          "luna_intersects": false,
+          "astra_intersects": null
+        },
+        {
+          "candidate_id": "E2_steady",
+          "frame_id": "steady_1500",
+          "signed_clearance_km": 73.966216,
+          "visible": true,
+          "pixels_per_km": 3.411662222222223,
+          "signed_clearance_px": 252.34774484792896,
+          "band": "far",
+          "geometry_intersects": false,
+          "verified_intersects": false,
+          "clearance_px": 252.34774484792896,
+          "ambiguous": false,
+          "escalate": false,
+          "escalation_reasons": [],
+          "visual_status": "confirmed_luna",
+          "visual_intersects": false,
+          "visual_abstention_reason": null,
+          "luna_intersects": false,
+          "astra_intersects": null
+        },
+        {
+          "candidate_id": "W1_gusts",
+          "frame_id": "gusts_1500",
+          "signed_clearance_km": -1.125151,
+          "visible": true,
+          "pixels_per_km": 3.411662222222223,
+          "signed_clearance_px": -3.8386351609955565,
+          "band": "near",
+          "geometry_intersects": true,
+          "verified_intersects": true,
+          "clearance_px": -3.8386351609955565,
+          "ambiguous": false,
+          "escalate": false,
+          "escalation_reasons": [],
+          "visual_status": "confirmed_luna",
+          "visual_intersects": true,
+          "visual_abstention_reason": null,
+          "luna_intersects": true,
+          "astra_intersects": null
+        },
+        {
+          "candidate_id": "W1_steady",
+          "frame_id": "steady_1500",
+          "signed_clearance_km": -0.967109,
+          "visible": true,
+          "pixels_per_km": 3.411662222222223,
+          "signed_clearance_px": -3.299449240071112,
+          "band": "near",
+          "geometry_intersects": true,
+          "verified_intersects": true,
+          "clearance_px": -3.299449240071112,
+          "ambiguous": false,
+          "escalate": false,
+          "escalation_reasons": [],
+          "visual_status": "confirmed_luna",
+          "visual_intersects": true,
+          "visual_abstention_reason": null,
+          "luna_intersects": true,
+          "astra_intersects": null
+        },
+        {
+          "candidate_id": "W2_gusts",
+          "frame_id": "gusts_1500",
+          "signed_clearance_km": -1.722025,
+          "visible": true,
+          "pixels_per_km": 3.411662222222223,
+          "signed_clearance_px": -5.874967638222223,
+          "band": "near",
+          "geometry_intersects": true,
+          "verified_intersects": true,
+          "clearance_px": -5.874967638222223,
+          "ambiguous": false,
+          "escalate": false,
+          "escalation_reasons": [],
+          "visual_status": "confirmed_luna",
+          "visual_intersects": true,
+          "visual_abstention_reason": null,
+          "luna_intersects": true,
+          "astra_intersects": null
+        },
+        {
+          "candidate_id": "W2_steady",
+          "frame_id": "steady_1500",
+          "signed_clearance_km": -0.976537,
+          "visible": true,
+          "pixels_per_km": 3.411662222222223,
+          "signed_clearance_px": -3.331614391502223,
+          "band": "near",
+          "geometry_intersects": true,
+          "verified_intersects": true,
+          "clearance_px": -3.331614391502223,
+          "ambiguous": false,
+          "escalate": false,
+          "escalation_reasons": [],
+          "visual_status": "confirmed_luna",
+          "visual_intersects": true,
+          "visual_abstention_reason": null,
+          "luna_intersects": true,
+          "astra_intersects": null
+        }
+      ],
+      "final": {
+        "luna_only": {
+          "pair": [
+            "E1_steady",
+            "W1_gusts"
+          ],
+          "answer": {
+            "first": "E1_steady",
+            "second": "W1_gusts",
+            "rationale": "This opposite-bearing pair spans steady and gusts conditions and is supported by both a design-based proposal and a map-reading recommendation. That coverage may make its mean a reasonable approximation, but the sealed interactions are unavailable, so closeness to the eight-candidate mean cannot be confirmed. Issue-time setup and clearances are not target-time observations and do not determine the signed interaction.",
+            "intersections": {
+              "E1_steady": {
+                "value": "separate",
+                "frame_id": "steady_1500"
+              },
+              "E2_steady": {
+                "value": "separate",
+                "frame_id": "steady_1500"
+              },
+              "W1_steady": {
+                "value": "intersects",
+                "frame_id": "steady_1500"
+              },
+              "W2_steady": {
+                "value": "intersects",
+                "frame_id": "steady_1500"
+              },
+              "E1_gusts": {
+                "value": "separate",
+                "frame_id": "gusts_1500"
+              },
+              "E2_gusts": {
+                "value": "separate",
+                "frame_id": "gusts_1500"
+              },
+              "W1_gusts": {
+                "value": "intersects",
+                "frame_id": "gusts_1500"
+              },
+              "W2_gusts": {
+                "value": "intersects",
+                "frame_id": "gusts_1500"
+              }
+            }
+          },
+          "receipt": {
+            "request_id": "mixed-panel-v1:mixed_santa_maria_01:luna_only",
+            "receipt_path": "runs/mixed_santa_maria_01/api/d5a00293a39d811b1d9575bafeb161e6fba3eca78eac448351f0f5a9f2bd8e8c.json",
+            "receipt_sha256": "d7803799685915d6a8a2dfefd8e16ec49301b43126b8bbd23b76cf7a5ee708fe",
+            "model": "gpt-6-luna",
+            "usage": {
+              "input_tokens": 16174,
+              "output_tokens": 428,
+              "total_tokens": 16602,
+              "cached_input_tokens": 0,
+              "cache_write_tokens": 16171,
+              "reasoning_tokens": 67,
+              "image_input_tokens": null
+            },
+            "provider_request_id": "req_25ce12d9a8b64df7b96e352371fc20c0",
+            "provider_response_id": "resp_0dcf985bf3510e2c016b13b7d2c7a487d2b021e22ba4f713e7",
+            "estimated_cost_usd": 0.002235675,
+            "elapsed_s": 3.491
+          },
+          "shared_without_escalation": false
+        },
+        "selective_astra": {
+          "pair": [
+            "E1_steady",
+            "W1_gusts"
+          ],
+          "answer": {
+            "first": "E1_steady",
+            "second": "W1_gusts",
+            "rationale": "This opposite-bearing pair spans steady and gusts conditions and is supported by both a design-based proposal and a map-reading recommendation. That coverage may make its mean a reasonable approximation, but the sealed interactions are unavailable, so closeness to the eight-candidate mean cannot be confirmed. Issue-time setup and clearances are not target-time observations and do not determine the signed interaction.",
+            "intersections": {
+              "E1_steady": {
+                "value": "separate",
+                "frame_id": "steady_1500"
+              },
+              "E2_steady": {
+                "value": "separate",
+                "frame_id": "steady_1500"
+              },
+              "W1_steady": {
+                "value": "intersects",
+                "frame_id": "steady_1500"
+              },
+              "W2_steady": {
+                "value": "intersects",
+                "frame_id": "steady_1500"
+              },
+              "E1_gusts": {
+                "value": "separate",
+                "frame_id": "gusts_1500"
+              },
+              "E2_gusts": {
+                "value": "separate",
+                "frame_id": "gusts_1500"
+              },
+              "W1_gusts": {
+                "value": "intersects",
+                "frame_id": "gusts_1500"
+              },
+              "W2_gusts": {
+                "value": "intersects",
+                "frame_id": "gusts_1500"
+              }
+            }
+          },
+          "receipt": {
+            "request_id": "mixed-panel-v1:mixed_santa_maria_01:luna_only",
+            "receipt_path": "runs/mixed_santa_maria_01/api/d5a00293a39d811b1d9575bafeb161e6fba3eca78eac448351f0f5a9f2bd8e8c.json",
+            "receipt_sha256": "d7803799685915d6a8a2dfefd8e16ec49301b43126b8bbd23b76cf7a5ee708fe",
+            "model": "gpt-6-luna",
+            "usage": {
+              "input_tokens": 16174,
+              "output_tokens": 428,
+              "total_tokens": 16602,
+              "cached_input_tokens": 0,
+              "cache_write_tokens": 16171,
+              "reasoning_tokens": 67,
+              "image_input_tokens": null
+            },
+            "provider_request_id": "req_25ce12d9a8b64df7b96e352371fc20c0",
+            "provider_response_id": "resp_0dcf985bf3510e2c016b13b7d2c7a487d2b021e22ba4f713e7",
+            "estimated_cost_usd": 0.002235675,
+            "elapsed_s": 3.491
+          },
+          "shared_without_escalation": true
+        }
+      },
+      "actual_final_call_order": [
+        "luna_only"
+      ],
+      "common_final_prompt_sha256": "553bb79f29bce5afc1194aafbac4a57b3161c069271da235c5cbde22d10a58c5",
+      "common_clearance_check_sha256": "346997075399aec09ef01858c6958efa84b28055fd377be59ee6a509d1a3a156"
+    },
+    "mixed_santa_maria_05": {
+      "case_id": "mixed_santa_maria_05",
+      "boundary_id": "new_york_santa_maria",
+      "proposals": {
+        "scenario": {
+          "pair": [
+            "W1_steady",
+            "E2_gusts"
+          ],
+          "answer": {
+            "first": "W1_steady",
+            "second": "E2_gusts",
+            "rationale": "This pair balances the westbound and eastbound route directions and has a mean flight level of 365, close to the menu\u2019s overall mean. It also includes one steady-wind and one gusty-wind scenario. These are issue-time design-based proxies for the sealed interaction mean, not claims about the unobserved target outcomes."
+          },
+          "receipt": {
+            "request_id": "mixed-panel-v1:mixed_santa_maria_05:proposal:scenario",
+            "receipt_path": "runs/mixed_santa_maria_05/api/26f49c9de3a7ad4cab6f03ab608116b231cb62c86c78390a6843460601a085a6.json",
+            "receipt_sha256": "74f4c87bb8eb2e6dae99156c891a157be31dbfb6c0e0fba5c4827598f8f8e290",
+            "model": "gpt-6-luna",
+            "usage": {
+              "input_tokens": 588,
+              "output_tokens": 376,
+              "total_tokens": 964,
+              "cached_input_tokens": 0,
+              "cache_write_tokens": 0,
+              "reasoning_tokens": 279,
+              "image_input_tokens": null
+            },
+            "provider_request_id": "req_d46dd7df7a0c4d95b42bd06e9cdc04a4",
+            "provider_response_id": "resp_0def1973fe486116016b13b7c5e15487d29173c886e5437ff3",
+            "estimated_cost_usd": 0.0002468,
+            "elapsed_s": 3.0239
+          }
+        },
+        "surveillance": {
+          "pair": [
+            "W1_steady",
+            "E1_gusts"
+          ],
+          "answer": {
+            "first": "W1_steady",
+            "second": "E1_gusts",
+            "rationale": "This pair balances the menu\u2019s wind categories (one steady, one gusty) and directions (one westbound, one eastbound), making it a reasonable design-based proxy for the equally weighted set without using sealed interactions. The profile provides matched report-clock coverage, with three reports and the latest report at issue time; the target is 600 seconds later. That supports comparable issue-time evidence, but the target interactions remain predictions with uncertainty\u2014not observations at the target. With no candidate outcomes available, this is a representative choice rather than a claim that the pair minimizes the realized error."
+          },
+          "receipt": {
+            "request_id": "mixed-panel-v1:mixed_santa_maria_05:proposal:surveillance",
+            "receipt_path": "runs/mixed_santa_maria_05/api/81dcd4039bfd98f3808131a62f45474eab64cffa544a392e80324f832c82aea7.json",
+            "receipt_sha256": "587a1b06b09f3d6235ff30750c90c24b6c1832c4bee20cc9bdaa581b8302f73d",
+            "model": "gpt-6-luna",
+            "usage": {
+              "input_tokens": 589,
+              "output_tokens": 436,
+              "total_tokens": 1025,
+              "cached_input_tokens": 0,
+              "cache_write_tokens": 0,
+              "reasoning_tokens": 291,
+              "image_input_tokens": null
+            },
+            "provider_request_id": "req_dc3da4c6cc1a414a895faaf32ff4409e",
+            "provider_response_id": "resp_02110cfb45ddb776016b13b7c8ed8887d2a36584656e1b8ade",
+            "estimated_cost_usd": 0.0002769,
+            "elapsed_s": 3.182
+          }
+        }
+      },
+      "luna": {
+        "pair": [
+          "W1_steady",
+          "E2_gusts"
+        ],
+        "answer": {
+          "first": "W1_steady",
+          "second": "E2_gusts",
+          "rationale": "This distinct westbound/eastbound, steady/gusty pair is a reasonable design-based proxy for the equally weighted panel, consistent with the shared proposals; it does not establish that the pair minimizes the sealed interaction-mean error. The issue-time maps show forecast-region geometry, not target observations or realized turn-versus-straight penalties. The target is 600 seconds after issue, so the candidate interactions and how well this pair represents their mean remain uncertain.",
+          "intersections": {
+            "E1_steady": {
+              "value": "separate",
+              "frame_id": "steady_1500"
+            },
+            "E2_steady": {
+              "value": "separate",
+              "frame_id": "steady_1500"
+            },
+            "W1_steady": {
+              "value": "intersects",
+              "frame_id": "steady_1500"
+            },
+            "W2_steady": {
+              "value": "intersects",
+              "frame_id": "steady_1500"
+            },
+            "E1_gusts": {
+              "value": "separate",
+              "frame_id": "gusts_1500"
+            },
+            "E2_gusts": {
+              "value": "separate",
+              "frame_id": "gusts_1500"
+            },
+            "W1_gusts": {
+              "value": "intersects",
+              "frame_id": "gusts_1500"
+            },
+            "W2_gusts": {
+              "value": "intersects",
+              "frame_id": "gusts_1500"
+            }
+          }
+        },
+        "receipt": {
+          "request_id": "mixed-panel-v1:mixed_santa_maria_05:luna_map_reader",
+          "receipt_path": "runs/mixed_santa_maria_05/api/fec3f0a12fa07a179c397d662490eea5118e95b4cd2fc546b5f9e07d18618093.json",
+          "receipt_sha256": "8a09479d37ec959bdd4d4b0a8c2acfe5d0283a7223ad003d4a5ddc6a06075888",
+          "model": "gpt-6-luna",
+          "usage": {
+            "input_tokens": 15639,
+            "output_tokens": 397,
+            "total_tokens": 16036,
+            "cached_input_tokens": 0,
+            "cache_write_tokens": 15636,
+            "reasoning_tokens": 113,
+            "image_input_tokens": null
+          },
+          "provider_request_id": "req_d36a6dec1f61484ba49e719fdce24828",
+          "provider_response_id": "resp_018fd1d0b6720d2c016b13b7cc304087d2b7903e8e53a87f0d",
+          "estimated_cost_usd": 0.0021533,
+          "elapsed_s": 3.3804
+        }
+      },
+      "astra": null,
+      "routed": false,
+      "routes": [
+        {
+          "candidate_id": "E1_gusts",
+          "frame_id": "gusts_1500",
+          "signed_clearance_km": 69.876268,
+          "visible": true,
+          "pixels_per_km": 3.411662222222223,
+          "signed_clearance_px": 238.3942237654756,
+          "band": "far",
+          "geometry_intersects": false,
+          "verified_intersects": false,
+          "clearance_px": 238.3942237654756,
+          "ambiguous": false,
+          "escalate": false,
+          "escalation_reasons": [],
+          "visual_status": "confirmed_luna",
+          "visual_intersects": false,
+          "visual_abstention_reason": null,
+          "luna_intersects": false,
+          "astra_intersects": null
+        },
+        {
+          "candidate_id": "E1_steady",
+          "frame_id": "steady_1500",
+          "signed_clearance_km": 70.761845,
+          "visible": true,
+          "pixels_per_km": 3.411662222222223,
+          "signed_clearance_px": 241.41551336124448,
+          "band": "far",
+          "geometry_intersects": false,
+          "verified_intersects": false,
+          "clearance_px": 241.41551336124448,
+          "ambiguous": false,
+          "escalate": false,
+          "escalation_reasons": [],
+          "visual_status": "confirmed_luna",
+          "visual_intersects": false,
+          "visual_abstention_reason": null,
+          "luna_intersects": false,
+          "astra_intersects": null
+        },
+        {
+          "candidate_id": "E2_gusts",
+          "frame_id": "gusts_1500",
+          "signed_clearance_km": 70.623905,
+          "visible": true,
+          "pixels_per_km": 3.411662222222223,
+          "signed_clearance_px": 240.94490867431114,
+          "band": "far",
+          "geometry_intersects": false,
+          "verified_intersects": false,
+          "clearance_px": 240.94490867431114,
+          "ambiguous": false,
+          "escalate": false,
+          "escalation_reasons": [],
+          "visual_status": "confirmed_luna",
+          "visual_intersects": false,
+          "visual_abstention_reason": null,
+          "luna_intersects": false,
+          "astra_intersects": null
+        },
+        {
+          "candidate_id": "E2_steady",
+          "frame_id": "steady_1500",
+          "signed_clearance_km": 71.127545,
+          "visible": true,
+          "pixels_per_km": 3.411662222222223,
+          "signed_clearance_px": 242.66315823591117,
+          "band": "far",
+          "geometry_intersects": false,
+          "verified_intersects": false,
+          "clearance_px": 242.66315823591117,
+          "ambiguous": false,
+          "escalate": false,
+          "escalation_reasons": [],
+          "visual_status": "confirmed_luna",
+          "visual_intersects": false,
+          "visual_abstention_reason": null,
+          "luna_intersects": false,
+          "astra_intersects": null
+        },
+        {
+          "candidate_id": "W1_gusts",
+          "frame_id": "gusts_1500",
+          "signed_clearance_km": -3.463244,
+          "visible": true,
+          "pixels_per_km": 3.411662222222223,
+          "signed_clearance_px": -11.81541872113778,
+          "band": "near",
+          "geometry_intersects": true,
+          "verified_intersects": true,
+          "clearance_px": -11.81541872113778,
+          "ambiguous": false,
+          "escalate": false,
+          "escalation_reasons": [],
+          "visual_status": "confirmed_luna",
+          "visual_intersects": true,
+          "visual_abstention_reason": null,
+          "luna_intersects": true,
+          "astra_intersects": null
+        },
+        {
+          "candidate_id": "W1_steady",
+          "frame_id": "steady_1500",
+          "signed_clearance_km": -3.989177,
+          "visible": true,
+          "pixels_per_km": 3.411662222222223,
+          "signed_clearance_px": -13.609724468657781,
+          "band": "near",
+          "geometry_intersects": true,
+          "verified_intersects": true,
+          "clearance_px": -13.609724468657781,
+          "ambiguous": false,
+          "escalate": false,
+          "escalation_reasons": [],
+          "visual_status": "confirmed_luna",
+          "visual_intersects": true,
+          "visual_abstention_reason": null,
+          "luna_intersects": true,
+          "astra_intersects": null
+        },
+        {
+          "candidate_id": "W2_gusts",
+          "frame_id": "gusts_1500",
+          "signed_clearance_km": -4.930954,
+          "visible": true,
+          "pixels_per_km": 3.411662222222223,
+          "signed_clearance_px": -16.822749481315558,
+          "band": "far",
+          "geometry_intersects": true,
+          "verified_intersects": true,
+          "clearance_px": -16.822749481315558,
+          "ambiguous": false,
+          "escalate": false,
+          "escalation_reasons": [],
+          "visual_status": "confirmed_luna",
+          "visual_intersects": true,
+          "visual_abstention_reason": null,
+          "luna_intersects": true,
+          "astra_intersects": null
+        },
+        {
+          "candidate_id": "W2_steady",
+          "frame_id": "steady_1500",
+          "signed_clearance_km": -4.016761,
+          "visible": true,
+          "pixels_per_km": 3.411662222222223,
+          "signed_clearance_px": -13.703831759395559,
+          "band": "near",
+          "geometry_intersects": true,
+          "verified_intersects": true,
+          "clearance_px": -13.703831759395559,
+          "ambiguous": false,
+          "escalate": false,
+          "escalation_reasons": [],
+          "visual_status": "confirmed_luna",
+          "visual_intersects": true,
+          "visual_abstention_reason": null,
+          "luna_intersects": true,
+          "astra_intersects": null
+        }
+      ],
+      "final": {
+        "luna_only": {
+          "pair": [
+            "W1_steady",
+            "E2_gusts"
+          ],
+          "answer": {
+            "first": "W1_steady",
+            "second": "E2_gusts",
+            "rationale": "This pair follows the scenario and map-reader recommendations and balances westbound/eastbound directions and steady/gusty winds, making it a reasonable design-based proxy for the equally weighted mean. Issue-time evidence and forecasts do not reveal the sealed interactions: the target is 600 seconds after issue, so this is not a claim that the pair minimizes the actual mean error or that target outcomes are observed.",
+            "intersections": {
+              "E1_steady": {
+                "value": "separate",
+                "frame_id": "steady_1500"
+              },
+              "E2_steady": {
+                "value": "separate",
+                "frame_id": "steady_1500"
+              },
+              "W1_steady": {
+                "value": "intersects",
+                "frame_id": "steady_1500"
+              },
+              "W2_steady": {
+                "value": "intersects",
+                "frame_id": "steady_1500"
+              },
+              "E1_gusts": {
+                "value": "separate",
+                "frame_id": "gusts_1500"
+              },
+              "E2_gusts": {
+                "value": "separate",
+                "frame_id": "gusts_1500"
+              },
+              "W1_gusts": {
+                "value": "intersects",
+                "frame_id": "gusts_1500"
+              },
+              "W2_gusts": {
+                "value": "intersects",
+                "frame_id": "gusts_1500"
+              }
+            }
+          },
+          "receipt": {
+            "request_id": "mixed-panel-v1:mixed_santa_maria_05:luna_only",
+            "receipt_path": "runs/mixed_santa_maria_05/api/2c09f2cc91c22f8a47d4c517d62c0bf20243758cf475da427f07ce825d6b6bde.json",
+            "receipt_sha256": "2c19690bcbff536bd363ca7b50c2464a7cbfcbca82d80b19f6dbe58255d8d3ee",
+            "model": "gpt-6-luna",
+            "usage": {
+              "input_tokens": 16205,
+              "output_tokens": 466,
+              "total_tokens": 16671,
+              "cached_input_tokens": 0,
+              "cache_write_tokens": 16202,
+              "reasoning_tokens": 100,
+              "image_input_tokens": null
+            },
+            "provider_request_id": "req_1daef581d0064704b1815f4f7d8f4c35",
+            "provider_response_id": "resp_0e0352cfd277c83b016b13b7cfa66887d2a9e9efa4e929d22f",
+            "estimated_cost_usd": 0.00225855,
+            "elapsed_s": 3.5652
+          },
+          "shared_without_escalation": false
+        },
+        "selective_astra": {
+          "pair": [
+            "W1_steady",
+            "E2_gusts"
+          ],
+          "answer": {
+            "first": "W1_steady",
+            "second": "E2_gusts",
+            "rationale": "This pair follows the scenario and map-reader recommendations and balances westbound/eastbound directions and steady/gusty winds, making it a reasonable design-based proxy for the equally weighted mean. Issue-time evidence and forecasts do not reveal the sealed interactions: the target is 600 seconds after issue, so this is not a claim that the pair minimizes the actual mean error or that target outcomes are observed.",
+            "intersections": {
+              "E1_steady": {
+                "value": "separate",
+                "frame_id": "steady_1500"
+              },
+              "E2_steady": {
+                "value": "separate",
+                "frame_id": "steady_1500"
+              },
+              "W1_steady": {
+                "value": "intersects",
+                "frame_id": "steady_1500"
+              },
+              "W2_steady": {
+                "value": "intersects",
+                "frame_id": "steady_1500"
+              },
+              "E1_gusts": {
+                "value": "separate",
+                "frame_id": "gusts_1500"
+              },
+              "E2_gusts": {
+                "value": "separate",
+                "frame_id": "gusts_1500"
+              },
+              "W1_gusts": {
+                "value": "intersects",
+                "frame_id": "gusts_1500"
+              },
+              "W2_gusts": {
+                "value": "intersects",
+                "frame_id": "gusts_1500"
+              }
+            }
+          },
+          "receipt": {
+            "request_id": "mixed-panel-v1:mixed_santa_maria_05:luna_only",
+            "receipt_path": "runs/mixed_santa_maria_05/api/2c09f2cc91c22f8a47d4c517d62c0bf20243758cf475da427f07ce825d6b6bde.json",
+            "receipt_sha256": "2c19690bcbff536bd363ca7b50c2464a7cbfcbca82d80b19f6dbe58255d8d3ee",
+            "model": "gpt-6-luna",
+            "usage": {
+              "input_tokens": 16205,
+              "output_tokens": 466,
+              "total_tokens": 16671,
+              "cached_input_tokens": 0,
+              "cache_write_tokens": 16202,
+              "reasoning_tokens": 100,
+              "image_input_tokens": null
+            },
+            "provider_request_id": "req_1daef581d0064704b1815f4f7d8f4c35",
+            "provider_response_id": "resp_0e0352cfd277c83b016b13b7cfa66887d2a9e9efa4e929d22f",
+            "estimated_cost_usd": 0.00225855,
+            "elapsed_s": 3.5652
+          },
+          "shared_without_escalation": true
+        }
+      },
+      "actual_final_call_order": [
+        "luna_only"
+      ],
+      "common_final_prompt_sha256": "1c1d7efdc680b3fdef9424b8f5a8a28adaf6ee616338e5a88306622899174f05",
+      "common_clearance_check_sha256": "fa3442b924bc825bb017bdd2074c1851297a75fd7aac1ee258dac6c402456666"
+    },
+    "mixed_santa_maria_06": {
+      "case_id": "mixed_santa_maria_06",
+      "boundary_id": "new_york_santa_maria",
+      "proposals": {
+        "scenario": {
+          "pair": [
+            "W1_gusts",
+            "E2_steady"
+          ],
+          "answer": {
+            "first": "W1_gusts",
+            "second": "E2_steady",
+            "rationale": "This pair spans the opposing westbound and eastbound geometries, includes one gusts and one steady-wind case, and uses flight levels near the menu\u2019s overall range. That makes it a reasonable scenario-design sample for the eight-candidate mean without treating a large interaction as desirable. The interactions are sealed, so this is a coverage-based choice, not a claim that the pair\u2019s mean is known to match the full mean. No target-time observations are available or assumed."
+          },
+          "receipt": {
+            "request_id": "mixed-panel-v1:mixed_santa_maria_06:proposal:scenario",
+            "receipt_path": "runs/mixed_santa_maria_06/api/e2865d05792b60f3becf585a1602b9a505084a2b7edce3669eabb4e184ba5a72.json",
+            "receipt_sha256": "995913f6c2ba6f96fe54fc30da4182e7754181c3aced0174b87f3500a206234a",
+            "model": "gpt-6-luna",
+            "usage": {
+              "input_tokens": 588,
+              "output_tokens": 433,
+              "total_tokens": 1021,
+              "cached_input_tokens": 0,
+              "cache_write_tokens": 0,
+              "reasoning_tokens": 308,
+              "image_input_tokens": null
+            },
+            "provider_request_id": "req_f75450d36e0e490faf6bbd758071fc0a",
+            "provider_response_id": "resp_078424d0fa22736c016b13b7d0a11c87d2a55d8f85c88209ab",
+            "estimated_cost_usd": 0.0002753,
+            "elapsed_s": 3.411
+          }
+        },
+        "surveillance": {
+          "pair": [
+            "W1_gusts",
+            "W1_steady"
+          ],
+          "answer": {
+            "first": "W1_gusts",
+            "second": "W1_steady",
+            "rationale": "With the eight interactions sealed, no pair can be identified as minimizing the absolute difference from their mean. I would choose the matched W1 pair: it holds aircraft, direction, and flight level fixed while covering both wind conditions, reducing design-driven variation in the pair mean. The profile gives matched report-clock coverage, but that is issue-time design information\u2014not evidence of the interactions or of conditions observed at the target."
+          },
+          "receipt": {
+            "request_id": "mixed-panel-v1:mixed_santa_maria_06:proposal:surveillance",
+            "receipt_path": "runs/mixed_santa_maria_06/api/c7617e625e555cf12410d7eb139feb407d553fab71a3810215e226c0881ef26f.json",
+            "receipt_sha256": "531274551ad54b08518ca6034c117a47db2f49885965e08924dc949c3ca0f3f6",
+            "model": "gpt-6-luna",
+            "usage": {
+              "input_tokens": 589,
+              "output_tokens": 609,
+              "total_tokens": 1198,
+              "cached_input_tokens": 0,
+              "cache_write_tokens": 0,
+              "reasoning_tokens": 497,
+              "image_input_tokens": null
+            },
+            "provider_request_id": "req_c56a376769c04817ad4acd2f62bd6255",
+            "provider_response_id": "resp_0fb8ddc926df62fc016b13b7d4046c87d29d5c255cc53dc0f8",
+            "estimated_cost_usd": 0.0003634,
+            "elapsed_s": 4.6318
+          }
+        }
+      },
+      "luna": {
+        "pair": [
+          "W1_gusts",
+          "W1_steady"
+        ],
+        "answer": {
+          "first": "W1_gusts",
+          "second": "W1_steady",
+          "rationale": "Recommend the matched W1 pair: it holds aircraft, direction, and flight level fixed while sampling both wind conditions, a reasonable design-based choice for representing the eight-candidate mean. At issue, the W1 forecast regions intersect the displayed meridian in both wind frames; E1/E2 regions are separate, while W2 regions also intersect. These outlines are forecast evidence, not target-time observations, and do not reveal the sealed signed interactions, so this pair cannot be claimed to minimize the mean error or known to match the panel mean.",
+          "intersections": {
+            "E1_steady": {
+              "value": "separate",
+              "frame_id": "steady_1500"
+            },
+            "E2_steady": {
+              "value": "separate",
+              "frame_id": "steady_1500"
+            },
+            "W1_steady": {
+              "value": "intersects",
+              "frame_id": "steady_1500"
+            },
+            "W2_steady": {
+              "value": "intersects",
+              "frame_id": "steady_1500"
+            },
+            "E1_gusts": {
+              "value": "separate",
+              "frame_id": "gusts_1500"
+            },
+            "E2_gusts": {
+              "value": "separate",
+              "frame_id": "gusts_1500"
+            },
+            "W1_gusts": {
+              "value": "intersects",
+              "frame_id": "gusts_1500"
+            },
+            "W2_gusts": {
+              "value": "intersects",
+              "frame_id": "gusts_1500"
+            }
+          }
+        },
+        "receipt": {
+          "request_id": "mixed-panel-v1:mixed_santa_maria_06:luna_map_reader",
+          "receipt_path": "runs/mixed_santa_maria_06/api/73dc87579a4ef22d6212156c7cc730415326d5a5c12e163cc888f489ac1dd73d.json",
+          "receipt_sha256": "51c355d9aa856fdc1bbebed1054a082bb77eac0798d31c33966e0200651ec019",
+          "model": "gpt-6-luna",
+          "usage": {
+            "input_tokens": 15634,
+            "output_tokens": 439,
+            "total_tokens": 16073,
+            "cached_input_tokens": 0,
+            "cache_write_tokens": 15631,
+            "reasoning_tokens": 139,
+            "image_input_tokens": null
+          },
+          "provider_request_id": "req_018519821493479cb1ff0fe9b5bb1c3e",
+          "provider_response_id": "resp_0a6769b1d2366921016b13b7d8bd2887d284b0f528e7119441",
+          "estimated_cost_usd": 0.002173675,
+          "elapsed_s": 3.5514
+        }
+      },
+      "astra": null,
+      "routed": false,
+      "routes": [
+        {
+          "candidate_id": "E1_gusts",
+          "frame_id": "gusts_1500",
+          "signed_clearance_km": 69.22316,
+          "visible": true,
+          "pixels_per_km": 3.411662222222223,
+          "signed_clearance_px": 236.16603987484447,
+          "band": "far",
+          "geometry_intersects": false,
+          "verified_intersects": false,
+          "clearance_px": 236.16603987484447,
+          "ambiguous": false,
+          "escalate": false,
+          "escalation_reasons": [],
+          "visual_status": "confirmed_luna",
+          "visual_intersects": false,
+          "visual_abstention_reason": null,
+          "luna_intersects": false,
+          "astra_intersects": null
+        },
+        {
+          "candidate_id": "E1_steady",
+          "frame_id": "steady_1500",
+          "signed_clearance_km": 69.941162,
+          "visible": true,
+          "pixels_per_km": 3.411662222222223,
+          "signed_clearance_px": 238.61562017372452,
+          "band": "far",
+          "geometry_intersects": false,
+          "verified_intersects": false,
+          "clearance_px": 238.61562017372452,
+          "ambiguous": false,
+          "escalate": false,
+          "escalation_reasons": [],
+          "visual_status": "confirmed_luna",
+          "visual_intersects": false,
+          "visual_abstention_reason": null,
+          "luna_intersects": false,
+          "astra_intersects": null
+        },
+        {
+          "candidate_id": "E2_gusts",
+          "frame_id": "gusts_1500",
+          "signed_clearance_km": 69.417954,
+          "visible": true,
+          "pixels_per_km": 3.411662222222223,
+          "signed_clearance_px": 236.83061120576005,
+          "band": "far",
+          "geometry_intersects": false,
+          "verified_intersects": false,
+          "clearance_px": 236.83061120576005,
+          "ambiguous": false,
+          "escalate": false,
+          "escalation_reasons": [],
+          "visual_status": "confirmed_luna",
+          "visual_intersects": false,
+          "visual_abstention_reason": null,
+          "luna_intersects": false,
+          "astra_intersects": null
+        },
+        {
+          "candidate_id": "E2_steady",
+          "frame_id": "steady_1500",
+          "signed_clearance_km": 70.302502,
+          "visible": true,
+          "pixels_per_km": 3.411662222222223,
+          "signed_clearance_px": 239.8483902011023,
+          "band": "far",
+          "geometry_intersects": false,
+          "verified_intersects": false,
+          "clearance_px": 239.8483902011023,
+          "ambiguous": false,
+          "escalate": false,
+          "escalation_reasons": [],
+          "visual_status": "confirmed_luna",
+          "visual_intersects": false,
+          "visual_abstention_reason": null,
+          "luna_intersects": false,
+          "astra_intersects": null
+        },
+        {
+          "candidate_id": "W1_gusts",
+          "frame_id": "gusts_1500",
+          "signed_clearance_km": -5.275748,
+          "visible": true,
+          "pixels_per_km": 3.411662222222223,
+          "signed_clearance_px": -17.99907014556445,
+          "band": "far",
+          "geometry_intersects": true,
+          "verified_intersects": true,
+          "clearance_px": -17.99907014556445,
+          "ambiguous": false,
+          "escalate": false,
+          "escalation_reasons": [],
+          "visual_status": "confirmed_luna",
+          "visual_intersects": true,
+          "visual_abstention_reason": null,
+          "luna_intersects": true,
+          "astra_intersects": null
+        },
+        {
+          "candidate_id": "W1_steady",
+          "frame_id": "steady_1500",
+          "signed_clearance_km": -4.820232,
+          "visible": true,
+          "pixels_per_km": 3.411662222222223,
+          "signed_clearance_px": -16.44500341674667,
+          "band": "far",
+          "geometry_intersects": true,
+          "verified_intersects": true,
+          "clearance_px": -16.44500341674667,
+          "ambiguous": false,
+          "escalate": false,
+          "escalation_reasons": [],
+          "visual_status": "confirmed_luna",
+          "visual_intersects": true,
+          "visual_abstention_reason": null,
+          "luna_intersects": true,
+          "astra_intersects": null
+        },
+        {
+          "candidate_id": "W2_gusts",
+          "frame_id": "gusts_1500",
+          "signed_clearance_km": -5.842445,
+          "visible": true,
+          "pixels_per_km": 3.411662222222223,
+          "signed_clearance_px": -19.932448891911115,
+          "band": "far",
+          "geometry_intersects": true,
+          "verified_intersects": true,
+          "clearance_px": -19.932448891911115,
+          "ambiguous": false,
+          "escalate": false,
+          "escalation_reasons": [],
+          "visual_status": "confirmed_luna",
+          "visual_intersects": true,
+          "visual_abstention_reason": null,
+          "luna_intersects": true,
+          "astra_intersects": null
+        },
+        {
+          "candidate_id": "W2_steady",
+          "frame_id": "steady_1500",
+          "signed_clearance_km": -4.85238,
+          "visible": true,
+          "pixels_per_km": 3.411662222222223,
+          "signed_clearance_px": -16.55468153386667,
+          "band": "far",
+          "geometry_intersects": true,
+          "verified_intersects": true,
+          "clearance_px": -16.55468153386667,
+          "ambiguous": false,
+          "escalate": false,
+          "escalation_reasons": [],
+          "visual_status": "confirmed_luna",
+          "visual_intersects": true,
+          "visual_abstention_reason": null,
+          "luna_intersects": true,
+          "astra_intersects": null
+        }
+      ],
+      "final": {
+        "luna_only": {
+          "pair": [
+            "W1_gusts",
+            "W1_steady"
+          ],
+          "answer": {
+            "first": "W1_gusts",
+            "second": "W1_steady",
+            "rationale": "The interactions are sealed, so no pair can be shown to minimize the absolute difference from the eight-candidate mean. I choose the matched W1 pair, as recommended by the surveillance and map-reading proposals: it holds aircraft, westbound direction, and flight level fixed while sampling both wind conditions, making it a reasonable design-based approximation. The issue-time signed clearances indicate W1 spans the meridian, but forecast-region intersections do not reveal the interaction or imply a realized crossing. No target-time observations are available or assumed.",
+            "intersections": {
+              "E1_steady": {
+                "value": "separate",
+                "frame_id": "steady_1500"
+              },
+              "E2_steady": {
+                "value": "separate",
+                "frame_id": "steady_1500"
+              },
+              "W1_steady": {
+                "value": "intersects",
+                "frame_id": "steady_1500"
+              },
+              "W2_steady": {
+                "value": "intersects",
+                "frame_id": "steady_1500"
+              },
+              "E1_gusts": {
+                "value": "separate",
+                "frame_id": "gusts_1500"
+              },
+              "E2_gusts": {
+                "value": "separate",
+                "frame_id": "gusts_1500"
+              },
+              "W1_gusts": {
+                "value": "intersects",
+                "frame_id": "gusts_1500"
+              },
+              "W2_gusts": {
+                "value": "intersects",
+                "frame_id": "gusts_1500"
+              }
+            }
+          },
+          "receipt": {
+            "request_id": "mixed-panel-v1:mixed_santa_maria_06:luna_only",
+            "receipt_path": "runs/mixed_santa_maria_06/api/08c79396f0a986199196ba69a5c7553cce3b7961496ef337dbef1e2520456825.json",
+            "receipt_sha256": "4e5aecfe6e675f07dae3fcadce1c54d789e6514c0de1ae68ca616268f2e97445",
+            "model": "gpt-6-luna",
+            "usage": {
+              "input_tokens": 16216,
+              "output_tokens": 526,
+              "total_tokens": 16742,
+              "cached_input_tokens": 0,
+              "cache_write_tokens": 16213,
+              "reasoning_tokens": 134,
+              "image_input_tokens": null
+            },
+            "provider_request_id": "req_dda32ed86e7046c9b3a3104e34b584fd",
+            "provider_response_id": "resp_0f630322fc05d62f016b13b7dc47c887d28c744e365906fcc1",
+            "estimated_cost_usd": 0.002289925,
+            "elapsed_s": 4.0904
+          },
+          "shared_without_escalation": false
+        },
+        "selective_astra": {
+          "pair": [
+            "W1_gusts",
+            "W1_steady"
+          ],
+          "answer": {
+            "first": "W1_gusts",
+            "second": "W1_steady",
+            "rationale": "The interactions are sealed, so no pair can be shown to minimize the absolute difference from the eight-candidate mean. I choose the matched W1 pair, as recommended by the surveillance and map-reading proposals: it holds aircraft, westbound direction, and flight level fixed while sampling both wind conditions, making it a reasonable design-based approximation. The issue-time signed clearances indicate W1 spans the meridian, but forecast-region intersections do not reveal the interaction or imply a realized crossing. No target-time observations are available or assumed.",
+            "intersections": {
+              "E1_steady": {
+                "value": "separate",
+                "frame_id": "steady_1500"
+              },
+              "E2_steady": {
+                "value": "separate",
+                "frame_id": "steady_1500"
+              },
+              "W1_steady": {
+                "value": "intersects",
+                "frame_id": "steady_1500"
+              },
+              "W2_steady": {
+                "value": "intersects",
+                "frame_id": "steady_1500"
+              },
+              "E1_gusts": {
+                "value": "separate",
+                "frame_id": "gusts_1500"
+              },
+              "E2_gusts": {
+                "value": "separate",
+                "frame_id": "gusts_1500"
+              },
+              "W1_gusts": {
+                "value": "intersects",
+                "frame_id": "gusts_1500"
+              },
+              "W2_gusts": {
+                "value": "intersects",
+                "frame_id": "gusts_1500"
+              }
+            }
+          },
+          "receipt": {
+            "request_id": "mixed-panel-v1:mixed_santa_maria_06:luna_only",
+            "receipt_path": "runs/mixed_santa_maria_06/api/08c79396f0a986199196ba69a5c7553cce3b7961496ef337dbef1e2520456825.json",
+            "receipt_sha256": "4e5aecfe6e675f07dae3fcadce1c54d789e6514c0de1ae68ca616268f2e97445",
+            "model": "gpt-6-luna",
+            "usage": {
+              "input_tokens": 16216,
+              "output_tokens": 526,
+              "total_tokens": 16742,
+              "cached_input_tokens": 0,
+              "cache_write_tokens": 16213,
+              "reasoning_tokens": 134,
+              "image_input_tokens": null
+            },
+            "provider_request_id": "req_dda32ed86e7046c9b3a3104e34b584fd",
+            "provider_response_id": "resp_0f630322fc05d62f016b13b7dc47c887d28c744e365906fcc1",
+            "estimated_cost_usd": 0.002289925,
+            "elapsed_s": 4.0904
+          },
+          "shared_without_escalation": true
+        }
+      },
+      "actual_final_call_order": [
+        "luna_only"
+      ],
+      "common_final_prompt_sha256": "a0bc206883b80f30f7281af1002a8c442c6ebd187afef4a50e03a849e9deb228",
+      "common_clearance_check_sha256": "97501da6d378722399eb20a626490ceb9175b9e884741b7f642c383fbab94040"
+    }
+  },
+  "calls": 36,
+  "estimated_cost_usd": 0.38734104999999996
+}

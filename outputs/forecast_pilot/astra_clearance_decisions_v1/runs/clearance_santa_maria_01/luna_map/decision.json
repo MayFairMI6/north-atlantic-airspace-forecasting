@@ -1,0 +1,71 @@
+{
+  "case_id": "clearance_santa_maria_01",
+  "arm": "luna_map",
+  "round": 1,
+  "request_id": "clearance-decisions-v1:clearance_santa_maria_01:luna_map",
+  "receipt_sha256": "a6ba743a379e3db0d079f0ce4b862a085563b739fddde36a694f58b377f0b6f8",
+  "proposals_sha256": "07ea53b6fbb84f701843ebb9fcf941550b9e109daf02fbd5743351d1b6872769",
+  "provisional_pair": [
+    "W1_steady",
+    "E2_gusts"
+  ],
+  "final_pair": [
+    "W1_steady",
+    "E2_gusts"
+  ],
+  "rationale": "Retain the provisional pair. It spans opposing initial bearings and includes both steady and gusts cases, making it a reasonable design-based proxy when the signed interactions are sealed. The specialist classified all eight issue-time forecast regions as separate from the displayed meridian in the cited issue frames, but that geometry does not determine the target-time interactions or prove this pair minimizes the mean-error loss.",
+  "changed_mind": false,
+  "consultation": {
+    "arguments": {
+      "question": "Which two distinct candidates would best represent the eight-scenario mean signed interaction? Classify all eight candidate forecast regions for intersection with the displayed meridian at issue. Complete every named candidate field and cite its issue frame. Explain how the issue-time evidence informs the recommendation and where it leaves uncertainty.",
+      "provisional_first": "W1_steady",
+      "provisional_second": "E2_gusts"
+    },
+    "question_sent": "Which two distinct candidates would best represent the eight-scenario mean signed interaction? Classify all eight candidate forecast regions for intersection with the displayed meridian at issue. Complete every named candidate field and cite its issue frame. Explain how the issue-time evidence informs the recommendation and where it leaves uncertainty.",
+    "tool_call_id": "call_a83487bd93a948a08df6d50f8caf6fe4",
+    "reply": {
+      "first": "W1_steady",
+      "second": "E2_gusts",
+      "rationale": "This pair covers opposing initial bearings and includes steady and gusts cases, offering a balanced design proxy for the eight-candidate profile. The issue-time evidence does not reveal the sealed signed interactions, so it cannot establish that this pair minimizes the absolute difference from the eight-candidate mean. The classifications describe forecast geometry at issue only; they are not target-time observations.",
+      "intersections": {
+        "E1_steady": {
+          "value": "separate",
+          "frame_id": "steady_1500"
+        },
+        "E2_steady": {
+          "value": "separate",
+          "frame_id": "steady_1500"
+        },
+        "W1_steady": {
+          "value": "separate",
+          "frame_id": "steady_1500"
+        },
+        "W2_steady": {
+          "value": "separate",
+          "frame_id": "steady_1500"
+        },
+        "E1_gusts": {
+          "value": "separate",
+          "frame_id": "gusts_1500"
+        },
+        "E2_gusts": {
+          "value": "separate",
+          "frame_id": "gusts_1500"
+        },
+        "W1_gusts": {
+          "value": "separate",
+          "frame_id": "gusts_1500"
+        },
+        "W2_gusts": {
+          "value": "separate",
+          "frame_id": "gusts_1500"
+        }
+      }
+    }
+  },
+  "provider_calls": 3,
+  "elapsed_s": 5.5854,
+  "estimated_cost_usd": 0.002597,
+  "attributed_elapsed_s": 7.154075,
+  "attributed_estimated_cost_usd": 0.0027291
+}

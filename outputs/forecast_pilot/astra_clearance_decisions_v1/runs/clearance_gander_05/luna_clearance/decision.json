@@ -1,0 +1,71 @@
+{
+  "case_id": "clearance_gander_05",
+  "arm": "luna_clearance",
+  "round": 1,
+  "request_id": "clearance-decisions-v1:clearance_gander_05:luna_clearance",
+  "receipt_sha256": "f350b8e8b7af26f3dbf553b6a6d040486cef6bcae1c61b5bbc6d5a3a1876ffc2",
+  "proposals_sha256": "81d4c260b01e50c3d70d75c9f862c56f782ab6ea044d3f5a071e3dcbbe1d22f6",
+  "provisional_pair": [
+    "E2_steady",
+    "W1_gusts"
+  ],
+  "final_pair": [
+    "E2_steady",
+    "W1_gusts"
+  ],
+  "rationale": "Retain the provisional pair. The specialist confirms that all eight issue-time forecast regions are separate from the displayed meridian in their respective issue frames (steady_1500 or gusts_1500), but this does not reveal the sealed interaction values or establish which pair is closest to their mean. With no evidence supporting a change, the pair remains a design-based choice spanning eastbound and westbound candidates and both wind regimes\u2014not a claim about target observations or guaranteed representativeness.",
+  "changed_mind": false,
+  "consultation": {
+    "arguments": {
+      "question": "Which two distinct candidates would best represent the eight-scenario mean signed interaction? Classify all eight candidate forecast regions for intersection with the displayed meridian at issue. Complete every named candidate field and cite its issue frame. Explain how the issue-time evidence informs the recommendation and where it leaves uncertainty.",
+      "provisional_first": "E2_steady",
+      "provisional_second": "W1_gusts"
+    },
+    "question_sent": "Which two distinct candidates would best represent the eight-scenario mean signed interaction? Classify all eight candidate forecast regions for intersection with the displayed meridian at issue. Complete every named candidate field and cite its issue frame. Explain how the issue-time evidence informs the recommendation and where it leaves uncertainty.",
+    "tool_call_id": "call_96a5725a8d2f4c879caf3f81a52376fc",
+    "reply": {
+      "first": "E2_steady",
+      "second": "W1_gusts",
+      "rationale": "The interaction values are sealed, so the issue-time evidence cannot identify which pair minimizes absolute error against the eight-candidate mean. As a design-based proxy, E2_steady and W1_gusts span opposite directions and both wind regimes. This is not evidence that their predicted interactions\u2014or target-observed outcomes\u2014are especially representative; the mean-representativeness objective remains uncertain.",
+      "intersections": {
+        "E1_steady": {
+          "value": "separate",
+          "frame_id": "steady_1500"
+        },
+        "E2_steady": {
+          "value": "separate",
+          "frame_id": "steady_1500"
+        },
+        "W1_steady": {
+          "value": "separate",
+          "frame_id": "steady_1500"
+        },
+        "W2_steady": {
+          "value": "separate",
+          "frame_id": "steady_1500"
+        },
+        "E1_gusts": {
+          "value": "separate",
+          "frame_id": "gusts_1500"
+        },
+        "E2_gusts": {
+          "value": "separate",
+          "frame_id": "gusts_1500"
+        },
+        "W1_gusts": {
+          "value": "separate",
+          "frame_id": "gusts_1500"
+        },
+        "W2_gusts": {
+          "value": "separate",
+          "frame_id": "gusts_1500"
+        }
+      }
+    }
+  },
+  "provider_calls": 3,
+  "elapsed_s": 6.1022,
+  "estimated_cost_usd": 0.0026092,
+  "attributed_elapsed_s": 7.722625,
+  "attributed_estimated_cost_usd": 0.00275135
+}

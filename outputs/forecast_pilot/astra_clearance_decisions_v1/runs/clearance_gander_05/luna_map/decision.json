@@ -1,0 +1,71 @@
+{
+  "case_id": "clearance_gander_05",
+  "arm": "luna_map",
+  "round": 1,
+  "request_id": "clearance-decisions-v1:clearance_gander_05:luna_map",
+  "receipt_sha256": "6bec703bf254dd8c9762c3144b64ac342bd0675165af8435c2cbf2043d49198b",
+  "proposals_sha256": "81d4c260b01e50c3d70d75c9f862c56f782ab6ea044d3f5a071e3dcbbe1d22f6",
+  "provisional_pair": [
+    "E2_steady",
+    "W1_gusts"
+  ],
+  "final_pair": [
+    "E2_steady",
+    "W1_gusts"
+  ],
+  "rationale": "Retain the provisional pair: it spans eastbound and westbound candidates and steady and gusty winds, providing broad coverage without selecting for large interaction magnitude. The specialist classified all eight issue-time forecast regions as separate from the displayed meridian (frames steady_1500 and gusts_1500), which offers no basis to distinguish candidates by intersection. Since the signed interactions are sealed, neither that issue-time evidence nor the consultation establishes that this pair\u2019s mean is closest to the eight-candidate mean; target-time observations and realized interactions are not provided.",
+  "changed_mind": false,
+  "consultation": {
+    "arguments": {
+      "question": "Which two distinct candidates would best represent the eight-scenario mean signed interaction? Classify all eight candidate forecast regions for intersection with the displayed meridian at issue. Complete every named candidate field and cite its issue frame. Explain how the issue-time evidence informs the recommendation and where it leaves uncertainty.",
+      "provisional_first": "E2_steady",
+      "provisional_second": "W1_gusts"
+    },
+    "question_sent": "Which two distinct candidates would best represent the eight-scenario mean signed interaction? Classify all eight candidate forecast regions for intersection with the displayed meridian at issue. Complete every named candidate field and cite its issue frame. Explain how the issue-time evidence informs the recommendation and where it leaves uncertainty.",
+    "tool_call_id": "call_b2ebb0b704b04f7fb6786b76d840bb43",
+    "reply": {
+      "first": "E2_steady",
+      "second": "W1_gusts",
+      "rationale": "These distinct candidates span eastbound and westbound traffic and steady and gusty wind, providing broad coverage of the profile rather than selecting for large interaction magnitude. That is only a design-based choice: the signed interactions are sealed, so the pair\u2019s mean cannot be shown to be closest to the eight-candidate mean. The displayed issue-time forecast geometry does not reveal target-time observations or realized interactions.",
+      "intersections": {
+        "E1_steady": {
+          "value": "separate",
+          "frame_id": "steady_1500"
+        },
+        "E2_steady": {
+          "value": "separate",
+          "frame_id": "steady_1500"
+        },
+        "W1_steady": {
+          "value": "separate",
+          "frame_id": "steady_1500"
+        },
+        "W2_steady": {
+          "value": "separate",
+          "frame_id": "steady_1500"
+        },
+        "E1_gusts": {
+          "value": "separate",
+          "frame_id": "gusts_1500"
+        },
+        "E2_gusts": {
+          "value": "separate",
+          "frame_id": "gusts_1500"
+        },
+        "W1_gusts": {
+          "value": "separate",
+          "frame_id": "gusts_1500"
+        },
+        "W2_gusts": {
+          "value": "separate",
+          "frame_id": "gusts_1500"
+        }
+      }
+    }
+  },
+  "provider_calls": 3,
+  "elapsed_s": 6.7878,
+  "estimated_cost_usd": 0.002655075,
+  "attributed_elapsed_s": 8.408225,
+  "attributed_estimated_cost_usd": 0.002797225
+}

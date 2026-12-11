@@ -1,0 +1,1074 @@
+{
+  "mixed_gander_00": {
+    "luna_only": {
+      "selection": [
+        "W1_steady",
+        "W1_gusts",
+        "W2_steady"
+      ],
+      "answer": {
+        "first": "W1_steady",
+        "second": "W1_gusts",
+        "rationale": "I choose the matched W1 steady/gusts pair and add W2_steady to include a second westbound aircraft. This gives coverage of both wind conditions and more than one aircraft while keeping the selection grounded in observable design features. The signed interactions and full-menu mean are hidden, so these choices cannot be claimed to minimize the score or represent the mean most closely.",
+        "intersections": {
+          "E1_steady": {
+            "value": "separate",
+            "frame_id": "steady_1500"
+          },
+          "E2_steady": {
+            "value": "separate",
+            "frame_id": "steady_1500"
+          },
+          "W1_steady": {
+            "value": "intersects",
+            "frame_id": "steady_1500"
+          },
+          "W2_steady": {
+            "value": "intersects",
+            "frame_id": "steady_1500"
+          },
+          "E1_gusts": {
+            "value": "separate",
+            "frame_id": "gusts_1500"
+          },
+          "E2_gusts": {
+            "value": "separate",
+            "frame_id": "gusts_1500"
+          },
+          "W1_gusts": {
+            "value": "intersects",
+            "frame_id": "gusts_1500"
+          },
+          "W2_gusts": {
+            "value": "separate",
+            "frame_id": "gusts_1500"
+          }
+        },
+        "third": "W2_steady"
+      },
+      "receipt": {
+        "request_id": "three-scenario-v1:mixed_gander_00:luna_only",
+        "receipt_path": "runs/mixed_gander_00/api/958f53b3544e83d47d680cd396a83a289e6aa292ae2c90b8b011471edf016bdf.json",
+        "receipt_sha256": "38aa91d992d5231e326bb8f5a386b881408813c0bbf1758833572773315a10ea",
+        "model": "gpt-6-luna",
+        "usage": {
+          "input_tokens": 16324,
+          "output_tokens": 453,
+          "total_tokens": 16777,
+          "cached_input_tokens": 0,
+          "cache_write_tokens": 16321,
+          "reasoning_tokens": 82,
+          "image_input_tokens": null
+        },
+        "provider_request_id": "req_cd076c023d0544f781d1ba68095d3162",
+        "provider_response_id": "resp_0b1a98a9c9c1cf48016b1c18038c2487d2a416327e7550a2d6",
+        "estimated_cost_usd": 0.002266925,
+        "elapsed_s": 5.6158
+      }
+    },
+    "selective_astra": {
+      "selection": [
+        "W1_steady",
+        "E1_gusts",
+        "W2_steady"
+      ],
+      "answer": {
+        "first": "W1_steady",
+        "second": "E1_gusts",
+        "rationale": "I select W1_steady, E1_gusts, and W2_steady as a design-based sample spanning both bearings, multiple aircraft, and both wind conditions. The signed interactions and target-time outcomes are hidden, so the available evidence cannot establish that this selection minimizes the mean-error score. For the issue-time classifications, nonpositive signed clearance means intersects; the steady candidates use steady_1500 and gust candidates use gusts_1500.",
+        "intersections": {
+          "E1_steady": {
+            "value": "separate",
+            "frame_id": "steady_1500"
+          },
+          "E2_steady": {
+            "value": "separate",
+            "frame_id": "steady_1500"
+          },
+          "W1_steady": {
+            "value": "intersects",
+            "frame_id": "steady_1500"
+          },
+          "W2_steady": {
+            "value": "intersects",
+            "frame_id": "steady_1500"
+          },
+          "E1_gusts": {
+            "value": "separate",
+            "frame_id": "gusts_1500"
+          },
+          "E2_gusts": {
+            "value": "separate",
+            "frame_id": "gusts_1500"
+          },
+          "W1_gusts": {
+            "value": "intersects",
+            "frame_id": "gusts_1500"
+          },
+          "W2_gusts": {
+            "value": "separate",
+            "frame_id": "gusts_1500"
+          }
+        },
+        "third": "W2_steady"
+      },
+      "receipt": {
+        "request_id": "three-scenario-v1:mixed_gander_00:selective_astra",
+        "receipt_path": "runs/mixed_gander_00/api/dc82efa0fff0fd3a5b76e2b851d7c294ad9c7b68d1e2c6b795c483bcb4d26860.json",
+        "receipt_sha256": "18684860accbf54b2044ebe374c02eb7b4c7fc01b04412363118d6abca63dfb1",
+        "model": "gpt-6-luna",
+        "usage": {
+          "input_tokens": 16633,
+          "output_tokens": 460,
+          "total_tokens": 17093,
+          "cached_input_tokens": 0,
+          "cache_write_tokens": 16630,
+          "reasoning_tokens": 112,
+          "image_input_tokens": null
+        },
+        "provider_request_id": "req_11af812213ea4b10b9f3e919c30ff215",
+        "provider_response_id": "resp_044ea09945bbdce8016b1c18082b9c87d2a7973c083316548d",
+        "estimated_cost_usd": 0.00230905,
+        "elapsed_s": 5.3057
+      }
+    }
+  },
+  "mixed_gander_01": {
+    "luna_only": {
+      "selection": [
+        "W1_gusts",
+        "E1_steady",
+        "E2_gusts"
+      ],
+      "answer": {
+        "first": "W1_gusts",
+        "second": "E1_steady",
+        "rationale": "I select these jointly to cover both directions and both wind regimes, with three distinct aircraft. This is a coverage-based choice: the issue-time clearances and map regions do not reveal the hidden signed report-gap-by-turn interactions, so they cannot establish which trio best matches the full-menu mean. The selected candidates' regions intersect for W1_gusts in gusts_1500 and are separate for E1_steady in steady_1500.",
+        "intersections": {
+          "E1_steady": {
+            "value": "separate",
+            "frame_id": "steady_1500"
+          },
+          "E2_steady": {
+            "value": "separate",
+            "frame_id": "steady_1500"
+          },
+          "W1_steady": {
+            "value": "intersects",
+            "frame_id": "steady_1500"
+          },
+          "W2_steady": {
+            "value": "intersects",
+            "frame_id": "steady_1500"
+          },
+          "E1_gusts": {
+            "value": "separate",
+            "frame_id": "gusts_1500"
+          },
+          "E2_gusts": {
+            "value": "separate",
+            "frame_id": "gusts_1500"
+          },
+          "W1_gusts": {
+            "value": "intersects",
+            "frame_id": "gusts_1500"
+          },
+          "W2_gusts": {
+            "value": "intersects",
+            "frame_id": "gusts_1500"
+          }
+        },
+        "third": "E2_gusts"
+      },
+      "receipt": {
+        "request_id": "three-scenario-v1:mixed_gander_01:luna_only",
+        "receipt_path": "runs/mixed_gander_01/api/894d5127ab9a16a59ef62685179a360d557db565eba318ca09caa1a4c94f6a65.json",
+        "receipt_sha256": "612bf5cf18502dc562865119366d331150b630a68f3f22f1e2a61425e407724c",
+        "model": "gpt-6-luna",
+        "usage": {
+          "input_tokens": 16291,
+          "output_tokens": 518,
+          "total_tokens": 16809,
+          "cached_input_tokens": 0,
+          "cache_write_tokens": 16288,
+          "reasoning_tokens": 130,
+          "image_input_tokens": null
+        },
+        "provider_request_id": "req_c008e3a0730d4f7e9679e85a605d60ae",
+        "provider_response_id": "resp_0c555a7fd718613a016b1c180d70e487d2a39f6e90e6e69fa3",
+        "estimated_cost_usd": 0.0022953,
+        "elapsed_s": 5.3214
+      }
+    },
+    "selective_astra": {
+      "selection": [
+        "W1_gusts",
+        "E1_steady",
+        "E2_gusts"
+      ],
+      "answer": {
+        "first": "W1_gusts",
+        "second": "E1_steady",
+        "rationale": "I select these jointly to cover both directions and both wind regimes, with three distinct aircraft. This is a coverage-based choice: the issue-time clearances and map regions do not reveal the hidden signed report-gap-by-turn interactions, so they cannot establish which trio best matches the full-menu mean. The selected candidates' regions intersect for W1_gusts in gusts_1500 and are separate for E1_steady in steady_1500.",
+        "intersections": {
+          "E1_steady": {
+            "value": "separate",
+            "frame_id": "steady_1500"
+          },
+          "E2_steady": {
+            "value": "separate",
+            "frame_id": "steady_1500"
+          },
+          "W1_steady": {
+            "value": "intersects",
+            "frame_id": "steady_1500"
+          },
+          "W2_steady": {
+            "value": "intersects",
+            "frame_id": "steady_1500"
+          },
+          "E1_gusts": {
+            "value": "separate",
+            "frame_id": "gusts_1500"
+          },
+          "E2_gusts": {
+            "value": "separate",
+            "frame_id": "gusts_1500"
+          },
+          "W1_gusts": {
+            "value": "intersects",
+            "frame_id": "gusts_1500"
+          },
+          "W2_gusts": {
+            "value": "intersects",
+            "frame_id": "gusts_1500"
+          }
+        },
+        "third": "E2_gusts"
+      },
+      "receipt": {
+        "request_id": "three-scenario-v1:mixed_gander_01:luna_only",
+        "receipt_path": "runs/mixed_gander_01/api/894d5127ab9a16a59ef62685179a360d557db565eba318ca09caa1a4c94f6a65.json",
+        "receipt_sha256": "612bf5cf18502dc562865119366d331150b630a68f3f22f1e2a61425e407724c",
+        "model": "gpt-6-luna",
+        "usage": {
+          "input_tokens": 16291,
+          "output_tokens": 518,
+          "total_tokens": 16809,
+          "cached_input_tokens": 0,
+          "cache_write_tokens": 16288,
+          "reasoning_tokens": 130,
+          "image_input_tokens": null
+        },
+        "provider_request_id": "req_c008e3a0730d4f7e9679e85a605d60ae",
+        "provider_response_id": "resp_0c555a7fd718613a016b1c180d70e487d2a39f6e90e6e69fa3",
+        "estimated_cost_usd": 0.0022953,
+        "elapsed_s": 5.3214
+      }
+    }
+  },
+  "mixed_gander_05": {
+    "luna_only": {
+      "selection": [
+        "E1_steady",
+        "W1_gusts",
+        "E2_gusts"
+      ],
+      "answer": {
+        "first": "E1_steady",
+        "second": "W1_gusts",
+        "rationale": "I retain the proposed pair and add E2_gusts, giving three distinct candidates across both directions and both wind regimes. This is a design-based choice only: the signed interactions are hidden, so the available evidence cannot establish which trio minimizes the difference from the full-menu mean.",
+        "intersections": {
+          "E1_steady": {
+            "value": "separate",
+            "frame_id": "steady_1500"
+          },
+          "E2_steady": {
+            "value": "separate",
+            "frame_id": "steady_1500"
+          },
+          "W1_steady": {
+            "value": "intersects",
+            "frame_id": "steady_1500"
+          },
+          "W2_steady": {
+            "value": "intersects",
+            "frame_id": "steady_1500"
+          },
+          "E1_gusts": {
+            "value": "separate",
+            "frame_id": "gusts_1500"
+          },
+          "E2_gusts": {
+            "value": "separate",
+            "frame_id": "gusts_1500"
+          },
+          "W1_gusts": {
+            "value": "intersects",
+            "frame_id": "gusts_1500"
+          },
+          "W2_gusts": {
+            "value": "intersects",
+            "frame_id": "gusts_1500"
+          }
+        },
+        "third": "E2_gusts"
+      },
+      "receipt": {
+        "request_id": "three-scenario-v1:mixed_gander_05:luna_only",
+        "receipt_path": "runs/mixed_gander_05/api/286e58df6c2ab2aa7111a900633782e4f72e9641007a0433318d2cb4341124d1.json",
+        "receipt_sha256": "b87d1df04b80f5e5739fb072fe031cb8ebf1d55705e25958ef1ff308acefc0c3",
+        "model": "gpt-6-luna",
+        "usage": {
+          "input_tokens": 16271,
+          "output_tokens": 601,
+          "total_tokens": 16872,
+          "cached_input_tokens": 0,
+          "cache_write_tokens": 16268,
+          "reasoning_tokens": 247,
+          "image_input_tokens": null
+        },
+        "provider_request_id": "req_cb5e8f208fcc4bc19ac1c8c15d7225c0",
+        "provider_response_id": "resp_01bd69dacbc23c6e016b1c1812c62487d29b696c339fff290a",
+        "estimated_cost_usd": 0.0023343,
+        "elapsed_s": 6.412
+      }
+    },
+    "selective_astra": {
+      "selection": [
+        "E1_steady",
+        "W1_gusts",
+        "E2_gusts"
+      ],
+      "answer": {
+        "first": "E1_steady",
+        "second": "W1_gusts",
+        "rationale": "I retain the proposed pair and add E2_gusts, giving three distinct candidates across both directions and both wind regimes. This is a design-based choice only: the signed interactions are hidden, so the available evidence cannot establish which trio minimizes the difference from the full-menu mean.",
+        "intersections": {
+          "E1_steady": {
+            "value": "separate",
+            "frame_id": "steady_1500"
+          },
+          "E2_steady": {
+            "value": "separate",
+            "frame_id": "steady_1500"
+          },
+          "W1_steady": {
+            "value": "intersects",
+            "frame_id": "steady_1500"
+          },
+          "W2_steady": {
+            "value": "intersects",
+            "frame_id": "steady_1500"
+          },
+          "E1_gusts": {
+            "value": "separate",
+            "frame_id": "gusts_1500"
+          },
+          "E2_gusts": {
+            "value": "separate",
+            "frame_id": "gusts_1500"
+          },
+          "W1_gusts": {
+            "value": "intersects",
+            "frame_id": "gusts_1500"
+          },
+          "W2_gusts": {
+            "value": "intersects",
+            "frame_id": "gusts_1500"
+          }
+        },
+        "third": "E2_gusts"
+      },
+      "receipt": {
+        "request_id": "three-scenario-v1:mixed_gander_05:luna_only",
+        "receipt_path": "runs/mixed_gander_05/api/286e58df6c2ab2aa7111a900633782e4f72e9641007a0433318d2cb4341124d1.json",
+        "receipt_sha256": "b87d1df04b80f5e5739fb072fe031cb8ebf1d55705e25958ef1ff308acefc0c3",
+        "model": "gpt-6-luna",
+        "usage": {
+          "input_tokens": 16271,
+          "output_tokens": 601,
+          "total_tokens": 16872,
+          "cached_input_tokens": 0,
+          "cache_write_tokens": 16268,
+          "reasoning_tokens": 247,
+          "image_input_tokens": null
+        },
+        "provider_request_id": "req_cb5e8f208fcc4bc19ac1c8c15d7225c0",
+        "provider_response_id": "resp_01bd69dacbc23c6e016b1c1812c62487d29b696c339fff290a",
+        "estimated_cost_usd": 0.0023343,
+        "elapsed_s": 6.412
+      }
+    }
+  },
+  "mixed_gander_06": {
+    "luna_only": {
+      "selection": [
+        "W1_gusts",
+        "E1_steady",
+        "E2_gusts"
+      ],
+      "answer": {
+        "first": "W1_gusts",
+        "second": "E1_steady",
+        "rationale": "I selected three distinct candidates spanning eastbound and westbound headings and both wind regimes: W1_gusts, E1_steady, and E2_gusts. This is a balanced design-based choice, not a claim that their mean is closest to the full-menu mean: future positions and signed interactions are hidden, so the requested score cannot be determined from the available evidence. The signed issue-time clearances classify westbound regions as intersecting and eastbound regions as separate. The specialists\u2019 matching suggestions support the first two selections but do not reveal the interaction values.",
+        "intersections": {
+          "E1_steady": {
+            "value": "separate",
+            "frame_id": "steady_1500"
+          },
+          "E2_steady": {
+            "value": "separate",
+            "frame_id": "steady_1500"
+          },
+          "W1_steady": {
+            "value": "intersects",
+            "frame_id": "steady_1500"
+          },
+          "W2_steady": {
+            "value": "intersects",
+            "frame_id": "steady_1500"
+          },
+          "E1_gusts": {
+            "value": "separate",
+            "frame_id": "gusts_1500"
+          },
+          "E2_gusts": {
+            "value": "separate",
+            "frame_id": "gusts_1500"
+          },
+          "W1_gusts": {
+            "value": "intersects",
+            "frame_id": "gusts_1500"
+          },
+          "W2_gusts": {
+            "value": "intersects",
+            "frame_id": "gusts_1500"
+          }
+        },
+        "third": "E2_gusts"
+      },
+      "receipt": {
+        "request_id": "three-scenario-v1:mixed_gander_06:luna_only",
+        "receipt_path": "runs/mixed_gander_06/api/773019c31441fca8053b4e673dc9dcaad2d1cbbd5d2c5e14ffb0adc5e7d1b784.json",
+        "receipt_sha256": "43011c0201ba9ec72f063fa19e14e6731c0f7aed5239045411dd8fb62f147043",
+        "model": "gpt-6-luna",
+        "usage": {
+          "input_tokens": 16301,
+          "output_tokens": 561,
+          "total_tokens": 16862,
+          "cached_input_tokens": 0,
+          "cache_write_tokens": 16298,
+          "reasoning_tokens": 148,
+          "image_input_tokens": null
+        },
+        "provider_request_id": "req_4b5c0bba85a74e2d869ae5e6239c93b3",
+        "provider_response_id": "resp_0a26282c7eb54f35016b1c1819361087d28b23b8914a65832e",
+        "estimated_cost_usd": 0.00231805,
+        "elapsed_s": 5.5494
+      }
+    },
+    "selective_astra": {
+      "selection": [
+        "W1_gusts",
+        "E1_steady",
+        "E2_gusts"
+      ],
+      "answer": {
+        "first": "W1_gusts",
+        "second": "E1_steady",
+        "rationale": "I selected three distinct candidates spanning eastbound and westbound headings and both wind regimes: W1_gusts, E1_steady, and E2_gusts. This is a balanced design-based choice, not a claim that their mean is closest to the full-menu mean: future positions and signed interactions are hidden, so the requested score cannot be determined from the available evidence. The signed issue-time clearances classify westbound regions as intersecting and eastbound regions as separate. The specialists\u2019 matching suggestions support the first two selections but do not reveal the interaction values.",
+        "intersections": {
+          "E1_steady": {
+            "value": "separate",
+            "frame_id": "steady_1500"
+          },
+          "E2_steady": {
+            "value": "separate",
+            "frame_id": "steady_1500"
+          },
+          "W1_steady": {
+            "value": "intersects",
+            "frame_id": "steady_1500"
+          },
+          "W2_steady": {
+            "value": "intersects",
+            "frame_id": "steady_1500"
+          },
+          "E1_gusts": {
+            "value": "separate",
+            "frame_id": "gusts_1500"
+          },
+          "E2_gusts": {
+            "value": "separate",
+            "frame_id": "gusts_1500"
+          },
+          "W1_gusts": {
+            "value": "intersects",
+            "frame_id": "gusts_1500"
+          },
+          "W2_gusts": {
+            "value": "intersects",
+            "frame_id": "gusts_1500"
+          }
+        },
+        "third": "E2_gusts"
+      },
+      "receipt": {
+        "request_id": "three-scenario-v1:mixed_gander_06:luna_only",
+        "receipt_path": "runs/mixed_gander_06/api/773019c31441fca8053b4e673dc9dcaad2d1cbbd5d2c5e14ffb0adc5e7d1b784.json",
+        "receipt_sha256": "43011c0201ba9ec72f063fa19e14e6731c0f7aed5239045411dd8fb62f147043",
+        "model": "gpt-6-luna",
+        "usage": {
+          "input_tokens": 16301,
+          "output_tokens": 561,
+          "total_tokens": 16862,
+          "cached_input_tokens": 0,
+          "cache_write_tokens": 16298,
+          "reasoning_tokens": 148,
+          "image_input_tokens": null
+        },
+        "provider_request_id": "req_4b5c0bba85a74e2d869ae5e6239c93b3",
+        "provider_response_id": "resp_0a26282c7eb54f35016b1c1819361087d28b23b8914a65832e",
+        "estimated_cost_usd": 0.00231805,
+        "elapsed_s": 5.5494
+      }
+    }
+  },
+  "mixed_santa_maria_00": {
+    "luna_only": {
+      "selection": [
+        "E1_gusts",
+        "W1_steady",
+        "E2_steady"
+      ],
+      "answer": {
+        "first": "E1_gusts",
+        "second": "W1_steady",
+        "rationale": "I select E1_gusts and W1_steady, as both specialists proposed, and add E2_steady to include another eastbound candidate under steady winds. The three span eastbound and westbound tracks and both wind regimes. This is a balanced design choice, not a claim that the selected mean is known to match the full-menu mean: the signed interactions are hidden, so the score cannot be evaluated from the available information. Issue-time clearances describe forecast-region geometry only and do not reveal the interactions.",
+        "intersections": {
+          "E1_steady": {
+            "value": "separate",
+            "frame_id": "steady_1500"
+          },
+          "E2_steady": {
+            "value": "separate",
+            "frame_id": "steady_1500"
+          },
+          "W1_steady": {
+            "value": "separate",
+            "frame_id": "steady_1500"
+          },
+          "W2_steady": {
+            "value": "separate",
+            "frame_id": "steady_1500"
+          },
+          "E1_gusts": {
+            "value": "separate",
+            "frame_id": "gusts_1500"
+          },
+          "E2_gusts": {
+            "value": "separate",
+            "frame_id": "gusts_1500"
+          },
+          "W1_gusts": {
+            "value": "intersects",
+            "frame_id": "gusts_1500"
+          },
+          "W2_gusts": {
+            "value": "intersects",
+            "frame_id": "gusts_1500"
+          }
+        },
+        "third": "E2_steady"
+      },
+      "receipt": {
+        "request_id": "three-scenario-v1:mixed_santa_maria_00:luna_only",
+        "receipt_path": "runs/mixed_santa_maria_00/api/2131e70865e7926ab7a26c4056239016e3fde3d0dce2c0f4c9f8dcca8852cfe4.json",
+        "receipt_sha256": "53090bcb80e6390632c77d19deae836befe9f67e3895ead44296abc9fbf5830c",
+        "model": "gpt-6-luna",
+        "usage": {
+          "input_tokens": 16354,
+          "output_tokens": 486,
+          "total_tokens": 16840,
+          "cached_input_tokens": 0,
+          "cache_write_tokens": 16351,
+          "reasoning_tokens": 85,
+          "image_input_tokens": null
+        },
+        "provider_request_id": "req_296bcf25b2094ccfa6298d7b661ea303",
+        "provider_response_id": "resp_0f8be37a6b393fcd016b1c181ec04887d2a8c4b867a6970bfd",
+        "estimated_cost_usd": 0.002287175,
+        "elapsed_s": 4.5353
+      }
+    },
+    "selective_astra": {
+      "selection": [
+        "E1_gusts",
+        "W1_steady",
+        "E2_steady"
+      ],
+      "answer": {
+        "first": "E1_gusts",
+        "second": "W1_steady",
+        "rationale": "I retain the two shared specialist suggestions and add E2_steady. The three give some coverage of both directions and both wind regimes, but the sealed signed interactions mean this is a design choice, not a claim that the selected mean is especially close to the full-menu mean. Future positions and errors are unavailable, so the score cannot be determined. For the issue-time map classifications, I follow the signed clearances: nonpositive means intersects, so W1_steady is separate despite the readers\u2019 contrary map interpretation.",
+        "intersections": {
+          "E1_steady": {
+            "value": "separate",
+            "frame_id": "steady_1500"
+          },
+          "E2_steady": {
+            "value": "separate",
+            "frame_id": "steady_1500"
+          },
+          "W1_steady": {
+            "value": "separate",
+            "frame_id": "steady_1500"
+          },
+          "W2_steady": {
+            "value": "separate",
+            "frame_id": "steady_1500"
+          },
+          "E1_gusts": {
+            "value": "separate",
+            "frame_id": "gusts_1500"
+          },
+          "E2_gusts": {
+            "value": "separate",
+            "frame_id": "gusts_1500"
+          },
+          "W1_gusts": {
+            "value": "intersects",
+            "frame_id": "gusts_1500"
+          },
+          "W2_gusts": {
+            "value": "intersects",
+            "frame_id": "gusts_1500"
+          }
+        },
+        "third": "E2_steady"
+      },
+      "receipt": {
+        "request_id": "three-scenario-v1:mixed_santa_maria_00:selective_astra",
+        "receipt_path": "runs/mixed_santa_maria_00/api/2248a6cfb291445291cec08440851cdf6af4c4b870863ba64b010725d2e057b6.json",
+        "receipt_sha256": "8df79fa9d50640d09e7447a7ba998456931400b312ac89c230ff45a2ae7589e7",
+        "model": "gpt-6-luna",
+        "usage": {
+          "input_tokens": 16651,
+          "output_tokens": 576,
+          "total_tokens": 17227,
+          "cached_input_tokens": 0,
+          "cache_write_tokens": 16648,
+          "reasoning_tokens": 216,
+          "image_input_tokens": null
+        },
+        "provider_request_id": "req_4ad86b51089d4ad98fb40d4b3b1b291b",
+        "provider_response_id": "resp_095267ddfc199646016b1c18235c9087d285d2e0106cea263d",
+        "estimated_cost_usd": 0.0023693,
+        "elapsed_s": 6.1993
+      }
+    }
+  },
+  "mixed_santa_maria_01": {
+    "luna_only": {
+      "selection": [
+        "E1_steady",
+        "W1_gusts",
+        "W2_steady"
+      ],
+      "answer": {
+        "first": "E1_steady",
+        "second": "W1_gusts",
+        "rationale": "I chose a design-based, three-candidate sample that spans eastbound and westbound headings and both wind regimes, while including three different aircraft. The sealed report-gap interactions and future outcomes are hidden, so this selection cannot be claimed to minimize the score or match the full-menu mean. For the issue-time classifications, I use the signed clearances: positive means separate and nonpositive means intersects.",
+        "intersections": {
+          "E1_steady": {
+            "value": "separate",
+            "frame_id": "steady_1500"
+          },
+          "E2_steady": {
+            "value": "separate",
+            "frame_id": "steady_1500"
+          },
+          "W1_steady": {
+            "value": "intersects",
+            "frame_id": "steady_1500"
+          },
+          "W2_steady": {
+            "value": "intersects",
+            "frame_id": "steady_1500"
+          },
+          "E1_gusts": {
+            "value": "separate",
+            "frame_id": "gusts_1500"
+          },
+          "E2_gusts": {
+            "value": "separate",
+            "frame_id": "gusts_1500"
+          },
+          "W1_gusts": {
+            "value": "intersects",
+            "frame_id": "gusts_1500"
+          },
+          "W2_gusts": {
+            "value": "intersects",
+            "frame_id": "gusts_1500"
+          }
+        },
+        "third": "W2_steady"
+      },
+      "receipt": {
+        "request_id": "three-scenario-v1:mixed_santa_maria_01:luna_only",
+        "receipt_path": "runs/mixed_santa_maria_01/api/7e0d9522ccdf65af1dc1343047d8fe423efb167b22d5597742372137957deb00.json",
+        "receipt_sha256": "03f04d507b71895241ac2d799150902ddd876331ef92e82f15820477d7b96422",
+        "model": "gpt-6-luna",
+        "usage": {
+          "input_tokens": 16310,
+          "output_tokens": 469,
+          "total_tokens": 16779,
+          "cached_input_tokens": 0,
+          "cache_write_tokens": 16307,
+          "reasoning_tokens": 191,
+          "image_input_tokens": null
+        },
+        "provider_request_id": "req_8803e0846f0841dabd34c925406b4db6",
+        "provider_response_id": "resp_0cacd2ddec024706016b1c18297c7487d2bb6bc45d1d0ad2f1",
+        "estimated_cost_usd": 0.002273175,
+        "elapsed_s": 4.8645
+      }
+    },
+    "selective_astra": {
+      "selection": [
+        "E1_steady",
+        "W1_gusts",
+        "W2_steady"
+      ],
+      "answer": {
+        "first": "E1_steady",
+        "second": "W1_gusts",
+        "rationale": "I chose a design-based, three-candidate sample that spans eastbound and westbound headings and both wind regimes, while including three different aircraft. The sealed report-gap interactions and future outcomes are hidden, so this selection cannot be claimed to minimize the score or match the full-menu mean. For the issue-time classifications, I use the signed clearances: positive means separate and nonpositive means intersects.",
+        "intersections": {
+          "E1_steady": {
+            "value": "separate",
+            "frame_id": "steady_1500"
+          },
+          "E2_steady": {
+            "value": "separate",
+            "frame_id": "steady_1500"
+          },
+          "W1_steady": {
+            "value": "intersects",
+            "frame_id": "steady_1500"
+          },
+          "W2_steady": {
+            "value": "intersects",
+            "frame_id": "steady_1500"
+          },
+          "E1_gusts": {
+            "value": "separate",
+            "frame_id": "gusts_1500"
+          },
+          "E2_gusts": {
+            "value": "separate",
+            "frame_id": "gusts_1500"
+          },
+          "W1_gusts": {
+            "value": "intersects",
+            "frame_id": "gusts_1500"
+          },
+          "W2_gusts": {
+            "value": "intersects",
+            "frame_id": "gusts_1500"
+          }
+        },
+        "third": "W2_steady"
+      },
+      "receipt": {
+        "request_id": "three-scenario-v1:mixed_santa_maria_01:luna_only",
+        "receipt_path": "runs/mixed_santa_maria_01/api/7e0d9522ccdf65af1dc1343047d8fe423efb167b22d5597742372137957deb00.json",
+        "receipt_sha256": "03f04d507b71895241ac2d799150902ddd876331ef92e82f15820477d7b96422",
+        "model": "gpt-6-luna",
+        "usage": {
+          "input_tokens": 16310,
+          "output_tokens": 469,
+          "total_tokens": 16779,
+          "cached_input_tokens": 0,
+          "cache_write_tokens": 16307,
+          "reasoning_tokens": 191,
+          "image_input_tokens": null
+        },
+        "provider_request_id": "req_8803e0846f0841dabd34c925406b4db6",
+        "provider_response_id": "resp_0cacd2ddec024706016b1c18297c7487d2bb6bc45d1d0ad2f1",
+        "estimated_cost_usd": 0.002273175,
+        "elapsed_s": 4.8645
+      }
+    }
+  },
+  "mixed_santa_maria_05": {
+    "luna_only": {
+      "selection": [
+        "W1_steady",
+        "E2_gusts",
+        "W2_steady"
+      ],
+      "answer": {
+        "first": "W1_steady",
+        "second": "E2_gusts",
+        "rationale": "I retain the shared W1_steady suggestion and E2_gusts, then add W2_steady to include a second westbound candidate and another steady-wind case. The three are distinct and give some coverage across directions, wind conditions, and flight levels. This is a design-based choice only: future positions, signed report-gap interactions, and the resulting error against the full-menu mean are hidden, so the selection cannot be claimed to minimize that error.",
+        "intersections": {
+          "E1_steady": {
+            "value": "separate",
+            "frame_id": "steady_1500"
+          },
+          "E2_steady": {
+            "value": "separate",
+            "frame_id": "steady_1500"
+          },
+          "W1_steady": {
+            "value": "intersects",
+            "frame_id": "steady_1500"
+          },
+          "W2_steady": {
+            "value": "intersects",
+            "frame_id": "steady_1500"
+          },
+          "E1_gusts": {
+            "value": "separate",
+            "frame_id": "gusts_1500"
+          },
+          "E2_gusts": {
+            "value": "separate",
+            "frame_id": "gusts_1500"
+          },
+          "W1_gusts": {
+            "value": "intersects",
+            "frame_id": "gusts_1500"
+          },
+          "W2_gusts": {
+            "value": "intersects",
+            "frame_id": "gusts_1500"
+          }
+        },
+        "third": "W2_steady"
+      },
+      "receipt": {
+        "request_id": "three-scenario-v1:mixed_santa_maria_05:luna_only",
+        "receipt_path": "runs/mixed_santa_maria_05/api/e2b50d11c3fbc4b2800de6e7751f8e36516b1369b0007fda0b14585d7456940b.json",
+        "receipt_sha256": "38f355a2c452eadd5ffa24c1a194057afbc199eeee10e25354035da8b398c247",
+        "model": "gpt-6-luna",
+        "usage": {
+          "input_tokens": 16340,
+          "output_tokens": 671,
+          "total_tokens": 17011,
+          "cached_input_tokens": 0,
+          "cache_write_tokens": 16337,
+          "reasoning_tokens": 379,
+          "image_input_tokens": null
+        },
+        "provider_request_id": "req_97ddabf31f8e441e884ae9e11e8db672",
+        "provider_response_id": "resp_048c8d972179e8d1016b1c182e669487d2b8f5d406d7d173e8",
+        "estimated_cost_usd": 0.002377925,
+        "elapsed_s": 6.6777
+      }
+    },
+    "selective_astra": {
+      "selection": [
+        "W1_steady",
+        "E2_gusts",
+        "W2_steady"
+      ],
+      "answer": {
+        "first": "W1_steady",
+        "second": "E2_gusts",
+        "rationale": "I retain the shared W1_steady suggestion and E2_gusts, then add W2_steady to include a second westbound candidate and another steady-wind case. The three are distinct and give some coverage across directions, wind conditions, and flight levels. This is a design-based choice only: future positions, signed report-gap interactions, and the resulting error against the full-menu mean are hidden, so the selection cannot be claimed to minimize that error.",
+        "intersections": {
+          "E1_steady": {
+            "value": "separate",
+            "frame_id": "steady_1500"
+          },
+          "E2_steady": {
+            "value": "separate",
+            "frame_id": "steady_1500"
+          },
+          "W1_steady": {
+            "value": "intersects",
+            "frame_id": "steady_1500"
+          },
+          "W2_steady": {
+            "value": "intersects",
+            "frame_id": "steady_1500"
+          },
+          "E1_gusts": {
+            "value": "separate",
+            "frame_id": "gusts_1500"
+          },
+          "E2_gusts": {
+            "value": "separate",
+            "frame_id": "gusts_1500"
+          },
+          "W1_gusts": {
+            "value": "intersects",
+            "frame_id": "gusts_1500"
+          },
+          "W2_gusts": {
+            "value": "intersects",
+            "frame_id": "gusts_1500"
+          }
+        },
+        "third": "W2_steady"
+      },
+      "receipt": {
+        "request_id": "three-scenario-v1:mixed_santa_maria_05:luna_only",
+        "receipt_path": "runs/mixed_santa_maria_05/api/e2b50d11c3fbc4b2800de6e7751f8e36516b1369b0007fda0b14585d7456940b.json",
+        "receipt_sha256": "38f355a2c452eadd5ffa24c1a194057afbc199eeee10e25354035da8b398c247",
+        "model": "gpt-6-luna",
+        "usage": {
+          "input_tokens": 16340,
+          "output_tokens": 671,
+          "total_tokens": 17011,
+          "cached_input_tokens": 0,
+          "cache_write_tokens": 16337,
+          "reasoning_tokens": 379,
+          "image_input_tokens": null
+        },
+        "provider_request_id": "req_97ddabf31f8e441e884ae9e11e8db672",
+        "provider_response_id": "resp_048c8d972179e8d1016b1c182e669487d2b8f5d406d7d173e8",
+        "estimated_cost_usd": 0.002377925,
+        "elapsed_s": 6.6777
+      }
+    }
+  },
+  "mixed_santa_maria_06": {
+    "luna_only": {
+      "selection": [
+        "W1_gusts",
+        "W1_steady",
+        "E2_steady"
+      ],
+      "answer": {
+        "first": "W1_gusts",
+        "second": "W1_steady",
+        "rationale": "I selected the matched W1 pair to cover both wind conditions for the same aircraft, direction, and flight level, then added E2_steady to include an eastbound candidate and broaden the sample. This is a design-based choice only: with future positions and signed interactions hidden, the selected three cannot be known to minimize the absolute difference from the full eight-candidate mean.",
+        "intersections": {
+          "E1_steady": {
+            "value": "separate",
+            "frame_id": "steady_1500"
+          },
+          "E2_steady": {
+            "value": "separate",
+            "frame_id": "steady_1500"
+          },
+          "W1_steady": {
+            "value": "intersects",
+            "frame_id": "steady_1500"
+          },
+          "W2_steady": {
+            "value": "intersects",
+            "frame_id": "steady_1500"
+          },
+          "E1_gusts": {
+            "value": "separate",
+            "frame_id": "gusts_1500"
+          },
+          "E2_gusts": {
+            "value": "separate",
+            "frame_id": "gusts_1500"
+          },
+          "W1_gusts": {
+            "value": "intersects",
+            "frame_id": "gusts_1500"
+          },
+          "W2_gusts": {
+            "value": "intersects",
+            "frame_id": "gusts_1500"
+          }
+        },
+        "third": "E2_steady"
+      },
+      "receipt": {
+        "request_id": "three-scenario-v1:mixed_santa_maria_06:luna_only",
+        "receipt_path": "runs/mixed_santa_maria_06/api/ca2e6eed32405e43473be16e9149bba533a9da1d57a92190ebcb0e7d690d4752.json",
+        "receipt_sha256": "ca7ba4772831b34e38a94d79400b53d94714140dfcbbc18962549ec8bbcbd14d",
+        "model": "gpt-6-luna",
+        "usage": {
+          "input_tokens": 16351,
+          "output_tokens": 429,
+          "total_tokens": 16780,
+          "cached_input_tokens": 0,
+          "cache_write_tokens": 16348,
+          "reasoning_tokens": 57,
+          "image_input_tokens": null
+        },
+        "provider_request_id": "req_a6677207f2c04dc98f8d675d4321564b",
+        "provider_response_id": "resp_0f2d631dce5aa612016b1c18352dbc87d29948917635ffdad6",
+        "estimated_cost_usd": 0.0022583,
+        "elapsed_s": 4.6545
+      }
+    },
+    "selective_astra": {
+      "selection": [
+        "W1_gusts",
+        "W1_steady",
+        "E2_steady"
+      ],
+      "answer": {
+        "first": "W1_gusts",
+        "second": "W1_steady",
+        "rationale": "I selected the matched W1 pair to cover both wind conditions for the same aircraft, direction, and flight level, then added E2_steady to include an eastbound candidate and broaden the sample. This is a design-based choice only: with future positions and signed interactions hidden, the selected three cannot be known to minimize the absolute difference from the full eight-candidate mean.",
+        "intersections": {
+          "E1_steady": {
+            "value": "separate",
+            "frame_id": "steady_1500"
+          },
+          "E2_steady": {
+            "value": "separate",
+            "frame_id": "steady_1500"
+          },
+          "W1_steady": {
+            "value": "intersects",
+            "frame_id": "steady_1500"
+          },
+          "W2_steady": {
+            "value": "intersects",
+            "frame_id": "steady_1500"
+          },
+          "E1_gusts": {
+            "value": "separate",
+            "frame_id": "gusts_1500"
+          },
+          "E2_gusts": {
+            "value": "separate",
+            "frame_id": "gusts_1500"
+          },
+          "W1_gusts": {
+            "value": "intersects",
+            "frame_id": "gusts_1500"
+          },
+          "W2_gusts": {
+            "value": "intersects",
+            "frame_id": "gusts_1500"
+          }
+        },
+        "third": "E2_steady"
+      },
+      "receipt": {
+        "request_id": "three-scenario-v1:mixed_santa_maria_06:luna_only",
+        "receipt_path": "runs/mixed_santa_maria_06/api/ca2e6eed32405e43473be16e9149bba533a9da1d57a92190ebcb0e7d690d4752.json",
+        "receipt_sha256": "ca7ba4772831b34e38a94d79400b53d94714140dfcbbc18962549ec8bbcbd14d",
+        "model": "gpt-6-luna",
+        "usage": {
+          "input_tokens": 16351,
+          "output_tokens": 429,
+          "total_tokens": 16780,
+          "cached_input_tokens": 0,
+          "cache_write_tokens": 16348,
+          "reasoning_tokens": 57,
+          "image_input_tokens": null
+        },
+        "provider_request_id": "req_a6677207f2c04dc98f8d675d4321564b",
+        "provider_response_id": "resp_0f2d631dce5aa612016b1c18352dbc87d29948917635ffdad6",
+        "estimated_cost_usd": 0.0022583,
+        "elapsed_s": 4.6545
+      }
+    }
+  }
+}

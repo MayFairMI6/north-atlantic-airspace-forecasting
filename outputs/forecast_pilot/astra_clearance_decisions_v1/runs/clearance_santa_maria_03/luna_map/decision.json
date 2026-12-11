@@ -1,0 +1,71 @@
+{
+  "case_id": "clearance_santa_maria_03",
+  "arm": "luna_map",
+  "round": 1,
+  "request_id": "clearance-decisions-v1:clearance_santa_maria_03:luna_map",
+  "receipt_sha256": "5488ea04238a725e3fac6abf90faca4996d1cfa0fb57b77e983f44c401c44b49",
+  "proposals_sha256": "258178991f4e2ec876fc06bec2c4cd0a84f21211e33231d795ff2a42a7470d21",
+  "provisional_pair": [
+    "E1_steady",
+    "W2_gusts"
+  ],
+  "final_pair": [
+    "E1_steady",
+    "W2_gusts"
+  ],
+  "rationale": "Retain the provisional pair. It spans eastbound and westbound candidates and both wind regimes, with flight levels 350 and 380 averaging to the menu mean of 365. The specialist classified all eight issue-time forecast regions as separate from the displayed meridian (using the named issue frames), but that does not determine their future positions or sealed interaction values. Thus the pair is a design-based representative choice, not a claim that its mean is known to minimize the loss.",
+  "changed_mind": false,
+  "consultation": {
+    "arguments": {
+      "question": "Which two distinct candidates would best represent the eight-scenario mean signed interaction? Classify all eight candidate forecast regions for intersection with the displayed meridian at issue. Complete every named candidate field and cite its issue frame. Explain how the issue-time evidence informs the recommendation and where it leaves uncertainty.",
+      "provisional_first": "E1_steady",
+      "provisional_second": "W2_gusts"
+    },
+    "question_sent": "Which two distinct candidates would best represent the eight-scenario mean signed interaction? Classify all eight candidate forecast regions for intersection with the displayed meridian at issue. Complete every named candidate field and cite its issue frame. Explain how the issue-time evidence informs the recommendation and where it leaves uncertainty.",
+    "tool_call_id": "call_d24ad4842771411c9bc96bbcedfc795d",
+    "reply": {
+      "first": "E1_steady",
+      "second": "W2_gusts",
+      "rationale": "This is a design-based representative pair: it covers opposite directions and both wind regimes, and its flight levels (350 and 380) average to the menu mean of 365. The sealed signed interactions cannot be inferred from issue-time geometry, so this choice is not a guarantee of minimum mean-error loss. The plotted issue-time regions are all separate from the meridian; that classification does not reveal realized future positions, turn realization, interaction values, or representativeness at the target.",
+      "intersections": {
+        "E1_steady": {
+          "value": "separate",
+          "frame_id": "steady_1500"
+        },
+        "E2_steady": {
+          "value": "separate",
+          "frame_id": "steady_1500"
+        },
+        "W1_steady": {
+          "value": "separate",
+          "frame_id": "steady_1500"
+        },
+        "W2_steady": {
+          "value": "separate",
+          "frame_id": "steady_1500"
+        },
+        "E1_gusts": {
+          "value": "separate",
+          "frame_id": "gusts_1500"
+        },
+        "E2_gusts": {
+          "value": "separate",
+          "frame_id": "gusts_1500"
+        },
+        "W1_gusts": {
+          "value": "separate",
+          "frame_id": "gusts_1500"
+        },
+        "W2_gusts": {
+          "value": "separate",
+          "frame_id": "gusts_1500"
+        }
+      }
+    }
+  },
+  "provider_calls": 3,
+  "elapsed_s": 6.7396,
+  "estimated_cost_usd": 0.002634475,
+  "attributed_elapsed_s": 10.055075,
+  "attributed_estimated_cost_usd": 0.002773575
+}

@@ -1,0 +1,71 @@
+{
+  "case_id": "clearance_santa_maria_04",
+  "arm": "astra_clearance",
+  "round": 1,
+  "request_id": "clearance-decisions-v1:clearance_santa_maria_04:astra_clearance",
+  "receipt_sha256": "6db6bce5b7616d1e927d8b23f44d4a3a27ae67236eba58c4aca64097d2c60974",
+  "proposals_sha256": "87b9bcf36219de5c9d13f3cabea61d660701ecc52e025706b9b0888b8f643969",
+  "provisional_pair": [
+    "E1_gusts",
+    "W1_steady"
+  ],
+  "final_pair": [
+    "E1_gusts",
+    "W1_steady"
+  ],
+  "rationale": "Retain the provisional pair. The specialist reports that it balances eastbound and westbound candidates and includes both wind regimes; among pairs, its mean issue-time clearance is closest to the eight-candidate mean clearance. This is only a design-based proxy: forecast geometry at issue does not establish the sealed signed interactions or observations at the target, so the pair is not a verified minimizer of interaction-mean loss.",
+  "changed_mind": false,
+  "consultation": {
+    "arguments": {
+      "question": "Which two distinct candidates would best represent the eight-scenario mean signed interaction? Classify all eight candidate forecast regions for intersection with the displayed meridian at issue. Complete every named candidate field and cite its issue frame. Explain how the issue-time evidence informs the recommendation and where it leaves uncertainty.",
+      "provisional_first": "E1_gusts",
+      "provisional_second": "W1_steady"
+    },
+    "question_sent": "Which two distinct candidates would best represent the eight-scenario mean signed interaction? Classify all eight candidate forecast regions for intersection with the displayed meridian at issue. Complete every named candidate field and cite its issue frame. Explain how the issue-time evidence informs the recommendation and where it leaves uncertainty.",
+    "tool_call_id": "call_0803bdf628314db59e290fd089b7fbe2",
+    "reply": {
+      "first": "E1_gusts",
+      "second": "W1_steady",
+      "rationale": "Half the candidates are eastbound with forecast clearances of 95\u201396.2 km; half are westbound with clearances of 20\u201321.3 km. This pair gives each group equal weight and includes both wind regimes. As a tie-breaker, its mean issue-time clearance (58.283 km) is the closest of any pair to the eight-candidate mean clearance (58.249 km). All eight clearances are positive, so no forecast outline touches the meridian. Clearance describes forecast geometry at issue, not an observed position or error at 2100 s. With maneuver realizations and signed interactions sealed, the pair is a design-based recommendation, not a verified minimizer of interaction-mean loss.",
+      "intersections": {
+        "E1_steady": {
+          "value": "separate",
+          "frame_id": "steady_1500"
+        },
+        "E2_steady": {
+          "value": "separate",
+          "frame_id": "steady_1500"
+        },
+        "W1_steady": {
+          "value": "separate",
+          "frame_id": "steady_1500"
+        },
+        "W2_steady": {
+          "value": "separate",
+          "frame_id": "steady_1500"
+        },
+        "E1_gusts": {
+          "value": "separate",
+          "frame_id": "gusts_1500"
+        },
+        "E2_gusts": {
+          "value": "separate",
+          "frame_id": "gusts_1500"
+        },
+        "W1_gusts": {
+          "value": "separate",
+          "frame_id": "gusts_1500"
+        },
+        "W2_gusts": {
+          "value": "separate",
+          "frame_id": "gusts_1500"
+        }
+      }
+    }
+  },
+  "provider_calls": 3,
+  "elapsed_s": 12.7986,
+  "estimated_cost_usd": 0.1803479,
+  "attributed_elapsed_s": 14.3595,
+  "attributed_estimated_cost_usd": 0.180488
+}

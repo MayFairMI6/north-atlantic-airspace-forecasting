@@ -1,0 +1,71 @@
+{
+  "case_id": "clearance_gander_06",
+  "arm": "astra_map",
+  "round": 1,
+  "request_id": "clearance-decisions-v1:clearance_gander_06:astra_map",
+  "receipt_sha256": "9d97e8bfb0c8c8435814434f59561621eecd1aad88b5e0843521b5b5843d4805",
+  "proposals_sha256": "d3c3697efb03e2f8037457494334d7d2c407e1b302ada6c95c626f47c5a8fd13",
+  "provisional_pair": [
+    "W1_steady",
+    "E2_gusts"
+  ],
+  "final_pair": [
+    "W1_steady",
+    "E2_gusts"
+  ],
+  "rationale": "Retain the provisional pair. The specialist supports it as a balanced sample: it covers westbound and eastbound routes, steady and gusty winds, and has a mean flight level matching the eight-candidate mean. In the cited issue frames (steady_1500 and gusts_1500), all eight forecast regions are separate from the displayed meridian. That issue-time evidence does not reveal the sealed signed interactions, and there are no target-time observations here; therefore this balanced pair is not proven to minimize absolute error from the eight-candidate mean.",
+  "changed_mind": false,
+  "consultation": {
+    "arguments": {
+      "question": "Which two distinct candidates would best represent the eight-scenario mean signed interaction? Classify all eight candidate forecast regions for intersection with the displayed meridian at issue. Complete every named candidate field and cite its issue frame. Explain how the issue-time evidence informs the recommendation and where it leaves uncertainty.",
+      "provisional_first": "W1_steady",
+      "provisional_second": "E2_gusts"
+    },
+    "question_sent": "Which two distinct candidates would best represent the eight-scenario mean signed interaction? Classify all eight candidate forecast regions for intersection with the displayed meridian at issue. Complete every named candidate field and cite its issue frame. Explain how the issue-time evidence informs the recommendation and where it leaves uncertainty.",
+    "tool_call_id": "call_0f6ecbeabc7246229410871f7a9ec134",
+    "reply": {
+      "first": "W1_steady",
+      "second": "E2_gusts",
+      "rationale": "This pair gives equal weight to each wind and each route direction, and its mean flight level (FL365) matches the full set. In both 1500 s issue frames, the westbound forecast regions lie wholly west of the meridian and the eastbound regions wholly east. None touches the line, so intersection status does not favor any candidate. These are forecasts, not observations at 2100 s. Without the realized turn and straight-route report-gap penalties, the signed interactions are unknown; the pair is a balanced choice, not a demonstrated minimum-loss pair.",
+      "intersections": {
+        "E1_steady": {
+          "value": "separate",
+          "frame_id": "steady_1500"
+        },
+        "E2_steady": {
+          "value": "separate",
+          "frame_id": "steady_1500"
+        },
+        "W1_steady": {
+          "value": "separate",
+          "frame_id": "steady_1500"
+        },
+        "W2_steady": {
+          "value": "separate",
+          "frame_id": "steady_1500"
+        },
+        "E1_gusts": {
+          "value": "separate",
+          "frame_id": "gusts_1500"
+        },
+        "E2_gusts": {
+          "value": "separate",
+          "frame_id": "gusts_1500"
+        },
+        "W1_gusts": {
+          "value": "separate",
+          "frame_id": "gusts_1500"
+        },
+        "W2_gusts": {
+          "value": "separate",
+          "frame_id": "gusts_1500"
+        }
+      }
+    }
+  },
+  "provider_calls": 3,
+  "elapsed_s": 9.8498,
+  "estimated_cost_usd": 0.172564275,
+  "attributed_elapsed_s": 11.4021,
+  "attributed_estimated_cost_usd": 0.1727058
+}

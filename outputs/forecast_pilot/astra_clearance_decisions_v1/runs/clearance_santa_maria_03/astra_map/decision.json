@@ -1,0 +1,71 @@
+{
+  "case_id": "clearance_santa_maria_03",
+  "arm": "astra_map",
+  "round": 1,
+  "request_id": "clearance-decisions-v1:clearance_santa_maria_03:astra_map",
+  "receipt_sha256": "abf9201e6ee2405640221d2d8f39103b8275db950f68bf0f11d1819e0bf2cca1",
+  "proposals_sha256": "258178991f4e2ec876fc06bec2c4cd0a84f21211e33231d795ff2a42a7470d21",
+  "provisional_pair": [
+    "E1_steady",
+    "W2_gusts"
+  ],
+  "final_pair": [
+    "E1_steady",
+    "W2_gusts"
+  ],
+  "rationale": "Retain the provisional pair. It spans eastbound and westbound candidates and steady and gusty winds, with mean flight level 365\u2014the menu\u2019s mean. The specialist reports that all eight issue-time forecast regions are separate from the meridian, with eastbound edges about 94 km east and westbound edges about 20 km west, citing steady_1500 and gusts_1500 frames. This supports a balanced, design-based choice but does not reveal target-time observations or the sealed signed interactions, so it cannot establish that this pair minimizes the actual mean difference.",
+  "changed_mind": false,
+  "consultation": {
+    "arguments": {
+      "question": "Which two distinct candidates would best represent the eight-scenario mean signed interaction? Classify all eight candidate forecast regions for intersection with the displayed meridian at issue. Complete every named candidate field and cite its issue frame. Explain how the issue-time evidence informs the recommendation and where it leaves uncertainty.",
+      "provisional_first": "E1_steady",
+      "provisional_second": "W2_gusts"
+    },
+    "question_sent": "Which two distinct candidates would best represent the eight-scenario mean signed interaction? Classify all eight candidate forecast regions for intersection with the displayed meridian at issue. Complete every named candidate field and cite its issue frame. Explain how the issue-time evidence informs the recommendation and where it leaves uncertainty.",
+    "tool_call_id": "call_e0dd732aa86741adb509bf83f228c536",
+    "reply": {
+      "first": "E1_steady",
+      "second": "W2_gusts",
+      "rationale": "At issue (1500 s), the nearest edges of the eastbound forecast regions are about 94 km east of the meridian; those of the westbound regions are about 20 km west. No region touches the line. This pair represents both clearance distances and both wind regimes equally, and its mean flight level of 365 matches the full menu. That favors W2_gusts over W1_gusts as a tie-breaker. The outlines are predictions, not observations at 2100 s: they reveal neither the realized turns nor the signed error interactions, so the pair is a balanced choice, not a verified minimum-loss pair.",
+      "intersections": {
+        "E1_steady": {
+          "value": "separate",
+          "frame_id": "steady_1500"
+        },
+        "E2_steady": {
+          "value": "separate",
+          "frame_id": "steady_1500"
+        },
+        "W1_steady": {
+          "value": "separate",
+          "frame_id": "steady_1500"
+        },
+        "W2_steady": {
+          "value": "separate",
+          "frame_id": "steady_1500"
+        },
+        "E1_gusts": {
+          "value": "separate",
+          "frame_id": "gusts_1500"
+        },
+        "E2_gusts": {
+          "value": "separate",
+          "frame_id": "gusts_1500"
+        },
+        "W1_gusts": {
+          "value": "separate",
+          "frame_id": "gusts_1500"
+        },
+        "W2_gusts": {
+          "value": "separate",
+          "frame_id": "gusts_1500"
+        }
+      }
+    }
+  },
+  "provider_calls": 3,
+  "elapsed_s": 10.6939,
+  "estimated_cost_usd": 0.172897925,
+  "attributed_elapsed_s": 14.009374999999999,
+  "attributed_estimated_cost_usd": 0.173037025
+}

@@ -1,0 +1,71 @@
+{
+  "case_id": "clearance_gander_03",
+  "arm": "luna_map",
+  "round": 1,
+  "request_id": "clearance-decisions-v1:clearance_gander_03:luna_map",
+  "receipt_sha256": "c04b0acb07186183551be254fcbbc62d8ab59f74bebb3633afd9693152631287",
+  "proposals_sha256": "d39868140d09c7c2b85e91e6d5ce3cb4f7ed49a175c4c9fbc54078a72bd25d96",
+  "provisional_pair": [
+    "E2_steady",
+    "W1_gusts"
+  ],
+  "final_pair": [
+    "E1_steady",
+    "W2_gusts"
+  ],
+  "rationale": "I changed the provisional pair to the specialist\u2019s recommendation, which spans eastbound and westbound candidates and both wind categories. The issue-time frames classify all eight forecast regions as separate from the displayed meridian; that is forecast evidence, not an observation at the target. With the interactions sealed, neither the frames nor the profile establish which pair is closest to the eight-candidate mean, so this remains a design-based choice rather than a verified minimizer.",
+  "changed_mind": true,
+  "consultation": {
+    "arguments": {
+      "question": "Which two distinct candidates would best represent the eight-scenario mean signed interaction? Classify all eight candidate forecast regions for intersection with the displayed meridian at issue. Complete every named candidate field and cite its issue frame. Explain how the issue-time evidence informs the recommendation and where it leaves uncertainty.",
+      "provisional_first": "E2_steady",
+      "provisional_second": "W1_gusts"
+    },
+    "question_sent": "Which two distinct candidates would best represent the eight-scenario mean signed interaction? Classify all eight candidate forecast regions for intersection with the displayed meridian at issue. Complete every named candidate field and cite its issue frame. Explain how the issue-time evidence informs the recommendation and where it leaves uncertainty.",
+    "tool_call_id": "call_f957f8ceb4e6402f82a0391a4bee99d2",
+    "reply": {
+      "first": "E1_steady",
+      "second": "W2_gusts",
+      "rationale": "I recommend this pair as a design-based sample: it spans eastbound and westbound candidates and the steady and gusts conditions. The supplied evidence shows issue-time forecast regions, not realized target positions or interaction outcomes. Since the eight signed interactions are sealed, this evidence cannot establish which pair minimizes the absolute difference from their equally weighted mean; the recommendation is therefore uncertain and should not be read as an outcome-based prediction.",
+      "intersections": {
+        "E1_steady": {
+          "value": "separate",
+          "frame_id": "steady_1500"
+        },
+        "E2_steady": {
+          "value": "separate",
+          "frame_id": "steady_1500"
+        },
+        "W1_steady": {
+          "value": "separate",
+          "frame_id": "steady_1500"
+        },
+        "W2_steady": {
+          "value": "separate",
+          "frame_id": "steady_1500"
+        },
+        "E1_gusts": {
+          "value": "separate",
+          "frame_id": "gusts_1500"
+        },
+        "E2_gusts": {
+          "value": "separate",
+          "frame_id": "gusts_1500"
+        },
+        "W1_gusts": {
+          "value": "separate",
+          "frame_id": "gusts_1500"
+        },
+        "W2_gusts": {
+          "value": "separate",
+          "frame_id": "gusts_1500"
+        }
+      }
+    }
+  },
+  "provider_calls": 3,
+  "elapsed_s": 7.9859,
+  "estimated_cost_usd": 0.002740075,
+  "attributed_elapsed_s": 10.233875000000001,
+  "attributed_estimated_cost_usd": 0.002873975
+}

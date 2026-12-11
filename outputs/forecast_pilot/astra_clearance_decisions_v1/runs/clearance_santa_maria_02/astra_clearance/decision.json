@@ -1,0 +1,71 @@
+{
+  "case_id": "clearance_santa_maria_02",
+  "arm": "astra_clearance",
+  "round": 1,
+  "request_id": "clearance-decisions-v1:clearance_santa_maria_02:astra_clearance",
+  "receipt_sha256": "878421b6e5b506ba0c58f3f0eee82ed5c632c5967229a043634dd8eb1494952c",
+  "proposals_sha256": "1bbc931f261a1246060d08712a4fd48a523d779f78044919dfaccd7d90750d06",
+  "provisional_pair": [
+    "E2_gusts",
+    "W2_steady"
+  ],
+  "final_pair": [
+    "E2_gusts",
+    "W2_steady"
+  ],
+  "rationale": "Retain the provisional pair. The specialist likewise recommends E2_gusts and W2_steady, balancing eastbound and westbound candidates and gusty and steady wind conditions. The issue-time forecasts at 1500 s classify all eight regions as separate from the meridian; those forecasts are not target-time observations or measurements of the turn-minus-straight penalty. Since the signed interactions remain sealed, this is a balanced recommendation, not a verified minimizer of mean-difference loss.",
+  "changed_mind": false,
+  "consultation": {
+    "arguments": {
+      "question": "Which two distinct candidates would best represent the eight-scenario mean signed interaction? Classify all eight candidate forecast regions for intersection with the displayed meridian at issue. Complete every named candidate field and cite its issue frame. Explain how the issue-time evidence informs the recommendation and where it leaves uncertainty.",
+      "provisional_first": "E2_gusts",
+      "provisional_second": "W2_steady"
+    },
+    "question_sent": "Which two distinct candidates would best represent the eight-scenario mean signed interaction? Classify all eight candidate forecast regions for intersection with the displayed meridian at issue. Complete every named candidate field and cite its issue frame. Explain how the issue-time evidence informs the recommendation and where it leaves uncertainty.",
+    "tool_call_id": "call_2b2e110ba10445d091dfc0cfae2b36da",
+    "reply": {
+      "first": "E2_gusts",
+      "second": "W2_steady",
+      "rationale": "This pair matches the full set\u2019s equal weighting of eastbound and westbound flights and of gusty and steady winds. Its issue-time clearances (93.85 km and 19.56 km) represent the two clearance groups. All eight clearances are positive, so no forecast region touches or spans the meridian. These are predictions issued at 1500 s, not observed positions or maneuver outcomes at 2100 s. Clearance does not measure the turn-minus-straight report-gap penalty; with all eight signed interactions sealed, this is a balanced recommendation, not a verified minimum-loss pair.",
+      "intersections": {
+        "E1_steady": {
+          "value": "separate",
+          "frame_id": "steady_1500"
+        },
+        "E2_steady": {
+          "value": "separate",
+          "frame_id": "steady_1500"
+        },
+        "W1_steady": {
+          "value": "separate",
+          "frame_id": "steady_1500"
+        },
+        "W2_steady": {
+          "value": "separate",
+          "frame_id": "steady_1500"
+        },
+        "E1_gusts": {
+          "value": "separate",
+          "frame_id": "gusts_1500"
+        },
+        "E2_gusts": {
+          "value": "separate",
+          "frame_id": "gusts_1500"
+        },
+        "W1_gusts": {
+          "value": "separate",
+          "frame_id": "gusts_1500"
+        },
+        "W2_gusts": {
+          "value": "separate",
+          "frame_id": "gusts_1500"
+        }
+      }
+    }
+  },
+  "provider_calls": 3,
+  "elapsed_s": 9.3748,
+  "estimated_cost_usd": 0.174916575,
+  "attributed_elapsed_s": 10.866575000000001,
+  "attributed_estimated_cost_usd": 0.1750463
+}

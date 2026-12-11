@@ -1,0 +1,71 @@
+{
+  "case_id": "clearance_santa_maria_03",
+  "arm": "luna_clearance",
+  "round": 1,
+  "request_id": "clearance-decisions-v1:clearance_santa_maria_03:luna_clearance",
+  "receipt_sha256": "6c96c919220adfb0fee6bb2e563d582498bbc4cfdb36b161e51e0fb9ab4132a6",
+  "proposals_sha256": "258178991f4e2ec876fc06bec2c4cd0a84f21211e33231d795ff2a42a7470d21",
+  "provisional_pair": [
+    "E1_steady",
+    "W2_gusts"
+  ],
+  "final_pair": [
+    "E1_steady",
+    "W2_gusts"
+  ],
+  "rationale": "I retain the provisional pair. It balances eastbound and westbound candidates, steady and gusty winds, and flight levels 350 and 380 around the menu mean of 365. The specialist reports that all eight issue-time forecast regions are separate from the displayed meridian, but that geometry does not establish how their sealed signed interactions relate to the eight-candidate mean. Thus this is a design-based representative choice, not a claim that the pair minimizes the interaction error or that target-time outcomes are known.",
+  "changed_mind": false,
+  "consultation": {
+    "arguments": {
+      "question": "Which two distinct candidates would best represent the eight-scenario mean signed interaction? Classify all eight candidate forecast regions for intersection with the displayed meridian at issue. Complete every named candidate field and cite its issue frame. Explain how the issue-time evidence informs the recommendation and where it leaves uncertainty.",
+      "provisional_first": "E1_steady",
+      "provisional_second": "W2_gusts"
+    },
+    "question_sent": "Which two distinct candidates would best represent the eight-scenario mean signed interaction? Classify all eight candidate forecast regions for intersection with the displayed meridian at issue. Complete every named candidate field and cite its issue frame. Explain how the issue-time evidence informs the recommendation and where it leaves uncertainty.",
+    "tool_call_id": "call_75a126883d2a41509d10c1b911de0327",
+    "reply": {
+      "first": "E1_steady",
+      "second": "W2_gusts",
+      "rationale": "With all eight signed interactions sealed, no evidence identifies a pair that minimizes the mean-error loss; this is a design-based stand-in, not a prediction of the interaction values. The pair spans eastbound and westbound candidates and steady and gusty winds, and its flight levels (350 and 380) average to the menu mean of 365. Issue-time clearances show that the eastbound candidates are farther from the meridian than the westbound candidates, but that geometry alone does not establish how their future signed interactions relate to the eight-candidate mean. Target-time positions, realized maneuvers, and representativeness remain unknown.",
+      "intersections": {
+        "E1_steady": {
+          "value": "separate",
+          "frame_id": "steady_1500"
+        },
+        "E2_steady": {
+          "value": "separate",
+          "frame_id": "steady_1500"
+        },
+        "W1_steady": {
+          "value": "separate",
+          "frame_id": "steady_1500"
+        },
+        "W2_steady": {
+          "value": "separate",
+          "frame_id": "steady_1500"
+        },
+        "E1_gusts": {
+          "value": "separate",
+          "frame_id": "gusts_1500"
+        },
+        "E2_gusts": {
+          "value": "separate",
+          "frame_id": "gusts_1500"
+        },
+        "W1_gusts": {
+          "value": "separate",
+          "frame_id": "gusts_1500"
+        },
+        "W2_gusts": {
+          "value": "separate",
+          "frame_id": "gusts_1500"
+        }
+      }
+    }
+  },
+  "provider_calls": 3,
+  "elapsed_s": 6.2207,
+  "estimated_cost_usd": 0.002625725,
+  "attributed_elapsed_s": 9.536175,
+  "attributed_estimated_cost_usd": 0.0027648250000000003
+}

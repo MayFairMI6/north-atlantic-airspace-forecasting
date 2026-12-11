@@ -1,0 +1,71 @@
+{
+  "case_id": "clearance_gander_05",
+  "arm": "astra_clearance",
+  "round": 1,
+  "request_id": "clearance-decisions-v1:clearance_gander_05:astra_clearance",
+  "receipt_sha256": "132990161d5a15876822fbe8827b191ec8998d07e983f28a1d5b6a290f168899",
+  "proposals_sha256": "81d4c260b01e50c3d70d75c9f862c56f782ab6ea044d3f5a071e3dcbbe1d22f6",
+  "provisional_pair": [
+    "E2_steady",
+    "W1_gusts"
+  ],
+  "final_pair": [
+    "E2_steady",
+    "W1_gusts"
+  ],
+  "rationale": "Retain the provisional pair. It spans eastbound/westbound and steady/gusty conditions, and the specialist reports that its mean issue-time forecast-region clearance from the meridian (59.04 km) is close to the eight-candidate mean (58.94 km). The classifications use the 1500 s issue frames; they are predictions, not observations at the 2100 s target. Since the signed interactions are sealed, this geometric agreement cannot establish that the pair minimizes the actual mean-interaction loss.",
+  "changed_mind": false,
+  "consultation": {
+    "arguments": {
+      "question": "Which two distinct candidates would best represent the eight-scenario mean signed interaction? Classify all eight candidate forecast regions for intersection with the displayed meridian at issue. Complete every named candidate field and cite its issue frame. Explain how the issue-time evidence informs the recommendation and where it leaves uncertainty.",
+      "provisional_first": "E2_steady",
+      "provisional_second": "W1_gusts"
+    },
+    "question_sent": "Which two distinct candidates would best represent the eight-scenario mean signed interaction? Classify all eight candidate forecast regions for intersection with the displayed meridian at issue. Complete every named candidate field and cite its issue frame. Explain how the issue-time evidence informs the recommendation and where it leaves uncertainty.",
+    "tool_call_id": "call_5889b2f406fc483dbfec33804e3e7164",
+    "reply": {
+      "first": "E2_steady",
+      "second": "W1_gusts",
+      "rationale": "This pair matches the menu\u2019s equal weighting of eastbound and westbound candidates and of steady and gusty winds. At issue, E2_steady\u2019s region clears the meridian by 96.59 km and W1_gusts\u2019s by 21.49 km. Their mean clearance (59.04 km) is close to the eight-candidate mean clearance (58.94 km). That supports the pair as representative of forecast geometry, not necessarily of signed interaction. All eight clearances are positive. The regions are predictions issued at 1500 s, not observed positions at 2100 s; without the realized turn and straight-route error penalties, the pair minimizing interaction loss cannot be confirmed.",
+      "intersections": {
+        "E1_steady": {
+          "value": "separate",
+          "frame_id": "steady_1500"
+        },
+        "E2_steady": {
+          "value": "separate",
+          "frame_id": "steady_1500"
+        },
+        "W1_steady": {
+          "value": "separate",
+          "frame_id": "steady_1500"
+        },
+        "W2_steady": {
+          "value": "separate",
+          "frame_id": "steady_1500"
+        },
+        "E1_gusts": {
+          "value": "separate",
+          "frame_id": "gusts_1500"
+        },
+        "E2_gusts": {
+          "value": "separate",
+          "frame_id": "gusts_1500"
+        },
+        "W1_gusts": {
+          "value": "separate",
+          "frame_id": "gusts_1500"
+        },
+        "W2_gusts": {
+          "value": "separate",
+          "frame_id": "gusts_1500"
+        }
+      }
+    }
+  },
+  "provider_calls": 3,
+  "elapsed_s": 12.9381,
+  "estimated_cost_usd": 0.1797904,
+  "attributed_elapsed_s": 14.558525,
+  "attributed_estimated_cost_usd": 0.17993255
+}

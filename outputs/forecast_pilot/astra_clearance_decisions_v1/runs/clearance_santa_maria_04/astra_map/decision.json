@@ -1,0 +1,71 @@
+{
+  "case_id": "clearance_santa_maria_04",
+  "arm": "astra_map",
+  "round": 1,
+  "request_id": "clearance-decisions-v1:clearance_santa_maria_04:astra_map",
+  "receipt_sha256": "515a7dfe97853bd802d41a95d8e3183391a88ae349073dc8602ebd17cd7e5da1",
+  "proposals_sha256": "87b9bcf36219de5c9d13f3cabea61d660701ecc52e025706b9b0888b8f643969",
+  "provisional_pair": [
+    "E1_gusts",
+    "W1_steady"
+  ],
+  "final_pair": [
+    "E1_steady",
+    "W2_gusts"
+  ],
+  "rationale": "I changed the provisional pair to the specialist\u2019s recommendation. It balances eastbound and westbound candidates and steady and gusting wind, and its mean flight level (FL365) matches the menu mean. The issue-time frames classify all eight forecast regions as separate from the displayed meridian, but these are predictions at 1500 s\u2014not observations at the 2100 s target. Since the signed interactions are sealed, this balanced design choice cannot establish which pair is closest to the eight-candidate interaction mean.",
+  "changed_mind": true,
+  "consultation": {
+    "arguments": {
+      "question": "Which two distinct candidates would best represent the eight-scenario mean signed interaction? Classify all eight candidate forecast regions for intersection with the displayed meridian at issue. Complete every named candidate field and cite its issue frame. Explain how the issue-time evidence informs the recommendation and where it leaves uncertainty.",
+      "provisional_first": "E1_gusts",
+      "provisional_second": "W1_steady"
+    },
+    "question_sent": "Which two distinct candidates would best represent the eight-scenario mean signed interaction? Classify all eight candidate forecast regions for intersection with the displayed meridian at issue. Complete every named candidate field and cite its issue frame. Explain how the issue-time evidence informs the recommendation and where it leaves uncertainty.",
+    "tool_call_id": "call_7b4276f9fdf14d93b4cf6867edb7f7a1",
+    "reply": {
+      "first": "E1_steady",
+      "second": "W2_gusts",
+      "rationale": "This pair matches the menu\u2019s equal weighting of eastbound and westbound flights and of steady and gusting winds. Its mean flight level is also the menu mean, FL365. In both issue frames, the eastbound forecast outlines lie wholly east of the meridian and the westbound outlines wholly west; none touches the line. These are predictions issued at 1500 s, not observed positions at 2100 s. The pair is a balanced choice, but without the realized turn and straight-route error penalties, the evidence cannot establish which pair\u2019s signed mean is closest to the eight-candidate mean.",
+      "intersections": {
+        "E1_steady": {
+          "value": "separate",
+          "frame_id": "steady_1500"
+        },
+        "E2_steady": {
+          "value": "separate",
+          "frame_id": "steady_1500"
+        },
+        "W1_steady": {
+          "value": "separate",
+          "frame_id": "steady_1500"
+        },
+        "W2_steady": {
+          "value": "separate",
+          "frame_id": "steady_1500"
+        },
+        "E1_gusts": {
+          "value": "separate",
+          "frame_id": "gusts_1500"
+        },
+        "E2_gusts": {
+          "value": "separate",
+          "frame_id": "gusts_1500"
+        },
+        "W1_gusts": {
+          "value": "separate",
+          "frame_id": "gusts_1500"
+        },
+        "W2_gusts": {
+          "value": "separate",
+          "frame_id": "gusts_1500"
+        }
+      }
+    }
+  },
+  "provider_calls": 3,
+  "elapsed_s": 11.4944,
+  "estimated_cost_usd": 0.17284265,
+  "attributed_elapsed_s": 13.0553,
+  "attributed_estimated_cost_usd": 0.17298275
+}

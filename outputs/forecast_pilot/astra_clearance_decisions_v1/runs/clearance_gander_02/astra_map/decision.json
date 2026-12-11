@@ -1,0 +1,71 @@
+{
+  "case_id": "clearance_gander_02",
+  "arm": "astra_map",
+  "round": 1,
+  "request_id": "clearance-decisions-v1:clearance_gander_02:astra_map",
+  "receipt_sha256": "54a9944f9a834ff08951839372dcd0d9edf7b0e4642c5fbc1dabe60d305e0831",
+  "proposals_sha256": "1045e7836463037c940907ac74fdae38b9f0deaa92e343ec244de83c06da3e40",
+  "provisional_pair": [
+    "E2_gusts",
+    "W2_steady"
+  ],
+  "final_pair": [
+    "E1_gusts",
+    "W2_steady"
+  ],
+  "rationale": "I changed E2_gusts to E1_gusts following the specialist\u2019s recommendation. The pair spans eastbound and westbound candidates, includes one gusts and one steady case, and has mean flight level FL365, matching the profile mean. The issue-time frames at 1500 s classify all eastbound regions as separate from, and east of, the meridian and all westbound regions as separate from, and west of, it. These are forecasts, not target-time observations; with the interactions sealed, the pair is a balanced choice, not a verified minimum-loss match.",
+  "changed_mind": true,
+  "consultation": {
+    "arguments": {
+      "question": "Which two distinct candidates would best represent the eight-scenario mean signed interaction? Classify all eight candidate forecast regions for intersection with the displayed meridian at issue. Complete every named candidate field and cite its issue frame. Explain how the issue-time evidence informs the recommendation and where it leaves uncertainty.",
+      "provisional_first": "E2_gusts",
+      "provisional_second": "W2_steady"
+    },
+    "question_sent": "Which two distinct candidates would best represent the eight-scenario mean signed interaction? Classify all eight candidate forecast regions for intersection with the displayed meridian at issue. Complete every named candidate field and cite its issue frame. Explain how the issue-time evidence informs the recommendation and where it leaves uncertainty.",
+    "tool_call_id": "call_54a2be1f074944959cd6581bce97591b",
+    "reply": {
+      "first": "E1_gusts",
+      "second": "W2_steady",
+      "rationale": "This pair matches the profile\u2019s equal split by wind and direction, and its mean flight level is the profile mean, FL365. At issue (1500 s), all eastbound forecast regions lie wholly east of the meridian and all westbound regions wholly west, so the pair represents both geometries. These regions are predictions, not observed positions or errors at 2100 s. With the turn-versus-straight report-gap interactions sealed, this is a balanced choice, not a verified minimum-loss pair.",
+      "intersections": {
+        "E1_steady": {
+          "value": "separate",
+          "frame_id": "steady_1500"
+        },
+        "E2_steady": {
+          "value": "separate",
+          "frame_id": "steady_1500"
+        },
+        "W1_steady": {
+          "value": "separate",
+          "frame_id": "steady_1500"
+        },
+        "W2_steady": {
+          "value": "separate",
+          "frame_id": "steady_1500"
+        },
+        "E1_gusts": {
+          "value": "separate",
+          "frame_id": "gusts_1500"
+        },
+        "E2_gusts": {
+          "value": "separate",
+          "frame_id": "gusts_1500"
+        },
+        "W1_gusts": {
+          "value": "separate",
+          "frame_id": "gusts_1500"
+        },
+        "W2_gusts": {
+          "value": "separate",
+          "frame_id": "gusts_1500"
+        }
+      }
+    }
+  },
+  "provider_calls": 3,
+  "elapsed_s": 10.3267,
+  "estimated_cost_usd": 0.1718819,
+  "attributed_elapsed_s": 12.212850000000001,
+  "attributed_estimated_cost_usd": 0.17203917500000002
+}

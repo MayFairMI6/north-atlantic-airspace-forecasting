@@ -1,0 +1,71 @@
+{
+  "case_id": "clearance_santa_maria_06",
+  "arm": "astra_map",
+  "round": 1,
+  "request_id": "clearance-decisions-v1:clearance_santa_maria_06:astra_map",
+  "receipt_sha256": "475d71914aba1acdfb5e83023a097f671742db4a7fd6d19409f70d0633e1223d",
+  "proposals_sha256": "a73877a5f3d8192f6c5f395f50aeebd651271f9b7076c29d8b038fc2350615a3",
+  "provisional_pair": [
+    "E2_steady",
+    "W1_gusts"
+  ],
+  "final_pair": [
+    "E2_steady",
+    "W1_gusts"
+  ],
+  "rationale": "Retain the provisional pair. It samples both wind regimes and both directions, and its mean flight level (365) matches the eight-candidate mean. The specialist reports that all eight issue-time forecast regions are separate from the displayed meridian in their respective 1500 s frames. This is forecast evidence, not target-time observation; with the signed interactions sealed, the pair cannot be confirmed as closest to the eight-candidate mean.",
+  "changed_mind": false,
+  "consultation": {
+    "arguments": {
+      "question": "Which two distinct candidates would best represent the eight-scenario mean signed interaction? Classify all eight candidate forecast regions for intersection with the displayed meridian at issue. Complete every named candidate field and cite its issue frame. Explain how the issue-time evidence informs the recommendation and where it leaves uncertainty.",
+      "provisional_first": "E2_steady",
+      "provisional_second": "W1_gusts"
+    },
+    "question_sent": "Which two distinct candidates would best represent the eight-scenario mean signed interaction? Classify all eight candidate forecast regions for intersection with the displayed meridian at issue. Complete every named candidate field and cite its issue frame. Explain how the issue-time evidence informs the recommendation and where it leaves uncertainty.",
+    "tool_call_id": "call_1080139e8c774d258aef5e1bc79cc0f4",
+    "reply": {
+      "first": "E2_steady",
+      "second": "W1_gusts",
+      "rationale": "This pair matches the eight-candidate mix on three features: one candidate from each wind regime, one from each direction, and a mean flight level of 365. In both issue frames, the eastbound forecast regions lie wholly east of the meridian and the westbound regions wholly west; none touches the line. These are predictions issued at 1500 s, not observed positions or errors at 2100 s. The pair is a balanced choice, but the sealed signed interactions prevent verifying which pair\u2019s mean is closest to the eight-candidate mean.",
+      "intersections": {
+        "E1_steady": {
+          "value": "separate",
+          "frame_id": "steady_1500"
+        },
+        "E2_steady": {
+          "value": "separate",
+          "frame_id": "steady_1500"
+        },
+        "W1_steady": {
+          "value": "separate",
+          "frame_id": "steady_1500"
+        },
+        "W2_steady": {
+          "value": "separate",
+          "frame_id": "steady_1500"
+        },
+        "E1_gusts": {
+          "value": "separate",
+          "frame_id": "gusts_1500"
+        },
+        "E2_gusts": {
+          "value": "separate",
+          "frame_id": "gusts_1500"
+        },
+        "W1_gusts": {
+          "value": "separate",
+          "frame_id": "gusts_1500"
+        },
+        "W2_gusts": {
+          "value": "separate",
+          "frame_id": "gusts_1500"
+        }
+      }
+    }
+  },
+  "provider_calls": 3,
+  "elapsed_s": 9.8074,
+  "estimated_cost_usd": 0.1721509,
+  "attributed_elapsed_s": 11.3138,
+  "attributed_estimated_cost_usd": 0.172287
+}

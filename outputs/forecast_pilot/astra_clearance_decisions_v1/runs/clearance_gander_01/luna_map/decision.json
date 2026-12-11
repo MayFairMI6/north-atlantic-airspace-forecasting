@@ -1,0 +1,71 @@
+{
+  "case_id": "clearance_gander_01",
+  "arm": "luna_map",
+  "round": 1,
+  "request_id": "clearance-decisions-v1:clearance_gander_01:luna_map",
+  "receipt_sha256": "f565f7ac1a29fd4246dd68f62fb3f4df7aff8af1974c0cc2542d955ee76797f3",
+  "proposals_sha256": "3376f842972161d202c6044c2704aee668a5477d6de5d27bf4cb0cdf9045d9ee",
+  "provisional_pair": [
+    "E2_gusts",
+    "W1_steady"
+  ],
+  "final_pair": [
+    "E2_gusts",
+    "W1_steady"
+  ],
+  "rationale": "Retain the provisional pair: the specialist recommended the same two distinct candidates, spanning eastbound and westbound headings and different wind conditions. Issue-frame evidence classified all eight forecast regions as separate from the displayed meridian, but this does not reveal the sealed interactions or identify the pair closest to their mean. The selection is therefore a balanced representative choice, not a guarantee of minimum error; target-time observations are unavailable.",
+  "changed_mind": false,
+  "consultation": {
+    "arguments": {
+      "question": "Which two distinct candidates would best represent the eight-scenario mean signed interaction? Classify all eight candidate forecast regions for intersection with the displayed meridian at issue. Complete every named candidate field and cite its issue frame. Explain how the issue-time evidence informs the recommendation and where it leaves uncertainty.",
+      "provisional_first": "E2_gusts",
+      "provisional_second": "W1_steady"
+    },
+    "question_sent": "Which two distinct candidates would best represent the eight-scenario mean signed interaction? Classify all eight candidate forecast regions for intersection with the displayed meridian at issue. Complete every named candidate field and cite its issue frame. Explain how the issue-time evidence informs the recommendation and where it leaves uncertainty.",
+    "tool_call_id": "call_eeebb317d8b14cf891a1033cb39f4cc7",
+    "reply": {
+      "first": "E2_gusts",
+      "second": "W1_steady",
+      "rationale": "These distinct candidates cover opposite eastbound and westbound headings and different wind conditions, providing a balanced design-based choice for representing the equally weighted eight-candidate mean. The issue-time forecast outlines in the supplied issue frames are all separate from the meridian. That geometry helps characterize the forecast setup, but it does not reveal the sealed signed interactions or establish which pair will minimize their mean error. No target-time observations or realized outcomes are available, so this is not a guarantee of representativeness.",
+      "intersections": {
+        "E1_steady": {
+          "value": "separate",
+          "frame_id": "steady_1500"
+        },
+        "E2_steady": {
+          "value": "separate",
+          "frame_id": "steady_1500"
+        },
+        "W1_steady": {
+          "value": "separate",
+          "frame_id": "steady_1500"
+        },
+        "W2_steady": {
+          "value": "separate",
+          "frame_id": "steady_1500"
+        },
+        "E1_gusts": {
+          "value": "separate",
+          "frame_id": "gusts_1500"
+        },
+        "E2_gusts": {
+          "value": "separate",
+          "frame_id": "gusts_1500"
+        },
+        "W1_gusts": {
+          "value": "separate",
+          "frame_id": "gusts_1500"
+        },
+        "W2_gusts": {
+          "value": "separate",
+          "frame_id": "gusts_1500"
+        }
+      }
+    }
+  },
+  "provider_calls": 3,
+  "elapsed_s": 6.6582,
+  "estimated_cost_usd": 0.00266995,
+  "attributed_elapsed_s": 8.473725,
+  "attributed_estimated_cost_usd": 0.0028320999999999997
+}

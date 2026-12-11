@@ -1,0 +1,98 @@
+{
+  "case_id": "clearance_santa_maria_05",
+  "round": 1,
+  "proposals": {
+    "scenario": {
+      "first": "E1_steady",
+      "second": "W1_gusts",
+      "rationale": "With the interactions sealed, I can only choose a design-based representative pair, not identify the pair closest to the eight-candidate mean. These candidates cover opposite initial bearings, nearby flight levels, and different wind regimes, giving a compact geometry-and-wind cross-section. This uses issue-time profile information only; it does not assume observations at the target or that either interaction is large."
+    },
+    "surveillance": {
+      "first": "E1_steady",
+      "second": "E1_gusts",
+      "rationale": "This is a matched pair on aircraft, flight level, bearing, and issue/target clock, while spanning steady and gusty wind conditions. That controls several design differences and avoids selecting for a large interaction. The profile provides issue-time design information only; it does not reveal target-time observations or the sealed interactions, so this is a representative design choice rather than a claim that the pair is known to match the eight-candidate mean."
+    }
+  },
+  "receipts": [
+    {
+      "request_id": "clearance-decisions-v1:clearance_santa_maria_05:proposal:scenario",
+      "receipt_sha256": "78f879254392c0ac5006c4a70c2f4be102a84aae40fcac8f7691dbde80ec8b1a",
+      "elapsed_s": 3.2734,
+      "estimated_cost_usd": 0.0002709,
+      "provider_calls": [
+        {
+          "sequence": 1,
+          "role": "executor",
+          "status": "completed",
+          "requested_model": "gpt-6-luna",
+          "model": "gpt-6-luna",
+          "reasoning_effort": "low",
+          "max_output_tokens": 4096,
+          "service_tier": "default",
+          "wire_request_sha256": "4388b9159924632f7163edfa524273d41a8cc99af73bed80486ee71d9342e24d",
+          "input_images": [],
+          "image_count": 0,
+          "client_request_id": "096e4970-7d12-41fc-92ce-fb8878287061",
+          "started_at": "2026-12-05T06:46:57.745155+00:00",
+          "token_counts": {
+            "input_tokens": 589,
+            "output_tokens": 424,
+            "total_tokens": 1013,
+            "cached_input_tokens": 0,
+            "cache_write_tokens": 0,
+            "reasoning_tokens": 318,
+            "image_input_tokens": null
+          },
+          "estimated_cost_usd": 0.0002709,
+          "elapsed_s": 3.2658,
+          "http_status": 200,
+          "openai_request_id": "req_c440832ddafb49cdb82917698fc365f2",
+          "response_id": "resp_0a7810eee777ece7016b13b361df9c87d2b177f8f8e2eb41b7",
+          "cost_nanodollars": 270900,
+          "reason": null,
+          "error_code": null
+        }
+      ]
+    },
+    {
+      "request_id": "clearance-decisions-v1:clearance_santa_maria_05:proposal:surveillance",
+      "receipt_sha256": "1f144edb7f5f09649e238509a4f6b2dce7cc3d36e5c4c3221dc331bd2b833820",
+      "elapsed_s": 3.54,
+      "estimated_cost_usd": 0.0003,
+      "provider_calls": [
+        {
+          "sequence": 1,
+          "role": "executor",
+          "status": "completed",
+          "requested_model": "gpt-6-luna",
+          "model": "gpt-6-luna",
+          "reasoning_effort": "low",
+          "max_output_tokens": 4096,
+          "service_tier": "default",
+          "wire_request_sha256": "c549d0de1f7e6419ad7ccf4f834e3286af1ebd8e3edf28a3c580ae51ecd5eab2",
+          "input_images": [],
+          "image_count": 0,
+          "client_request_id": "39667238-9fef-4b15-8ebb-f5be6791804e",
+          "started_at": "2026-12-05T06:47:01.025670+00:00",
+          "token_counts": {
+            "input_tokens": 590,
+            "output_tokens": 482,
+            "total_tokens": 1072,
+            "cached_input_tokens": 0,
+            "cache_write_tokens": 0,
+            "reasoning_tokens": 366,
+            "image_input_tokens": null
+          },
+          "estimated_cost_usd": 0.0003,
+          "elapsed_s": 3.534,
+          "http_status": 200,
+          "openai_request_id": "req_627f64f41149499fbb66bf7515b04c7b",
+          "response_id": "resp_0afabb9afa4c27bd016b13b3651fcc87d287e11e86c50a62a1",
+          "cost_nanodollars": 300000,
+          "reason": null,
+          "error_code": null
+        }
+      ]
+    }
+  ]
+}

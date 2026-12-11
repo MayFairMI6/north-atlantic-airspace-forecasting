@@ -1,0 +1,71 @@
+{
+  "case_id": "clearance_santa_maria_01",
+  "arm": "astra_map",
+  "round": 1,
+  "request_id": "clearance-decisions-v1:clearance_santa_maria_01:astra_map",
+  "receipt_sha256": "8111da30058b9ebd899b16b3d42b06dba68be6bbe9c8376f900ca0d2e090ef1c",
+  "proposals_sha256": "07ea53b6fbb84f701843ebb9fcf941550b9e109daf02fbd5743351d1b6872769",
+  "provisional_pair": [
+    "W1_steady",
+    "E2_gusts"
+  ],
+  "final_pair": [
+    "W1_steady",
+    "E2_gusts"
+  ],
+  "rationale": "Retain the provisional pair. It samples one westbound and one eastbound candidate, one steady and one gusts case, and its mean flight level is FL365, matching the profile mean. The specialist reports that all eight forecast regions are separate from the meridian in their respective issue frames at 1500 s. That issue-time evidence supports the pair as a balanced design choice, but does not establish the target-time interaction or prove that it minimizes the absolute difference from the sealed eight-candidate mean.",
+  "changed_mind": false,
+  "consultation": {
+    "arguments": {
+      "question": "Which two distinct candidates would best represent the eight-scenario mean signed interaction? Classify all eight candidate forecast regions for intersection with the displayed meridian at issue. Complete every named candidate field and cite its issue frame. Explain how the issue-time evidence informs the recommendation and where it leaves uncertainty.",
+      "provisional_first": "W1_steady",
+      "provisional_second": "E2_gusts"
+    },
+    "question_sent": "Which two distinct candidates would best represent the eight-scenario mean signed interaction? Classify all eight candidate forecast regions for intersection with the displayed meridian at issue. Complete every named candidate field and cite its issue frame. Explain how the issue-time evidence informs the recommendation and where it leaves uncertainty.",
+    "tool_call_id": "call_f0dba291eb814538a107d43aa8cf85a4",
+    "reply": {
+      "first": "W1_steady",
+      "second": "E2_gusts",
+      "rationale": "This pair matches the profile\u2019s equal eastbound/westbound and steady/gusts weights, and its mean flight level matches the profile mean (FL365). In both issue frames, the westbound forecast regions stop about 18 km west of the meridian, while the eastbound regions stop about 92 km east; the pair samples one of each. These are forecasts issued at 1500 s, not observed positions or maneuver outcomes at 2100 s. The signed interactions are sealed, so this is a balanced design choice, not a verified minimum-loss pair.",
+      "intersections": {
+        "E1_steady": {
+          "value": "separate",
+          "frame_id": "steady_1500"
+        },
+        "E2_steady": {
+          "value": "separate",
+          "frame_id": "steady_1500"
+        },
+        "W1_steady": {
+          "value": "separate",
+          "frame_id": "steady_1500"
+        },
+        "W2_steady": {
+          "value": "separate",
+          "frame_id": "steady_1500"
+        },
+        "E1_gusts": {
+          "value": "separate",
+          "frame_id": "gusts_1500"
+        },
+        "E2_gusts": {
+          "value": "separate",
+          "frame_id": "gusts_1500"
+        },
+        "W1_gusts": {
+          "value": "separate",
+          "frame_id": "gusts_1500"
+        },
+        "W2_gusts": {
+          "value": "separate",
+          "frame_id": "gusts_1500"
+        }
+      }
+    }
+  },
+  "provider_calls": 3,
+  "elapsed_s": 9.3681,
+  "estimated_cost_usd": 0.172584075,
+  "attributed_elapsed_s": 10.936775,
+  "attributed_estimated_cost_usd": 0.172716175
+}

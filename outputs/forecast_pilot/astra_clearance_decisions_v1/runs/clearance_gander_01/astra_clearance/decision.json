@@ -1,0 +1,71 @@
+{
+  "case_id": "clearance_gander_01",
+  "arm": "astra_clearance",
+  "round": 1,
+  "request_id": "clearance-decisions-v1:clearance_gander_01:astra_clearance",
+  "receipt_sha256": "b4bd9c5b374ed1898f97f318d5df2c6aeb7acacd7b11dfa16329250726c7f835",
+  "proposals_sha256": "3376f842972161d202c6044c2704aee668a5477d6de5d27bf4cb0cdf9045d9ee",
+  "provisional_pair": [
+    "E2_gusts",
+    "W1_steady"
+  ],
+  "final_pair": [
+    "E2_gusts",
+    "W1_steady"
+  ],
+  "rationale": "Retain the provisional pair. It spans eastbound and westbound candidates and gusts and steady winds; the consultation also reports that its mean flight level and issue-time clearance are close to the menu averages. These are balanced-design signals, not measurements of the sealed signed interactions, so they cannot establish that this pair minimizes the absolute difference from the eight-candidate mean. The issue-time frames indicate all forecast regions are separate from the meridian, but that does not reveal target observations or the turn-versus-straight penalties.",
+  "changed_mind": false,
+  "consultation": {
+    "arguments": {
+      "question": "Which two distinct candidates would best represent the eight-scenario mean signed interaction? Classify all eight candidate forecast regions for intersection with the displayed meridian at issue. Complete every named candidate field and cite its issue frame. Explain how the issue-time evidence informs the recommendation and where it leaves uncertainty.",
+      "provisional_first": "E2_gusts",
+      "provisional_second": "W1_steady"
+    },
+    "question_sent": "Which two distinct candidates would best represent the eight-scenario mean signed interaction? Classify all eight candidate forecast regions for intersection with the displayed meridian at issue. Complete every named candidate field and cite its issue frame. Explain how the issue-time evidence informs the recommendation and where it leaves uncertainty.",
+    "tool_call_id": "call_2a26624a2f934a88841c00b58d634b61",
+    "reply": {
+      "first": "E2_gusts",
+      "second": "W1_steady",
+      "rationale": "This pair represents both winds and both headings. Its mean flight level matches the menu mean (FL365), and its projected clearances (92.36 km east of the meridian and 19.00 km west) sample the two clearance groups. The pair\u2019s mean clearance is 55.68 km, close to the eight-candidate mean of 55.60 km. All eight clearances are positive, so no issue-time forecast outline touches the meridian. Clearance is not the signed interaction: without target observations or realized turn-versus-straight report-gap penalties, this is a balanced recommendation, not a verified minimum-loss pair.",
+      "intersections": {
+        "E1_steady": {
+          "value": "separate",
+          "frame_id": "steady_1500"
+        },
+        "E2_steady": {
+          "value": "separate",
+          "frame_id": "steady_1500"
+        },
+        "W1_steady": {
+          "value": "separate",
+          "frame_id": "steady_1500"
+        },
+        "W2_steady": {
+          "value": "separate",
+          "frame_id": "steady_1500"
+        },
+        "E1_gusts": {
+          "value": "separate",
+          "frame_id": "gusts_1500"
+        },
+        "E2_gusts": {
+          "value": "separate",
+          "frame_id": "gusts_1500"
+        },
+        "W1_gusts": {
+          "value": "separate",
+          "frame_id": "gusts_1500"
+        },
+        "W2_gusts": {
+          "value": "separate",
+          "frame_id": "gusts_1500"
+        }
+      }
+    }
+  },
+  "provider_calls": 3,
+  "elapsed_s": 11.6071,
+  "estimated_cost_usd": 0.179723775,
+  "attributed_elapsed_s": 13.422625,
+  "attributed_estimated_cost_usd": 0.179885925
+}

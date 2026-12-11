@@ -1,0 +1,554 @@
+{
+  "dataset": "Independent recorded Bay Area ADS-B 43+43 trajectories",
+  "protocol": "data_protocol.md",
+  "source_manifest": "acquisition_manifest.json",
+  "dataset_path": "windows.npz",
+  "dataset_sha256": "d7a3b7100cedfee681f3ab6e5e124f7246696d08de6afaf9873fd09c5e9813f8",
+  "archive_source_counts": {
+    "2026-05-04": {
+      "split": "train",
+      "source_reports": 747584,
+      "eligible_unique_reports": 529069,
+      "stale_or_geometric_altitude_reports": 14056,
+      "ground_or_out_of_range_reports": 204429,
+      "eligible_flight_fragments": 2856,
+      "windows": 33890,
+      "flight_fragments_with_windows": 2002,
+      "break_gap_over_120s": 516,
+      "break_callsign_change": 39,
+      "break_readsb_new_leg": 23,
+      "break_implausible_step": 4,
+      "duplicate_timestamp_extra_eligible_reports": 15,
+      "conflicting_timestamps": 15
+    },
+    "2026-05-07": {
+      "split": "train",
+      "source_reports": 378944,
+      "eligible_unique_reports": 289585,
+      "ground_or_out_of_range_reports": 78877,
+      "eligible_flight_fragments": 1696,
+      "windows": 18026,
+      "flight_fragments_with_windows": 1115,
+      "stale_or_geometric_altitude_reports": 10246,
+      "break_gap_over_120s": 279,
+      "break_callsign_change": 7,
+      "break_readsb_new_leg": 7,
+      "break_implausible_step": 15,
+      "duplicate_timestamp_extra_eligible_reports": 118,
+      "conflicting_timestamps": 118
+    },
+    "2026-05-09": {
+      "split": "val",
+      "source_reports": 231063,
+      "eligible_unique_reports": 171881,
+      "ground_or_out_of_range_reports": 55124,
+      "eligible_flight_fragments": 878,
+      "windows": 11194,
+      "flight_fragments_with_windows": 629,
+      "stale_or_geometric_altitude_reports": 4050,
+      "break_gap_over_120s": 239,
+      "break_callsign_change": 14,
+      "break_readsb_new_leg": 9,
+      "break_implausible_step": 0,
+      "duplicate_timestamp_extra_eligible_reports": 4,
+      "conflicting_timestamps": 4
+    },
+    "2026-05-12": {
+      "split": "test",
+      "source_reports": 279276,
+      "eligible_unique_reports": 201740,
+      "ground_or_out_of_range_reports": 71798,
+      "eligible_flight_fragments": 1074,
+      "windows": 13066,
+      "flight_fragments_with_windows": 777,
+      "stale_or_geometric_altitude_reports": 5736,
+      "break_gap_over_120s": 204,
+      "break_callsign_change": 12,
+      "break_readsb_new_leg": 10,
+      "break_implausible_step": 4,
+      "duplicate_timestamp_extra_eligible_reports": 1,
+      "conflicting_timestamps": 1
+    },
+    "2026-05-13": {
+      "split": "test",
+      "source_reports": 281523,
+      "eligible_unique_reports": 202700,
+      "ground_or_out_of_range_reports": 73191,
+      "eligible_flight_fragments": 1050,
+      "windows": 12826,
+      "flight_fragments_with_windows": 795,
+      "stale_or_geometric_altitude_reports": 5632,
+      "break_gap_over_120s": 182,
+      "break_callsign_change": 16,
+      "break_readsb_new_leg": 7,
+      "break_implausible_step": 0
+    },
+    "2026-05-14": {
+      "split": "test",
+      "source_reports": 314900,
+      "stale_or_geometric_altitude_reports": 7843,
+      "ground_or_out_of_range_reports": 68265,
+      "eligible_unique_reports": 238786,
+      "eligible_flight_fragments": 1233,
+      "windows": 15562,
+      "flight_fragments_with_windows": 881,
+      "break_gap_over_120s": 265,
+      "break_callsign_change": 5,
+      "break_readsb_new_leg": 5,
+      "break_implausible_step": 9,
+      "duplicate_timestamp_extra_eligible_reports": 3,
+      "conflicting_timestamps": 3
+    },
+    "2026-05-15": {
+      "split": "test",
+      "source_reports": 321560,
+      "eligible_unique_reports": 239632,
+      "stale_or_geometric_altitude_reports": 7693,
+      "break_gap_over_120s": 272,
+      "break_callsign_change": 15,
+      "break_readsb_new_leg": 8,
+      "break_implausible_step": 167,
+      "eligible_flight_fragments": 1386,
+      "windows": 15024,
+      "flight_fragments_with_windows": 942,
+      "ground_or_out_of_range_reports": 74215,
+      "duplicate_timestamp_extra_eligible_reports": 10,
+      "conflicting_timestamps": 10
+    }
+  },
+  "dataset_by_split": {
+    "train": {
+      "windows": 51916,
+      "aircraft": 1392,
+      "observed_flight_fragments": 3117,
+      "source_utc_dates": [
+        "2026-05-04",
+        "2026-05-07"
+      ],
+      "issue_unix_s_range": [
+        1777852839.53,
+        1778198352.26
+      ],
+      "inter_report_gap_seconds_window_weighted": {
+        "mean": 3.9657700061798096,
+        "std": 4.089188575744629,
+        "p05": 0.49000024795532227,
+        "median": 2.7700042724609375,
+        "p95": 11.82000732421875
+      },
+      "history_span_seconds": {
+        "mean": 169.18113708496094,
+        "std": 105.494140625,
+        "p05": 49.787498474121094,
+        "median": 148.25,
+        "p95": 376.5675048828125
+      },
+      "future_span_seconds": {
+        "mean": 167.90931701660156,
+        "std": 110.69332122802734,
+        "p05": 23.270000457763672,
+        "median": 150.114990234375,
+        "p95": 378.3600158691406
+      },
+      "windows_covering_120s_with_12s_maximum_bracket": 27482,
+      "flight_fragments_covering_120s_with_12s_maximum_bracket": 2839
+    },
+    "val": {
+      "windows": 11194,
+      "aircraft": 261,
+      "observed_flight_fragments": 629,
+      "source_utc_dates": [
+        "2026-05-09"
+      ],
+      "issue_unix_s_range": [
+        1778284898.56,
+        1778371153.58
+      ],
+      "inter_report_gap_seconds_window_weighted": {
+        "mean": 4.5180768966674805,
+        "std": 4.405008792877197,
+        "p05": 0.5,
+        "median": 3.1099987030029297,
+        "p95": 13.110000610351562
+      },
+      "history_span_seconds": {
+        "mean": 191.5240020751953,
+        "std": 114.6754379272461,
+        "p05": 52.688499450683594,
+        "median": 169.4499969482422,
+        "p95": 418.4049987792969
+      },
+      "future_span_seconds": {
+        "mean": 192.5125732421875,
+        "std": 122.84527587890625,
+        "p05": 24.329500198364258,
+        "median": 172.35000610351562,
+        "p95": 432.9570007324219
+      },
+      "windows_covering_120s_with_12s_maximum_bracket": 6139,
+      "flight_fragments_covering_120s_with_12s_maximum_bracket": 577
+    },
+    "test": {
+      "windows": 56478,
+      "aircraft": 907,
+      "observed_flight_fragments": 3395,
+      "source_utc_dates": [
+        "2026-05-12",
+        "2026-05-13",
+        "2026-05-14",
+        "2026-05-15"
+      ],
+      "issue_unix_s_range": [
+        1778544092.61,
+        1778889540.17
+      ],
+      "inter_report_gap_seconds_window_weighted": {
+        "mean": 4.131551742553711,
+        "std": 4.16522216796875,
+        "p05": 0.49000024795532227,
+        "median": 2.9000015258789062,
+        "p95": 12.229995727539062
+      },
+      "history_span_seconds": {
+        "mean": 175.9580535888672,
+        "std": 106.01898193359375,
+        "p05": 49.44700241088867,
+        "median": 156.8300018310547,
+        "p95": 380.4314880371094
+      },
+      "future_span_seconds": {
+        "mean": 175.22381591796875,
+        "std": 111.76399230957031,
+        "p05": 24.360000610351562,
+        "median": 158.94000244140625,
+        "p95": 385.3605041503906
+      },
+      "windows_covering_120s_with_12s_maximum_bracket": 30489,
+      "flight_fragments_covering_120s_with_12s_maximum_bracket": 3081
+    }
+  },
+  "dataset_by_date": {
+    "2026-05-04": {
+      "windows": 33890,
+      "aircraft": 932,
+      "observed_flight_fragments": 2002,
+      "source_utc_dates": [
+        "2026-05-04"
+      ],
+      "issue_unix_s_range": [
+        1777852839.53,
+        1777939173.4
+      ],
+      "inter_report_gap_seconds_window_weighted": {
+        "mean": 3.7561001777648926,
+        "std": 3.883180856704712,
+        "p05": 0.48999977111816406,
+        "median": 2.6500015258789062,
+        "p95": 11.009994506835938
+      },
+      "history_span_seconds": {
+        "mean": 160.641845703125,
+        "std": 96.87516021728516,
+        "p05": 47.92449951171875,
+        "median": 143.41000366210938,
+        "p95": 350.2355041503906
+      },
+      "future_span_seconds": {
+        "mean": 158.6266632080078,
+        "std": 101.01429748535156,
+        "p05": 22.420000076293945,
+        "median": 145.32000732421875,
+        "p95": 346.0155029296875
+      },
+      "windows_covering_120s_with_12s_maximum_bracket": 17947,
+      "flight_fragments_covering_120s_with_12s_maximum_bracket": 1816
+    },
+    "2026-05-07": {
+      "windows": 18026,
+      "aircraft": 618,
+      "observed_flight_fragments": 1115,
+      "source_utc_dates": [
+        "2026-05-07"
+      ],
+      "issue_unix_s_range": [
+        1778177852.63,
+        1778198352.26
+      ],
+      "inter_report_gap_seconds_window_weighted": {
+        "mean": 4.3599629402160645,
+        "std": 4.423933029174805,
+        "p05": 0.5,
+        "median": 2.9499998092651367,
+        "p95": 13.199996948242188
+      },
+      "history_span_seconds": {
+        "mean": 185.2355499267578,
+        "std": 118.37825775146484,
+        "p05": 53.79500198364258,
+        "median": 158.91000366210938,
+        "p95": 422.6150207519531
+      },
+      "future_span_seconds": {
+        "mean": 185.36131286621094,
+        "std": 125.05565643310547,
+        "p05": 26.31999969482422,
+        "median": 160.50999450683594,
+        "p95": 431.92999267578125
+      },
+      "windows_covering_120s_with_12s_maximum_bracket": 9535,
+      "flight_fragments_covering_120s_with_12s_maximum_bracket": 1023
+    },
+    "2026-05-09": {
+      "windows": 11194,
+      "aircraft": 261,
+      "observed_flight_fragments": 629,
+      "source_utc_dates": [
+        "2026-05-09"
+      ],
+      "issue_unix_s_range": [
+        1778284898.56,
+        1778371153.58
+      ],
+      "inter_report_gap_seconds_window_weighted": {
+        "mean": 4.5180768966674805,
+        "std": 4.405008792877197,
+        "p05": 0.5,
+        "median": 3.1099987030029297,
+        "p95": 13.110000610351562
+      },
+      "history_span_seconds": {
+        "mean": 191.5240020751953,
+        "std": 114.6754379272461,
+        "p05": 52.688499450683594,
+        "median": 169.4499969482422,
+        "p95": 418.4049987792969
+      },
+      "future_span_seconds": {
+        "mean": 192.5125732421875,
+        "std": 122.84527587890625,
+        "p05": 24.329500198364258,
+        "median": 172.35000610351562,
+        "p95": 432.9570007324219
+      },
+      "windows_covering_120s_with_12s_maximum_bracket": 6139,
+      "flight_fragments_covering_120s_with_12s_maximum_bracket": 577
+    },
+    "2026-05-12": {
+      "windows": 13066,
+      "aircraft": 354,
+      "observed_flight_fragments": 777,
+      "source_utc_dates": [
+        "2026-05-12"
+      ],
+      "issue_unix_s_range": [
+        1778544092.61,
+        1778630247.99
+      ],
+      "inter_report_gap_seconds_window_weighted": {
+        "mean": 4.005694389343262,
+        "std": 4.013033866882324,
+        "p05": 0.48999977111816406,
+        "median": 2.7900009155273438,
+        "p95": 11.739990234375
+      },
+      "history_span_seconds": {
+        "mean": 170.34097290039062,
+        "std": 104.45436096191406,
+        "p05": 45.39250183105469,
+        "median": 151.61000061035156,
+        "p95": 375.83001708984375
+      },
+      "future_span_seconds": {
+        "mean": 170.14306640625,
+        "std": 109.37787628173828,
+        "p05": 22.790000915527344,
+        "median": 155.80999755859375,
+        "p95": 376.864990234375
+      },
+      "windows_covering_120s_with_12s_maximum_bracket": 7062,
+      "flight_fragments_covering_120s_with_12s_maximum_bracket": 704
+    },
+    "2026-05-13": {
+      "windows": 12826,
+      "aircraft": 330,
+      "observed_flight_fragments": 795,
+      "source_utc_dates": [
+        "2026-05-13"
+      ],
+      "issue_unix_s_range": [
+        1778630491.32,
+        1778716698.01
+      ],
+      "inter_report_gap_seconds_window_weighted": {
+        "mean": 4.002233028411865,
+        "std": 3.963379383087158,
+        "p05": 0.4900054931640625,
+        "median": 2.9000015258789062,
+        "p95": 11.470001220703125
+      },
+      "history_span_seconds": {
+        "mean": 170.04595947265625,
+        "std": 97.66153717041016,
+        "p05": 50.462501525878906,
+        "median": 155.19500732421875,
+        "p95": 350.7649841308594
+      },
+      "future_span_seconds": {
+        "mean": 170.1438446044922,
+        "std": 102.8595962524414,
+        "p05": 24.260000228881836,
+        "median": 157.58999633789062,
+        "p95": 354.47247314453125
+      },
+      "windows_covering_120s_with_12s_maximum_bracket": 7132,
+      "flight_fragments_covering_120s_with_12s_maximum_bracket": 723
+    },
+    "2026-05-14": {
+      "windows": 15562,
+      "aircraft": 374,
+      "observed_flight_fragments": 881,
+      "source_utc_dates": [
+        "2026-05-14"
+      ],
+      "issue_unix_s_range": [
+        1778716851.25,
+        1778803111.19
+      ],
+      "inter_report_gap_seconds_window_weighted": {
+        "mean": 4.317648410797119,
+        "std": 4.308829307556152,
+        "p05": 0.5,
+        "median": 2.9900054931640625,
+        "p95": 12.720001220703125
+      },
+      "history_span_seconds": {
+        "mean": 183.16452026367188,
+        "std": 109.72119140625,
+        "p05": 53.28049850463867,
+        "median": 162.59500122070312,
+        "p95": 393.9580078125
+      },
+      "future_span_seconds": {
+        "mean": 183.83558654785156,
+        "std": 117.52661895751953,
+        "p05": 26.40049934387207,
+        "median": 164.6999969482422,
+        "p95": 404.30999755859375
+      },
+      "windows_covering_120s_with_12s_maximum_bracket": 8502,
+      "flight_fragments_covering_120s_with_12s_maximum_bracket": 807
+    },
+    "2026-05-15": {
+      "windows": 15024,
+      "aircraft": 404,
+      "observed_flight_fragments": 942,
+      "source_utc_dates": [
+        "2026-05-15"
+      ],
+      "issue_unix_s_range": [
+        1778803259.01,
+        1778889540.17
+      ],
+      "inter_report_gap_seconds_window_weighted": {
+        "mean": 4.158645153045654,
+        "std": 4.301976680755615,
+        "p05": 0.48999977111816406,
+        "median": 2.8699989318847656,
+        "p95": 12.540000915527344
+      },
+      "history_span_seconds": {
+        "mean": 178.42572021484375,
+        "std": 109.70482635498047,
+        "p05": 49.144500732421875,
+        "median": 156.67999267578125,
+        "p95": 392.6285095214844
+      },
+      "future_span_seconds": {
+        "mean": 175.05906677246094,
+        "std": 114.4186782836914,
+        "p05": 25.059999465942383,
+        "median": 156.96499633789062,
+        "p95": 394.4834899902344
+      },
+      "windows_covering_120s_with_12s_maximum_bracket": 7793,
+      "flight_fragments_covering_120s_with_12s_maximum_bracket": 847
+    }
+  },
+  "partition_checks": {
+    "pairwise_utc_date_overlap": 0,
+    "pairwise_icao24_overlap": 0,
+    "pairwise_segment_id_overlap": 0,
+    "ordered_disjoint_observation_times": true,
+    "all_issue_windows_within_utc_date": true
+  },
+  "array_shapes": {
+    "history_xyz_m": [
+      119588,
+      43,
+      3
+    ],
+    "future_xyz_m": [
+      119588,
+      43,
+      3
+    ],
+    "history_t_s": [
+      119588,
+      43
+    ],
+    "future_t_s": [
+      119588,
+      43
+    ],
+    "history_speed_mps": [
+      119588,
+      43
+    ],
+    "future_speed_mps": [
+      119588,
+      43
+    ],
+    "history_track_deg": [
+      119588,
+      43
+    ],
+    "future_track_deg": [
+      119588,
+      43
+    ],
+    "history_vrate_mps": [
+      119588,
+      43
+    ],
+    "future_vrate_mps": [
+      119588,
+      43
+    ],
+    "history_vrate_is_geometric": [
+      119588,
+      43
+    ],
+    "future_vrate_is_geometric": [
+      119588,
+      43
+    ],
+    "issue_time_unix_s": [
+      119588
+    ],
+    "split": [
+      119588
+    ],
+    "flight_id": [
+      119588
+    ],
+    "icao24": [
+      119588
+    ],
+    "source_utc_date": [
+      119588
+    ],
+    "window_id": [
+      119588
+    ]
+  }
+}
