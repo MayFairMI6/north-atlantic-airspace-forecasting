@@ -25,7 +25,7 @@ def prepare(destination):
     changed = []
     for source, target in paths.items():
         local, runnable = ROOT / source, destination / target
-        if local.read_bytes() != runnable.read_bytes():
+        if not runnable.exists() or local.read_bytes() != runnable.read_bytes():
             shutil.copyfile(local, runnable)
             changed.append(source)
     print(f"Runnable study: {destination}")
