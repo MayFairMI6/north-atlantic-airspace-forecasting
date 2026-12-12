@@ -263,6 +263,16 @@ def _outcome_cells(panel):
     return rows
 
 
+def _error_cells_m(panel):
+    """Preserve all four mean horizontal error cells for independent recalculation."""
+    return {
+        candidate["candidate_id"]: {
+            cell: 1000 * error for cell, error in candidate["flow_cell_horizontal_error_km"].items()
+        }
+        for candidate in panel["candidates"]
+    }
+
+
 def _score_profile(case_id, prefixes, manifest, issue):
     stage = profiles.stage_two(case_id)
     relative = f"unblinded_panels/{case_id}.json"
@@ -275,6 +285,7 @@ def _score_profile(case_id, prefixes, manifest, issue):
         if not confirmation["preissue_tracks_identical"] or not confirmation["realized_after_issue_by_target"]:
             raise ValueError(f"Archived profile fails the maneuver gate: {case_id}")
     outcomes = {"original": _outcome_cells(original)}
+    error_cells = {"original": _error_cells_m(original)}
     confirmations = {}
     try:
         for regime in ALTERNATIVES:
@@ -294,19 +305,20 @@ def _score_profile(case_id, prefixes, manifest, issue):
             if panel["report_schedules"] != original_schedule:
                 raise ValueError(f"Reporting schedules changed by prevailing wind: {case_id}/{regime}")
             outcomes[regime] = _outcome_cells(panel)
+            error_cells[regime] = _error_cells_m(panel)
             confirmations[regime] = {
                 candidate["candidate_id"]: candidate["maneuver_confirmation"]
                 for candidate in panel["candidates"]
             }
     except UnmatchedProfile as error:
         print(f"{case_id}: excluded at target — {error}", flush=True)
-        return case_id, None, str(error)
+        return case_id, None, str(error), None
     finally:
         stage._tracks = profiles.tracks
     if any(set(rows) != set(issue[regime]) for regime, rows in outcomes.items()):
         raise ValueError(f"Outcome roster differs from issue menu: {case_id}")
     print(f"{case_id}: matched issue prefixes, maneuvers, and error cells verified", flush=True)
-    return case_id, outcomes, confirmations
+    return case_id, outcomes, confirmations, error_cells
 
 
 def release_outcomes(out, workers, freeze_path, freeze_sha256):
@@ -317,23 +329,25 @@ def release_outcomes(out, workers, freeze_path, freeze_sha256):
     manifest = records.read(ARCHIVE / "outcome_manifest.json")
     lab._frozen_model()
     lab._observed_offsets()
-    outcomes, confirmations, unmatched = {}, {}, {}
+    outcomes, confirmations, error_cells, unmatched = {}, {}, {}, {}
 
     def score(case_id):
         return _score_profile(case_id, receipt["prefix_sha256"][case_id], manifest, issue[case_id])
 
     with ThreadPoolExecutor(max_workers=workers) as pool:
-        for case_id, rows, verification in pool.map(score, issue):
+        for case_id, rows, verification, cells in pool.map(score, issue):
             if rows is None:
                 unmatched[case_id] = verification
             else:
                 outcomes[case_id] = rows
                 confirmations[case_id] = verification
+                error_cells[case_id] = cells
     if not outcomes:
         raise ValueError(f"No verified outcomes: {unmatched}")
     if records.digest(freeze_path) != freeze_sha256:
         raise ValueError("The choice seal changed while outcomes were scored")
     records.commit(out / "outcomes.json", outcomes)
+    records.commit(out / "error_cells.json", error_cells)
     records.commit(out / "outcome_receipt.json", {
         "issue_sha256": receipt["issue_sha256"],
         "choice_freeze_sha256": freeze_sha256,
