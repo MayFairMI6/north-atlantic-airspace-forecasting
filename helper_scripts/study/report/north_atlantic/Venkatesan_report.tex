@@ -5,14 +5,14 @@
 \usepackage{array}
 \newcommand{\studytitle}{North Atlantic Aircraft Forecasting and Multi-Agent Scenario Selection}
 \title{\studytitle}
-\hypersetup{pdftitle={North Atlantic Aircraft Forecasting and Multi-Agent Scenario Selection}}
-\author{}
+\hypersetup{pdfauthor={Aravinda Venkatesan},pdftitle={North Atlantic Aircraft Forecasting and Multi-Agent Scenario Selection}}
+\author{Aravinda Venkatesan}
 \begin{document}
 \raggedbottom
 \maketitle
 
 \begin{abstract}
-A long interval between aircraft reports can hide a turn. How well can a forecaster locate the aircraft, and which simulated flights should a researcher examine to estimate the effect of those gaps? I adapted FlowATC to three oceanic reports. On 1,286 recorded forecasts, changing the velocity estimate reversed the ranking of historical error resampling and conditional flow. I then used Bluebird to separate two decisions: which flights to select and how much weight to give each. On 24 new profiles, weighting the three selected cases by the share of traffic in each direction cut mean estimation error from 88.50 to 10.63 m. A fixed statistical rule achieved 10.52 m. The improvement came largely from how I combined cases, even though the agents chose different flights across runs.
+A gap between aircraft reports can hide a turn. I adapted FlowATC to forecast the next position from three oceanic reports. On 1,286 recorded forecasts, changing the velocity estimate reversed the ranking of historical error resampling and conditional flow. In Bluebird, I tested which flights specialist agents selected and how those choices represented the full experiment. On 24 fresh profiles, weighting three selected cases by the traffic share in each direction reduced mean estimation error from 88.50 to 10.63 m. A fixed statistical rule achieved 10.52 m. How I weighted the flights mattered more than which flights the agents chose.
 \end{abstract}
 
 \section{Introduction and research question}
