@@ -20,7 +20,19 @@ ARCHIVE = source.OUTPUT / "states.npz"
 FLOW = "source_heading_aligned_flow"
 CADENCE_S = 60
 HORIZON_S = 600
-ISSUE_GRID = tuple(range(840, 1881, 20))
+ISSUE_GRID_START_S = 840
+ISSUE_GRID_STOP_EXCLUSIVE_S = 1881
+ISSUE_GRID_STEP_S = 20
+ISSUE_GRID = tuple(range(ISSUE_GRID_START_S, ISSUE_GRID_STOP_EXCLUSIVE_S, ISSUE_GRID_STEP_S))
+METERS_PER_KM = 1000
+BOUNDARY_EAST_KM = 0
+CLEARANCE_REPORT_DECIMALS = 6
+FIRST_REPORT_CADENCE_STEPS_BACK = 2
+CALIBRATION_SEED = 17
+GROUPS_PER_BOUNDARY = 2
+SIDE_ROTATION_PERIOD = 2
+CALLSIGN_HASH_BYTES = 3
+CALLSIGN_MODULUS = 10000
 BANDS = ("ambiguous", "near", "far")
 SIDES = ("west", "east")
 CLASSES = ("intersects", "separate")
@@ -29,8 +41,11 @@ ARMS = ("luna_map", "luna_clearance", "astra_map", "astra_clearance")
 # Figure dimensions, axes fraction and stroke widths come from the pinned renderer.
 FIGURE_WIDTH_IN, FIGURE_HEIGHT_IN, DPI = 13, 8.8, 132
 AXES_WIDTH_FRACTION, AXES_HEIGHT_FRACTION = 0.891, 0.793
+NATIVE_SIZE_PX = (1716, 1161)
+POINTS_PER_INCH = 72
+RASTER_MARGIN_PX = 1
 MERIDIAN_PT, OUTLINE_PT = 1.15, 1.35
-AMBIGUOUS_PX = (MERIDIAN_PT + OUTLINE_PT) / 2 * DPI / 72 + 1
+AMBIGUOUS_PX = (MERIDIAN_PT + OUTLINE_PT) / 2 * DPI / POINTS_PER_INCH + RASTER_MARGIN_PX
 NEAR_PX = 14
 TARGET_PX = {"ambiguous": 2, "near": 8, "far": 55}
 
@@ -79,7 +94,7 @@ def _recommendations(fitted, clocks, states, issue_s, config):
     settings = {**config, "clock": {**config["clock"], "cutoff_s": issue_s,
                                     "cadences_s": [CADENCE_S], "horizons_s": [HORIZON_S]}}
     rows, origins, _, basis, draws = forecast_from_states(settings, clocks[:end], states[:, :end], fitted)
-    means_km = np.einsum("nij,nj->ni", basis, draws[FLOW][0].mean(axis=-2)) / 1000
+    means_km = np.einsum("nij,nj->ni", basis, draws[FLOW][0].mean(axis=-2)) / METERS_PER_KM
     return rows, origins, means_km
 
 
@@ -94,7 +109,7 @@ def _options(archive, config, fitted, radii):
     boundaries, roster = archive["boundary_id"], archive["aircraft"]
     options = {}
     scale = horizontal_scale(frames.CAMERA_KM)
-    radius_km = float(radii[FLOW][0]) / 1000
+    radius_km = float(radii[FLOW][0]) / METERS_PER_KM
     for issue_s in ISSUE_GRID:
         rows, origins, means = _recommendations(fitted, clocks, states, issue_s, config)
         for (run, aircraft, _, _), origin, center in zip(rows, origins, means, strict=True):
@@ -110,7 +125,7 @@ def _options(archive, config, fitted, radii):
             if not (left < x - a < x + a < right and bottom < y - b < y + b < top):
                 continue
             side = frames.boundary_side(x)
-            clearance = signed_clearance(region, 0)
+            clearance = signed_clearance(region, BOUNDARY_EAST_KM)
             truth = "intersects" if clearance <= 0 else "separate"
             band = clearance_band(clearance * scale)
             if side == "on_boundary" or clearance == 0:
@@ -163,34 +178,36 @@ def _select(options):
 
 def _groups(chosen):
     for index, boundary in enumerate(frames.BOUNDARIES):
-        for group in range(2):
-            slots = [(boundary, SIDES[(group + band_index + class_index) % 2], truth, band)
+        for group in range(GROUPS_PER_BOUNDARY):
+            slots = [(boundary, SIDES[(group + band_index + class_index) % SIDE_ROTATION_PERIOD], truth, band)
                      for band_index, band in enumerate(BANDS) for class_index, truth in enumerate(CLASSES)]
             slots.sort(key=lambda slot: sha256(repr(("clearance-bank-v1", slot)).encode()).hexdigest())
-            yield f"G{2 * index + group + 1:02d}", [chosen[item] for item in slots]
+            yield f"G{GROUPS_PER_BOUNDARY * index + group + 1:02d}", [chosen[item] for item in slots]
 
 
 def _case(frame_id, picked, archive):
     run, index, issue_s = (picked[key] for key in ("run", "aircraft_index", "issue_s"))
     boundary = picked["boundary_id"]
-    callsign = f"NAT{int.from_bytes(sha256(frame_id.encode()).digest()[:3]) % 10000:04d}"
+    callsign = f"NAT{int.from_bytes(sha256(frame_id.encode()).digest()[:CALLSIGN_HASH_BYTES]) % CALLSIGN_MODULUS:04d}"
     initial = frames.projected_aircraft(boundary, callsign, picked["report_origin_lat_lon"])
     region = {**picked["region"], "aircraft_id": callsign}
     case = frames.public_case(frame_id, boundary, issue_s, issue_s + HORIZON_S,
                               [frames.frame(frame_id, issue_s, [initial])], [region], callsign)
     expected = picked["truth"] == "intersects"
-    if frames.intersects_boundary(region) != expected or independently_intersects(region, 0, case["camera_km"]) != expected:
+    if (frames.intersects_boundary(region) != expected
+            or independently_intersects(region, BOUNDARY_EAST_KM, case["camera_km"]) != expected):
         raise ValueError(f"Independent geometry checks disagree for {frame_id}")
     key = {name: value for name, value in picked.items() if name != "region"}
-    key["reported_clearance_km"] = round(picked["clearance_km"], 6)
+    key["reported_clearance_km"] = round(picked["clearance_km"], CLEARANCE_REPORT_DECIMALS)
     if (key["reported_clearance_km"] <= 0) != expected:
         raise ValueError(f"Reported clearance rounding changes {frame_id}")
     key["source"] = {
         "kind": "unchanged forecast from archived Bluebird simulated aircraft",
         "profile_index": int(archive["profile_index"][run]), "weather": str(archive["weather"][run]),
         "aircraft": str(archive["aircraft"][index]),
-        "report_seconds": [issue_s - 2 * CADENCE_S, issue_s - CADENCE_S, issue_s],
-        "calibration_seed": 17,
+        "report_seconds": [issue_s - FIRST_REPORT_CADENCE_STEPS_BACK * CADENCE_S,
+                           issue_s - CADENCE_S, issue_s],
+        "calibration_seed": CALIBRATION_SEED,
     }
     return case, key
 
@@ -234,7 +251,7 @@ def prepare(out):
             png_dimensions.add(picture.size)
         image_hashes[str(relative)] = records.digest(out / relative)
     width_px, height_px = png_dimensions.pop()
-    if png_dimensions or (width_px, height_px) != (1716, 1161):
+    if png_dimensions or (width_px, height_px) != NATIVE_SIZE_PX:
         raise ValueError("Unexpected approved renderer image dimensions")
     return {
         "groups": groups,

@@ -14,6 +14,9 @@ from forecast_agents.check_weighting import verify as verify_weighting
 from forecast_agents.audit_three_scenarios import BASE, audit as audit_triplets
 from forecast_agents.mixed_panel_archive_check import recalculate as audit_pairs
 
+METRES_PER_KILOMETRE = 1000
+
+
 
 def main():
     matched = audit_matched(DEFAULT_RESULTS, DEFAULT_SOURCE, scores_only=True)
@@ -29,8 +32,8 @@ def main():
         },
         'Atlantic two scenarios': {
             'profiles': len(pairs['profiles']),
-            'mean_loss_m': {arm: float(loss * 1000) for arm, loss in pairs['mean_loss_km'].items()},
-            'uniform_random_loss_m': float(pairs['mean_baseline_loss_km']['any_pair'] * 1000),
+            'mean_loss_m': {arm: float(loss * METRES_PER_KILOMETRE) for arm, loss in pairs['mean_loss_km'].items()},
+            'uniform_random_loss_m': float(pairs['mean_baseline_loss_km']['any_pair'] * METRES_PER_KILOMETRE),
         },
         'Atlantic three scenarios': {
             'profiles': len(triplets['rows']),

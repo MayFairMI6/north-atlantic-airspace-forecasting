@@ -24,16 +24,23 @@ SELECTION = (
 )
 ARMS = ("single", "team", "selective")
 BUDGETS = (2, 3, 4)
+REGISTERED_PROFILE_COUNT = 24
+# Distribution of eastbound aircraft per roster, checked independently for each boundary.
+ROSTER_COUNTS_BY_EASTBOUND_AIRCRAFT = {1: 2, 2: 8, 3: 2}
+CHOICE_SEAL_ROUND_COUNTS = (1, 2)
+DEFAULT_PREPARATION_WORKERS = 4
+MIN_PREPARATION_WORKERS = 1
+PREPARATION_WORKER_STOP_EXCLUSIVE = 9
 
 
 def registration():
     grid = profiles.specification()
     for field in ("start_distance_km", "speed_kt", "simulation_seed", "schedule_seed"):
-        if len({row[field] for row in grid.values()}) != 24:
+        if len({row[field] for row in grid.values()}) != REGISTERED_PROFILE_COUNT:
             raise ValueError(f"The 24 profiles require distinct {field} values")
     for site in profiles.SITES:
         count = Counter(row["direction_order"].count("E") for row in grid.values() if row["boundary"] == site)
-        if count != {1: 2, 2: 8, 3: 2}:
+        if count != ROSTER_COUNTS_BY_EASTBOUND_AIRCRAFT:
             raise ValueError(f"The direction mix changed for {site}")
     renderer_sha256 = records.digest(Path(renderer.__file__))
     if renderer_sha256 != approvals.APPROVED_RENDERER_SHA256:
@@ -158,7 +165,7 @@ def _verify_choice_seal(out, digest, order):
         raise ValueError("The independently verified choice seal is required to release outcomes")
     sealed = records.read(path)
     rounds = sealed["rounds"]
-    if type(rounds) is not int or rounds not in (1, 2):
+    if type(rounds) is not int or rounds not in CHOICE_SEAL_ROUND_COUNTS:
         raise ValueError("The choice seal must declare one or two complete rounds")
     expected = set(product(order, BUDGETS, range(1, rounds + 1), ARMS))
     seen = []
@@ -199,7 +206,8 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=("prepare", "verify", "outcomes"))
     parser.add_argument("--out", type=Path, default=OUT)
-    parser.add_argument("--workers", type=int, default=4, choices=range(1, 9))
+    parser.add_argument("--workers", type=int, default=DEFAULT_PREPARATION_WORKERS,
+                        choices=range(MIN_PREPARATION_WORKERS, PREPARATION_WORKER_STOP_EXCLUSIVE))
     parser.add_argument("--freeze-sha256")
     args = parser.parse_args()
     if args.action == "prepare":

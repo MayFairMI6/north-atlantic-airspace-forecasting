@@ -23,6 +23,14 @@ SELECTORS = ("uniform", "direction_balanced", "wind_balanced", "joint_balanced",
 WEIGHTS = ("equal", "direction", "wind", "joint", "geometry")
 INTERACTION = "signed_flow_gap_turn_interaction_km"
 TOLERANCE = 1e-10
+MIN_BUDGET = 2
+ARCHIVED_TRIPLET_BUDGET_KEY = "3"
+FULL_CIRCLE_DEG = 360
+METRES_PER_KM = 1_000
+ARCHIVED_LOSS_DECIMAL_PLACES = 2
+ARCHIVED_SELECTIVE_EQUAL_LOSS_M = 96.95
+ARCHIVED_SELECTIVE_DIRECTION_LOSS_M = 15.14
+JSON_INDENT = 2
 
 
 @dataclass(frozen=True)
@@ -91,7 +99,7 @@ def load_menu(root, case_id):
         raise ValueError(f"Menu, geometry and clearances have different candidates in {case_id}")
     result = []
     for candidate_id, row in sorted(candidates.items()):
-        candidate = Candidate(candidate_id, float(row["initial_bearing_deg"]) % 360, row["wind"],
+        candidate = Candidate(candidate_id, float(row["initial_bearing_deg"]) % FULL_CIRCLE_DEG, row["wind"],
                               float(clearances[candidate_id]["signed_clearance_km"]),
                               float(regions[candidate_id]["radius_km"]))
         if candidate.radius_km <= 0 or not all(map(isfinite, (candidate.heading_deg, candidate.clearance_km,
@@ -242,7 +250,7 @@ class _PanelDesign:
 
 def plan_budget(menu, budget, scaling):
     """Build all issue-time selection and weight plans before scoring outcomes."""
-    if not 2 <= budget <= min(len(menu.candidates), max(BUDGETS)):
+    if not MIN_BUDGET <= budget <= min(len(menu.candidates), max(BUDGETS)):
         raise ValueError("Budget must be in 2–6 and no larger than the menu")
     design = _PanelDesign(menu, scaling)
     indices = tuple(combinations(range(len(menu.candidates)), budget))
@@ -278,7 +286,7 @@ def score_selection(menu, candidate_ids, outcomes, scaling):
     selection = tuple(candidate_ids)
     selected = set(selection)
     indices = tuple(index for index, row in enumerate(menu.candidates) if row.candidate_id in selected)
-    if not 2 <= len(selection) <= max(BUDGETS) or len(indices) != len(selection) or len(selected) != len(selection):
+    if not MIN_BUDGET <= len(selection) <= max(BUDGETS) or len(indices) != len(selection) or len(selected) != len(selection):
         raise ValueError("Selection must have 2–6 distinct issue-time candidate IDs")
     design = _PanelDesign(menu, scaling)
     return _score_subset(design.plan_subset(indices), outcomes, _panel_mean(menu, outcomes))
@@ -367,10 +375,11 @@ def _triplet_reproduction(profiles, summary):
         if not isclose(archive[arm]["equal"]["mean_loss_km"], previous["mean_loss"][arm],
                        rel_tol=0, abs_tol=TOLERANCE):
             raise ValueError(f"The equal-weight archived triplet result did not reproduce for {arm}")
-    direction = summary["3"]["controls"]["direction_balanced"]
+    direction = summary[ARCHIVED_TRIPLET_BUDGET_KEY]["controls"]["direction_balanced"]
     selective = archive["selective_astra"]
-    if (round(1000 * selective["equal"]["mean_loss_km"], 2),
-        round(1000 * selective["direction"]["mean_loss_km"], 2)) != (96.95, 15.14):
+    if (round(METRES_PER_KM * selective["equal"]["mean_loss_km"], ARCHIVED_LOSS_DECIMAL_PLACES),
+        round(METRES_PER_KM * selective["direction"]["mean_loss_km"], ARCHIVED_LOSS_DECIMAL_PLACES)) != (
+            ARCHIVED_SELECTIVE_EQUAL_LOSS_M, ARCHIVED_SELECTIVE_DIRECTION_LOSS_M):
         raise ValueError("The archived selective triplet reweighting did not reproduce")
     return {"archived_live_analyst_triplets": archive,
             "exact_uniform_most_direction_balanced_triplets": {
@@ -405,7 +414,7 @@ def freeze_development(destination=DESTINATION):
     summary = _development_summary(profiles)
     results = {"units": "km", "development_case_order": case_ids, "profiles": profiles,
                "summary_by_budget": summary, "triplet_reproduction": _triplet_reproduction(profiles, summary)}
-    result_bytes = (json.dumps(results, indent=2, allow_nan=False) + "\n").encode()
+    result_bytes = (json.dumps(results, indent=JSON_INDENT, allow_nan=False) + "\n").encode()
     protocol = {
         "protocol_id": "atlantic-weighting-v1",
         "frozen_at_utc": frozen_at,
@@ -444,7 +453,7 @@ def freeze_development(destination=DESTINATION):
         "comparators": _freeze_comparators(summary),
         "outcome_separation": "Menu readers and weight planning accept only issue-time records. The feature scaling and comparator family choice use only the eight archived development cases. Outcome files enter the pipeline after selection and weight planning to score signed interaction loss.",
     }
-    protocol_bytes = (json.dumps(protocol, indent=2, allow_nan=False) + "\n").encode()
+    protocol_bytes = (json.dumps(protocol, indent=JSON_INDENT, allow_nan=False) + "\n").encode()
     destination.mkdir(parents=True, exist_ok=True)
     artifacts = ((results_path, result_bytes), (protocol_path, protocol_bytes))
     for path, contents in artifacts:
@@ -465,4 +474,4 @@ if __name__ == "__main__":
     frozen, development = freeze_development(args.out)
     for budget, comparator in frozen["comparators"].items():
         print(f"Budget {budget}  {comparator['selector']} + {comparator['weight']}  "
-              f"{1000 * comparator['development_mean_loss_km']:.2f} m")
+              f"{METRES_PER_KM * comparator['development_mean_loss_km']:.2f} m")

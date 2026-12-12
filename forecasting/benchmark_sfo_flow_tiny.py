@@ -15,8 +15,47 @@ SOURCE = ROOT / 'outputs/forecast_pilot/sfo_independent_v1/windows.npz'
 OUT = ROOT / 'outputs/forecast_pilot/sfo_anchor_v1'
 
 
+# Each native-time example carries one observed block and one future block.
+REPORTS_PER_BLOCK = 43
+TOTAL_WINDOW_REPORTS = 86
+STATE_COMPONENTS = 6  # Three projected positions (m) and three velocities (m/s).
+HORIZONTAL_COMPONENTS = 2  # East and north, in that order.
+HORIZONTAL_VELOCITY_START = 3  # State layout is [x, y, z, vx, vy, vz].
+HORIZONTAL_VELOCITY_STOP = 5
+
+# Flow Tiny architecture and sinusoidal conditioning.
+EMBEDDING_FREQUENCIES = 64  # Sine and cosine for each frequency.
+EMBEDDING_BASE = 10000  # Base of the geometric frequency schedule.
+FLOW_TIME_EMBEDDING_SCALE = 1000  # Scale unit-interval flow time before embedding.
+MODEL_WIDTH = 128
+FEEDFORWARD_WIDTH = 512
+MODULATION_WIDTH = 512  # Two gains and two biases, each of model width.
+MODULATION_PARTS = 4
+ATTENTION_HEADS = 4
+TRANSFORMER_BLOCKS = 5
+DROPOUT_PROBABILITY = .1
+
+# Training recipe shared with the seeded runner. Counts are optimizer updates,
+# windows per batch, or windows in the fixed validation panel.
+DEFAULT_TRAIN_SEED = 42
+DEFAULT_TRAIN_STEPS = 2000
+DEFAULT_TRAIN_BATCH = 32
+BASE_LEARNING_RATE = .0001
+WEIGHT_DECAY = .01
+WARMUP_STEPS = 100
+EMA_DECAY = .995
+FLOW_TIME_LOGIT_MEAN = 1  # Add to standard normal draws before the sigmoid.
+VALIDATION_SEED = 17
+VALIDATION_WINDOWS = 256
+VALIDATION_BATCHES = 8
+VALIDATION_INTERVAL_STEPS = 100
+
+
 def embed(times):
-    frequencies = torch.exp(torch.arange(64, device=times.device) * (-math.log(10000) / 64))
+    frequencies = torch.exp(
+        torch.arange(EMBEDDING_FREQUENCIES, device=times.device)
+        * (-math.log(EMBEDDING_BASE) / EMBEDDING_FREQUENCIES)
+    )
     phase = times[..., None] * frequencies
     return torch.cat((phase.sin(), phase.cos()), dim=-1)
 
@@ -24,13 +63,14 @@ def embed(times):
 class Block(nn.Module):
     def __init__(self):
         super().__init__()
-        self.modulate = nn.Sequential(nn.SiLU(), nn.Linear(128, 512))
-        self.norm = nn.LayerNorm(128, elementwise_affine=False)
-        self.attn = nn.MultiheadAttention(128, 4, dropout=.1, batch_first=True)
-        self.ff = nn.Sequential(nn.Linear(128, 512), nn.GELU(), nn.Dropout(.1), nn.Linear(512, 128))
+        self.modulate = nn.Sequential(nn.SiLU(), nn.Linear(MODEL_WIDTH, MODULATION_WIDTH))
+        self.norm = nn.LayerNorm(MODEL_WIDTH, elementwise_affine=False)
+        self.attn = nn.MultiheadAttention(MODEL_WIDTH, ATTENTION_HEADS, dropout=DROPOUT_PROBABILITY, batch_first=True)
+        self.ff = nn.Sequential(nn.Linear(MODEL_WIDTH, FEEDFORWARD_WIDTH), nn.GELU(),
+                                nn.Dropout(DROPOUT_PROBABILITY), nn.Linear(FEEDFORWARD_WIDTH, MODEL_WIDTH))
 
     def forward(self, x, cond, mask):
-        gain, bias, gain2, bias2 = self.modulate(cond).unsqueeze(1).chunk(4, -1)
+        gain, bias, gain2, bias2 = self.modulate(cond).unsqueeze(1).chunk(MODULATION_PARTS, -1)
         q = self.norm(x) * (1 + gain) + bias
         x = x + self.attn(q, q, q, attn_mask=mask, need_weights=False)[0]
         return x + self.ff(self.norm(x) * (1 + gain2) + bias2)
@@ -39,21 +79,21 @@ class Block(nn.Module):
 class FlowTiny(nn.Module):
     def __init__(self):
         super().__init__()
-        self.project = nn.Linear(6, 128)
-        self.date = nn.Sequential(nn.Linear(128, 128), nn.SiLU(), nn.Linear(128, 128))
-        self.time = nn.Sequential(nn.Linear(128, 128), nn.SiLU(), nn.Linear(128, 128))
-        self.blocks = nn.ModuleList(Block() for _ in range(5))
-        self.head = nn.Sequential(nn.LayerNorm(128), nn.Linear(128, 6))
-        mask = torch.zeros(86, 86, dtype=torch.bool)
-        mask[:43, 43:] = True
+        self.project = nn.Linear(STATE_COMPONENTS, MODEL_WIDTH)
+        self.date = nn.Sequential(nn.Linear(MODEL_WIDTH, MODEL_WIDTH), nn.SiLU(), nn.Linear(MODEL_WIDTH, MODEL_WIDTH))
+        self.time = nn.Sequential(nn.Linear(MODEL_WIDTH, MODEL_WIDTH), nn.SiLU(), nn.Linear(MODEL_WIDTH, MODEL_WIDTH))
+        self.blocks = nn.ModuleList(Block() for _ in range(TRANSFORMER_BLOCKS))
+        self.head = nn.Sequential(nn.LayerNorm(MODEL_WIDTH), nn.Linear(MODEL_WIDTH, STATE_COMPONENTS))
+        mask = torch.zeros(TOTAL_WINDOW_REPORTS, TOTAL_WINDOW_REPORTS, dtype=torch.bool)
+        mask[:REPORTS_PER_BLOCK, REPORTS_PER_BLOCK:] = True
         self.register_buffer('mask', mask)
 
     def forward(self, obs, future_noise, elapsed, time):
         x = self.project(torch.cat((obs, future_noise), 1)) + self.date(embed(elapsed))
-        cond = self.time(embed(time * 1000))
+        cond = self.time(embed(time * FLOW_TIME_EMBEDDING_SCALE))
         for block in self.blocks:
             x = block(x, cond, self.mask)
-        return self.head(x[:, 43:])
+        return self.head(x[:, REPORTS_PER_BLOCK:])
 
 
 def state(data, part):
@@ -72,13 +112,13 @@ def save_json(name, value):
 
 def run():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--steps', type=int, default=2000)
-    parser.add_argument('--batch', type=int, default=32)
+    parser.add_argument('--steps', type=int, default=DEFAULT_TRAIN_STEPS)
+    parser.add_argument('--batch', type=int, default=DEFAULT_TRAIN_BATCH)
     parser.add_argument('--device', default='mps')
     parser.add_argument('--mode', choices=['baseline','train'], required=True)
     args = parser.parse_args()
-    torch.manual_seed(42)
-    rng = np.random.default_rng(42)
+    torch.manual_seed(DEFAULT_TRAIN_SEED)
+    rng = np.random.default_rng(DEFAULT_TRAIN_SEED)
     with np.load(SOURCE) as data:
         split = data['split'].astype(str)
         test = np.flatnonzero(split == 'test')
@@ -87,14 +127,18 @@ def run():
         future_t = data['future_t_s']
         history_t = data['history_t_s']
         if args.mode == 'baseline':
-            prediction = obs[test,-1:, :2] + obs[test,-1:,3:5] * future_t[test,:,None]
-            d = np.linalg.norm(prediction - future_xyz[test,:,:2], axis=-1)
+            prediction = (
+                obs[test, -1:, :HORIZONTAL_COMPONENTS]
+                + obs[test, -1:, HORIZONTAL_VELOCITY_START:HORIZONTAL_VELOCITY_STOP] * future_t[test, :, None]
+            )
+            d = np.linalg.norm(prediction - future_xyz[test,:,:HORIZONTAL_COMPONENTS], axis=-1)
             save_json('constant_velocity.json',dict(windows=len(test),average_displacement_m=float(d.mean()),final_displacement_m=float(d[:,-1].mean()),dates=sorted(set(data['source_utc_date'][test].astype(str))),source_sha256=hashlib.file_digest(SOURCE.open('rb'),'sha256').hexdigest(),scope='Independent native-time May Bay Area archive'))
             return
         future = state(data,'future')
         elapsed = torch.from_numpy((np.concatenate((history_t,future_t),1)-history_t[:,:1]).astype('f'))
         train = np.flatnonzero(split == 'train')
         val = np.flatnonzero(np.isin(split,['val','validation']))
+        # Fit one mean and deviation per state component across development windows and report times.
         centers = np.concatenate((obs[train],future[train]),1)
         mean = centers.mean((0,1),dtype=np.float64).astype('f')
         scale = centers.std((0,1),dtype=np.float64).astype('f')
@@ -105,37 +149,39 @@ def run():
         del obs,future
     model = FlowTiny().to(args.device)
     ema = copy.deepcopy(model).eval()
-    optimizer = torch.optim.AdamW(model.parameters(), lr=.0001,weight_decay=.01)
+    optimizer = torch.optim.AdamW(model.parameters(), lr=BASE_LEARNING_RATE, weight_decay=WEIGHT_DECAY)
     # A fixed validation fixture lets changes in loss reflect model changes.
-    val_ids = np.random.default_rng(17).choice(val,256,replace=False)
+    val_ids = np.random.default_rng(VALIDATION_SEED).choice(val, VALIDATION_WINDOWS, replace=False)
     def loss(ids, random):
         truth = target[ids].to(args.device)
         noise = torch.randn(truth.shape,generator=random).to(args.device)
-        time = (1+torch.randn((len(ids),),generator=random)).sigmoid().to(args.device)
+        time = (FLOW_TIME_LOGIT_MEAN + torch.randn((len(ids),),generator=random)).sigmoid().to(args.device)
         noisy = torch.lerp(noise,truth,time[:,None,None])
         pred = model(observed[ids].to(args.device),noisy,elapsed[ids].to(args.device),time)
         return (pred-(truth-noise)).square().mean()
-    random = torch.Generator().manual_seed(42)
-    ema_decay=.995
+    random = torch.Generator().manual_seed(DEFAULT_TRAIN_SEED)
     for step in range(1,args.steps+1):
         model.train()
         optimizer.zero_grad()
         l=loss(rng.choice(train,args.batch,replace=False),random)
         l.backward()
-        optimizer.param_groups[0]['lr']=.0001*min(1,step/100)
+        optimizer.param_groups[0]['lr']=BASE_LEARNING_RATE * min(1, step / WARMUP_STEPS)
         optimizer.step()
         with torch.no_grad():
             for p,q in zip(ema.parameters(),model.parameters()):
-                p.lerp_(q,1-ema_decay)
-        if step%100==0 or step==args.steps:
+                p.lerp_(q,1 - EMA_DECAY)
+        if step % VALIDATION_INTERVAL_STEPS == 0 or step == args.steps:
             model.eval()
-            vg=torch.Generator().manual_seed(17)
+            vg=torch.Generator().manual_seed(VALIDATION_SEED)
             with torch.no_grad():
-                valid=np.mean([float(loss(ids,vg)) for ids in np.array_split(val_ids,8)])
+                valid=np.mean([float(loss(ids,vg)) for ids in np.array_split(val_ids, VALIDATION_BATCHES)])
             tmp=OUT/'independent.tmp'
             torch.save(dict(weights=ema.state_dict(),mean=torch.from_numpy(mean),scale=torch.from_numpy(scale),step=step),tmp)
             tmp.replace(OUT/'independent.pt')
-            save_json('training_status.json',dict(step=step,target=args.steps,validation_loss=float(valid),batch=args.batch,ema_decay=ema_decay,parameters=sum(p.numel() for p in model.parameters()),warmup=100,device=args.device))
+            save_json('training_status.json', dict(
+                step=step, target=args.steps, validation_loss=float(valid), batch=args.batch, ema_decay=EMA_DECAY,
+                parameters=sum(p.numel() for p in model.parameters()), warmup=WARMUP_STEPS, device=args.device,
+            ))
             print(step,valid,flush=True)
 
 if __name__ == '__main__':

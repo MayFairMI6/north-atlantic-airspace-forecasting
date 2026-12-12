@@ -27,6 +27,11 @@ from .visual_sdk import VisualAgentsSDK, VisualSDKError, VisualTurn
 POLICY_ID = "atlantic-geometry-router-v1"
 NATIVE_SIZE_PX = (1716, 1161)
 MAX_OUTPUT_TOKENS = 2048
+ISSUE_MAP_REGION_COUNT = 1
+CAMERA_EXTENT_COORDINATE_COUNT = 4  # Left, right, bottom and top in projected kilometres.
+OPAQUE_ALPHA_EXTREMA = (255, 255)  # Minimum and maximum 8-bit PNG alpha.
+HTTP_NOT_FOUND = 404
+EXPECTED_PROVIDER_CALL_COUNT = 1
 INSTRUCTIONS = (
     "Read a single issue-time North Atlantic forecast map. The ellipse bounds a forecast region. "
     "The vertical dashed meridian separates the labeled sectors. Use intersects if the closed "
@@ -125,13 +130,13 @@ def _issue_view(case: dict) -> dict:
             or clocks != sorted(set(clocks)) or clocks[0] < 0 or clocks[-1] != issue
             or len(ids) != len(set(ids)) or any(not isinstance(frame_id, str) or not frame_id for frame_id in ids)):
         raise ValueError("Frame IDs and clocks must be unique and ordered through issue time")
-    if len(case["regions"]) != 1:
+    if len(case["regions"]) != ISSUE_MAP_REGION_COUNT:
         raise ValueError("The issue map requires exactly one forecast region")
 
     current = case["frames"][-1]
     region, = case["regions"]
     camera, meridian = case["camera_km"], case["boundary_east_km"]
-    if len(camera) != 4 or not all(_number(value) for value in [*camera, meridian]):
+    if len(camera) != CAMERA_EXTENT_COORDINATE_COUNT or not all(_number(value) for value in [*camera, meridian]):
         raise ValueError("The boundary and camera coordinates must be finite projected kilometres")
     left, right, bottom, top = camera
     if not left < meridian < right or not bottom < top:
@@ -193,7 +198,7 @@ def load_issue_evidence(
                 with Image.open(expected_png) as expected:
                     different = ImageChops.difference(picture.convert("RGB"), expected.convert("RGB")).getbbox()
                     alpha = picture.convert("RGBA").getchannel("A")
-                    if different or alpha.getextrema() != (255, 255):
+                    if different or alpha.getextrema() != OPAQUE_ALPHA_EXTREMA:
                         raise ValueError("The PNG differs from the canonical issue-only render")
                 # The canonical bytes also exclude arbitrary ancillary text or
                 # other nonvisual metadata in the supplied copy of the PNG.
@@ -252,9 +257,9 @@ def _stage(family, image, evidence, sdk, *, cache_only):
     calls = receipt.get("provider_calls") or []
     if receipt.get("status") != "completed":
         unavailable = any(call.get("error_code") in {"model_not_found", "invalid_model"}
-                          or call.get("http_status") == 404 for call in calls)
+                          or call.get("http_status") == HTTP_NOT_FOUND for call in calls)
         return {**result, "reason": "model_unavailable" if unavailable else "response_unavailable"}
-    if len(calls) != 1 or calls[0].get("status") != "completed":
+    if len(calls) != EXPECTED_PROVIDER_CALL_COUNT or calls[0].get("status") != "completed":
         return {**result, "reason": "response_unverified"}
     provider_model = calls[0].get("model")
     if not isinstance(provider_model, str) or not re.fullmatch(re.escape(model) + r"(?:-\d{4}-\d{2}-\d{2})?", provider_model):

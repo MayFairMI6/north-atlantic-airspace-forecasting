@@ -12,10 +12,18 @@ from score_oceanic_twin_cadence import METHOD_LABELS, east_north
 from simulate_oceanic_twin_cadence import OUTPUT, load_protocol
 
 
+
+METRES_PER_FLIGHT_LEVEL = 30.48  # One flight level represents 100 feet.
+METRES_PER_KILOMETRE = 1000
+SECONDS_PER_MINUTE = 60
+COMPARISON_HORIZON_SECONDS = 600
+SHORT_CADENCE_SECONDS = 60
+LONG_CADENCE_SECONDS = 600
+
 def world_points(states, origin):
     xy = east_north(states, origin)
     # Bluebird stores flight levels in hundreds of feet of pressure altitude.
-    return np.concatenate((xy, states[..., 2:3] * 30.48), axis=-1)
+    return np.concatenate((xy, states[..., 2:3] * METRES_PER_FLIGHT_LEVEL), axis=-1)
 
 
 def point(values):
@@ -89,7 +97,7 @@ def report(out, config):
     wins = {metric: Counter(min(cell['methods'], key=lambda arm: cell['methods'][arm][metric]) for cell in cells)
             for metric in ('point_m', 'energy_m')}
     target_example = {c['cadence_s']: c['methods']['source_heading_aligned_flow'] for c in cells
-                      if c['boundary'] == 'new_york_santa_maria' and c['horizon_s'] == 600}
+                      if c['boundary'] == 'new_york_santa_maria' and c['horizon_s'] == COMPARISON_HORIZON_SECONDS}
     rows = []
     for boundary in config['boundaries']:
         rows.extend([f"## {boundary['west']}–{boundary['east']}", "",
@@ -99,8 +107,8 @@ def report(out, config):
             if cell['boundary'] != boundary['id']:
                 continue
             for arm, value in cell['methods'].items():
-                rows.append(f"| {cell['cadence_s']//60} min | +{cell['horizon_s']//60} min | {METHOD_LABELS[arm]} "
-                            f"| {value['point_m']/1000:.2f} km | {value['energy_m']/1000:.2f} km "
+                rows.append(f"| {cell['cadence_s']//SECONDS_PER_MINUTE} min | +{cell['horizon_s']//SECONDS_PER_MINUTE} min | {METHOD_LABELS[arm]} "
+                            f"| {value['point_m']/METRES_PER_KILOMETRE:.2f} km | {value['energy_m']/METRES_PER_KILOMETRE:.2f} km "
                             f"| {value['coverage']:.1%} | {value['area_km2']:,.0f} km² |")
         rows.append("")
     changes = ["| Boundary | Forecast time | Method | Change at 5 min | Change at 10 min | 10 min profile range |",
@@ -111,9 +119,9 @@ def report(out, config):
             for arm in config['comparators']:
                 mid, long = (index[boundary['id'], cadence, horizon][arm]['paired_change_from_1_minute']['point_m']
                              for cadence in config['clock']['cadences_s'][1:])
-                lo, hi = (value / 1000 for value in long['range_across_profiles'])
-                changes.append(f"| {boundary['west']}–{boundary['east']} | +{horizon//60} min | {METHOD_LABELS[arm]} "
-                               f"| {mid['mean']/1000:+.2f} km | {long['mean']/1000:+.2f} km | {lo:+.2f} to {hi:+.2f} km |")
+                lo, hi = (value / METRES_PER_KILOMETRE for value in long['range_across_profiles'])
+                changes.append(f"| {boundary['west']}–{boundary['east']} | +{horizon//SECONDS_PER_MINUTE} min | {METHOD_LABELS[arm]} "
+                               f"| {mid['mean']/METRES_PER_KILOMETRE:+.2f} km | {long['mean']/METRES_PER_KILOMETRE:+.2f} km | {lo:+.2f} to {hi:+.2f} km |")
     text = f"""# Fixed-horizon forecasting under simulated oceanic reporting gaps
 
 The study compares three forecasts anchored in [FlowATC](https://arxiv.org/abs/2609.16528) across two simulated North Atlantic boundaries. The [frozen protocol](protocol.json) specifies eight route, speed and starting-distance profiles per boundary, each run under steady wind and paired seeded gusts. This produced **{data['scenario_runs']} Bluebird runs** and **{data['forecast_windows']} matched forecast windows**.
@@ -122,7 +130,7 @@ At minute 20, each method received the same three observed states at one-, five-
 
 Position error is the distance from the prediction mean to the simulator position. The energy score measures the distribution of endpoint draws against that same position. Both are lower-is-better. Flow metrics average three frozen model seeds. Area is the mean area of the source-calibrated disks. Geographic crossing times fall between {data['min_geometric_crossing_s']:.1f} and {data['max_geometric_crossing_s']:.1f} seconds on the simulation clock. [All metrics and paired intervals](results.json)
 
-Constant velocity led on position error in {wins['point_m']['two_report_constant_velocity']} of {len(cells)} simulated comparisons. Heading-aligned flow led on energy score in {wins['energy_m']['source_heading_aligned_flow']} of {len(cells)}. At New York Oceanic East–Santa Maria and a +10-minute horizon, moving from one- to ten-minute reports raised flow's mean position error from {target_example[60]['point_m']/1000:.2f} km to {target_example[600]['point_m']/1000:.2f} km and lowered coverage from {target_example[60]['coverage']:.1%} to {target_example[600]['coverage']:.1%} at the same region area. These scenario results complement the [recorded next-report comparison](../oceanic_confirmation_2025/REPORT.md), where transferred residual resampling led on energy score.
+Constant velocity led on position error in {wins['point_m']['two_report_constant_velocity']} of {len(cells)} simulated comparisons. Heading-aligned flow led on energy score in {wins['energy_m']['source_heading_aligned_flow']} of {len(cells)}. At New York Oceanic East–Santa Maria and a +10-minute horizon, moving from one- to ten-minute reports raised flow's mean position error from {target_example[SHORT_CADENCE_SECONDS]['point_m']/METRES_PER_KILOMETRE:.2f} km to {target_example[LONG_CADENCE_SECONDS]['point_m']/METRES_PER_KILOMETRE:.2f} km and lowered coverage from {target_example[SHORT_CADENCE_SECONDS]['coverage']:.1%} to {target_example[LONG_CADENCE_SECONDS]['coverage']:.1%} at the same region area. These scenario results complement the [recorded next-report comparison](../oceanic_confirmation_2025/REPORT.md), where transferred residual resampling led on energy score.
 
 {chr(10).join(rows)}
 ## Effect of reporting cadence

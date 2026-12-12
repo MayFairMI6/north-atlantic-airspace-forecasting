@@ -10,7 +10,17 @@ import torch
 
 from run_atlantic_crossings import date_bootstrap
 from run_jfk_corridor_forecasts import digest
-from run_oceanic_report_forecasts import SEEDS, SAMPLES, errors, flow_model, prepare, sample
+from run_oceanic_report_forecasts import (
+    HORIZON_QUANTILES, HORIZONTAL_COMPONENTS, HISTORY_POSITION_FEATURES, NOMINAL_DISK_COVERAGE,
+    RESIDUAL_SCALE_FLOOR_M, RESIDUAL_SCALE_QUANTILE, SAMPLES, SECONDS_PER_MINUTE, SEEDS,
+    SQUARE_METRES_PER_SQUARE_KM, errors, flow_model, prepare, sample,
+)
+
+# The flattened history features follow two time offsets in the compact input.
+HISTORY_POSITION_START = 2
+HISTORY_POSITION_STOP = 6
+HISTORY_POSITIONS = 2  # The latest report is the local origin.
+EMPIRICAL_SAMPLE_SEED = 150  # Fixed archive-index draws for each sampled cohort.
 
 
 def prepare_relative(path, rotated):
@@ -20,8 +30,8 @@ def prepare_relative(path, rotated):
         # the second-boundary parallel by 90 degrees to match the source basis.
         for key in ('truth', 'two', 'three'):
             data[key] = data[key][:, [1, 0]] * [1, -1]
-        xy = data['x'][:, 2:6].reshape(-1, 2, 2)
-        data['x'][:, 2:6] = (xy[:, :, [1, 0]] * [1, -1]).reshape(-1, 4)
+        xy = data['x'][:, HISTORY_POSITION_START:HISTORY_POSITION_STOP].reshape(-1, HISTORY_POSITIONS, HORIZONTAL_COMPONENTS)
+        data['x'][:, HISTORY_POSITION_START:HISTORY_POSITION_STOP] = (xy[:, :, [1, 0]] * [1, -1]).reshape(-1, HISTORY_POSITION_FEATURES)
     return data
 
 
@@ -35,8 +45,8 @@ def align_to_heading(data):
     aligned = {**data, 'x': data['x'].copy()}
     for key in ('truth', 'two', 'three'):
         aligned[key] = np.einsum('nd,ndk->nk', data[key], basis)
-    historical_xy = data['x'][:, 2:6].reshape(-1, 2, 2)
-    aligned['x'][:, 2:6] = np.einsum('nsd,ndk->nsk', historical_xy, basis).reshape(-1, 4)
+    historical_xy = data['x'][:, HISTORY_POSITION_START:HISTORY_POSITION_STOP].reshape(-1, HISTORY_POSITIONS, HORIZONTAL_COMPONENTS)
+    aligned['x'][:, HISTORY_POSITION_START:HISTORY_POSITION_STOP] = np.einsum('nsd,ndk->nsk', historical_xy, basis).reshape(-1, HISTORY_POSITION_FEATURES)
     # Which side of a meridian an aircraft occupies has a different geographic
     # meaning from the side of a parallel. Homogeneous geometry gets zero here.
     aligned['x'][:, -1] = 0
@@ -51,7 +61,7 @@ def residual_archive(train):
 def empirical(data, archive):
     # Sample training-only velocity residuals in along- and cross-heading
     # metres per second, then project them for the requested elapsed time.
-    rng = np.random.default_rng(150)
+    rng = np.random.default_rng(EMPIRICAL_SAMPLE_SEED)
     rows = rng.integers(len(archive), size=(len(data['truth']), SAMPLES))
     residuals = np.einsum('ndk,nsk->nsd', heading_basis(data), archive[rows])
     return data['two'][:, None] + data['horizon'][:, None, None] * residuals
@@ -59,7 +69,7 @@ def empirical(data, archive):
 
 def flow_ensembles(train, validation, test):
     target = train['truth'] - train['three']
-    scale = max(100., float(np.quantile(np.linalg.norm(target, axis=-1), .75)))
+    scale = max(RESIDUAL_SCALE_FLOOR_M, float(np.quantile(np.linalg.norm(target, axis=-1), RESIDUAL_SCALE_QUANTILE)))
     ensembles = []
     for seed in SEEDS:
         model = flow_model(train['x'], target / scale, seed)
@@ -68,7 +78,7 @@ def flow_ensembles(train, validation, test):
 
 
 def radii_and_score(pairs, validation, test):
-    rank = math.ceil((len(validation['truth']) + 1) * .8)
+    rank = math.ceil((len(validation['truth']) + 1) * NOMINAL_DISK_COVERAGE)
     if rank > len(validation['truth']):
         raise ValueError('The calibration cohort is too small for 80% coverage')
     endpoint, energy, region_radii = [], [], []
@@ -83,7 +93,7 @@ def radii_and_score(pairs, validation, test):
         raise ValueError('A nonfinite forecast reached the scoring step')
     radii = np.asarray(region_radii)
     groups = {'all': np.ones(len(test['truth']), dtype=bool), 'negative_origin': test['side'] < 0, 'positive_origin': test['side'] > 0}
-    scores = {'region_area_km2': float(np.pi * np.mean(radii**2) / 1e6), 'groups': {}}
+    scores = {'region_area_km2': float(np.pi * np.mean(radii**2) / SQUARE_METRES_PER_SQUARE_KM), 'groups': {}}
     for group, keep in groups.items():
         if not keep.any():
             scores['groups'][group] = {'n': 0}
@@ -143,7 +153,7 @@ def main():
         raise ValueError('A fit or calibration block overlaps the target test')
     scores, contrasts, arrays = evaluate(source, target[:2], target[2])
     receipt = {'target_pair': config['pair'], 'dates': date_bounds, 'queries_minutes_p10_p50_p90':
-               np.quantile(target[2]['horizon'] / 60, [.1,.5,.9]).tolist(), 'seeds': SEEDS, 'draws': SAMPLES,
+               np.quantile(target[2]['horizon'] / SECONDS_PER_MINUTE, HORIZON_QUANTILES).tolist(), 'seeds': SEEDS, 'draws': SAMPLES,
                'source_arrays_sha256': {name: digest(args.reference / name) for name in files[:2]},
                'target_arrays_sha256': {name: digest(args.target / name) for name in files},
                'test_coordinates': 'boundary normal and tangent in metres', 'scores': scores,

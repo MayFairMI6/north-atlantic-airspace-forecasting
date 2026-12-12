@@ -11,12 +11,28 @@ from pathlib import Path
 import numpy as np
 import torch
 
-from run_oceanic_report_forecasts import BATCH, FIT_STEPS, FLOW_STEPS, SEEDS, WIDTH, errors, flow_model
+from benchmark_sfo_flow_tiny import REPORTS_PER_BLOCK
+from run_oceanic_report_forecasts import (
+    BATCH, FIT_STEPS, FLOW_STEPS, HORIZONTAL_COMPONENTS, SEEDS, SQUARE_METRES_PER_SQUARE_KM, WIDTH,
+    errors, flow_model,
+)
 
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_OUT = ROOT / 'outputs/forecast_pilot/sfo_matched_v1'
 DEFAULT_INPUT = ROOT / 'outputs/forecast_pilot/sfo_independent_v1/windows.npz'
+# The longest velocity center uses the three most recent native reports.
+MAX_CENTER_REPORTS = 3
+INTERPOLATION_GAP_QUANTILES = [.5, .9, 1]  # Median, p90 and maximum, in seconds.
+VELOCITY_AUDIT_ROWS_PER_COHORT = 30
+SYNTHETIC_VELOCITY_CHECK_ATOL_M = 1e-10
+PROJECTED_VELOCITY_CHECK_ATOL_M = 1e-7
+FLOW_DRAW_BLOCK_WINDOWS = 256  # Bound the number of repeated conditioning rows.
+ENERGY_BLOCK_WINDOWS = 256  # Bound pairwise-draw distances in memory.
+MIN_BOOTSTRAP_CLUSTERS = 2
+MEAN_BOOTSTRAP_BLOCK_REPLICATES = 100
+AREA_BOOTSTRAP_BLOCK_REPLICATES = 50
+
 ARM_LABELS = {
     'two_velocity': 'Two-report velocity',
     'three_velocity': 'Three-report velocity',
@@ -77,7 +93,7 @@ def endpoint_positions(times, xy, target, maximum_gap):
         & (gap <= maximum_gap) & np.isfinite(left_xy).all(axis=1)
         & np.isfinite(right_xy).all(axis=1)
     )
-    positions = np.full((len(times), 2), np.nan)
+    positions = np.full((len(times), HORIZONTAL_COMPONENTS), np.nan)
     positions[exact] = right_xy[exact]
     weight = (target - left_time[bracket]) / gap[bracket]
     positions[bracket] = left_xy[bracket] + weight[:, None] * (right_xy[bracket] - left_xy[bracket])
@@ -108,7 +124,7 @@ def validate_arrays(data):
     ht = data['history_t_s'].astype(np.float64)
     ft = data['future_t_s'].astype(np.float64)
     n = len(ht)
-    if ht.shape != (n, 43) or ft.shape != ht.shape:
+    if ht.shape != (n, REPORTS_PER_BLOCK) or ft.shape != ht.shape:
         raise ValueError('Expected matching 43-report history and outcome time arrays')
     if not (np.isfinite(ht).all() and np.isfinite(ft).all() and (ht[:, -1] == 0).all()
             and (ft[:, 0] > 0).all() and (np.diff(ht, axis=1) > 0).all()
@@ -155,13 +171,13 @@ def velocity_centers(t, local_history, horizon):
 def assemble(source, protocol):
     with np.load(source, allow_pickle=False) as raw:
         ht, ft, issue, split, flight, window, day, icao = validate_arrays(raw)
-        history = raw['history_xyz_m'][:, -3:, :2].astype(np.float64)
-        future = raw['future_xyz_m'][:, :, :2].astype(np.float64)
+        history = raw['history_xyz_m'][:, -MAX_CENTER_REPORTS:, :HORIZONTAL_COMPONENTS].astype(np.float64)
+        future = raw['future_xyz_m'][:, :, :HORIZONTAL_COMPONENTS].astype(np.float64)
     horizon = protocol['horizon_s']
     truth_xy, target_status, bracket_gap = endpoint_positions(
         ft, future, horizon, protocol['maximum_verification_gap_s'],
     )
-    history_t = ht[:, -3:]
+    history_t = ht[:, -MAX_CENTER_REPORTS:]
     displacement = history - history[:, -1, None]
     chord = -displacement[:, 1]
     chord_length = np.linalg.norm(chord, axis=1)
@@ -209,7 +225,7 @@ def assemble(source, protocol):
             'verified_windows': int(selected.sum()),
             'exact_endpoints': int(np.count_nonzero(cohort['verification'] == 'exact')),
             'interpolated_endpoints': int(np.count_nonzero(cohort['verification'] == 'interpolated')),
-            'interpolation_gap_p50_p90_max_s': (np.quantile(interpolation_gaps, [.5, .9, 1]).tolist()
+            'interpolation_gap_p50_p90_max_s': (np.quantile(interpolation_gaps, INTERPOLATION_GAP_QUANTILES).tolist()
                                                  if len(interpolation_gaps) else None),
             'flights': len(np.unique(cohort['flight'])),
             'windows_by_issue_day_utc': dict(zip(dates.tolist(), counts.tolist(), strict=True)),
@@ -226,11 +242,11 @@ def audit_velocity(cohorts, horizon):
     t = np.array([[-13., -4., 0.]])
     velocity = np.array([17., -4.])
     two, three = velocity_centers(t, t[:, :, None] * velocity, horizon)
-    np.testing.assert_allclose(two[0], velocity * horizon, atol=1e-10, rtol=0)
-    np.testing.assert_allclose(three[0], velocity * horizon, atol=1e-10, rtol=0)
+    np.testing.assert_allclose(two[0], velocity * horizon, atol=SYNTHETIC_VELOCITY_CHECK_ATOL_M, rtol=0)
+    np.testing.assert_allclose(three[0], velocity * horizon, atol=SYNTHETIC_VELOCITY_CHECK_ATOL_M, rtol=0)
     worst = {'two': 0., 'three': 0.}
     for cohort in cohorts.values():
-        selected = np.unique(np.linspace(0, len(cohort['x']) - 1, 30, dtype=int))
+        selected = np.unique(np.linspace(0, len(cohort['x']) - 1, VELOCITY_AUDIT_ROWS_PER_COHORT, dtype=int))
         for row in selected:
             actual_history = cohort['history_projected_xy_m'][row]
             historical_times = cohort['history_time_s'][row]
@@ -240,7 +256,7 @@ def audit_velocity(cohorts, horizon):
             }
             for mode, projected in expected.items():
                 vector = cohort['basis'][row] @ cohort[mode][row]
-                np.testing.assert_allclose(vector, projected, atol=1e-7, rtol=0)
+                np.testing.assert_allclose(vector, projected, atol=PROJECTED_VELOCITY_CHECK_ATOL_M, rtol=0)
                 worst[mode] = max(worst[mode], float(np.max(np.abs(vector - projected))))
     return worst
 
@@ -249,15 +265,15 @@ def audit_velocity(cohorts, horizon):
 def flow_draws(model, features, center, scale, noise, euler_steps):
     result = np.empty(noise.shape, dtype=np.float64)
     n_draws = noise.shape[1]
-    for start in range(0, len(features), 256):
-        block = slice(start, start + 256)
+    for start in range(0, len(features), FLOW_DRAW_BLOCK_WINDOWS):
+        block = slice(start, start + FLOW_DRAW_BLOCK_WINDOWS)
         context = torch.as_tensor(features[block], dtype=torch.float32).repeat_interleave(n_draws, dim=0)
-        state = noise[block].reshape(-1, 2).clone()
+        state = noise[block].reshape(-1, HORIZONTAL_COMPONENTS).clone()
         for step in range(euler_steps):
             time = torch.full((len(state), 1), step / euler_steps)
             field = model(torch.cat((state, time, context), dim=1))
             state += field / euler_steps
-        result[block] = state.numpy().reshape(-1, n_draws, 2) * scale + center[block, None]
+        result[block] = state.numpy().reshape(-1, n_draws, HORIZONTAL_COMPONENTS) * scale + center[block, None]
     return result
 
 
@@ -275,7 +291,7 @@ def generate_forecasts(cohorts, protocol, output):
     historical_indices = [rng.integers(len(train['x']), size=(len(phase['x']), n_seeds * n_draws))
                           for phase in phases]
     generator = torch.Generator().manual_seed(protocol['flow_sampling_seed'])
-    noise = [[torch.randn((len(phase['x']), n_draws, 2), generator=generator)
+    noise = [[torch.randn((len(phase['x']), n_draws, HORIZONTAL_COMPONENTS), generator=generator)
               for phase in phases] for _ in range(n_seeds)]
     forecasts, residual_scales, checkpoint = {}, {}, {}
     for center in ('two', 'three'):
@@ -306,8 +322,8 @@ def evaluate(ensemble, truth):
     # Pairwise distances scale quadratically with the number of draws. Keep
     # memory bounded while using the same energy-score formula as Atlantic.
     point, energy = np.empty(len(truth)), np.empty(len(truth))
-    for start in range(0, len(truth), 256):
-        block = slice(start, start + 256)
+    for start in range(0, len(truth), ENERGY_BLOCK_WINDOWS):
+        block = slice(start, start + ENERGY_BLOCK_WINDOWS)
         point[block], energy[block] = errors(ensemble[block], truth[block])
     if not np.isfinite(point).all() or not np.isfinite(energy).all():
         raise ValueError('Nonfinite endpoint or energy score')
@@ -335,7 +351,7 @@ def initial_scores(forecasts, calibration, test, protocol):
         if arm.endswith('_velocity'):
             assert np.array_equal(point, energy)
         covered = point <= rad
-        area = float(np.pi * rad ** 2 / 1e6)
+        area = float(np.pi * rad ** 2 / SQUARE_METRES_PER_SQUARE_KM)
         test_metrics[arm] = np.column_stack((point, energy, covered))
         results[arm] = {
             'radius_m': rad, 'area_km2': area,
@@ -352,7 +368,7 @@ def bootstrap_means(matrix, cluster, protocol):
     # retains every window in a sampled cluster, including repeated windows.
     labels, inverse = np.unique(cluster, return_inverse=True)
     n = len(labels)
-    if n < 2:
+    if n < MIN_BOOTSTRAP_CLUSTERS:
         return None
     sums = np.zeros((n, matrix.shape[1]))
     np.add.at(sums, inverse, matrix)
@@ -362,8 +378,8 @@ def bootstrap_means(matrix, cluster, protocol):
     count = protocol['bootstrap_replicates']
     sampled_means = np.empty((count, matrix.shape[1]))
     probability = np.full(n, 1 / n)
-    for start in range(0, count, 100):
-        block = slice(start, min(start + 100, count))
+    for start in range(0, count, MEAN_BOOTSTRAP_BLOCK_REPLICATES):
+        block = slice(start, min(start + MEAN_BOOTSTRAP_BLOCK_REPLICATES, count))
         sampled = rng.multinomial(n, probability, size=block.stop - start)
         sampled_means[block] = (sampled @ sums) / (sampled @ sizes)[:, None]
     tail = (1 - protocol['interval_probability']) / 2
@@ -374,7 +390,7 @@ def bootstrap_areas(cal_errors, cluster, protocol):
     """Paired radius uncertainty under resampling of calibration clusters."""
     labels, inverse = np.unique(cluster, return_inverse=True)
     n = len(labels)
-    if n < 2:
+    if n < MIN_BOOTSTRAP_CLUSTERS:
         return None
     sorted_rows = {arm: np.argsort(values, kind='stable') for arm, values in cal_errors.items()}
     count = protocol['bootstrap_replicates']
@@ -383,8 +399,8 @@ def bootstrap_areas(cal_errors, cluster, protocol):
     nominal = protocol['nominal_disk_coverage']
     sampled_area = np.empty((count, len(ARM_LABELS)))
     n_per_cluster = np.bincount(inverse)
-    for start in range(0, count, 50):
-        block = slice(start, min(start + 50, count))
+    for start in range(0, count, AREA_BOOTSTRAP_BLOCK_REPLICATES):
+        block = slice(start, min(start + AREA_BOOTSTRAP_BLOCK_REPLICATES, count))
         weights = rng.multinomial(n, sampling_prob, size=block.stop - start)
         sizes = weights @ n_per_cluster
         ranks = np.ceil((sizes + 1) * nominal).astype(int)
@@ -394,7 +410,7 @@ def bootstrap_areas(cal_errors, cluster, protocol):
             order = sorted_rows[arm]
             accumulated = np.cumsum(weights[:, inverse[order]], axis=1)
             index = (accumulated < ranks[:, None]).sum(axis=1)
-            sampled_area[block, j] = np.pi * cal_errors[arm][order[index]] ** 2 / 1e6
+            sampled_area[block, j] = np.pi * cal_errors[arm][order[index]] ** 2 / SQUARE_METRES_PER_SQUARE_KM
     return sampled_area
 
 

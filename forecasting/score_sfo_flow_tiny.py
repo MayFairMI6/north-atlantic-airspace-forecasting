@@ -12,13 +12,29 @@ import time
 import numpy as np
 import torch
 
-from benchmark_sfo_flow_tiny import FlowTiny, OUT, SOURCE, state
+from benchmark_sfo_flow_tiny import (
+    HORIZONTAL_COMPONENTS, HORIZONTAL_VELOCITY_START, HORIZONTAL_VELOCITY_STOP, OUT, REPORTS_PER_BLOCK,
+    SOURCE, STATE_COMPONENTS, TOTAL_WINDOW_REPORTS, FlowTiny, state,
+)
 
+# The scorer ranks nested prefixes of the same deterministic draw stream.
 K_VALUES = (1, 5, 20)
-DRAW_COUNT = 20
-EULER_STEPS = 20
-WINDOW_LENGTH = 43
-EARLY_SIZE = 2048
+DRAW_COUNT = 20  # Ensemble members per held-out window.
+EULER_STEPS = 20  # Updates over unit-interval flow time.
+WINDOW_LENGTH = REPORTS_PER_BLOCK
+EARLY_SIZE = 2048  # Maximum windows in the date-stratified early panel.
+DRAW_SEED_BYTES = 16  # Take the first 128 bits of the per-window SHA-256 digest.
+FLOW_METRIC_COLUMNS = 6  # Two displacement metrics for each of the three prefixes.
+DEFAULT_BATCH_WINDOWS = 8
+DEFAULT_CHUNK_WINDOWS = 256
+
+# Timing inputs are synthetic. Estimated full runtime uses the archived test count.
+TIMING_SEED = 1707
+TIMING_REPORT_INTERVAL_S = 3
+TIMING_ARCHIVE_TEST_WINDOWS = 56478
+DEFAULT_TIMING_BATCHES = [4, 8, 16]
+SECONDS_PER_MINUTE = 60
+EULER_CHECK_ATOL = 1e-6
 PANEL_SALT = "bay-area-flow-tiny-early-v1"
 DRAW_SALT = "bay-area-flow-tiny-draws-v1"
 METRICS = tuple(key for k in K_VALUES for key in (f"minADE@{k}", f"minFDE@{k}")) + ("CV_ADE", "CV_FDE")
@@ -68,9 +84,9 @@ def early_panel(day, window_ids):
 
 def gaussian_draws(window_ids):
     # Each window owns its random stream, independent of device, panel, chunk or batch order.
-    noise = np.empty((len(window_ids), DRAW_COUNT, WINDOW_LENGTH, 6), dtype=np.float32)
+    noise = np.empty((len(window_ids), DRAW_COUNT, WINDOW_LENGTH, STATE_COMPONENTS), dtype=np.float32)
     for row, identifier in enumerate(window_ids):
-        seed = int.from_bytes(stable_digest(DRAW_SALT, identifier)[:16], "little")
+        seed = int.from_bytes(stable_digest(DRAW_SALT, identifier)[:DRAW_SEED_BYTES], "little")
         generator = np.random.default_rng(seed)
         noise[row] = generator.standard_normal(noise[row].shape, dtype=np.float32)
     return noise
@@ -85,7 +101,7 @@ def rollout(model, observed, elapsed, noise, device):
     for step in range(EULER_STEPS):
         terminal_time = torch.full((len(trajectory),), step / EULER_STEPS, dtype=torch.float32, device=device)
         trajectory = torch.add(trajectory, model(observed, trajectory, elapsed, terminal_time), alpha=1 / EULER_STEPS)
-    return trajectory.unflatten(0, (-1, DRAW_COUNT))[..., :2].cpu().numpy()
+    return trajectory.unflatten(0, (-1, DRAW_COUNT))[..., :HORIZONTAL_COMPONENTS].cpu().numpy()
 
 
 def displacement_scores(samples_xy, constant_xy, truth_xy):
@@ -109,9 +125,9 @@ def load_data(source):
         future_time = archive["future_t_s"][rows]
         history_time = archive["history_t_s"][rows]
         elapsed = np.concatenate((history_time, future_time), axis=1) - history_time[:, :1]
-        truth = archive["future_xyz_m"][rows, :, :2].astype(np.float64)
-        issue_pos = observed[:, -1:, :2].astype(np.float64)
-        issue_vel = observed[:, -1:, 3:5].astype(np.float64)
+        truth = archive["future_xyz_m"][rows, :, :HORIZONTAL_COMPONENTS].astype(np.float64)
+        issue_pos = observed[:, -1:, :HORIZONTAL_COMPONENTS].astype(np.float64)
+        issue_vel = observed[:, -1:, HORIZONTAL_VELOCITY_START:HORIZONTAL_VELOCITY_STOP].astype(np.float64)
         constant = issue_pos + issue_vel * future_time[:, :, None]
         return {
             "archive_rows": rows,
@@ -134,7 +150,7 @@ def load_model(checkpoint, device, required_step):
     model = FlowTiny()
     model.load_state_dict(payload["weights"])
     mean, scale = payload["mean"].numpy(), payload["scale"].numpy()
-    if mean.shape != (6,) or scale.shape != (6,) or not (np.isfinite(mean).all() and (scale > 0).all()):
+    if mean.shape != (STATE_COMPONENTS,) or scale.shape != (STATE_COMPONENTS,) or not (np.isfinite(mean).all() and (scale > 0).all()):
         raise ValueError("Invalid checkpoint normalization")
     return model.to(device).eval(), mean, scale
 
@@ -142,7 +158,7 @@ def load_model(checkpoint, device, required_step):
 def score_batch(model, data, ids, mean, scale, device):
     normalized = (data["observed"][ids] - mean) / scale
     predicted = rollout(model, normalized, data["elapsed"][ids], gaussian_draws(data["id"][ids]), device)
-    xy = predicted * scale[:2] + mean[:2]
+    xy = predicted * scale[:HORIZONTAL_COMPONENTS] + mean[:HORIZONTAL_COMPONENTS]
     return displacement_scores(xy, data["constant"][ids], data["truth"][ids])
 
 
@@ -157,8 +173,8 @@ def score_chunk(path, ids, model, data, mean, scale, device, batch):
                         for start in range(0, len(ids), batch)])
     if not np.isfinite(values).all():
         raise ValueError(f"Nonfinite outputs while scoring: {path}")
-    assert np.all(np.diff(values[:, :6:2], axis=1) <= 0)
-    assert np.all(np.diff(values[:, 1:6:2], axis=1) <= 0)
+    assert np.all(np.diff(values[:, :FLOW_METRIC_COLUMNS:2], axis=1) <= 0)
+    assert np.all(np.diff(values[:, 1:FLOW_METRIC_COLUMNS:2], axis=1) <= 0)
     temporary = path.with_suffix(".partial.npz")
     np.savez_compressed(temporary, test_row_ids=ids, scores_m=values)
     temporary.replace(path)
@@ -272,12 +288,12 @@ def synchronize(device):
 
 
 def time_dummy(device, batches):
-    torch.manual_seed(1707)
+    torch.manual_seed(TIMING_SEED)
     model = FlowTiny().to(device).eval()
     timing = []
     for batch in batches:
-        observed = np.zeros((batch, WINDOW_LENGTH, 6), dtype=np.float32)
-        elapsed = np.tile(np.arange(2 * WINDOW_LENGTH, dtype=np.float32) * 3, (batch, 1))
+        observed = np.zeros((batch, WINDOW_LENGTH, STATE_COMPONENTS), dtype=np.float32)
+        elapsed = np.tile(np.arange(2 * WINDOW_LENGTH, dtype=np.float32) * TIMING_REPORT_INTERVAL_S, (batch, 1))
         ids = [f"timing/{j}" for j in range(batch)]
         rollout(model, observed, elapsed, gaussian_draws(ids), device)  # Warm each shape.
         synchronize(device)
@@ -287,8 +303,8 @@ def time_dummy(device, batches):
         seconds = time.perf_counter() - start
         row = {
             "batch_windows": batch, "seconds": seconds, "seconds_per_window": seconds / batch,
-            "estimated_early_minutes": EARLY_SIZE * seconds / batch / 60,
-            "estimated_all_test_minutes_for_56478_windows": 56478 * seconds / batch / 60,
+            "estimated_early_minutes": EARLY_SIZE * seconds / batch / SECONDS_PER_MINUTE,
+            "estimated_all_test_minutes_for_56478_windows": TIMING_ARCHIVE_TEST_WINDOWS * seconds / batch / SECONDS_PER_MINUTE,
         }
         timing.append(row)
         print(json.dumps(row), flush=True)
@@ -303,19 +319,19 @@ def controlled_checks():
 
     noise = gaussian_draws(["a", "b"])
     np.testing.assert_array_equal(noise[0], gaussian_draws(["b", "a"])[1])
-    result = rollout(ConstantVelocityField(), np.zeros((2, 43, 6), dtype="f"),
-                     np.zeros((2, 86), dtype="f"), noise, "cpu")
-    np.testing.assert_allclose(result, noise[..., :2] + 19 / 40, atol=1e-6)
+    result = rollout(ConstantVelocityField(), np.zeros((2, WINDOW_LENGTH, STATE_COMPONENTS), dtype="f"),
+                     np.zeros((2, TOTAL_WINDOW_REPORTS), dtype="f"), noise, "cpu")
+    np.testing.assert_allclose(result, noise[..., :HORIZONTAL_COMPONENTS] + 19 / 40, atol=EULER_CHECK_ATOL)
 
-    target = np.zeros((1, 43, 2))
-    constant = np.full((1, 43, 2), [3., 4.])
-    draws = np.full((1, 20, 43, 2), [8., 6.])
+    target = np.zeros((1, WINDOW_LENGTH, HORIZONTAL_COMPONENTS))
+    constant = np.full((1, WINDOW_LENGTH, HORIZONTAL_COMPONENTS), [3., 4.])
+    draws = np.full((1, DRAW_COUNT, WINDOW_LENGTH, HORIZONTAL_COMPONENTS), [8., 6.])
     draws[0, 3, :-1] = [0, 0]
     draws[0, 3, -1] = [3, 4]
     draws[0, 4, -1] = [0, 2]
     draws[0, 19, -1] = [0, 0]
     np.testing.assert_allclose(displacement_scores(draws, constant, target),
-                               [[10, 10, 5/43, 2, 5/43, 0, 5, 5]])
+                               [[10, 10, 5/WINDOW_LENGTH, 2, 5/WINDOW_LENGTH, 0, 5, 5]])
     sample_dates = np.repeat(["2026-05-12", "2026-05-13"], [2000, 1200])
     sample_ids = [f"window/{i}" for i in range(len(sample_dates))]
     x = early_panel(sample_dates, sample_ids)
@@ -332,10 +348,10 @@ def main():
     parser.add_argument("--checkpoint-step", type=int, help="Required completed training step for scoring.")
     parser.add_argument("--output", type=Path, default=OUT / "native_time_scoring")
     parser.add_argument("--device", choices=("cpu", "mps", "cuda"), default="mps")
-    parser.add_argument("--batch", type=int, default=8)
-    parser.add_argument("--chunk", type=int, default=256)
+    parser.add_argument("--batch", type=int, default=DEFAULT_BATCH_WINDOWS)
+    parser.add_argument("--chunk", type=int, default=DEFAULT_CHUNK_WINDOWS)
     parser.add_argument("--panel", choices=("early", "all"), default="all")
-    parser.add_argument("--timing-batches", type=int, nargs="+", default=[4, 8, 16])
+    parser.add_argument("--timing-batches", type=int, nargs="+", default=DEFAULT_TIMING_BATCHES)
     args = parser.parse_args()
     if args.mode == "self-check":
         controlled_checks()

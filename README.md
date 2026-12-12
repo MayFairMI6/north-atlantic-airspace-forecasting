@@ -20,7 +20,7 @@ The agent experiment asks which flights to simulate when a researcher can examin
 The folders above contain the research sources. The setup helper assembles them with the pinned environment, archived data and supporting modules in a new directory. From a clone of this repository, use Python 3.12 on macOS or Linux:
 
 ```sh
-python3.12 helper_scripts/prepare_study.py ../atlantic-study
+python3.12 helper_scripts/prepare_study.py --archived ../atlantic-study
 cd ../atlantic-study
 python3.12 -m venv .venv
 . .venv/bin/activate
@@ -30,3 +30,5 @@ python scripts/check_release_studies.py
 ```
 
 Both checks run on CPU using saved data and agent responses. The [reproduction guide](https://github.com/MayFairMI6/north-atlantic-airspace-forecasting/blob/87be8b6a44014586708a9d5049a1df654a02bda9/docs/REPRODUCING.md) also covers retraining and regenerating the simulated flights. The earlier [aircraft video-memory study](https://github.com/MayFairMI6/north-atlantic-airspace-forecasting/blob/archive/aircraft-video/AIRCRAFT_VIDEO.md) has its own archive branch.
+
+For experiments with the named constants in the research folders, omit `--archived` and choose a fresh output directory. The archived mode is for exact, hash-checked reproduction.

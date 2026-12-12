@@ -33,6 +33,17 @@ from pydantic import BaseModel, ConfigDict
 from .transport import _clean, _write_ledger
 
 
+
+# Frozen SDK request and pricing bounds used by the published study.
+MAX_INPUT_IMAGES = 1500
+MAX_REQUEST_BYTES = 512_000_000
+LONG_CONTEXT_THRESHOLD_TOKENS = 272_000
+LONG_CONTEXT_INPUT_MULTIPLIER = 2
+LONG_CONTEXT_OUTPUT_NUMERATOR = 3
+LONG_CONTEXT_OUTPUT_DENOMINATOR = 2
+DEFAULT_TIMEOUT_SECONDS = 300
+NANODOLLARS_PER_USD = 1_000_000_000
+
 _API_BASE = "https://api.openai.com/v1"
 _PRICING_URL = "https://developers.openai.com/api/docs/pricing?latest-pricing=standard&latest-pricing-expanded=true"
 # Short-context Standard prices in nanodollars per token. Each tuple orders
@@ -133,9 +144,9 @@ def _sanitize(value):
 
 
 def _images(paths, detail):
-    if len(paths) > 1500:
+    if len(paths) > MAX_INPUT_IMAGES:
         raise VisualSDKError("The image count exceeds the Responses API request limit.")
-    if sum(Path(path).stat().st_size for path in paths) * 4 / 3 >= 512_000_000:
+    if sum(Path(path).stat().st_size for path in paths) * 4 / 3 >= MAX_REQUEST_BYTES:
         raise VisualSDKError("The encoded images exceed the Responses API request limit.")
     prepared = []
     for position, path in enumerate(paths, start=1):
@@ -235,9 +246,9 @@ def _price(model, tier, usage):
     input_cost = ((inputs - cached - writes) * normal_rate + cached * cache_rate
                   + short_write * short_rate + long_write * long_rate)
     output_cost = outputs * output_rate
-    if inputs > 272_000:
-        input_cost *= 2
-        output_cost = output_cost * 3 // 2
+    if inputs > LONG_CONTEXT_THRESHOLD_TOKENS:
+        input_cost *= LONG_CONTEXT_INPUT_MULTIPLIER
+        output_cost = output_cost * LONG_CONTEXT_OUTPUT_NUMERATOR // LONG_CONTEXT_OUTPUT_DENOMINATOR
     return counts, input_cost + output_cost
 
 
@@ -305,7 +316,7 @@ class _Receipt:
 
     @staticmethod
     def summarize(calls):
-        known_cost = sum(item.get("cost_nanodollars") or 0 for item in calls) / 1_000_000_000
+        known_cost = sum(item.get("cost_nanodollars") or 0 for item in calls) / NANODOLLARS_PER_USD
         priced = sum(item["estimated_cost_usd"] is not None for item in calls)
         counts = {}
         for field in _USAGE_FIELDS:
@@ -333,7 +344,7 @@ class VisualAgentsSDK:
     the local process cannot establish whether OpenAI completed its request.
     """
 
-    def __init__(self, receipt_dir: Path, *, timeout_s: float = 300):
+    def __init__(self, receipt_dir: Path, *, timeout_s: float = DEFAULT_TIMEOUT_SECONDS):
         if not math.isfinite(timeout_s) or timeout_s <= 0:
             raise VisualSDKError("Choose a positive API timeout.")
         self.receipt_dir = Path(receipt_dir)
@@ -414,7 +425,7 @@ class VisualAgentsSDK:
 
         async def on_request(request):
             if (request.method != "POST" or str(request.url) != f"{_API_BASE}/responses"
-                    or len(request.content) >= 512_000_000):
+                    or len(request.content) >= MAX_REQUEST_BYTES):
                 raise VisualSDKError("The SDK request does not match the visual study endpoint or size limit.")
             payload = json.loads(request.content)
             role = _ROLE.get()
@@ -485,7 +496,7 @@ class VisualAgentsSDK:
                 openai_request_id=_printable_metadata(response.headers.get("x-request-id")),
                 response_id=_printable_metadata(result.get("id")),
                 token_counts=usage, cost_nanodollars=cost,
-                estimated_cost_usd=cost / 1_000_000_000 if cost is not None else None,
+                estimated_cost_usd=cost / NANODOLLARS_PER_USD if cost is not None else None,
                 elapsed_s=round(time.monotonic() - started, 4),
             )
             details = result.get("incomplete_details") or {}

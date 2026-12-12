@@ -8,6 +8,11 @@ from pathlib import Path
 from score_sfo_matched import ARM_LABELS, DEFAULT_OUT
 
 
+
+METRES_PER_KILOMETRE = 1000
+KILOMETRES_PER_METRE = .001
+PERCENTAGE_POINTS_PER_FRACTION = 100
+
 LABELS = {
     'three_velocity_minus_two_velocity': 'Three vs two reports, velocity',
     'three_historical_minus_two_historical': 'Three vs two reports, historical residuals',
@@ -40,7 +45,7 @@ def score_table(result, group):
         data = result['scores'][arm]
         scores = data['strata'][group]
         area = f" {data['area_km2']:.2f} |" if group == 'all' else ''
-        rows.append(f"| {label} | {scores['endpoint_m']/1000:.3f} | {scores['energy_m']/1000:.3f} "
+        rows.append(f"| {label} | {scores['endpoint_m']/METRES_PER_KILOMETRE:.3f} | {scores['energy_m']/METRES_PER_KILOMETRE:.3f} "
                     f"| {scores['coverage']:.1%} |" + area)
     return '\n'.join(rows)
 
@@ -59,9 +64,9 @@ def contrast_table(result, group, names):
     ]
     for name in names:
         values = result['paired_contrasts'][group][name]
-        endpoint = paired_cell(values['endpoint_m'], .001, 4)
-        energy = paired_cell(values['energy_m'], .001, 4)
-        coverage = paired_cell(values['coverage'], 100, 2)
+        endpoint = paired_cell(values['endpoint_m'], KILOMETRES_PER_METRE, 4)
+        energy = paired_cell(values['energy_m'], KILOMETRES_PER_METRE, 4)
+        coverage = paired_cell(values['coverage'], PERCENTAGE_POINTS_PER_FRACTION, 2)
         area = (' ' + area_cell(result['paired_calibration_area_contrasts'][name]) + ' |'
                 if group == 'all' else '')
         rows.append(f'| {LABELS[name]} | {endpoint} | {energy} | {coverage} |' + area)
@@ -75,10 +80,10 @@ def key_findings(result):
     three_residual = paired['three_flow_minus_three_historical']
     three_area = result['paired_calibration_area_contrasts']['three_flow_minus_three_historical']['delta_km2']
     scores = result['scores']
-    straight = scores['two_velocity']['strata']['straight']['endpoint_m'] / 1000
-    straight_flow = scores['three_flow']['strata']['straight']['endpoint_m'] / 1000
-    turning = scores['three_velocity']['strata']['turning']['endpoint_m'] / 1000
-    turning_flow = scores['three_flow']['strata']['turning']['endpoint_m'] / 1000
+    straight = scores['two_velocity']['strata']['straight']['endpoint_m'] / METRES_PER_KILOMETRE
+    straight_flow = scores['three_flow']['strata']['straight']['endpoint_m'] / METRES_PER_KILOMETRE
+    turning = scores['three_velocity']['strata']['turning']['endpoint_m'] / METRES_PER_KILOMETRE
+    turning_flow = scores['three_flow']['strata']['turning']['endpoint_m'] / METRES_PER_KILOMETRE
     turning_coverages = [values['strata']['turning']['coverage'] for values in scores.values()]
     return f"""Using a three-report slope changed pooled mean-position error by {bare_change:+.0f} m for bare velocity and by {flow_change:+.0f} m with compact flow. At the three-report center, compact flow changed mean-position error by {three_residual['endpoint_m']['delta']:+.0f} m and energy score by {three_residual['energy_m']['delta']:+.0f} m relative to historical resampling. Its disk was {abs(three_area):.2f} km² smaller, with coverage differing by {100 * three_residual['coverage']['delta']:+.2f} percentage points.
 
@@ -89,9 +94,9 @@ def aircraft_table(sensitivity):
     rows = ['| Comparison | Mean-position error (km) | Energy score (km) | Coverage (percentage points) |',
             '|---|---:|---:|---:|']
     for name, values in sensitivity['contrasts'].items():
-        endpoint = paired_cell(values['endpoint_m'], .001, 4, 'aircraft')
-        energy = paired_cell(values['energy_m'], .001, 4, 'aircraft')
-        coverage = paired_cell(values['coverage'], 100, 2, 'aircraft')
+        endpoint = paired_cell(values['endpoint_m'], KILOMETRES_PER_METRE, 4, 'aircraft')
+        energy = paired_cell(values['energy_m'], KILOMETRES_PER_METRE, 4, 'aircraft')
+        coverage = paired_cell(values['coverage'], PERCENTAGE_POINTS_PER_FRACTION, 2, 'aircraft')
         rows.append(f'| {LABELS[name]} | {endpoint} | {energy} | {coverage} |')
     return '\n'.join(rows)
 
@@ -103,8 +108,8 @@ def render(result, sensitivity, directory=DEFAULT_OUT):
     score = result['scores']
     best_point = min(score, key=lambda arm: score[arm]['strata']['all']['endpoint_m'])
     best_energy = min(score, key=lambda arm: score[arm]['strata']['all']['energy_m'])
-    point = score[best_point]['strata']['all']['endpoint_m'] / 1000
-    energy = score[best_energy]['strata']['all']['energy_m'] / 1000
+    point = score[best_point]['strata']['all']['endpoint_m'] / METRES_PER_KILOMETRE
+    energy = score[best_energy]['strata']['all']['energy_m'] / METRES_PER_KILOMETRE
     if best_point == best_energy:
         leaders = (f'{ARM_LABELS[best_point]} had the lowest mean-position error ({point:.3f} km) '
                    f'and energy score ({energy:.3f} km).')

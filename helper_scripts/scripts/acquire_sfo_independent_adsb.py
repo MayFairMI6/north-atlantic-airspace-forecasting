@@ -13,6 +13,16 @@ from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
+
+# FlowATC geofence; readsb uses unsigned 32-bit Web Mercator coordinates.
+GEOFENCE_RADIUS_NAUTICAL_MILES = 60
+METRES_PER_NAUTICAL_MILE = 1852
+MERCATOR_COORDINATE_BITS = 32
+FETCH_ATTEMPTS = 3
+FETCH_TIMEOUT_SECONDS = 120
+GZIP_COMPRESSION_LEVEL = 4
+DEFAULT_FETCH_WORKERS = 3
+
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "outputs/forecast_pilot/sfo_independent_v1"
 HOST = "https://kvzqttvc2n.eu-west-1.aws.clickhouse-staging.com/"
@@ -20,7 +30,7 @@ ARCHIVE = "https://github.com/adsblol/globe_history_2026"
 MIRROR = "https://github.com/ClickHouse/adsb.exposed"
 PAPER = "https://arxiv.org/html/2609.16528v1"
 CENTER = (37.75, -122.25)
-RADIUS_M = 60 * 1852
+RADIUS_M = GEOFENCE_RADIUS_NAUTICAL_MILES * METRES_PER_NAUTICAL_MILE
 BOUNDS = (36.74, 38.76, -123.54, -120.96)
 SPLITS = {
     "train": ("2026-05-04", "2026-05-07"),
@@ -35,7 +45,7 @@ COLUMNS = (
 
 
 def mercator(latitude, longitude):
-    scale = 2**32 - 1
+    scale = 2**MERCATOR_COORDINATE_BITS - 1
     x = scale * (longitude + 180) / 360
     y = scale * (0.5 - math.log(math.tan(math.radians((latitude + 90) / 2))) / (2 * math.pi))
     return x, y
@@ -92,9 +102,9 @@ def fetch(output, split, day):
         data=sql.encode(),
         headers={"Accept-Encoding": "gzip", "User-Agent": "SFO-academic-trajectory-evaluation/1"},
     )
-    for attempt in range(3):
+    for attempt in range(FETCH_ATTEMPTS):
         try:
-            with urlopen(request, timeout=120) as response:
+            with urlopen(request, timeout=FETCH_TIMEOUT_SECONDS) as response:
                 payload = response.read()
                 if response.headers.get("Content-Encoding") == "gzip":
                     raw = gzip.decompress(payload)
@@ -106,7 +116,7 @@ def fetch(output, split, day):
             if parsed["rows"] != len(parsed["data"]) or parsed.get("rows_before_limit_at_least", parsed["rows"]) > parsed["rows"]:
                 raise ValueError(f"Incomplete source extract for {day}")
             with temporary.open("wb") as destination:
-                with gzip.GzipFile(filename="", mode="wb", compresslevel=4, fileobj=destination, mtime=0) as zipped:
+                with gzip.GzipFile(filename="", mode="wb", compresslevel=GZIP_COMPRESSION_LEVEL, fileobj=destination, mtime=0) as zipped:
                     zipped.write(raw)
             temporary.replace(data_path)
             record = {
@@ -119,7 +129,7 @@ def fetch(output, split, day):
             print(day, split, parsed["rows"], flush=True)
             return record
         except (HTTPError, URLError, TimeoutError, json.JSONDecodeError, OSError) as error:
-            if attempt == 2:
+            if attempt == FETCH_ATTEMPTS - 1:
                 raise
             print(f"{day} request retry after {type(error).__name__}", flush=True)
             time.sleep(2 ** attempt)
@@ -128,7 +138,7 @@ def fetch(output, split, day):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=OUTPUT)
-    parser.add_argument("--workers", type=int, default=3)
+    parser.add_argument("--workers", type=int, default=DEFAULT_FETCH_WORKERS)
     args = parser.parse_args()
     (args.output / "source_extracts").mkdir(parents=True, exist_ok=True)
     with ThreadPoolExecutor(max_workers=args.workers) as executor:
