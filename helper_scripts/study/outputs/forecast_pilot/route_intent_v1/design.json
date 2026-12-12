@@ -1,0 +1,20 @@
+{
+  "source_study": "f15e714960598cfa548917c02c9afdd3c3fb4792",
+  "question": "How much does a route instruction, when available at forecast issue, change ten-minute horizontal forecast error compared with knowledge of the filed route alone?",
+  "simulator": "Bluebird DT 0.4.0, pinned project revision",
+  "cohort": "All 24 established route-profile roster configurations, both steady and gust conditions at the original prevailing wind, four aircraft. New filed route includes a reachable non-collinear bend; the sampled profiles reuse starts, speeds, altitudes, schedules and boundaries.",
+  "issue_s": 1500,
+  "latest_three_report_times_s": [900,1200,1500],
+  "target_s": 2100,
+  "branches": ["continue on filed route","direct to a named downstream fix, skipping an intermediate bend","20-degree true-heading vector for 300 seconds followed by direct-to a named rejoin fix"],
+  "information": ["reported tracks only","track plus filed waypoints","track and filed route plus the instruction available at issue","same route amendment first available after issue"],
+  "visible_contract": "An on-time amendment includes the commanded heading/duration and the known rejoin waypoint for the compound plan. A future command execution or future aircraft state is never an issue-time feature. Treat a delayed instruction as completely unavailable.",
+  "methods": ["latest-two-report constant velocity","frozen Gander conditional-flow residual forecast"],
+  "intent_adjustment": "Compute a route-informed displacement solely from the three issue-time reports, known fixes, and visible instructions. Adjust a frozen baseline by the difference from the equally initialized straight kinematic continuation, avoiding double counting reported motion.",
+  "gates": "Pilot with profile 01 at each boundary first. Check known route order/nontrivial geometry, action acceptance, identical observation histories, actual turn/direct response and rejoin command, fixed timestamps and withheld identity. Keep separate ledgers for issued, simulated, scoreable, and failed cases. No model or threshold tuning using endpoint errors.",
+  "primary": "Mean paired ten-minute horizontal error difference in metres for the frozen flow, on-time amended versus filed-only forecasts, separately for direct and vector/rejoin. Each strategy uses the same realized endpoint. Negative favors disclosure.",
+  "secondary": "Report filed versus bare; compare constant velocity, no-change controls, withheld controls, along-track and cross-track absolute errors in a common filed frame, heading and boundary strata, and matched profile variability.",
+  "uncertainty": "4000 profile-level paired bootstrap resamples, stratified by boundary, seed 924. Retain both wind conditions, aircraft and interventions together. Condition on the fixed model fits and the chosen kinematic correction.",
+  "storm_extension": "After the route pilot verifies, test a fixed synthetic exclusion polygon and two possible bypasses. Distinguish evidence of obstruction from information on chosen side. Verify entire modeled segments against the polygon. No claim about actual storm forecasts. Purely offline.",
+  "release": "Publish as a separate research branch; do not change the submitted manuscript, Canvas release, or ZIP."
+}
