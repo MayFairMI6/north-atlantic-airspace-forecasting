@@ -57,7 +57,10 @@ def simulate(design, weather, choice=None):
         lon,lat=inverse.transform(*(1000*np.asarray(point)))
         return Pos2D(lat,lon)
     places=Fixes({name:as_fix(point) for name,point in fixes_xy(design).items()})
-    region=Sector([Volume(Area([Pos2D(45,-41),Pos2D(45,-19),Pos2D(61,-19),Pos2D(61,-41)]),*LEVELS)])
+    centre_lon, centre_lat = design["centre_lon_lat"]
+    # Preserve the original 16° × 22° box, centered on each study boundary.
+    region=Sector([Volume(Area([Pos2D(centre_lat+dy, centre_lon+dx)
+                                for dy,dx in ((-8,-11),(-8,11),(8,11),(8,-11))]),*LEVELS)])
     sky=Airspace({'AREA':region},places)
     route=Route(filed=['start',*routes()['filed']])
     model=Custom(num_aircraft=0,airspace=sky,routes=[route],random_seed=design['gust_seed'],fl_limits=LEVELS)
