@@ -6,6 +6,12 @@ An aircraft can turn between two position reports over the Atlantic. I trained a
 
 The agent experiment asks which flights to simulate when a researcher can examine only three of eight cases. On 24 fresh profiles, weighting the same three choices by the proportion of traffic in each direction reduced the average error in estimating the effect of a reporting gap from **88.50 m to 10.63 m**. A fixed sampling rule reached **10.52 m**. [Results by profile](helper_scripts/study/outputs/forecast_pilot/atlantic_weighting_v1/REPORT.md)
 
+## Research follow-up: route intent
+
+This branch contains two subsequent Bluebird experiments. The first tests when a direct-to or vector clearance improves a forecast under identical observation histories. The second separates knowing a synthetic storm polygon from knowing which permitted bypass the aircraft will take. Both use local simulation, saved forecast seals and independent scoring. The six-page paper above belongs to the earlier submitted study.
+
+[Route intent: methods, results and one worked flight](helper_scripts/study/outputs/forecast_pilot/route_intent_v1/REPORT.md) · [Storm detours](helper_scripts/study/outputs/forecast_pilot/storm_detour_v1/REPORT.md) · [Offline reproduction](helper_scripts/study/docs/ROUTE_INTENT_REPRODUCING.md)
+
 ## Research code
 
 | Question | Where to start |
