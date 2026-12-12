@@ -88,3 +88,7 @@ python scripts/train_sfo_flow_tiny.py --seed 43 --device mps --output local-resu
 ```
 
 The default training seed is 42. It controls initialization, dropout, minibatch sampling and flow noise. Validation always uses seed 17 so its 256 windows and noise draws stay comparable. The new directory contains the seeds in `run_config.json`, `training_status.json` and the checkpoint. Select `--device cpu` for a CPU run. The archived Table 2 fit and its hash-pinned implementation remain available in their original locations.
+
+### Diversion reachability on Bluebird crossings
+
+Run `python scripts/score_diversion_reach.py` to score archived tracks and frozen forecast draws against nine assumed-available airports. Run `python tests/test_diversion_reach.py` to check the geometry. [Results and assumptions](../outputs/forecast_pilot/atlantic_diversion_diagnostic/REPORT.md).

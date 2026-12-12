@@ -12,7 +12,7 @@ The agent experiment asks which flights to simulate when a researcher can examin
 |---|---|
 | How does the model learn a correction to a velocity forecast? | [Flow-matching training loop](forecasting/run_oceanic_report_forecasts.py) · [Matched Atlantic comparison](forecasting/score_oceanic_center_factorial.py) |
 | How was the model compared with FlowATC? | [Bay Area Transformer](forecasting/benchmark_sfo_flow_tiny.py) · [Seeded training](forecasting/train_sfo_flow_tiny.py) · [Trajectory scoring](forecasting/score_sfo_flow_tiny.py) |
-| How are boundary crossings and uncertain map readings handled? | [Bluebird profiles](airspace_geometry/budget_profiles.py) · [Signed clearance](airspace_geometry/clearance_challenge.py) · [Second-reader rule](airspace_geometry/geometry_router.py) |
+| How are boundary crossings and uncertain map readings handled? | [Bluebird profiles](airspace_geometry/budget_profiles.py) · [Signed clearance](airspace_geometry/clearance_challenge.py) · [Diversion reachability](airspace_geometry/score_diversion_reach.py) · [Second-reader rule](airspace_geometry/geometry_router.py) |
 | Who picks the cases, and how is their choice judged? | [Agent decisions](scenario_selection/budget_decisions.py) · [Direction and geometry weights](scenario_selection/budget_estimators.py) · [Paired evaluation](scenario_selection/budget_evaluation.py) |
 
 ## Run it

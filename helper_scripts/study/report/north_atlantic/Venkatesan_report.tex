@@ -119,7 +119,7 @@ At two boundaries sharing neither source region, I sought a recorded target exac
 \end{figure*}
 
 \subsection{Cadence at a fixed issue time}
-I scripted eight flight profiles at each of Gander--Shanwick and New York Oceanic East--Santa Maria. Each contained four aircraft and ran under steady wind and seeded gusts. At minute 20 the latest position was current. I varied the spacing of three reports (1, 5 or 10 minutes) and scored exact positions 5, 10 and 15 minutes ahead. The 32 runs yielded 1,152 overlapping windows. I kept the Atlantic fits and radii fixed. In Table~\ref{tab:sim}, extrapolation gives the closest point while flow gives the lowest energy score.
+At Gander--Shanwick and New York Oceanic East--Santa Maria, eight profiles per boundary each flew four aircraft under steady wind and gusts. At minute 20, three reports spaced 1, 5 or 10 minutes apart predicted positions 5, 10 and 15 minutes ahead. The 32 runs yielded 1,152 overlapping windows. All fits and radii came from the Atlantic source. Table~\ref{tab:sim} favors velocity for point error and flow for energy score.
 
 \begin{table}[t]
 \centering
@@ -138,8 +138,10 @@ Heading-aligned flow & 9.43 & \textbf{7.89} & 83.3 & 1,832 \\
 \end{tabular}
 \end{table}
 
-\subsection{Age of the newest report}
-Holding the five-minute spacing and minute-30 target fixed, I withheld 0, 5 or 10 minutes of reports before issue. On 16 distinct aircraft endpoints the mean horizontal error of flow increased with age while its error perpendicular to the boundary fell. An aircraft can be at the right distance from the line but far along it from the forecast. Figure~\ref{fig:case} shows an endpoint outside its predicted disk.
+\subsection{Diversion reachability on simulated tracks}
+I tested the 35-minute Bluebird track segments against nine airport locations~\cite{ourairports}, assuming all nine available and direct travel in still air at 420~kt. For time limit $T$, a position is covered when its WGS84 distance to the nearest site is at most $420T$ nautical miles ($T$ in hours). These limits are illustrative. Operational alternate selection depends on authorization and airport conditions~\cite{alternates}.
+
+At 120 minutes, all 128 segments stayed within the union of the airport disks, including between successive states under geodesic interpolation. At 90 minutes, every segment had an outside state. At New York Oceanic East--Santa Maria only 24 of 64 ten-minute endpoints were outside, close to the flow draws' 37.2\%. Endpoint coverage alone would miss earlier excursions. Figure~\ref{fig:case} shows the separate forecast-error disk.
 
 \section{Agents for experimental decisions}
 \subsection{Agent orchestration and decision flow}
@@ -153,7 +155,7 @@ In the memory experiment all three roles use frozen GPT-6 Luna and retrieve revi
 On eight new Bluebird profiles, four per boundary, I offered four aircraft under two winds. Both teams read the same four sources per role. One also received three verified development results. Each specialist nominated one case. The analyst challenged one specialist, read its reply and chose one case. I sealed all 16 choices before computing outcomes.
 
 \paragraph{Forecast interaction.}
-For every candidate I scored heading-aligned flow on a matched straight and 20-degree turning route. They used the same pre-issue track and identical report schedules. Each uses three positions with the newest at issue minute 25 and scores the target at minute 35. Each profile supplies eight matched pairs of typical-gap and long-gap histories drawn from recorded Gander--Shanwick development times. The typical band is the 40th--60th percentile, the long-gap group is the upper quartile, and the preceding intervals of a matched pair differ by at most 30 s. Thus the treatments change the interval ending at issue while holding report age constant. The signed interaction in kilometre-valued horizontal error is
+Each aircraft flew straight and turning ($20^\circ$) routes with identical positions and report times through minute 25. I scored the minute-35 endpoint for eight matched pairs of source-derived report schedules per profile. The final gap was typical (40th--60th percentile) or long (upper quartile), with preceding intervals matched within 30 seconds. The signed interaction in horizontal error is
 \[
  \Delta=(E_{\text{turn,long}}-E_{\text{turn,typical}})
        -(E_{\text{straight,long}}-E_{\text{straight,typical}}).
@@ -297,6 +299,8 @@ In recorded Atlantic traffic, the velocity estimate reversed the ranking of the 
 \bibitem{neyman} J. Neyman. On the Two Different Aspects of the Representative Method: The Method of Stratified Sampling and the Method of Purposive Selection. \href{https://doi.org/10.1111/j.2397-2335.1934.tb04184.x}{Journal of the Royal Statistical Society}, 97(4):558--606, 1934.
 \bibitem{little} R. J. A. Little. Bayes, buttressed by design-based ideas, is the best overarching paradigm for sample survey inference. \href{https://www150.statcan.gc.ca/n1/pub/12-001-x/2022002/article/00001-eng.htm}{Survey Methodology}, 48(2), 2022.
 \bibitem{medoids} E. Schubert and P. J. Rousseeuw. Faster k-Medoids Clustering: Improving the PAM, CLARA, and CLARANS Algorithms. \href{https://arxiv.org/abs/1810.05691}{arXiv:1810.05691}, 2018.
+\bibitem{ourairports} OurAirports. Airport coordinates, public-domain data. \href{https://ourairports.com/data/}{Airport database}, accessed December 2026.
+\bibitem{alternates} Federal Aviation Administration. ETOPS Alternate Airports. \href{https://www.ecfr.gov/current/title-14/chapter-I/subchapter-G/part-121/subpart-U/section-121.624}{14 CFR \S121.624}.
 \end{thebibliography}
 }
 
