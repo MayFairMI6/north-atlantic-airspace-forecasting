@@ -1,0 +1,927 @@
+{
+  "bluebird_commit": "d25de6ced993f0e3e1b0a9e07d3b57d9fdd38959",
+  "bluebird_version": "0.4.0",
+  "clock_s": {
+    "issue": 1500,
+    "report": [
+      900,
+      1200,
+      1500
+    ],
+    "step": 2,
+    "target": 2100,
+    "vector_rejoin_execution": 1800
+  },
+  "design": {
+    "geom": {
+      "bend_km_before_meridian": 12,
+      "bend_km_north_of_inbound_geodesic": 22,
+      "inbound_fix_km_before_meridian": 38,
+      "rejoin_km_beyond_meridian": 120
+    },
+    "limitation": "Scripted lateral options in a kinematic simulator with uniform prevailing wind and optional synthetic aircraft-specific gust streams. Simulated reports are exact position fixes. The default pilot accepts without a behavioral delay. Clearances are applied independently and simultaneously in a roster. No traffic-controller response or conflict avoidance is simulated. Rejoin denotes clearance onto a leg to a downstream filed fix.",
+    "pilot_profiles": [
+      "budget_gander_01",
+      "budget_santa_maria_01"
+    ],
+    "variants": [
+      "filed",
+      "direct",
+      "vector_rejoin"
+    ],
+    "vector_deg_south_from_issue_heading_before_rounding_to_5_deg": 20
+  },
+  "profile_order": [
+    "budget_gander_01",
+    "budget_gander_02",
+    "budget_gander_03",
+    "budget_gander_04",
+    "budget_gander_05",
+    "budget_gander_06",
+    "budget_gander_07",
+    "budget_gander_08",
+    "budget_gander_09",
+    "budget_gander_10",
+    "budget_gander_11",
+    "budget_gander_12",
+    "budget_santa_maria_01",
+    "budget_santa_maria_02",
+    "budget_santa_maria_03",
+    "budget_santa_maria_04",
+    "budget_santa_maria_05",
+    "budget_santa_maria_06",
+    "budget_santa_maria_07",
+    "budget_santa_maria_08",
+    "budget_santa_maria_09",
+    "budget_santa_maria_10",
+    "budget_santa_maria_11",
+    "budget_santa_maria_12"
+  ],
+  "profiles": {
+    "budget_gander_01": {
+      "aircraft": [
+        {
+          "bearing_deg": 90,
+          "flight_level": 350,
+          "id": "A1",
+          "latitude_offset_deg": -0.65
+        },
+        {
+          "bearing_deg": 90,
+          "flight_level": 360,
+          "id": "A2",
+          "latitude_offset_deg": -0.23
+        },
+        {
+          "bearing_deg": 270,
+          "flight_level": 370,
+          "id": "A3",
+          "latitude_offset_deg": 0.23
+        },
+        {
+          "bearing_deg": 270,
+          "flight_level": 380,
+          "id": "A4",
+          "latitude_offset_deg": 0.65
+        }
+      ],
+      "boundary": "gander_shanwick",
+      "direction_order": "EEWW",
+      "level_rotation": 0,
+      "schedule_seed": 31201,
+      "simulation_seed": 5101,
+      "speed_kt": 443.28,
+      "start_distance_km": 417.14
+    },
+    "budget_gander_02": {
+      "aircraft": [
+        {
+          "bearing_deg": 90,
+          "flight_level": 360,
+          "id": "A1",
+          "latitude_offset_deg": -0.65
+        },
+        {
+          "bearing_deg": 270,
+          "flight_level": 370,
+          "id": "A2",
+          "latitude_offset_deg": -0.23
+        },
+        {
+          "bearing_deg": 90,
+          "flight_level": 380,
+          "id": "A3",
+          "latitude_offset_deg": 0.23
+        },
+        {
+          "bearing_deg": 270,
+          "flight_level": 350,
+          "id": "A4",
+          "latitude_offset_deg": 0.65
+        }
+      ],
+      "boundary": "gander_shanwick",
+      "direction_order": "EWEW",
+      "level_rotation": 1,
+      "schedule_seed": 31207,
+      "simulation_seed": 5107,
+      "speed_kt": 444.37,
+      "start_distance_km": 419.88
+    },
+    "budget_gander_03": {
+      "aircraft": [
+        {
+          "bearing_deg": 90,
+          "flight_level": 370,
+          "id": "A1",
+          "latitude_offset_deg": -0.65
+        },
+        {
+          "bearing_deg": 270,
+          "flight_level": 380,
+          "id": "A2",
+          "latitude_offset_deg": -0.23
+        },
+        {
+          "bearing_deg": 270,
+          "flight_level": 350,
+          "id": "A3",
+          "latitude_offset_deg": 0.23
+        },
+        {
+          "bearing_deg": 90,
+          "flight_level": 360,
+          "id": "A4",
+          "latitude_offset_deg": 0.65
+        }
+      ],
+      "boundary": "gander_shanwick",
+      "direction_order": "EWWE",
+      "level_rotation": 2,
+      "schedule_seed": 31213,
+      "simulation_seed": 5113,
+      "speed_kt": 445.16,
+      "start_distance_km": 418.92
+    },
+    "budget_gander_04": {
+      "aircraft": [
+        {
+          "bearing_deg": 270,
+          "flight_level": 380,
+          "id": "A1",
+          "latitude_offset_deg": -0.65
+        },
+        {
+          "bearing_deg": 90,
+          "flight_level": 350,
+          "id": "A2",
+          "latitude_offset_deg": -0.23
+        },
+        {
+          "bearing_deg": 90,
+          "flight_level": 360,
+          "id": "A3",
+          "latitude_offset_deg": 0.23
+        },
+        {
+          "bearing_deg": 270,
+          "flight_level": 370,
+          "id": "A4",
+          "latitude_offset_deg": 0.65
+        }
+      ],
+      "boundary": "gander_shanwick",
+      "direction_order": "WEEW",
+      "level_rotation": 3,
+      "schedule_seed": 31219,
+      "simulation_seed": 5119,
+      "speed_kt": 446.34,
+      "start_distance_km": 425.42
+    },
+    "budget_gander_05": {
+      "aircraft": [
+        {
+          "bearing_deg": 270,
+          "flight_level": 350,
+          "id": "A1",
+          "latitude_offset_deg": -0.65
+        },
+        {
+          "bearing_deg": 90,
+          "flight_level": 360,
+          "id": "A2",
+          "latitude_offset_deg": -0.23
+        },
+        {
+          "bearing_deg": 270,
+          "flight_level": 370,
+          "id": "A3",
+          "latitude_offset_deg": 0.23
+        },
+        {
+          "bearing_deg": 90,
+          "flight_level": 380,
+          "id": "A4",
+          "latitude_offset_deg": 0.65
+        }
+      ],
+      "boundary": "gander_shanwick",
+      "direction_order": "WEWE",
+      "level_rotation": 0,
+      "schedule_seed": 31223,
+      "simulation_seed": 5147,
+      "speed_kt": 447.18,
+      "start_distance_km": 422.76
+    },
+    "budget_gander_06": {
+      "aircraft": [
+        {
+          "bearing_deg": 270,
+          "flight_level": 360,
+          "id": "A1",
+          "latitude_offset_deg": -0.65
+        },
+        {
+          "bearing_deg": 270,
+          "flight_level": 370,
+          "id": "A2",
+          "latitude_offset_deg": -0.23
+        },
+        {
+          "bearing_deg": 90,
+          "flight_level": 380,
+          "id": "A3",
+          "latitude_offset_deg": 0.23
+        },
+        {
+          "bearing_deg": 90,
+          "flight_level": 350,
+          "id": "A4",
+          "latitude_offset_deg": 0.65
+        }
+      ],
+      "boundary": "gander_shanwick",
+      "direction_order": "WWEE",
+      "level_rotation": 1,
+      "schedule_seed": 31231,
+      "simulation_seed": 5153,
+      "speed_kt": 448.44,
+      "start_distance_km": 428.06
+    },
+    "budget_gander_07": {
+      "aircraft": [
+        {
+          "bearing_deg": 90,
+          "flight_level": 370,
+          "id": "A1",
+          "latitude_offset_deg": -0.65
+        },
+        {
+          "bearing_deg": 270,
+          "flight_level": 380,
+          "id": "A2",
+          "latitude_offset_deg": -0.23
+        },
+        {
+          "bearing_deg": 90,
+          "flight_level": 350,
+          "id": "A3",
+          "latitude_offset_deg": 0.23
+        },
+        {
+          "bearing_deg": 270,
+          "flight_level": 360,
+          "id": "A4",
+          "latitude_offset_deg": 0.65
+        }
+      ],
+      "boundary": "gander_shanwick",
+      "direction_order": "EWEW",
+      "level_rotation": 2,
+      "schedule_seed": 31237,
+      "simulation_seed": 5167,
+      "speed_kt": 449.36,
+      "start_distance_km": 424.59
+    },
+    "budget_gander_08": {
+      "aircraft": [
+        {
+          "bearing_deg": 270,
+          "flight_level": 380,
+          "id": "A1",
+          "latitude_offset_deg": -0.65
+        },
+        {
+          "bearing_deg": 90,
+          "flight_level": 350,
+          "id": "A2",
+          "latitude_offset_deg": -0.23
+        },
+        {
+          "bearing_deg": 270,
+          "flight_level": 360,
+          "id": "A3",
+          "latitude_offset_deg": 0.23
+        },
+        {
+          "bearing_deg": 90,
+          "flight_level": 370,
+          "id": "A4",
+          "latitude_offset_deg": 0.65
+        }
+      ],
+      "boundary": "gander_shanwick",
+      "direction_order": "WEWE",
+      "level_rotation": 3,
+      "schedule_seed": 31247,
+      "simulation_seed": 5171,
+      "speed_kt": 450.28,
+      "start_distance_km": 430.63
+    },
+    "budget_gander_09": {
+      "aircraft": [
+        {
+          "bearing_deg": 270,
+          "flight_level": 350,
+          "id": "A1",
+          "latitude_offset_deg": -0.65
+        },
+        {
+          "bearing_deg": 90,
+          "flight_level": 360,
+          "id": "A2",
+          "latitude_offset_deg": -0.23
+        },
+        {
+          "bearing_deg": 270,
+          "flight_level": 370,
+          "id": "A3",
+          "latitude_offset_deg": 0.23
+        },
+        {
+          "bearing_deg": 270,
+          "flight_level": 380,
+          "id": "A4",
+          "latitude_offset_deg": 0.65
+        }
+      ],
+      "boundary": "gander_shanwick",
+      "direction_order": "WEWW",
+      "level_rotation": 0,
+      "schedule_seed": 31249,
+      "simulation_seed": 5179,
+      "speed_kt": 451.43,
+      "start_distance_km": 428.35
+    },
+    "budget_gander_10": {
+      "aircraft": [
+        {
+          "bearing_deg": 270,
+          "flight_level": 360,
+          "id": "A1",
+          "latitude_offset_deg": -0.65
+        },
+        {
+          "bearing_deg": 270,
+          "flight_level": 370,
+          "id": "A2",
+          "latitude_offset_deg": -0.23
+        },
+        {
+          "bearing_deg": 270,
+          "flight_level": 380,
+          "id": "A3",
+          "latitude_offset_deg": 0.23
+        },
+        {
+          "bearing_deg": 90,
+          "flight_level": 350,
+          "id": "A4",
+          "latitude_offset_deg": 0.65
+        }
+      ],
+      "boundary": "gander_shanwick",
+      "direction_order": "WWWE",
+      "level_rotation": 1,
+      "schedule_seed": 31253,
+      "simulation_seed": 5189,
+      "speed_kt": 452.47,
+      "start_distance_km": 433.32
+    },
+    "budget_gander_11": {
+      "aircraft": [
+        {
+          "bearing_deg": 90,
+          "flight_level": 370,
+          "id": "A1",
+          "latitude_offset_deg": -0.65
+        },
+        {
+          "bearing_deg": 270,
+          "flight_level": 380,
+          "id": "A2",
+          "latitude_offset_deg": -0.23
+        },
+        {
+          "bearing_deg": 90,
+          "flight_level": 350,
+          "id": "A3",
+          "latitude_offset_deg": 0.23
+        },
+        {
+          "bearing_deg": 90,
+          "flight_level": 360,
+          "id": "A4",
+          "latitude_offset_deg": 0.65
+        }
+      ],
+      "boundary": "gander_shanwick",
+      "direction_order": "EWEE",
+      "level_rotation": 2,
+      "schedule_seed": 31259,
+      "simulation_seed": 5197,
+      "speed_kt": 453.32,
+      "start_distance_km": 430.17
+    },
+    "budget_gander_12": {
+      "aircraft": [
+        {
+          "bearing_deg": 90,
+          "flight_level": 380,
+          "id": "A1",
+          "latitude_offset_deg": -0.65
+        },
+        {
+          "bearing_deg": 90,
+          "flight_level": 350,
+          "id": "A2",
+          "latitude_offset_deg": -0.23
+        },
+        {
+          "bearing_deg": 90,
+          "flight_level": 360,
+          "id": "A3",
+          "latitude_offset_deg": 0.23
+        },
+        {
+          "bearing_deg": 270,
+          "flight_level": 370,
+          "id": "A4",
+          "latitude_offset_deg": 0.65
+        }
+      ],
+      "boundary": "gander_shanwick",
+      "direction_order": "EEEW",
+      "level_rotation": 3,
+      "schedule_seed": 31267,
+      "simulation_seed": 5209,
+      "speed_kt": 454.31,
+      "start_distance_km": 435.21
+    },
+    "budget_santa_maria_01": {
+      "aircraft": [
+        {
+          "bearing_deg": 270,
+          "flight_level": 360,
+          "id": "A1",
+          "latitude_offset_deg": -0.65
+        },
+        {
+          "bearing_deg": 270,
+          "flight_level": 370,
+          "id": "A2",
+          "latitude_offset_deg": -0.23
+        },
+        {
+          "bearing_deg": 90,
+          "flight_level": 380,
+          "id": "A3",
+          "latitude_offset_deg": 0.23
+        },
+        {
+          "bearing_deg": 90,
+          "flight_level": 350,
+          "id": "A4",
+          "latitude_offset_deg": 0.65
+        }
+      ],
+      "boundary": "new_york_santa_maria",
+      "direction_order": "WWEE",
+      "level_rotation": 1,
+      "schedule_seed": 31271,
+      "simulation_seed": 5227,
+      "speed_kt": 443.62,
+      "start_distance_km": 417.74
+    },
+    "budget_santa_maria_02": {
+      "aircraft": [
+        {
+          "bearing_deg": 270,
+          "flight_level": 370,
+          "id": "A1",
+          "latitude_offset_deg": -0.65
+        },
+        {
+          "bearing_deg": 90,
+          "flight_level": 380,
+          "id": "A2",
+          "latitude_offset_deg": -0.23
+        },
+        {
+          "bearing_deg": 270,
+          "flight_level": 350,
+          "id": "A3",
+          "latitude_offset_deg": 0.23
+        },
+        {
+          "bearing_deg": 90,
+          "flight_level": 360,
+          "id": "A4",
+          "latitude_offset_deg": 0.65
+        }
+      ],
+      "boundary": "new_york_santa_maria",
+      "direction_order": "WEWE",
+      "level_rotation": 2,
+      "schedule_seed": 31277,
+      "simulation_seed": 5231,
+      "speed_kt": 444.67,
+      "start_distance_km": 420.23
+    },
+    "budget_santa_maria_03": {
+      "aircraft": [
+        {
+          "bearing_deg": 270,
+          "flight_level": 380,
+          "id": "A1",
+          "latitude_offset_deg": -0.65
+        },
+        {
+          "bearing_deg": 90,
+          "flight_level": 350,
+          "id": "A2",
+          "latitude_offset_deg": -0.23
+        },
+        {
+          "bearing_deg": 90,
+          "flight_level": 360,
+          "id": "A3",
+          "latitude_offset_deg": 0.23
+        },
+        {
+          "bearing_deg": 270,
+          "flight_level": 370,
+          "id": "A4",
+          "latitude_offset_deg": 0.65
+        }
+      ],
+      "boundary": "new_york_santa_maria",
+      "direction_order": "WEEW",
+      "level_rotation": 3,
+      "schedule_seed": 31283,
+      "simulation_seed": 5233,
+      "speed_kt": 445.52,
+      "start_distance_km": 419.04
+    },
+    "budget_santa_maria_04": {
+      "aircraft": [
+        {
+          "bearing_deg": 90,
+          "flight_level": 350,
+          "id": "A1",
+          "latitude_offset_deg": -0.65
+        },
+        {
+          "bearing_deg": 270,
+          "flight_level": 360,
+          "id": "A2",
+          "latitude_offset_deg": -0.23
+        },
+        {
+          "bearing_deg": 270,
+          "flight_level": 370,
+          "id": "A3",
+          "latitude_offset_deg": 0.23
+        },
+        {
+          "bearing_deg": 90,
+          "flight_level": 380,
+          "id": "A4",
+          "latitude_offset_deg": 0.65
+        }
+      ],
+      "boundary": "new_york_santa_maria",
+      "direction_order": "EWWE",
+      "level_rotation": 0,
+      "schedule_seed": 31297,
+      "simulation_seed": 5237,
+      "speed_kt": 446.63,
+      "start_distance_km": 426.36
+    },
+    "budget_santa_maria_05": {
+      "aircraft": [
+        {
+          "bearing_deg": 90,
+          "flight_level": 360,
+          "id": "A1",
+          "latitude_offset_deg": -0.65
+        },
+        {
+          "bearing_deg": 270,
+          "flight_level": 370,
+          "id": "A2",
+          "latitude_offset_deg": -0.23
+        },
+        {
+          "bearing_deg": 90,
+          "flight_level": 380,
+          "id": "A3",
+          "latitude_offset_deg": 0.23
+        },
+        {
+          "bearing_deg": 270,
+          "flight_level": 350,
+          "id": "A4",
+          "latitude_offset_deg": 0.65
+        }
+      ],
+      "boundary": "new_york_santa_maria",
+      "direction_order": "EWEW",
+      "level_rotation": 1,
+      "schedule_seed": 31307,
+      "simulation_seed": 5261,
+      "speed_kt": 447.58,
+      "start_distance_km": 423.25
+    },
+    "budget_santa_maria_06": {
+      "aircraft": [
+        {
+          "bearing_deg": 90,
+          "flight_level": 370,
+          "id": "A1",
+          "latitude_offset_deg": -0.65
+        },
+        {
+          "bearing_deg": 90,
+          "flight_level": 380,
+          "id": "A2",
+          "latitude_offset_deg": -0.23
+        },
+        {
+          "bearing_deg": 270,
+          "flight_level": 350,
+          "id": "A3",
+          "latitude_offset_deg": 0.23
+        },
+        {
+          "bearing_deg": 270,
+          "flight_level": 360,
+          "id": "A4",
+          "latitude_offset_deg": 0.65
+        }
+      ],
+      "boundary": "new_york_santa_maria",
+      "direction_order": "EEWW",
+      "level_rotation": 2,
+      "schedule_seed": 31319,
+      "simulation_seed": 5273,
+      "speed_kt": 448.66,
+      "start_distance_km": 428.79
+    },
+    "budget_santa_maria_07": {
+      "aircraft": [
+        {
+          "bearing_deg": 90,
+          "flight_level": 380,
+          "id": "A1",
+          "latitude_offset_deg": -0.65
+        },
+        {
+          "bearing_deg": 270,
+          "flight_level": 350,
+          "id": "A2",
+          "latitude_offset_deg": -0.23
+        },
+        {
+          "bearing_deg": 270,
+          "flight_level": 360,
+          "id": "A3",
+          "latitude_offset_deg": 0.23
+        },
+        {
+          "bearing_deg": 90,
+          "flight_level": 370,
+          "id": "A4",
+          "latitude_offset_deg": 0.65
+        }
+      ],
+      "boundary": "new_york_santa_maria",
+      "direction_order": "EWWE",
+      "level_rotation": 3,
+      "schedule_seed": 31321,
+      "simulation_seed": 5279,
+      "speed_kt": 449.71,
+      "start_distance_km": 425.31
+    },
+    "budget_santa_maria_08": {
+      "aircraft": [
+        {
+          "bearing_deg": 270,
+          "flight_level": 350,
+          "id": "A1",
+          "latitude_offset_deg": -0.65
+        },
+        {
+          "bearing_deg": 90,
+          "flight_level": 360,
+          "id": "A2",
+          "latitude_offset_deg": -0.23
+        },
+        {
+          "bearing_deg": 90,
+          "flight_level": 370,
+          "id": "A3",
+          "latitude_offset_deg": 0.23
+        },
+        {
+          "bearing_deg": 270,
+          "flight_level": 380,
+          "id": "A4",
+          "latitude_offset_deg": 0.65
+        }
+      ],
+      "boundary": "new_york_santa_maria",
+      "direction_order": "WEEW",
+      "level_rotation": 0,
+      "schedule_seed": 31327,
+      "simulation_seed": 5281,
+      "speed_kt": 450.62,
+      "start_distance_km": 431.12
+    },
+    "budget_santa_maria_09": {
+      "aircraft": [
+        {
+          "bearing_deg": 90,
+          "flight_level": 360,
+          "id": "A1",
+          "latitude_offset_deg": -0.65
+        },
+        {
+          "bearing_deg": 270,
+          "flight_level": 370,
+          "id": "A2",
+          "latitude_offset_deg": -0.23
+        },
+        {
+          "bearing_deg": 270,
+          "flight_level": 380,
+          "id": "A3",
+          "latitude_offset_deg": 0.23
+        },
+        {
+          "bearing_deg": 270,
+          "flight_level": 350,
+          "id": "A4",
+          "latitude_offset_deg": 0.65
+        }
+      ],
+      "boundary": "new_york_santa_maria",
+      "direction_order": "EWWW",
+      "level_rotation": 1,
+      "schedule_seed": 31333,
+      "simulation_seed": 5297,
+      "speed_kt": 451.72,
+      "start_distance_km": 428.83
+    },
+    "budget_santa_maria_10": {
+      "aircraft": [
+        {
+          "bearing_deg": 270,
+          "flight_level": 370,
+          "id": "A1",
+          "latitude_offset_deg": -0.65
+        },
+        {
+          "bearing_deg": 270,
+          "flight_level": 380,
+          "id": "A2",
+          "latitude_offset_deg": -0.23
+        },
+        {
+          "bearing_deg": 90,
+          "flight_level": 350,
+          "id": "A3",
+          "latitude_offset_deg": 0.23
+        },
+        {
+          "bearing_deg": 270,
+          "flight_level": 360,
+          "id": "A4",
+          "latitude_offset_deg": 0.65
+        }
+      ],
+      "boundary": "new_york_santa_maria",
+      "direction_order": "WWEW",
+      "level_rotation": 2,
+      "schedule_seed": 31337,
+      "simulation_seed": 5303,
+      "speed_kt": 452.68,
+      "start_distance_km": 433.84
+    },
+    "budget_santa_maria_11": {
+      "aircraft": [
+        {
+          "bearing_deg": 270,
+          "flight_level": 380,
+          "id": "A1",
+          "latitude_offset_deg": -0.65
+        },
+        {
+          "bearing_deg": 90,
+          "flight_level": 350,
+          "id": "A2",
+          "latitude_offset_deg": -0.23
+        },
+        {
+          "bearing_deg": 90,
+          "flight_level": 360,
+          "id": "A3",
+          "latitude_offset_deg": 0.23
+        },
+        {
+          "bearing_deg": 90,
+          "flight_level": 370,
+          "id": "A4",
+          "latitude_offset_deg": 0.65
+        }
+      ],
+      "boundary": "new_york_santa_maria",
+      "direction_order": "WEEE",
+      "level_rotation": 3,
+      "schedule_seed": 31357,
+      "simulation_seed": 5309,
+      "speed_kt": 453.64,
+      "start_distance_km": 430.75
+    },
+    "budget_santa_maria_12": {
+      "aircraft": [
+        {
+          "bearing_deg": 90,
+          "flight_level": 350,
+          "id": "A1",
+          "latitude_offset_deg": -0.65
+        },
+        {
+          "bearing_deg": 90,
+          "flight_level": 360,
+          "id": "A2",
+          "latitude_offset_deg": -0.23
+        },
+        {
+          "bearing_deg": 270,
+          "flight_level": 370,
+          "id": "A3",
+          "latitude_offset_deg": 0.23
+        },
+        {
+          "bearing_deg": 90,
+          "flight_level": 380,
+          "id": "A4",
+          "latitude_offset_deg": 0.65
+        }
+      ],
+      "boundary": "new_york_santa_maria",
+      "direction_order": "EEWE",
+      "level_rotation": 0,
+      "schedule_seed": 31379,
+      "simulation_seed": 5323,
+      "speed_kt": 454.72,
+      "start_distance_km": 435.69
+    }
+  },
+  "source_sha256": {
+    "forecast_agents/budget_profiles.py": "c96e5fcf63774511a38f7f748033569a673e08eecde72729a6f8dac7380a6cc3",
+    "forecast_agents/intent_dynamics.py": "f69cb479557a7f14f01dc33f6451edb47eaf92277cabc980c8008a56b5b96ed8",
+    "outputs/forecast_pilot/oceanic_twin_cadence_v1/protocol.json": "0769ccb55f0195552c21631cc746fb6db2f442cda46a37689b42516a65ba9145",
+    "scripts/run_jfk_weather_scenarios.py": "51976d2c2c348da41e55807d045018b4cded810a3c0f962dbe2af4f95acb5c1f",
+    "scripts/simulate_oceanic_twin_cadence.py": "f79707f314b01304feb5fae587a2d686120ba0a24e9eab2c600f2a7028d2fbaf"
+  },
+  "source_type": "simulated",
+  "verified_bluebird_python_sources": 78,
+  "weather": {
+    "arms": [
+      "steady",
+      "gusts"
+    ],
+    "background_east_north_mps": [
+      18,
+      -4
+    ],
+    "gust_correlation_seconds": 6,
+    "gust_stationary_sd_mps": [
+      2,
+      2,
+      1
+    ]
+  }
+}
