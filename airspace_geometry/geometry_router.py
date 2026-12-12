@@ -25,6 +25,8 @@ from .visual_sdk import VisualAgentsSDK, VisualSDKError, VisualTurn
 
 
 POLICY_ID = "atlantic-geometry-router-v1"
+# The routing threshold is measured on the registered raster. Checking its dimensions prevents
+# a resized display from silently changing which cases receive a second reading.
 NATIVE_SIZE_PX = (1716, 1161)
 MAX_OUTPUT_TOKENS = 2048
 ISSUE_MAP_REGION_COUNT = 1

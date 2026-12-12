@@ -13,9 +13,13 @@ from run_atlantic_crossings import date_bootstrap
 from run_jfk_corridor_forecasts import digest
 
 # Compact flow recipe, also used by transfer and matched-control scorers.
+# Three independently initialized fits expose seed-to-seed variation. Their identifiers are
+# reproducibility choices, with no physical meaning.
 SEEDS = (17, 29, 41)  # Independent fits, weighted equally in the report.
 SAMPLES = 32  # Forecast draws per fit and case.
 FLOW_STEPS = 20  # Euler updates over unit-interval flow time.
+# Share the optimization and model-capacity budget across velocity centers so the center
+# comparison does not also change the fitting recipe.
 FIT_STEPS = 900  # Optimizer updates per fit.
 BATCH = 64  # Windows per optimizer update.
 WIDTH = 64  # Hidden units per layer.
@@ -31,10 +35,14 @@ TIME_FEATURE_SCALE_S = 1800
 POSITION_FEATURE_SCALE_M = 200000
 HISTORY_POSITION_FEATURES = 4  # Two non-origin positions, each with two coordinates.
 RESIDUAL_SCALE_FLOOR_M = 100.
+# Estimate the typical residual scale from development flights; the upper quartile is less
+# sensitive than the maximum to a single large error.
 RESIDUAL_SCALE_QUANTILE = .75  # Development-only residual norm quantile.
 RIDGE_PENALTY = 1.  # Penalizes feature coefficients, leaving the intercept free.
 
 # Scoring uses constant disk calibration and the standard energy-score weight.
+# Set one coverage target before comparing methods. Report the corresponding disk area as well:
+# a larger disk can cover more flights on its own.
 NOMINAL_DISK_COVERAGE = .8
 ENERGY_PAIR_WEIGHT = .5
 SQUARE_METRES_PER_SQUARE_KM = 1e6

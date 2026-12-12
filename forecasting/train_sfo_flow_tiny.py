@@ -15,6 +15,9 @@ from benchmark_sfo_flow_tiny import (
 )
 
 # The submitted runner accepts seeds in the unsigned 64-bit range.
+# The imported training defaults reproduce the independently fitted May model. Vary the
+# training seed to study fit variability; keep the validation seed fixed for paired
+# comparisons.
 SEED_UPPER_BOUND = 2**64  # Exclusive upper bound for an unsigned 64-bit seed.
 
 

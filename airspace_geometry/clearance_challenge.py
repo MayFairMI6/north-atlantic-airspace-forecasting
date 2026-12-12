@@ -43,6 +43,8 @@ FIGURE_WIDTH_IN, FIGURE_HEIGHT_IN, DPI = 13, 8.8, 132
 AXES_WIDTH_FRACTION, AXES_HEIGHT_FRACTION = 0.891, 0.793
 NATIVE_SIZE_PX = (1716, 1161)
 POINTS_PER_INCH = 72
+# Half the two stroke widths accounts for visible ink around the mathematical lines. One extra
+# native pixel allows for rasterization; exact intersection still uses zero clearance.
 RASTER_MARGIN_PX = 1
 MERIDIAN_PT, OUTLINE_PT = 1.15, 1.35
 AMBIGUOUS_PX = (MERIDIAN_PT + OUTLINE_PT) / 2 * DPI / POINTS_PER_INCH + RASTER_MARGIN_PX

@@ -18,10 +18,14 @@ from benchmark_sfo_flow_tiny import (
 )
 
 # The scorer ranks nested prefixes of the same deterministic draw stream.
+# Use nested prefixes of one 20-draw ensemble to match the three Table 3 budgets. This keeps
+# the first draw identical in all three comparisons.
 K_VALUES = (1, 5, 20)
 DRAW_COUNT = 20  # Ensemble members per held-out window.
 EULER_STEPS = 20  # Updates over unit-interval flow time.
 WINDOW_LENGTH = REPORTS_PER_BLOCK
+# This smaller panel gave an early check of scoring and throughput. Its rows are reused in the
+# full score so they are counted only once.
 EARLY_SIZE = 2048  # Maximum windows in the date-stratified early panel.
 DRAW_SEED_BYTES = 16  # Take the first 128 bits of the per-window SHA-256 digest.
 FLOW_METRIC_COLUMNS = 6  # Two displacement metrics for each of the three prefixes.

@@ -8,6 +8,8 @@ from pyproj import Geod
 ROOT = Path(__file__).resolve().parents[1] / 'outputs/forecast_pilot'
 DATA = ROOT / 'oceanic_twin_cadence_v1'
 OUT = ROOT / 'atlantic_diversion_diagnostic'
+# Use ellipsoidal surface distance between a simulated position and an airport. The separate
+# spherical scale below only undoes the saved forecasting projection.
 ELLIPSOID = Geod(ellps='WGS84')
 METRES_PER_NAUTICAL_MILE = 1852
 MINUTES_PER_HOUR = 60
@@ -95,6 +97,9 @@ def evaluate_single_outages():
         positions = src['states_lat_lon_fl'][...,:2]
         boundary = src['boundary_id']
     speed = config['speed_kt']*METRES_PER_NAUTICAL_MILE/MINUTES_PER_HOUR
+    # Keep the original 420 kt still-air speed and 120-minute primary limit for every outage.
+    # Only airport availability changes; these illustrative values do not establish an
+    # operational authorization.
     limit = config['primary_minutes']
     radius = speed*limit
     sites = config['sites']

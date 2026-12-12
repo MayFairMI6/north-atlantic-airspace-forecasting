@@ -23,6 +23,8 @@ from . import visual_sdk as sdk
 
 ROOT = records.ROOT / 'outputs/forecast_pilot/atlantic_weighting_v1'
 ARMS = ('single','team','selective')
+# Two choices permit a directional or wind contrast. Three force unequal direction counts in an
+# evenly divided menu; four can represent both binary margins evenly.
 BUDGETS = (2,3,4)
 FIRST_ROUND = 1
 REPEAT_ROUND = 2
@@ -31,6 +33,8 @@ HOLDOUT_PROFILE_COUNT = 24
 PANEL_CANDIDATE_COUNT = 8
 MAP_FRAME_COUNT = 6
 CHOICES_PER_ROUND = HOLDOUT_PROFILE_COUNT * len(BUDGETS) * len(ARMS)
+# Three is the authorized local dispatch limit. It caps calls in flight and is independent of
+# how many candidate flights the analyst selects.
 MAX_CONCURRENT_CALLS = 3
 READER_COUNTS_BY_ARM = {'single':0, 'team':1, 'selective':2}
 

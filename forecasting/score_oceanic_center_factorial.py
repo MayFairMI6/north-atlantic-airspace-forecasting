@@ -24,6 +24,8 @@ DEFAULT_OUTPUT = ROOT / 'outputs/forecast_pilot/oceanic_center_factorial_v1'
 PLAN_PATH = DEFAULT_OUTPUT / 'protocol.json'
 PLAN_SHA256 = 'f639aabdd2660aa13787528f5b72ff503b813edafa1c1293f9a1660434c4fc2f'
 # Cross-check independently aggregated coverage as a dimensionless fraction.
+# This tolerance compares two calculations of the same hit fraction. It is a floating-point
+# audit threshold, not uncertainty in the forecast.
 COVERAGE_AGGREGATION_ATOL = 1e-12
 METRES_PER_KM = 1000
 KM_PER_METRE = .001

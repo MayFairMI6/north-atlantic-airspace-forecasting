@@ -55,6 +55,8 @@ class Profile:
 # Freeze all 24 profiles before any track runs. Distance and speed stay
 # in the fixed-clock mixed-panel regime. In each site, the eight balanced
 # and four asymmetric rosters vary which physical lane has each heading.
+# Vary speed, start distance, direction roster and simulator seeds before observing errors.
+# Counterbalancing which aircraft flies east reduces confounding with its altitude assignment.
 GRID = {
     "budget_gander_01": Profile(SITES[0], 417.14, 443.28, 5101, 31201, "EEWW", 0),
     "budget_gander_02": Profile(SITES[0], 419.88, 444.37, 5107, 31207, "EWEW", 1),

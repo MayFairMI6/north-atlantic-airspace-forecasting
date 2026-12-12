@@ -30,6 +30,8 @@ REPEAT_ROUND = 2
 FIRST_ROUND_KEY = str(FIRST_ROUND)
 REPEAT_ROUND_KEY = str(REPEAT_ROUND)
 SUPPORTED_ROUND_COUNTS = (FIRST_ROUND, REPEAT_ROUND)
+# Triplets are the registered primary comparison because the earlier eight-profile study
+# suggested a directional imbalance at this size. Test on newly generated profiles.
 PRIMARY_BUDGET_KEY = "3"
 EASTBOUND_HEADING_DEG = 90
 WESTBOUND_HEADING_DEG = 270
@@ -39,6 +41,8 @@ FAILURE_PROFILE_LIMIT = 5
 METRES_PER_KM = 1_000
 JSON_INDENT = 2
 BOOTSTRAP_SEED = 1211
+# Resample whole profiles within boundary and traffic mix. A fixed number of draws and seed
+# make the reported percentile interval repeatable.
 BOOTSTRAP_DRAWS = 10_000
 BOOTSTRAP_95_QUANTILES = (0.025, 0.975)
 TIE_TOLERANCE_M = 1e-9
