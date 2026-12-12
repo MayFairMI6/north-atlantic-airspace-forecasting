@@ -1,0 +1,14 @@
+{
+  "question":"Can an obstruction alone resolve the chosen side of a weather detour?",
+  "scope":"A synthetic stationary keep-out rectangle in a local WGS84 azimuthal-equidistant plane; one eastbound Gander flight and both prior steady/gust settings. No observed storms or actual ATC clearances. The route geometry pilot is tested locally after the registered intent pilot gates.",
+  "centre_lon_lat":[-30,53],"issue_s":1500,"horizon_s":600,"duration_s":3000,"step_s":2,
+  "start_east_north_km":[-418,0],"filed_east_north_km":[[0,0],[320,0]],
+  "polygon_bounds_east_north_km":[4,-10,64,10],
+  "upper_bypass_east_north_km":[[-10,25],[88,25],[190,0],[320,0]],
+  "lower_bypass_east_north_km":[[-10,-25],[88,-25],[190,0],[320,0]],
+  "speed_kt":443.28,"flight_level":350,"gust_seed":5101,
+  "winds":["steady","gusts"],"continuations":["filed","upper","lower"],
+  "issue_inputs":"Reports at 900, 1200 and 1500 seconds, filed route, and where disclosed the polygon and two predeclared feasible alternatives. The actual left/right choice is hidden in the hazard-only arm. Both alternatives have half the mixture mass by design, not inferred from storm observations.",
+  "forecasts":"Track-only constant ground velocity and frozen three-report Atlantic flow. Add planned minus straight progression over 600 seconds at issue ground speed in the local plane. Report point and energy scores for the obstruction-only mixture and the known side on matched realized detours. The filed continuation is used only as a counterfactual collision reference.",
+  "gates":"Cache and hash issue-only reports before producing outcomes. Require exact shared position histories through issue; a positive clearance for every interpolating track segment on each flown bypass; actual penetration of the keep-out zone on the filed counterfactual; crossed the far edge by end. The polygon constraint applies to the full simulated bypass, not just the ten-minute scored endpoint."
+}
