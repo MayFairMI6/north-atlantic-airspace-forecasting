@@ -69,6 +69,12 @@ def verify():
             if k in table:
                 table[k]['uniform'].append(uniform)
                 table[k]['frozen_rule'].append(baseline)
+                # Post hoc: enumerate uniformly over sets covering both directions.
+                # Each set is post-stratified to this panel's own direction shares.
+                covered = [weighted for ids, (_, weighted) in zip(groups, scores, strict=True)
+                           if len({direction[i] for i in ids}) == 2]
+                require(covered, 'No two-direction subsets for this profile')
+                table[k]['post_hoc_both_directions'].append(fmean(covered))
         for choice in choices['decisions']:
             if choice['case_id']!=cid:
                 continue

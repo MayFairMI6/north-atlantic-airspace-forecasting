@@ -74,3 +74,7 @@ The simulator checks that the straight and turning flights have identical histor
 ## Manuscript
 
 Run `tectonic Venkatesan_report.tex` inside `report/north_atlantic`. The [source archive](../report/north_atlantic/Venkatesan_report.zip) includes both figures and the style file. The PDF has six body pages and one page of references and disclosure.
+
+### Page 6 post-hoc control
+
+Run `python scripts/check_release_studies.py` from the study directory. In the fresh Bluebird results, `post_hoc_both_directions` uses every subset containing eastbound and westbound cases, with full-panel direction weights. It averages the absolute loss across eligible subsets within each profile, then equally across all 24 profiles. Compare it with `selective_direction` for the first-round analyst and `frozen_rule` for the prespecified comparator. All three columns are in metres.
