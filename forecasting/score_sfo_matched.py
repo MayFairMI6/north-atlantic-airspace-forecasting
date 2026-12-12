@@ -22,6 +22,8 @@ ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_OUT = ROOT / 'outputs/forecast_pilot/sfo_matched_v1'
 DEFAULT_INPUT = ROOT / 'outputs/forecast_pilot/sfo_independent_v1/windows.npz'
 # The longest velocity center uses the three most recent native reports.
+# Three reports support both a last-displacement velocity and a least-squares slope. Giving
+# both methods that same prefix isolates the velocity estimator.
 MAX_CENTER_REPORTS = 3
 INTERPOLATION_GAP_QUANTILES = [.5, .9, 1]  # Median, p90 and maximum, in seconds.
 VELOCITY_AUDIT_ROWS_PER_COHORT = 30

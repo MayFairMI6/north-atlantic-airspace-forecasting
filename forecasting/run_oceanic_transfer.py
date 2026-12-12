@@ -20,6 +20,8 @@ from run_oceanic_report_forecasts import (
 HISTORY_POSITION_START = 2
 HISTORY_POSITION_STOP = 6
 HISTORY_POSITIONS = 2  # The latest report is the local origin.
+# Reusing the archive-index stream makes the empirical comparator reproducible when the target
+# flight or velocity center changes.
 EMPIRICAL_SAMPLE_SEED = 150  # Fixed archive-index draws for each sampled cohort.
 
 

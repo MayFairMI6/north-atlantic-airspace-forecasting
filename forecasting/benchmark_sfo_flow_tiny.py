@@ -16,6 +16,8 @@ OUT = ROOT / 'outputs/forecast_pilot/sfo_anchor_v1'
 
 
 # Each native-time example carries one observed block and one future block.
+# FlowATC Table 3 conditions on 43 reports and evaluates the next 43. Matching report counts
+# preserves its task even when elapsed seconds differ.
 REPORTS_PER_BLOCK = 43
 TOTAL_WINDOW_REPORTS = 86
 STATE_COMPONENTS = 6  # Three projected positions (m) and three velocities (m/s).
@@ -38,6 +40,8 @@ DROPOUT_PROBABILITY = .1
 # Training recipe shared with the seeded runner. Counts are optimizer updates,
 # windows per batch, or windows in the fixed validation panel.
 DEFAULT_TRAIN_SEED = 42
+# The independent May fit used a fixed 2,000-update compute budget. It is a single-fit
+# comparison; the study did not tune this value against the April scores.
 DEFAULT_TRAIN_STEPS = 2000
 DEFAULT_TRAIN_BATCH = 32
 BASE_LEARNING_RATE = .0001
@@ -45,6 +49,8 @@ WEIGHT_DECAY = .01
 WARMUP_STEPS = 100
 EMA_DECAY = .995
 FLOW_TIME_LOGIT_MEAN = 1  # Add to standard normal draws before the sigmoid.
+# Keep validation windows and noise fixed across checks so changes in validation loss reflect
+# the fit. The seed value identifies the fixture.
 VALIDATION_SEED = 17
 VALIDATION_WINDOWS = 256
 VALIDATION_BATCHES = 8

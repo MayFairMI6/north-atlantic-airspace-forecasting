@@ -26,6 +26,8 @@ ARMS = ("single", "team", "selective")
 BUDGETS = (2, 3, 4)
 REGISTERED_PROFILE_COUNT = 24
 # Distribution of eastbound aircraft per roster, checked independently for each boundary.
+# At each boundary, keep eight balanced profiles and two of each imbalance. This tests
+# population weighting when the correct eastbound mass is 1/4 or 3/4 rather than 1/2.
 ROSTER_COUNTS_BY_EASTBOUND_AIRCRAFT = {1: 2, 2: 8, 3: 2}
 CHOICE_SEAL_ROUND_COUNTS = (1, 2)
 DEFAULT_PREPARATION_WORKERS = 4

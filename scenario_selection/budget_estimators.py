@@ -18,10 +18,14 @@ OUTPUT = Path(__file__).resolve().parents[1] / "outputs" / "forecast_pilot"
 DEVELOPMENT = OUTPUT / "atlantic_mixed_panel_routing_v1"
 TRIPLETS = OUTPUT / "atlantic_three_scenario_v1"
 DESTINATION = OUTPUT / "atlantic_weighting_v1"
+# Enumerating all subsets through six cases also tests odd and even sizes beyond the live
+# agents’ budgets. No additional model responses are needed.
 BUDGETS = (2, 3, 4, 5, 6)
 SELECTORS = ("uniform", "direction_balanced", "wind_balanced", "joint_balanced", "geometry_kmedoids")
 WEIGHTS = ("equal", "direction", "wind", "joint", "geometry")
 INTERACTION = "signed_flow_gap_turn_interaction_km"
+# Treat round-off in marginal-weight constraints and geometric ties consistently when
+# enumerating subsets. This threshold does not select an effect size.
 TOLERANCE = 1e-10
 MIN_BUDGET = 2
 ARCHIVED_TRIPLET_BUDGET_KEY = "3"
