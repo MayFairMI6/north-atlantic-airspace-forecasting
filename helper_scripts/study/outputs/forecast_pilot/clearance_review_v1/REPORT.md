@@ -30,7 +30,7 @@ In all 24 storm panels the solo analyst, specialist team and endpoint-spread rul
 
 ## Audit and limits
 
-All 48 panels and 384 cases passed the simulator and forecast gates. The storm test verified all 384 flown bypass alternatives (two per aircraft–weather case), with at least **13.85 km** between each sampled-line trajectory and its exclusion polygon, while the filed counterfactual entered it. The full route and storm runs match their frozen issue evidence. A case retains the same target across the reviewed and unreviewed comparisons.
+All 48 panels and 384 cases passed the simulator and forecast gates. The storm test verified all 384 flown bypass alternatives (two per aircraft–weather case), with a minimum clearance of **13.85 km** after rounding, measured on line segments between simulator states, while the filed counterfactual entered it. The full route and storm runs match their frozen issue evidence. A case retains the same target across the reviewed and unreviewed comparisons.
 
 The simulated logs supply timely, correct branch disclosure without communication error or delay. The forecast spread rule has direct access to the candidate geometries, and the storm panels use stationary synthetic polygons and eastbound lanes. These experiments assess the decision to inspect a log at a fixed budget. They do not establish performance with incomplete or uncertain real clearances.
 
