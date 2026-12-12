@@ -16,7 +16,7 @@ A gap between aircraft reports can hide a turn. I adapted FlowATC to forecast th
 \end{abstract}
 
 \section{Introduction and research question}
-How accurately can a model fitted at one oceanic boundary locate an aircraft at another at the time of its next report? When a researcher can examine only a few flights, do specialist agents estimate the effect of reporting gaps on turns better than a rule that balances flight directions? I test both questions by measuring errors against positions hidden from the forecaster and the agents.
+Can a model trained at one oceanic boundary forecast positions at another? Can specialists select a few flights that better represent the cost of missing reports than a direction-balanced rule?
 
 \paragraph{Related work.}
 Xapelli et al. showed how satellite reports extend coverage over oceans where ground receivers are sparse~\cite{xapelli,opensky15}. FlowATC generates paths from irregular Bay Area observations~\cite{flowatc}. I use its learning objective at a different scale, where three successive reports may span minutes. Bluebird supplies a known aircraft position between reports~\cite{bluebird}. Andriu\v{s}kevi\v{c}ius and Sun retrieved experience to resolve traffic conflicts~\cite{experience}. I test retrieval earlier in the process, when researchers choose which experiments to run.
@@ -82,9 +82,9 @@ At the two-report center, flow's mean point error exceeded resampling's by 0.62 
 Resampling both aircraft and issue days kept the interaction below zero for both scores, although the separate three-report comparison then included zero. The interaction also persisted among the 1,028 windows from aircraft absent from source fitting and calibration.
 
 \subsection{Bay Area benchmark against FlowATC}
-I implemented the horizontal displacement metrics of FlowATC Table~3~\cite{flowatc}. The authors' April windows and weights were unavailable. I used separate May 2026 adsb.lol traces within 60 nautical miles of the Bay Area study center~\cite{adsblol}. Aircraft and dates were disjoint across training (May 4 and 7), validation (May 9) and test (May 12--15). Each window contained 43 observed and 43 future reports. The median future span was 159 seconds. Constant velocity extended the last broadcast velocity to each recorded query time.
+FlowATC Table~3 reports April results on 63,016 held-out windows~\cite{flowatc}. Its test inputs and weights were unavailable. I used independent May 2026 adsb.lol trajectories within the same 60-nautical-mile geofence~\cite{adsblol}. Aircraft and dates were disjoint across training (May 4 and 7), validation (May 9) and test (May 12--15). Each window has 43 observed and 43 future reports with median final lead 159 s. The velocity baseline uses the last broadcast velocity and the actual query times.
 
-I trained one five-block, four-head Transformer (width 128, seed 42) on 51,916 windows using standardized position and velocity, block-causal attention and 2,000 AdamW updates (batch 32, peak rate $10^{-4}$) on an Apple M5 Pro GPU. I integrated 20 noise draws for 20 Euler steps each. For each window I minimized the path-average and final horizontal distances separately over nested draws (Table~\ref{tab:bay}). These minima use hindsight. A single draw had higher error than constant velocity on both measures. At 20 draws, final error fell by 38.4\% while path error rose by 36.2\% relative to velocity. The direction of each difference held on all four dates. The published model improved both measures. Differences in sampling and training budget limit direct comparison.
+I trained one five-block Transformer (four heads, width 128, seed 42) on 51,916 standardized six-state windows using block-causal attention and 2,000 AdamW updates (batch 32, peak rate $10^{-4}$) on an Apple M5 Pro GPU. I used 20 Euler steps per draw. Table~\ref{tab:bay} minimizes path and final errors separately over nested draws in hindsight. At 20 draws, final error fell by 38.4\% but path error rose by 36.2\% versus velocity on the May cohort. The directions held on all four dates. The published model improved both measures, under a different training budget and reporting cadence.
 
 \begin{table}[t]
 \centering
@@ -105,7 +105,7 @@ Best of twenty & 390.5 & 686.1 & 3,489.5 & 4,113.0 \\
 \end{table}
 
 \paragraph{Does the Atlantic reversal recur?}
-I separately refit the six endpoint methods on 27,482 Bay Area windows and calibrated on 6,139. At 120 seconds, 57 test endpoints were exact and 30,432 used interpolation across gaps of at most 12 seconds. Pooling 32 draws per seed, flow improved energy score over resampling by 340 m at the two-report center and 418 m at the three-report center. The ranking held with equal weight per aircraft. At the three-report center, flow reduced mean position error from 4.266 to 3.754 km, with a 25.95 km$^2$ smaller disk. Coverage fell by 0.18 percentage points across windows and 1.42 points when weighting aircraft equally. I classified turns after scoring by summing the absolute heading changes between three successive 40-second displacements. At $30^\circ$ or more, three-report flow cut point error from 7.545 to 5.797 km relative to its velocity baseline. All six nominal 80\% regions undercovered turns (47.8--54.9\%).
+I refit all six endpoint methods on 27,482 Bay Area windows and calibrated on 6,139. At 120 seconds, 57 test targets were exact and 30,432 were interpolated across gaps of at most 12 seconds. Pooling 32 draws per seed, flow reduced energy score against resampling by 340 and 418 m for two and three reports, respectively. The ranking held under equal aircraft weights. For turns of at least $30^\circ$ (summed absolute heading changes across three 40-second displacements), three-report flow reduced point error from 7.545 to 5.797 km against matching velocity. All six 80\% disks undercovered turns (47.8--54.9\%).
 
 \subsection{Why simulate a scheduled forecast?}
 At two boundaries sharing neither source region, I sought a recorded target exactly ten minutes after issue or a pair of post-issue positions bracketing it by at most 120 seconds. From October 2023 to April 2025, New York Oceanic East--Santa Maria yielded ten eligible windows and Reykjavik--Bod\o{} yielded none. Both fell below 50 windows across five days. Simulation lets me fix the forecast clock and observe the target directly.
@@ -138,17 +138,19 @@ Heading-aligned flow & 9.43 & \textbf{7.89} & 83.3 & 1,832 \\
 \end{tabular}
 \end{table}
 
-\subsection{Diversion reachability on simulated tracks}
-I tested the 35-minute Bluebird track segments against nine airport locations~\cite{ourairports}, assuming all nine available and direct travel in still air at 420~kt. For time limit $T$, a position is covered when its WGS84 distance to the nearest site is at most $420T$ nautical miles ($T$ in hours). These limits are illustrative. Operational alternate selection depends on authorization and airport conditions~\cite{alternates}.
+\subsection{Wind information and diversion reachability}
+\paragraph{Paired wind forecasts.}
+Following work on weather-conditioned trajectories~\cite{hodgkin}, I branched all 128 simulated aircraft cases at minute 20. The horizontal background stayed at $(18,-4)$ m/s (east, north) or reversed sign. I kept pre-issue reports, routes and gust innovations paired. Persistence used the original track forecast. A warning translated its ten-minute endpoint by $600(\hat{\mathbf w}-\mathbf w_0)$ metres, since the ground track already includes the prior wind $\mathbf w_0$. The issued wind is $(-9,2)$ m/s with a warning and unchanged otherwise. I crossed both signals with both outcomes. With a detected reversal, mean flow endpoint error fell from 24.76 to 12.81 km. A false alarm raised it from 9.95 to 21.66 km. Quiet and missed-warning cases left the forecast unchanged. Giving each wind outcome equal frequency and assuming 75\% sensitivity and specificity, mean wind-vector error fell from 18.50 to 11.57 m/s and flow error from 17.36 to 14.34 km (paired reduction 3.02 km, 95\% profile interval 2.81--3.19). Constant velocity gained 3.02 km under the same update. The assumed warning rates describe a stress test, not operational weather skill.
 
-All 128 tracks stayed covered at 120 minutes under geodesic interpolation. In a post-hoc check, removing Keflav\'ik alone left 32 of 64 Gander--Shanwick tracks outside coverage at some point. At 90 minutes, with all sites available, every track had an excursion. Only 24 of 64 southern endpoints lay outside at ten minutes (flow draws: 37.2\%). Figure~\ref{fig:case} shows the separate forecast-error disk.
+\paragraph{Diversion coverage.}
+For nine assumed-available airports~\cite{ourairports}, a site is reachable in $T$ hours at 420 kt in still air if its WGS84 distance is at most $420T$ nautical miles. Actual alternate selection depends on authorization and airport conditions~\cite{alternates}. On the original winds, all 128 tracks stayed covered for their full 35 minutes at a 120-minute limit, including between states under geodesic interpolation. Removing Keflav\'ik alone left 32 of 64 Gander--Shanwick tracks outside at some point (post hoc). At 90 minutes every track had an excursion, although only 24 of 64 southern ten-minute endpoints were outside. Figure~\ref{fig:case} shows the separate forecast-error disk.
 
 \section{Agents for experimental decisions}
 \subsection{Agent orchestration and decision flow}
-The airspace and surveillance specialists propose candidates independently, considering geometry and report timing respectively. A lead analyst sees both proposals and commits a choice before the scorer reveals outcomes. Following Kim et al.~\cite{kim}, I hold evidence and tools fixed within a comparison. For map decisions the analyst can receive a visual specialist's reading through the OpenAI Agents SDK. Python computes exact intersections and all forecast scores.
+Airspace and surveillance specialists propose cases independently. The lead analyst sees both proposals, can receive a map reading via the OpenAI Agents SDK, and commits before outcome release. Comparisons share evidence and tools~\cite{kim}. Python scores geometry and outcomes.
 
 \paragraph{Verified external memory.}
-In the memory experiment all three roles use frozen GPT-6 Luna and retrieve reviewed sources. Initial proposals are private until the analyst receives both. A separate experience store admits development results only after an independent process reproduces them. It is read-only during testing. Reusing a cached API response adds no experimental finding to memory.
+Frozen GPT-6 Luna agents retrieve reviewed sources. The read-only experience store admits only independently reproduced development results. Response caching adds no new evidence.
 
 \subsection{Paired memory ablation}
 \label{sec:memory}
@@ -250,7 +252,7 @@ In the first Gander profile, Luna described the A3 and A4 outlines as tangent. A
 \section{Limitations and failure analysis}
 Review increased first-round weighted triplet loss by 5.34 m on four routed profiles. Since advice came with a new analyst response, I would repeat both conditions on identical maps and proposals. Varying turns and crosswinds within each heading would test whether specialists add value beyond direction balancing.
 
-Both recorded boundaries share Shanwick. The next report set the horizon retrospectively. I would freeze the model at a new boundary, issue ten-minute forecasts, and count independently timed targets~\cite{nats}. In the Bay Area, turns often left the forecast region. A pre-issue heading-change rule could be tested on later dates for both coverage and area.
+Both recorded boundaries share Shanwick. The next report set the horizon retrospectively. I would freeze the model at a new boundary, issue ten-minute forecasts, and count independently timed targets. In the Bay Area, turns often left the forecast region. A pre-issue heading-change rule could be tested on later dates for both coverage and area.
 
 \section{Contributions and reproducibility}
 \begin{center}
@@ -292,7 +294,7 @@ In recorded Atlantic traffic, the velocity estimate reversed the ranking of the 
 \bibitem{icao} International Civil Aviation Organization. North Atlantic Regional Air Navigation Plan, Volume I, Table ATM I-1, June 2022 coordinates. \href{https://www.icao.int/sites/default/files/EURNAT/Documents/EUR\%20and\%20Nat\%20Docs/NAT\%20Documents/NAT\%20Documents/_eANP\%20NAT\%20Doc9634/Doc9634-NAT-eANP-Vol-I.pdf}{Regional plan}.
 \bibitem{naturalearth} Natural Earth. Land, version 4.1.0, \href{https://naturalearth.s3.amazonaws.com/110m_physical/ne_110m_land.zip}{1:110 million} and \href{https://naturalearth.s3.amazonaws.com/50m_physical/ne_50m_land.zip}{1:50 million} physical vectors.
 \bibitem{adsblol} adsb.lol contributors. \href{https://www.adsb.lol/docs/open-data/historical}{Historical ADS-B data archive}. Open Database License, accessed December 2026.
-\bibitem{nats} NATS (En Route) plc. \href{https://www.nats.aero/wp-content/uploads/2020/11/NATS-En-Route-Plc-2020-v-signed.pdf}{Financial statements, year ended 31 March 2020}. Strategic report, business review, North Atlantic surveillance.
+\bibitem{hodgkin} A. Hodgkin, N. Pepper and M. Thomas. Conditioning Aircraft Trajectory Prediction on Meteorological Data with a Physics-Informed Machine Learning Approach. \href{https://arxiv.org/abs/2601.03152}{arXiv:2601.03152}, 2026.
 \bibitem{bluebird} N. Pepper et al. A Probabilistic Digital Twin of UK En Route Airspace for Training and Evaluating AI Agents for Air Traffic Control. \href{https://doi.org/10.2514/6.2026-1794}{AIAA SciTech Forum}, 2026.
 \bibitem{experience} J. Andriu\v{s}kevi\v{c}ius and J. Sun. Automatic Control With Human-Like Reasoning: Exploring Language Model Embodied Air Traffic Agents. \href{https://arxiv.org/abs/2409.09717}{SESAR Innovation Days}, 2024.
 \bibitem{kim} Y. Kim et al. Towards a Science of Scaling Agent Systems. \href{https://arxiv.org/abs/2512.08296v3}{arXiv:2512.08296v3}, 2026.

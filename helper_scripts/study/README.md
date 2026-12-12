@@ -41,3 +41,5 @@ python scripts/check_release_studies.py
 ```
 
 The first command writes `reproduced/center_comparison/REPORT.md`. The second prints the results as JSON. For the full simulation, data preparation and model settings, see the [reproduction guide](docs/REPRODUCING.md).
+
+[Paired wind-information test in §4.2](outputs/forecast_pilot/atlantic_wind_pair_v1/REPORT.md) · [Current LaTeX source](report/north_atlantic/Venkatesan_report.tex). The source ZIP predates the wind test.

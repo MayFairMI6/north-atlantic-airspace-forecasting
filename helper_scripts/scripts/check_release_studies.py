@@ -8,6 +8,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
+from score_wind_pairs import evaluate as score_wind_pairs
 from score_diversion_reach import evaluate as score_diversion_reach, evaluate_single_outages
 from audit_sfo_matched import DEFAULT_RESULTS, DEFAULT_SOURCE, audit as audit_matched
 from audit_sfo_native_scores import archived_scores
@@ -22,6 +23,7 @@ def main():
     pairs = audit_pairs(BASE)
     triplets = audit_triplets()
     summary = {
+        'Paired Bluebird wind information (four cells, mixtures and break-even)': score_wind_pairs()['overall'],
         'Bluebird diversion reachability': score_diversion_reach(),
         'Post-hoc single-airport outages': evaluate_single_outages(),
         'Fresh Bluebird profiles, first round mean loss in metres': verify_weighting(),

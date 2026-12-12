@@ -27,6 +27,10 @@ The starting release was [2407e5b](https://github.com/MayFairMI6/north-atlantic-
 | Estimation | [Post-stratification](https://www150.statcan.gc.ca/n1/pub/12-001-x/2022002/article/00001-eng.htm), [medoid selection](https://arxiv.org/abs/1810.05691) | Enumerated finite menus, derived weights, froze a development comparator and tested new agent decisions with the identical estimators. |
 | Evaluation | Original OpenAI Agents SDK workflow | Separated the lead analyst from specialist proposals, routed ambiguous cases, audited costs and compared paired losses and repeat stability. |
 
+## Paired wind information
+
+I reused the pinned Bluebird simulator, its archived cadence profiles and the existing FlowATC-derived endpoint draws. I registered a controlled wind reversal and imperfect warning, regenerated matched targets with identical issue histories, and compared paired endpoint errors and interval-mean wind errors. [Protocol and audit](outputs/forecast_pilot/atlantic_wind_pair_v1/REPORT.md).
+
 ## Earlier project components
 
 # Contributions

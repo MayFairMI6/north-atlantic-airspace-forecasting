@@ -1,0 +1,1970 @@
+{
+  "design": "Controlled Bluebird paired wind-information stress test",
+  "cadence_s": 300,
+  "issue_s": 1200,
+  "horizon_s": 600,
+  "primary_symmetric_accuracy": 0.75,
+  "prior_wind_east_north_mps": [
+    18.0,
+    -4.0
+  ],
+  "warning_wind_east_north_mps": [
+    -9.0,
+    2.0
+  ],
+  "warning_displacement_east_north_m": [
+    -16200.0,
+    3600.0
+  ],
+  "accuracy_assumption": "Equal truth prevalence. Symmetric accuracy means equal sensitivity and specificity.",
+  "score_definition": "Mean Euclidean horizontal error in the archive projection, averaging per-seed mean-draw errors. Wind vector errors use simulator interval means.",
+  "difference_definition": "Issued minus persistence. Negative means lower error with the issued signal.",
+  "projection": "Local east/north metres based on radius 6,371,000 m and cosine of issue latitude. Pressure altitude excluded.",
+  "bootstrap": {
+    "unit": "scenario profile within boundary",
+    "draws": 4000,
+    "seed": 924
+  },
+  "validation": {
+    "exact_archived_endpoints_without_reversal": true,
+    "simulation_receipt_matches_archives": true,
+    "prefix_matches_archived_digest": true,
+    "realized_mean_wind_change_mps_tolerance": 1e-12,
+    "published_archived_control_reproduced": true,
+    "archived_control_metres_tolerance": 1e-08,
+    "exact_no_signal_identity": true,
+    "exact_forecast_identity_across_truth_arms": true,
+    "cases": 128
+  },
+  "input_sha256": {
+    "protocol": "8946a92d0cda8f4cad9ef4a6f1efea709033737694cd4fb6989bfdd20e8f160e",
+    "forecasts": "1ad217d730f6ff45f40acddd8ed8b0e0658bdebeb245bfde37e45877e5e06f67",
+    "states": "57d73a99a5d9f68697a4186f518184d13b75c04f4498facf34227b405d2efcfc",
+    "targets": "0514a2b8dca7a69daa7e7bc109b5d411740ef70d3bcd4cc3d90ced584a400c33",
+    "simulation_receipt": "21c597f1cbaa802b5c0ca77f1e1140ed1f9a1f190c8353cd45fb4f21bba5a057"
+  },
+  "overall": {
+    "cases": 128,
+    "profiles_by_boundary": {
+      "gander_shanwick": 8,
+      "new_york_santa_maria": 8
+    },
+    "four_cells": {
+      "correct_quiet": {
+        "truth": "no_reversal",
+        "signal": "quiet",
+        "issued_east_north_mps": [
+          18.0,
+          -4.0
+        ],
+        "actual_interval_mean_east_north_mps": [
+          18.026189920305335,
+          -4.051047450001573
+        ],
+        "wind_vector_error_mps": {
+          "persistence_mean": 0.16663483727030498,
+          "issued_mean": 0.16663483727030498,
+          "issued_minus_persistence": 0.0,
+          "paired_profile_bootstrap_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "flow_endpoint_error_m": {
+          "persistence_mean": 9954.99865693194,
+          "issued_mean": 9954.99865693194,
+          "issued_minus_persistence": 0.0,
+          "paired_profile_bootstrap_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "constant_velocity_endpoint_error_m": {
+          "persistence_mean": 9400.28074376742,
+          "issued_mean": 9400.28074376742,
+          "issued_minus_persistence": 0.0,
+          "paired_profile_bootstrap_95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "false_alarm": {
+        "truth": "no_reversal",
+        "signal": "warning",
+        "issued_east_north_mps": [
+          -9.0,
+          2.0
+        ],
+        "actual_interval_mean_east_north_mps": [
+          18.026189920305335,
+          -4.051047450001573
+        ],
+        "wind_vector_error_mps": {
+          "persistence_mean": 0.16663483727030498,
+          "issued_mean": 27.69583149141952,
+          "issued_minus_persistence": 27.529196654149214,
+          "paired_profile_bootstrap_95": [
+            27.49693258060303,
+            27.56270941099333
+          ]
+        },
+        "flow_endpoint_error_m": {
+          "persistence_mean": 9954.99865693194,
+          "issued_mean": 21663.956095870788,
+          "issued_minus_persistence": 11708.957438938845,
+          "paired_profile_bootstrap_95": [
+            10263.600094773848,
+            13023.709712441532
+          ]
+        },
+        "constant_velocity_endpoint_error_m": {
+          "persistence_mean": 9400.28074376742,
+          "issued_mean": 21561.516330461913,
+          "issued_minus_persistence": 12161.235586694493,
+          "paired_profile_bootstrap_95": [
+            10574.46234457928,
+            13578.296413213395
+          ]
+        }
+      },
+      "missed_reversal": {
+        "truth": "reversal",
+        "signal": "quiet",
+        "issued_east_north_mps": [
+          18.0,
+          -4.0
+        ],
+        "actual_interval_mean_east_north_mps": [
+          -17.973810079694665,
+          3.948952549998426
+        ],
+        "wind_vector_error_mps": {
+          "persistence_mean": 36.84195848501367,
+          "issued_mean": 36.84195848501367,
+          "issued_minus_persistence": 0.0,
+          "paired_profile_bootstrap_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "flow_endpoint_error_m": {
+          "persistence_mean": 24755.612728339343,
+          "issued_mean": 24755.612728339343,
+          "issued_minus_persistence": 0.0,
+          "paired_profile_bootstrap_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "constant_velocity_endpoint_error_m": {
+          "persistence_mean": 24662.19414639103,
+          "issued_mean": 24662.19414639103,
+          "issued_minus_persistence": 0.0,
+          "paired_profile_bootstrap_95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "detected_reversal": {
+        "truth": "reversal",
+        "signal": "warning",
+        "issued_east_north_mps": [
+          -9.0,
+          2.0
+        ],
+        "actual_interval_mean_east_north_mps": [
+          -17.973810079694665,
+          3.948952549998426
+        ],
+        "wind_vector_error_mps": {
+          "persistence_mean": 36.84195848501367,
+          "issued_mean": 9.18459829319356,
+          "issued_minus_persistence": -27.657360191820107,
+          "paired_profile_bootstrap_95": [
+            -27.657686595781684,
+            -27.657024602679492
+          ]
+        },
+        "flow_endpoint_error_m": {
+          "persistence_mean": 24755.612728339343,
+          "issued_mean": 12807.433700946587,
+          "issued_minus_persistence": -11948.179027392758,
+          "paired_profile_bootstrap_95": [
+            -12799.733735956823,
+            -10946.843996991252
+          ]
+        },
+        "constant_velocity_endpoint_error_m": {
+          "persistence_mean": 24662.19414639103,
+          "issued_mean": 12560.175475604929,
+          "issued_minus_persistence": -12102.0186707861,
+          "paired_profile_bootstrap_95": [
+            -13015.778882768464,
+            -11040.521334136765
+          ]
+        }
+      }
+    },
+    "symmetric_accuracy": {
+      "0.5": {
+        "wind_vector_error_mps": {
+          "persistence_mean": 18.504296661141986,
+          "issued_mean": 18.472255776724264,
+          "issued_minus_persistence": -0.03204088441772353,
+          "paired_profile_bootstrap_95": [
+            -0.04004069096659208,
+            -0.02372178805696183
+          ]
+        },
+        "flow_endpoint_error_m": {
+          "persistence_mean": 17355.305692635644,
+          "issued_mean": 17295.500295522164,
+          "issued_minus_persistence": -59.80539711347819,
+          "paired_profile_bootstrap_95": [
+            -199.87071369630354,
+            74.65343018775908
+          ]
+        },
+        "constant_velocity_endpoint_error_m": {
+          "persistence_mean": 17031.237445079227,
+          "issued_mean": 17046.041674056323,
+          "issued_minus_persistence": 14.804228977098475,
+          "paired_profile_bootstrap_95": [
+            -128.02253541283574,
+            153.84980460462086
+          ]
+        }
+      },
+      "0.75": {
+        "wind_vector_error_mps": {
+          "persistence_mean": 18.504296661141986,
+          "issued_mean": 11.573936170978097,
+          "issued_minus_persistence": -6.930360490163888,
+          "paired_profile_bootstrap_95": [
+            -6.934289607729598,
+            -6.9262518337588785
+          ]
+        },
+        "flow_endpoint_error_m": {
+          "persistence_mean": 17355.305692635644,
+          "issued_mean": 14338.358237230714,
+          "issued_minus_persistence": -3016.9474554049284,
+          "paired_profile_bootstrap_95": [
+            -3187.209040236905,
+            -2805.347208121219
+          ]
+        },
+        "constant_velocity_endpoint_error_m": {
+          "persistence_mean": 17031.237445079227,
+          "issued_mean": 14013.13489187125,
+          "issued_minus_persistence": -3018.1025532079757,
+          "paired_profile_bootstrap_95": [
+            -3186.0286619092803,
+            -2809.1733541317963
+          ]
+        }
+      },
+      "1.0": {
+        "wind_vector_error_mps": {
+          "persistence_mean": 18.50429666114199,
+          "issued_mean": 4.675616565231932,
+          "issued_minus_persistence": -13.828680095910054,
+          "paired_profile_bootstrap_95": [
+            -13.828843297890842,
+            -13.828512301339746
+          ]
+        },
+        "flow_endpoint_error_m": {
+          "persistence_mean": 17355.305692635644,
+          "issued_mean": 11381.216178939263,
+          "issued_minus_persistence": -5974.089513696379,
+          "paired_profile_bootstrap_95": [
+            -6399.866867978411,
+            -5473.421998495626
+          ]
+        },
+        "constant_velocity_endpoint_error_m": {
+          "persistence_mean": 17031.237445079227,
+          "issued_mean": 10980.228109686173,
+          "issued_minus_persistence": -6051.00933539305,
+          "paired_profile_bootstrap_95": [
+            -6507.889441384232,
+            -5520.260667068383
+          ]
+        }
+      }
+    },
+    "break_even": {
+      "wind_vector_error_mps": {
+        "symmetric_accuracy": 0.4988388156011561,
+        "all_accuracies_tie": false,
+        "delta_at_zero_accuracy": 13.764598327074623,
+        "delta_at_perfect_accuracy": -13.828680095910071
+      },
+      "flow_endpoint_error_m": {
+        "symmetric_accuracy": 0.49494398680088847,
+        "all_accuracies_tie": false,
+        "delta_at_zero_accuracy": 5854.478719469421,
+        "delta_at_perfect_accuracy": -5974.089513696376
+      },
+      "constant_velocity_endpoint_error_m": {
+        "symmetric_accuracy": 0.5012203003620205,
+        "all_accuracies_tie": false,
+        "delta_at_zero_accuracy": 6080.617793347248,
+        "delta_at_perfect_accuracy": -6051.00933539305
+      }
+    }
+  },
+  "subgroups": {
+    "boundary": {
+      "gander_shanwick": {
+        "cases": 64,
+        "profiles_by_boundary": {
+          "gander_shanwick": 8
+        },
+        "four_cells": {
+          "correct_quiet": {
+            "truth": "no_reversal",
+            "signal": "quiet",
+            "issued_east_north_mps": [
+              18.0,
+              -4.0
+            ],
+            "actual_interval_mean_east_north_mps": [
+              18.026189920305335,
+              -4.051047450001572
+            ],
+            "wind_vector_error_mps": {
+              "persistence_mean": 0.16663483727030498,
+              "issued_mean": 0.16663483727030498,
+              "issued_minus_persistence": 0.0,
+              "paired_profile_bootstrap_95": [
+                0.0,
+                0.0
+              ]
+            },
+            "flow_endpoint_error_m": {
+              "persistence_mean": 10477.488219881994,
+              "issued_mean": 10477.488219881994,
+              "issued_minus_persistence": 0.0,
+              "paired_profile_bootstrap_95": [
+                0.0,
+                0.0
+              ]
+            },
+            "constant_velocity_endpoint_error_m": {
+              "persistence_mean": 9932.503657792624,
+              "issued_mean": 9932.503657792624,
+              "issued_minus_persistence": 0.0,
+              "paired_profile_bootstrap_95": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "false_alarm": {
+            "truth": "no_reversal",
+            "signal": "warning",
+            "issued_east_north_mps": [
+              -9.0,
+              2.0
+            ],
+            "actual_interval_mean_east_north_mps": [
+              18.026189920305335,
+              -4.051047450001572
+            ],
+            "wind_vector_error_mps": {
+              "persistence_mean": 0.16663483727030498,
+              "issued_mean": 27.695831491419526,
+              "issued_minus_persistence": 27.529196654149217,
+              "paired_profile_bootstrap_95": [
+                27.484009681419924,
+                27.577844439598614
+              ]
+            },
+            "flow_endpoint_error_m": {
+              "persistence_mean": 10477.488219881994,
+              "issued_mean": 22081.90116277911,
+              "issued_minus_persistence": 11604.412942897121,
+              "paired_profile_bootstrap_95": [
+                9655.164913500825,
+                13436.046290840886
+              ]
+            },
+            "constant_velocity_endpoint_error_m": {
+              "persistence_mean": 9932.503657792624,
+              "issued_mean": 21842.623110219625,
+              "issued_minus_persistence": 11910.119452427001,
+              "paired_profile_bootstrap_95": [
+                9827.437063620373,
+                13809.966354086291
+              ]
+            }
+          },
+          "missed_reversal": {
+            "truth": "reversal",
+            "signal": "quiet",
+            "issued_east_north_mps": [
+              18.0,
+              -4.0
+            ],
+            "actual_interval_mean_east_north_mps": [
+              -17.973810079694665,
+              3.948952549998427
+            ],
+            "wind_vector_error_mps": {
+              "persistence_mean": 36.84195848501367,
+              "issued_mean": 36.84195848501367,
+              "issued_minus_persistence": 0.0,
+              "paired_profile_bootstrap_95": [
+                0.0,
+                0.0
+              ]
+            },
+            "flow_endpoint_error_m": {
+              "persistence_mean": 24897.545783059373,
+              "issued_mean": 24897.545783059373,
+              "issued_minus_persistence": 0.0,
+              "paired_profile_bootstrap_95": [
+                0.0,
+                0.0
+              ]
+            },
+            "constant_velocity_endpoint_error_m": {
+              "persistence_mean": 24752.12100432183,
+              "issued_mean": 24752.12100432183,
+              "issued_minus_persistence": 0.0,
+              "paired_profile_bootstrap_95": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "detected_reversal": {
+            "truth": "reversal",
+            "signal": "warning",
+            "issued_east_north_mps": [
+              -9.0,
+              2.0
+            ],
+            "actual_interval_mean_east_north_mps": [
+              -17.973810079694665,
+              3.948952549998427
+            ],
+            "wind_vector_error_mps": {
+              "persistence_mean": 36.84195848501367,
+              "issued_mean": 9.184598293193556,
+              "issued_minus_persistence": -27.65736019182011,
+              "paired_profile_bootstrap_95": [
+                -27.6578211966195,
+                -27.65690175890253
+              ]
+            },
+            "flow_endpoint_error_m": {
+              "persistence_mean": 24897.545783059373,
+              "issued_mean": 13241.122814009797,
+              "issued_minus_persistence": -11656.422969049574,
+              "paired_profile_bootstrap_95": [
+                -12700.324810208878,
+                -10352.39811288933
+              ]
+            },
+            "constant_velocity_endpoint_error_m": {
+              "persistence_mean": 24752.12100432183,
+              "issued_mean": 12907.166379661632,
+              "issued_minus_persistence": -11844.954624660195,
+              "paired_profile_bootstrap_95": [
+                -12936.008942607452,
+                -10475.034836852452
+              ]
+            }
+          }
+        },
+        "symmetric_accuracy": {
+          "0.5": {
+            "wind_vector_error_mps": {
+              "persistence_mean": 18.504296661141986,
+              "issued_mean": 18.47225577672426,
+              "issued_minus_persistence": -0.03204088441772353,
+              "paired_profile_bootstrap_95": [
+                -0.043235746818142705,
+                -0.020004305775141715
+              ]
+            },
+            "flow_endpoint_error_m": {
+              "persistence_mean": 17687.517001470682,
+              "issued_mean": 17674.51449493257,
+              "issued_minus_persistence": -13.002506538113074,
+              "paired_profile_bootstrap_95": [
+                -223.42959503293093,
+                183.44083389817325
+              ]
+            },
+            "constant_velocity_endpoint_error_m": {
+              "persistence_mean": 17342.312331057226,
+              "issued_mean": 17358.603537998926,
+              "issued_minus_persistence": 16.291206941701475,
+              "paired_profile_bootstrap_95": [
+                -177.74840388524117,
+                208.98744675438172
+              ]
+            }
+          },
+          "0.75": {
+            "wind_vector_error_mps": {
+              "persistence_mean": 18.504296661141986,
+              "issued_mean": 11.573936170978097,
+              "issued_minus_persistence": -6.93036049016389,
+              "paired_profile_bootstrap_95": [
+                -6.935892905637668,
+                -6.924467586485177
+              ]
+            },
+            "flow_endpoint_error_m": {
+              "persistence_mean": 17687.517001470682,
+              "issued_mean": 14766.910005939233,
+              "issued_minus_persistence": -2920.6069955314497,
+              "paired_profile_bootstrap_95": [
+                -3110.2539156911403,
+                -2667.20577978539
+              ]
+            },
+            "constant_velocity_endpoint_error_m": {
+              "persistence_mean": 17342.312331057226,
+              "issued_mean": 14389.219278363027,
+              "issued_minus_persistence": -2953.093052694198,
+              "paired_profile_bootstrap_95": [
+                -3147.0363104015614,
+                -2691.9123130964954
+              ]
+            }
+          },
+          "1.0": {
+            "wind_vector_error_mps": {
+              "persistence_mean": 18.504296661141986,
+              "issued_mean": 4.675616565231931,
+              "issued_minus_persistence": -13.828680095910055,
+              "paired_profile_bootstrap_95": [
+                -13.82891059830975,
+                -13.828450879451266
+              ]
+            },
+            "flow_endpoint_error_m": {
+              "persistence_mean": 17687.517001470682,
+              "issued_mean": 11859.305516945897,
+              "issued_minus_persistence": -5828.211484524787,
+              "paired_profile_bootstrap_95": [
+                -6350.162405104439,
+                -5176.199056444665
+              ]
+            },
+            "constant_velocity_endpoint_error_m": {
+              "persistence_mean": 17342.312331057226,
+              "issued_mean": 11419.835018727128,
+              "issued_minus_persistence": -5922.477312330097,
+              "paired_profile_bootstrap_95": [
+                -6468.004471303726,
+                -5237.517418426226
+              ]
+            }
+          }
+        },
+        "break_even": {
+          "wind_vector_error_mps": {
+            "symmetric_accuracy": 0.4988388156011561,
+            "all_accuracies_tie": false,
+            "delta_at_zero_accuracy": 13.764598327074616,
+            "delta_at_perfect_accuracy": -13.828680095910064
+          },
+          "flow_endpoint_error_m": {
+            "symmetric_accuracy": 0.49888202585776925,
+            "all_accuracies_tie": false,
+            "delta_at_zero_accuracy": 5802.20647144856,
+            "delta_at_perfect_accuracy": -5828.211484524788
+          },
+          "constant_velocity_endpoint_error_m": {
+            "symmetric_accuracy": 0.5013715980753279,
+            "all_accuracies_tie": false,
+            "delta_at_zero_accuracy": 5955.059726213502,
+            "delta_at_perfect_accuracy": -5922.4773123300965
+          }
+        }
+      },
+      "new_york_santa_maria": {
+        "cases": 64,
+        "profiles_by_boundary": {
+          "new_york_santa_maria": 8
+        },
+        "four_cells": {
+          "correct_quiet": {
+            "truth": "no_reversal",
+            "signal": "quiet",
+            "issued_east_north_mps": [
+              18.0,
+              -4.0
+            ],
+            "actual_interval_mean_east_north_mps": [
+              18.026189920305335,
+              -4.051047450001572
+            ],
+            "wind_vector_error_mps": {
+              "persistence_mean": 0.16663483727030498,
+              "issued_mean": 0.16663483727030498,
+              "issued_minus_persistence": 0.0,
+              "paired_profile_bootstrap_95": [
+                0.0,
+                0.0
+              ]
+            },
+            "flow_endpoint_error_m": {
+              "persistence_mean": 9432.509093981887,
+              "issued_mean": 9432.509093981887,
+              "issued_minus_persistence": 0.0,
+              "paired_profile_bootstrap_95": [
+                0.0,
+                0.0
+              ]
+            },
+            "constant_velocity_endpoint_error_m": {
+              "persistence_mean": 8868.057829742218,
+              "issued_mean": 8868.057829742218,
+              "issued_minus_persistence": 0.0,
+              "paired_profile_bootstrap_95": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "false_alarm": {
+            "truth": "no_reversal",
+            "signal": "warning",
+            "issued_east_north_mps": [
+              -9.0,
+              2.0
+            ],
+            "actual_interval_mean_east_north_mps": [
+              18.026189920305335,
+              -4.051047450001572
+            ],
+            "wind_vector_error_mps": {
+              "persistence_mean": 0.16663483727030498,
+              "issued_mean": 27.695831491419526,
+              "issued_minus_persistence": 27.529196654149217,
+              "paired_profile_bootstrap_95": [
+                27.484009681419924,
+                27.577844439598614
+              ]
+            },
+            "flow_endpoint_error_m": {
+              "persistence_mean": 9432.509093981887,
+              "issued_mean": 21246.011028962457,
+              "issued_minus_persistence": 11813.50193498057,
+              "paired_profile_bootstrap_95": [
+                9743.095787090726,
+                13748.014144882321
+              ]
+            },
+            "constant_velocity_endpoint_error_m": {
+              "persistence_mean": 8868.057829742218,
+              "issued_mean": 21280.409550704208,
+              "issued_minus_persistence": 12412.351720961988,
+              "paired_profile_bootstrap_95": [
+                10002.441975911785,
+                14557.774982837716
+              ]
+            }
+          },
+          "missed_reversal": {
+            "truth": "reversal",
+            "signal": "quiet",
+            "issued_east_north_mps": [
+              18.0,
+              -4.0
+            ],
+            "actual_interval_mean_east_north_mps": [
+              -17.973810079694665,
+              3.948952549998427
+            ],
+            "wind_vector_error_mps": {
+              "persistence_mean": 36.84195848501367,
+              "issued_mean": 36.84195848501367,
+              "issued_minus_persistence": 0.0,
+              "paired_profile_bootstrap_95": [
+                0.0,
+                0.0
+              ]
+            },
+            "flow_endpoint_error_m": {
+              "persistence_mean": 24613.679673619317,
+              "issued_mean": 24613.679673619317,
+              "issued_minus_persistence": 0.0,
+              "paired_profile_bootstrap_95": [
+                0.0,
+                0.0
+              ]
+            },
+            "constant_velocity_endpoint_error_m": {
+              "persistence_mean": 24572.267288460233,
+              "issued_mean": 24572.267288460233,
+              "issued_minus_persistence": 0.0,
+              "paired_profile_bootstrap_95": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "detected_reversal": {
+            "truth": "reversal",
+            "signal": "warning",
+            "issued_east_north_mps": [
+              -9.0,
+              2.0
+            ],
+            "actual_interval_mean_east_north_mps": [
+              -17.973810079694665,
+              3.948952549998427
+            ],
+            "wind_vector_error_mps": {
+              "persistence_mean": 36.84195848501367,
+              "issued_mean": 9.184598293193556,
+              "issued_minus_persistence": -27.65736019182011,
+              "paired_profile_bootstrap_95": [
+                -27.6578211966195,
+                -27.65690175890253
+              ]
+            },
+            "flow_endpoint_error_m": {
+              "persistence_mean": 24613.679673619317,
+              "issued_mean": 12373.744587883373,
+              "issued_minus_persistence": -12239.935085735946,
+              "paired_profile_bootstrap_95": [
+                -13507.890036519926,
+                -10653.166829035245
+              ]
+            },
+            "constant_velocity_endpoint_error_m": {
+              "persistence_mean": 24572.267288460233,
+              "issued_mean": 12213.184571548229,
+              "issued_minus_persistence": -12359.082716912004,
+              "paired_profile_bootstrap_95": [
+                -13700.849063213785,
+                -10693.306818864288
+              ]
+            }
+          }
+        },
+        "symmetric_accuracy": {
+          "0.5": {
+            "wind_vector_error_mps": {
+              "persistence_mean": 18.504296661141986,
+              "issued_mean": 18.47225577672426,
+              "issued_minus_persistence": -0.03204088441772353,
+              "paired_profile_bootstrap_95": [
+                -0.043235746818142705,
+                -0.020004305775141715
+              ]
+            },
+            "flow_endpoint_error_m": {
+              "persistence_mean": 17023.094383800606,
+              "issued_mean": 16916.48609611176,
+              "issued_minus_persistence": -106.60828768884328,
+              "paired_profile_bootstrap_95": [
+                -286.30724628594066,
+                74.9737954766163
+              ]
+            },
+            "constant_velocity_endpoint_error_m": {
+              "persistence_mean": 16720.162559101227,
+              "issued_mean": 16733.47981011372,
+              "issued_minus_persistence": 13.317251012495475,
+              "paired_profile_bootstrap_95": [
+                -188.78339381125124,
+                230.1455553875704
+              ]
+            }
+          },
+          "0.75": {
+            "wind_vector_error_mps": {
+              "persistence_mean": 18.504296661141986,
+              "issued_mean": 11.573936170978097,
+              "issued_minus_persistence": -6.93036049016389,
+              "paired_profile_bootstrap_95": [
+                -6.935892905637668,
+                -6.924467586485177
+              ]
+            },
+            "flow_endpoint_error_m": {
+              "persistence_mean": 17023.094383800606,
+              "issued_mean": 13909.806468522194,
+              "issued_minus_persistence": -3113.287915278408,
+              "paired_profile_bootstrap_95": [
+                -3371.6735548479674,
+                -2775.611496097128
+              ]
+            },
+            "constant_velocity_endpoint_error_m": {
+              "persistence_mean": 16720.162559101227,
+              "issued_mean": 13637.050505379471,
+              "issued_minus_persistence": -3083.1120537217535,
+              "paired_profile_bootstrap_95": [
+                -3336.349433710113,
+                -2756.163655688727
+              ]
+            }
+          },
+          "1.0": {
+            "wind_vector_error_mps": {
+              "persistence_mean": 18.504296661141986,
+              "issued_mean": 4.675616565231931,
+              "issued_minus_persistence": -13.828680095910055,
+              "paired_profile_bootstrap_95": [
+                -13.82891059830975,
+                -13.828450879451266
+              ]
+            },
+            "flow_endpoint_error_m": {
+              "persistence_mean": 17023.094383800606,
+              "issued_mean": 10903.12684093263,
+              "issued_minus_persistence": -6119.967542867973,
+              "paired_profile_bootstrap_95": [
+                -6753.945018259963,
+                -5326.583414517622
+              ]
+            },
+            "constant_velocity_endpoint_error_m": {
+              "persistence_mean": 16720.162559101227,
+              "issued_mean": 10540.621200645222,
+              "issued_minus_persistence": -6179.541358456002,
+              "paired_profile_bootstrap_95": [
+                -6850.424531606893,
+                -5346.653409432144
+              ]
+            }
+          }
+        },
+        "break_even": {
+          "wind_vector_error_mps": {
+            "symmetric_accuracy": 0.4988388156011561,
+            "all_accuracies_tie": false,
+            "delta_at_zero_accuracy": 13.764598327074616,
+            "delta_at_perfect_accuracy": -13.828680095910064
+          },
+          "flow_endpoint_error_m": {
+            "symmetric_accuracy": 0.4911357127385142,
+            "all_accuracies_tie": false,
+            "delta_at_zero_accuracy": 5906.750967490286,
+            "delta_at_perfect_accuracy": -6119.967542867975
+          },
+          "constant_velocity_endpoint_error_m": {
+            "symmetric_accuracy": 0.5010752103230754,
+            "all_accuracies_tie": false,
+            "delta_at_zero_accuracy": 6206.175860480992,
+            "delta_at_perfect_accuracy": -6179.541358456002
+          }
+        }
+      }
+    },
+    "direction": {
+      "eastbound": {
+        "cases": 64,
+        "profiles_by_boundary": {
+          "gander_shanwick": 8,
+          "new_york_santa_maria": 8
+        },
+        "four_cells": {
+          "correct_quiet": {
+            "truth": "no_reversal",
+            "signal": "quiet",
+            "issued_east_north_mps": [
+              18.0,
+              -4.0
+            ],
+            "actual_interval_mean_east_north_mps": [
+              18.01128861807225,
+              -4.019497768624662
+            ],
+            "wind_vector_error_mps": {
+              "persistence_mean": 0.1674143327807135,
+              "issued_mean": 0.1674143327807135,
+              "issued_minus_persistence": 0.0,
+              "paired_profile_bootstrap_95": [
+                0.0,
+                0.0
+              ]
+            },
+            "flow_endpoint_error_m": {
+              "persistence_mean": 15987.884525963022,
+              "issued_mean": 15987.884525963022,
+              "issued_minus_persistence": 0.0,
+              "paired_profile_bootstrap_95": [
+                0.0,
+                0.0
+              ]
+            },
+            "constant_velocity_endpoint_error_m": {
+              "persistence_mean": 15412.80206347492,
+              "issued_mean": 15412.80206347492,
+              "issued_minus_persistence": 0.0,
+              "paired_profile_bootstrap_95": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "false_alarm": {
+            "truth": "no_reversal",
+            "signal": "warning",
+            "issued_east_north_mps": [
+              -9.0,
+              2.0
+            ],
+            "actual_interval_mean_east_north_mps": [
+              18.01128861807225,
+              -4.019497768624662
+            ],
+            "wind_vector_error_mps": {
+              "persistence_mean": 0.1674143327807135,
+              "issued_mean": 27.67442695191398,
+              "issued_minus_persistence": 27.507012619133263,
+              "paired_profile_bootstrap_95": [
+                27.44864863259143,
+                27.562897561097113
+              ]
+            },
+            "flow_endpoint_error_m": {
+              "persistence_mean": 15987.884525963022,
+              "issued_mean": 26616.392938579316,
+              "issued_minus_persistence": 10628.508412616295,
+              "paired_profile_bootstrap_95": [
+                8398.868173179802,
+                12847.868100529311
+              ]
+            },
+            "constant_velocity_endpoint_error_m": {
+              "persistence_mean": 15412.80206347492,
+              "issued_mean": 25642.329280431837,
+              "issued_minus_persistence": 10229.527216956918,
+              "paired_profile_bootstrap_95": [
+                8034.452114884489,
+                12418.81424366278
+              ]
+            }
+          },
+          "missed_reversal": {
+            "truth": "reversal",
+            "signal": "quiet",
+            "issued_east_north_mps": [
+              18.0,
+              -4.0
+            ],
+            "actual_interval_mean_east_north_mps": [
+              -17.98871138192775,
+              3.9805022313753375
+            ],
+            "wind_vector_error_mps": {
+              "persistence_mean": 36.8633354805009,
+              "issued_mean": 36.8633354805009,
+              "issued_minus_persistence": 0.0,
+              "paired_profile_bootstrap_95": [
+                0.0,
+                0.0
+              ]
+            },
+            "flow_endpoint_error_m": {
+              "persistence_mean": 26321.963357354776,
+              "issued_mean": 26321.963357354776,
+              "issued_minus_persistence": 0.0,
+              "paired_profile_bootstrap_95": [
+                0.0,
+                0.0
+              ]
+            },
+            "constant_velocity_endpoint_error_m": {
+              "persistence_mean": 26944.72551307979,
+              "issued_mean": 26944.72551307979,
+              "issued_minus_persistence": 0.0,
+              "paired_profile_bootstrap_95": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "detected_reversal": {
+            "truth": "reversal",
+            "signal": "warning",
+            "issued_east_north_mps": [
+              -9.0,
+              2.0
+            ],
+            "actual_interval_mean_east_north_mps": [
+              -17.98871138192775,
+              3.9805022313753375
+            ],
+            "wind_vector_error_mps": {
+              "persistence_mean": 36.8633354805009,
+              "issued_mean": 9.20591885480581,
+              "issued_minus_persistence": -27.65741662569509,
+              "paired_profile_bootstrap_95": [
+                -27.657874190337044,
+                -27.6569485021934
+              ]
+            },
+            "flow_endpoint_error_m": {
+              "persistence_mean": 26321.963357354776,
+              "issued_mean": 16528.781754372878,
+              "issued_minus_persistence": -9793.181602981898,
+              "paired_profile_bootstrap_95": [
+                -11437.172321185593,
+                -8061.411085056486
+              ]
+            },
+            "constant_velocity_endpoint_error_m": {
+              "persistence_mean": 26944.72551307979,
+              "issued_mean": 16642.15592740826,
+              "issued_minus_persistence": -10302.569585671525,
+              "paired_profile_bootstrap_95": [
+                -11964.32566863797,
+                -8540.077527980951
+              ]
+            }
+          }
+        },
+        "symmetric_accuracy": {
+          "0.5": {
+            "wind_vector_error_mps": {
+              "persistence_mean": 18.515374906640808,
+              "issued_mean": 18.477773905000348,
+              "issued_minus_persistence": -0.03760100164045746,
+              "paired_profile_bootstrap_95": [
+                -0.05215235465163265,
+                -0.023725180409926876
+              ]
+            },
+            "flow_endpoint_error_m": {
+              "persistence_mean": 21154.923941658897,
+              "issued_mean": 21363.7556440675,
+              "issued_minus_persistence": 208.8317024085994,
+              "paired_profile_bootstrap_95": [
+                13.621103996466223,
+                397.2884347184736
+              ]
+            },
+            "constant_velocity_endpoint_error_m": {
+              "persistence_mean": 21178.763788277356,
+              "issued_mean": 21160.503196098703,
+              "issued_minus_persistence": -18.260592178652132,
+              "paired_profile_bootstrap_95": [
+                -190.75202115904096,
+                143.13755536840492
+              ]
+            }
+          },
+          "0.75": {
+            "wind_vector_error_mps": {
+              "persistence_mean": 18.515374906640808,
+              "issued_mean": 11.582220249396808,
+              "issued_minus_persistence": -6.9331546572440015,
+              "paired_profile_bootstrap_95": [
+                -6.940410005144048,
+                -6.926269056535785
+              ]
+            },
+            "flow_endpoint_error_m": {
+              "persistence_mean": 21154.923941658897,
+              "issued_mean": 18811.044392117725,
+              "issued_minus_persistence": -2343.879549541175,
+              "paired_profile_bootstrap_95": [
+                -2694.684725217147,
+                -1956.2010349402408
+              ]
+            },
+            "constant_velocity_endpoint_error_m": {
+              "persistence_mean": 21178.763788277356,
+              "issued_mean": 18593.991095770147,
+              "issued_minus_persistence": -2584.7726925072075,
+              "paired_profile_bootstrap_95": [
+                -2941.7202994098675,
+                -2184.229752796222
+              ]
+            }
+          },
+          "1.0": {
+            "wind_vector_error_mps": {
+              "persistence_mean": 18.515374906640808,
+              "issued_mean": 4.6866665937932614,
+              "issued_minus_persistence": -13.828708312847546,
+              "paired_profile_bootstrap_95": [
+                -13.828937095168522,
+                -13.8284742510967
+              ]
+            },
+            "flow_endpoint_error_m": {
+              "persistence_mean": 21154.923941658897,
+              "issued_mean": 16258.33314016795,
+              "issued_minus_persistence": -4896.590801490949,
+              "paired_profile_bootstrap_95": [
+                -5718.586160592797,
+                -4030.705542528243
+              ]
+            },
+            "constant_velocity_endpoint_error_m": {
+              "persistence_mean": 21178.763788277356,
+              "issued_mean": 16027.478995441594,
+              "issued_minus_persistence": -5151.284792835762,
+              "paired_profile_bootstrap_95": [
+                -5982.162834318985,
+                -4270.038763990476
+              ]
+            }
+          }
+        },
+        "break_even": {
+          "wind_vector_error_mps": {
+            "symmetric_accuracy": 0.49863676640345245,
+            "all_accuracies_tie": false,
+            "delta_at_zero_accuracy": 13.753506309566635,
+            "delta_at_perfect_accuracy": -13.828708312847555
+          },
+          "flow_endpoint_error_m": {
+            "symmetric_accuracy": 0.5204519510627272,
+            "all_accuracies_tie": false,
+            "delta_at_zero_accuracy": 5314.254206308148,
+            "delta_at_perfect_accuracy": -4896.590801490949
+          },
+          "constant_velocity_endpoint_error_m": {
+            "symmetric_accuracy": 0.49822126377503595,
+            "all_accuracies_tie": false,
+            "delta_at_zero_accuracy": 5114.763608478458,
+            "delta_at_perfect_accuracy": -5151.284792835762
+          }
+        }
+      },
+      "westbound": {
+        "cases": 64,
+        "profiles_by_boundary": {
+          "gander_shanwick": 8,
+          "new_york_santa_maria": 8
+        },
+        "four_cells": {
+          "correct_quiet": {
+            "truth": "no_reversal",
+            "signal": "quiet",
+            "issued_east_north_mps": [
+              18.0,
+              -4.0
+            ],
+            "actual_interval_mean_east_north_mps": [
+              18.041091222538423,
+              -4.082597131378482
+            ],
+            "wind_vector_error_mps": {
+              "persistence_mean": 0.16585534175989647,
+              "issued_mean": 0.16585534175989647,
+              "issued_minus_persistence": 0.0,
+              "paired_profile_bootstrap_95": [
+                0.0,
+                0.0
+              ]
+            },
+            "flow_endpoint_error_m": {
+              "persistence_mean": 3922.1127879008613,
+              "issued_mean": 3922.1127879008613,
+              "issued_minus_persistence": 0.0,
+              "paired_profile_bootstrap_95": [
+                0.0,
+                0.0
+              ]
+            },
+            "constant_velocity_endpoint_error_m": {
+              "persistence_mean": 3387.7594240599215,
+              "issued_mean": 3387.7594240599215,
+              "issued_minus_persistence": 0.0,
+              "paired_profile_bootstrap_95": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "false_alarm": {
+            "truth": "no_reversal",
+            "signal": "warning",
+            "issued_east_north_mps": [
+              -9.0,
+              2.0
+            ],
+            "actual_interval_mean_east_north_mps": [
+              18.041091222538423,
+              -4.082597131378482
+            ],
+            "wind_vector_error_mps": {
+              "persistence_mean": 0.16585534175989647,
+              "issued_mean": 27.71723603092507,
+              "issued_minus_persistence": 27.551380689165175,
+              "paired_profile_bootstrap_95": [
+                27.529153571971896,
+                27.574235818539677
+              ]
+            },
+            "flow_endpoint_error_m": {
+              "persistence_mean": 3922.1127879008613,
+              "issued_mean": 16711.519253162256,
+              "issued_minus_persistence": 12789.406465261394,
+              "paired_profile_bootstrap_95": [
+                11814.760082303494,
+                13523.357638659772
+              ]
+            },
+            "constant_velocity_endpoint_error_m": {
+              "persistence_mean": 3387.7594240599215,
+              "issued_mean": 17480.703380491992,
+              "issued_minus_persistence": 14092.943956432071,
+              "paired_profile_bootstrap_95": [
+                12783.901287494933,
+                15076.159692558835
+              ]
+            }
+          },
+          "missed_reversal": {
+            "truth": "reversal",
+            "signal": "quiet",
+            "issued_east_north_mps": [
+              18.0,
+              -4.0
+            ],
+            "actual_interval_mean_east_north_mps": [
+              -17.958908777461577,
+              3.917402868621516
+            ],
+            "wind_vector_error_mps": {
+              "persistence_mean": 36.82058148952643,
+              "issued_mean": 36.82058148952643,
+              "issued_minus_persistence": 0.0,
+              "paired_profile_bootstrap_95": [
+                0.0,
+                0.0
+              ]
+            },
+            "flow_endpoint_error_m": {
+              "persistence_mean": 23189.26209932391,
+              "issued_mean": 23189.26209932391,
+              "issued_minus_persistence": 0.0,
+              "paired_profile_bootstrap_95": [
+                0.0,
+                0.0
+              ]
+            },
+            "constant_velocity_endpoint_error_m": {
+              "persistence_mean": 22379.662779702267,
+              "issued_mean": 22379.662779702267,
+              "issued_minus_persistence": 0.0,
+              "paired_profile_bootstrap_95": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "detected_reversal": {
+            "truth": "reversal",
+            "signal": "warning",
+            "issued_east_north_mps": [
+              -9.0,
+              2.0
+            ],
+            "actual_interval_mean_east_north_mps": [
+              -17.958908777461577,
+              3.917402868621516
+            ],
+            "wind_vector_error_mps": {
+              "persistence_mean": 36.82058148952643,
+              "issued_mean": 9.163277731581305,
+              "issued_minus_persistence": -27.65730375794513,
+              "paired_profile_bootstrap_95": [
+                -27.657831907269685,
+                -27.656791101557847
+              ]
+            },
+            "flow_endpoint_error_m": {
+              "persistence_mean": 23189.26209932391,
+              "issued_mean": 9086.085647520293,
+              "issued_minus_persistence": -14103.176451803618,
+              "paired_profile_bootstrap_95": [
+                -14733.500608812103,
+                -13418.533900431914
+              ]
+            },
+            "constant_velocity_endpoint_error_m": {
+              "persistence_mean": 22379.662779702267,
+              "issued_mean": 8478.195023801596,
+              "issued_minus_persistence": -13901.467755900674,
+              "paired_profile_bootstrap_95": [
+                -14603.343891606357,
+                -13139.183702160937
+              ]
+            }
+          }
+        },
+        "symmetric_accuracy": {
+          "0.5": {
+            "wind_vector_error_mps": {
+              "persistence_mean": 18.493218415643163,
+              "issued_mean": 18.466737648448174,
+              "issued_minus_persistence": -0.026480767194989596,
+              "paired_profile_bootstrap_95": [
+                -0.032067937878883464,
+                -0.020792469894477483
+              ]
+            },
+            "flow_endpoint_error_m": {
+              "persistence_mean": 13555.687443612387,
+              "issued_mean": 13227.244946976829,
+              "issued_minus_persistence": -328.4424966355558,
+              "paired_profile_bootstrap_95": [
+                -475.11563772488137,
+                -195.32963093658
+              ]
+            },
+            "constant_velocity_endpoint_error_m": {
+              "persistence_mean": 12883.711101881094,
+              "issued_mean": 12931.580152013945,
+              "issued_minus_persistence": 47.86905013284911,
+              "paired_profile_bootstrap_95": [
+                -135.1770285274227,
+                201.75769232949511
+              ]
+            }
+          },
+          "0.75": {
+            "wind_vector_error_mps": {
+              "persistence_mean": 18.493218415643163,
+              "issued_mean": 11.56565209255939,
+              "issued_minus_persistence": -6.927566323083777,
+              "paired_profile_bootstrap_95": [
+                -6.930382992010861,
+                -6.924751503236553
+              ]
+            },
+            "flow_endpoint_error_m": {
+              "persistence_mean": 13555.687443612387,
+              "issued_mean": 9865.672082343703,
+              "issued_minus_persistence": -3690.0153612686827,
+              "paired_profile_bootstrap_95": [
+                -3879.6347896397206,
+                -3512.341707615244
+              ]
+            },
+            "constant_velocity_endpoint_error_m": {
+              "persistence_mean": 12883.711101881096,
+              "issued_mean": 9432.278687972354,
+              "issued_minus_persistence": -3451.432413908744,
+              "paired_profile_bootstrap_95": [
+                -3635.644907105907,
+                -3289.3322700163476
+              ]
+            }
+          },
+          "1.0": {
+            "wind_vector_error_mps": {
+              "persistence_mean": 18.493218415643163,
+              "issued_mean": 4.664566536670601,
+              "issued_minus_persistence": -13.828651878972565,
+              "paired_profile_bootstrap_95": [
+                -13.828915953634842,
+                -13.828395550778923
+              ]
+            },
+            "flow_endpoint_error_m": {
+              "persistence_mean": 13555.687443612384,
+              "issued_mean": 6504.099217710576,
+              "issued_minus_persistence": -7051.588225901809,
+              "paired_profile_bootstrap_95": [
+                -7366.750304406051,
+                -6709.266950215957
+              ]
+            },
+            "constant_velocity_endpoint_error_m": {
+              "persistence_mean": 12883.711101881097,
+              "issued_mean": 5932.977223930759,
+              "issued_minus_persistence": -6950.733877950337,
+              "paired_profile_bootstrap_95": [
+                -7301.6719458031785,
+                -6569.591851080469
+              ]
+            }
+          }
+        },
+        "break_even": {
+          "wind_vector_error_mps": {
+            "symmetric_accuracy": 0.49904070283651275,
+            "all_accuracies_tie": false,
+            "delta_at_zero_accuracy": 13.775690344582594,
+            "delta_at_perfect_accuracy": -13.82865187897257
+          },
+          "flow_endpoint_error_m": {
+            "symmetric_accuracy": 0.47557374852029277,
+            "all_accuracies_tie": false,
+            "delta_at_zero_accuracy": 6394.7032326307,
+            "delta_at_perfect_accuracy": -7051.58822590181
+          },
+          "constant_velocity_endpoint_error_m": {
+            "symmetric_accuracy": 0.5034199004161791,
+            "all_accuracies_tie": false,
+            "delta_at_zero_accuracy": 7046.471978216035,
+            "delta_at_perfect_accuracy": -6950.733877950337
+          }
+        }
+      }
+    },
+    "wind_regime": {
+      "gusts": {
+        "cases": 64,
+        "profiles_by_boundary": {
+          "gander_shanwick": 8,
+          "new_york_santa_maria": 8
+        },
+        "four_cells": {
+          "correct_quiet": {
+            "truth": "no_reversal",
+            "signal": "quiet",
+            "issued_east_north_mps": [
+              18.0,
+              -4.0
+            ],
+            "actual_interval_mean_east_north_mps": [
+              18.052379840610673,
+              -4.102094900003143
+            ],
+            "wind_vector_error_mps": {
+              "persistence_mean": 0.3332696745406091,
+              "issued_mean": 0.3332696745406091,
+              "issued_minus_persistence": 0.0,
+              "paired_profile_bootstrap_95": [
+                0.0,
+                0.0
+              ]
+            },
+            "flow_endpoint_error_m": {
+              "persistence_mean": 9886.734126785748,
+              "issued_mean": 9886.734126785748,
+              "issued_minus_persistence": 0.0,
+              "paired_profile_bootstrap_95": [
+                0.0,
+                0.0
+              ]
+            },
+            "constant_velocity_endpoint_error_m": {
+              "persistence_mean": 9380.984316157803,
+              "issued_mean": 9380.984316157803,
+              "issued_minus_persistence": 0.0,
+              "paired_profile_bootstrap_95": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "false_alarm": {
+            "truth": "no_reversal",
+            "signal": "warning",
+            "issued_east_north_mps": [
+              -9.0,
+              2.0
+            ],
+            "actual_interval_mean_east_north_mps": [
+              18.052379840610673,
+              -4.102094900003143
+            ],
+            "wind_vector_error_mps": {
+              "persistence_mean": 0.3332696745406091,
+              "issued_mean": 27.733029610960386,
+              "issued_minus_persistence": 27.399759936419777,
+              "paired_profile_bootstrap_95": [
+                27.335231789327405,
+                27.46678545010801
+              ]
+            },
+            "flow_endpoint_error_m": {
+              "persistence_mean": 9886.734126785748,
+              "issued_mean": 21649.6496529566,
+              "issued_minus_persistence": 11762.915526170853,
+              "paired_profile_bootstrap_95": [
+                10330.360518050473,
+                13075.016823935106
+              ]
+            },
+            "constant_velocity_endpoint_error_m": {
+              "persistence_mean": 9380.984316157803,
+              "issued_mean": 21554.400072394048,
+              "issued_minus_persistence": 12173.415756236249,
+              "paired_profile_bootstrap_95": [
+                10596.574050116707,
+                13576.018423749705
+              ]
+            }
+          },
+          "missed_reversal": {
+            "truth": "reversal",
+            "signal": "quiet",
+            "issued_east_north_mps": [
+              18.0,
+              -4.0
+            ],
+            "actual_interval_mean_east_north_mps": [
+              -17.947620159389327,
+              3.8979050999968536
+            ],
+            "wind_vector_error_mps": {
+              "persistence_mean": 36.80573914085579,
+              "issued_mean": 36.80573914085579,
+              "issued_minus_persistence": 0.0,
+              "paired_profile_bootstrap_95": [
+                0.0,
+                0.0
+              ]
+            },
+            "flow_endpoint_error_m": {
+              "persistence_mean": 24680.21441362855,
+              "issued_mean": 24680.21441362855,
+              "issued_minus_persistence": 0.0,
+              "paired_profile_bootstrap_95": [
+                0.0,
+                0.0
+              ]
+            },
+            "constant_velocity_endpoint_error_m": {
+              "persistence_mean": 24630.277083187608,
+              "issued_mean": 24630.277083187608,
+              "issued_minus_persistence": 0.0,
+              "paired_profile_bootstrap_95": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "detected_reversal": {
+            "truth": "reversal",
+            "signal": "warning",
+            "issued_east_north_mps": [
+              -9.0,
+              2.0
+            ],
+            "actual_interval_mean_east_north_mps": [
+              -17.947620159389327,
+              3.8979050999968536
+            ],
+            "wind_vector_error_mps": {
+              "persistence_mean": 36.80573914085579,
+              "issued_mean": 9.149652129094228,
+              "issued_minus_persistence": -27.656087011761564,
+              "paired_profile_bootstrap_95": [
+                -27.656739819684724,
+                -27.655415833480337
+              ]
+            },
+            "flow_endpoint_error_m": {
+              "persistence_mean": 24680.21441362855,
+              "issued_mean": 12650.768727599712,
+              "issued_minus_persistence": -12029.445686028837,
+              "paired_profile_bootstrap_95": [
+                -12924.564762193815,
+                -10975.034358139203
+              ]
+            },
+            "constant_velocity_endpoint_error_m": {
+              "persistence_mean": 24630.277083187608,
+              "issued_mean": 12522.456714364676,
+              "issued_minus_persistence": -12107.820368822933,
+              "paired_profile_bootstrap_95": [
+                -13024.476926275336,
+                -11041.359612322653
+              ]
+            }
+          }
+        },
+        "symmetric_accuracy": {
+          "0.5": {
+            "wind_vector_error_mps": {
+              "persistence_mean": 18.5695044076982,
+              "issued_mean": 18.505422638862754,
+              "issued_minus_persistence": -0.06408176883544706,
+              "paired_profile_bootstrap_95": [
+                -0.08008138193318416,
+                -0.04744357611392366
+              ]
+            },
+            "flow_endpoint_error_m": {
+              "persistence_mean": 17283.474270207145,
+              "issued_mean": 17216.841730242653,
+              "issued_minus_persistence": -66.63253996449615,
+              "paired_profile_bootstrap_95": [
+                -197.0331167679432,
+                62.17765496479834
+              ]
+            },
+            "constant_velocity_endpoint_error_m": {
+              "persistence_mean": 17005.630699672707,
+              "issued_mean": 17022.029546526035,
+              "issued_minus_persistence": 16.398846853328905,
+              "paired_profile_bootstrap_95": [
+                -123.25060932857305,
+                153.10068396964348
+              ]
+            }
+          },
+          "0.75": {
+            "wind_vector_error_mps": {
+              "persistence_mean": 18.5695044076982,
+              "issued_mean": 11.623441770340087,
+              "issued_minus_persistence": -6.946062637358114,
+              "paired_profile_bootstrap_95": [
+                -6.953920872489533,
+                -6.937845324548096
+              ]
+            },
+            "flow_endpoint_error_m": {
+              "persistence_mean": 17283.474270207145,
+              "issued_mean": 14242.79657871769,
+              "issued_minus_persistence": -3040.677691489458,
+              "paired_profile_bootstrap_95": [
+                -3235.085598426498,
+                -2814.2891389733636
+              ]
+            },
+            "constant_velocity_endpoint_error_m": {
+              "persistence_mean": 17005.630699672707,
+              "issued_mean": 13986.875030893636,
+              "issued_minus_persistence": -3018.7556687790684,
+              "paired_profile_bootstrap_95": [
+                -3189.84234648418,
+                -2806.210763144871
+              ]
+            }
+          },
+          "1.0": {
+            "wind_vector_error_mps": {
+              "persistence_mean": 18.5695044076982,
+              "issued_mean": 4.741460901817419,
+              "issued_minus_persistence": -13.828043505880782,
+              "paired_profile_bootstrap_95": [
+                -13.828369909842362,
+                -13.827707916740168
+              ]
+            },
+            "flow_endpoint_error_m": {
+              "persistence_mean": 17283.474270207145,
+              "issued_mean": 11268.75142719273,
+              "issued_minus_persistence": -6014.722843014419,
+              "paired_profile_bootstrap_95": [
+                -6462.282381096908,
+                -5487.517179069601
+              ]
+            },
+            "constant_velocity_endpoint_error_m": {
+              "persistence_mean": 17005.630699672707,
+              "issued_mean": 10951.72051526124,
+              "issued_minus_persistence": -6053.910184411467,
+              "paired_profile_bootstrap_95": [
+                -6512.238463137668,
+                -5520.679806161326
+              ]
+            }
+          }
+        },
+        "break_even": {
+          "wind_vector_error_mps": {
+            "symmetric_accuracy": 0.497672117590135,
+            "all_accuracies_tie": false,
+            "delta_at_zero_accuracy": 13.69987996820989,
+            "delta_at_perfect_accuracy": -13.828043505880782
+          },
+          "flow_endpoint_error_m": {
+            "symmetric_accuracy": 0.4943988291561135,
+            "all_accuracies_tie": false,
+            "delta_at_zero_accuracy": 5881.457763085429,
+            "delta_at_perfect_accuracy": -6014.722843014419
+          },
+          "constant_velocity_endpoint_error_m": {
+            "symmetric_accuracy": 0.501350742340206,
+            "all_accuracies_tie": false,
+            "delta_at_zero_accuracy": 6086.7078781181235,
+            "delta_at_perfect_accuracy": -6053.910184411466
+          }
+        }
+      },
+      "steady": {
+        "cases": 64,
+        "profiles_by_boundary": {
+          "gander_shanwick": 8,
+          "new_york_santa_maria": 8
+        },
+        "four_cells": {
+          "correct_quiet": {
+            "truth": "no_reversal",
+            "signal": "quiet",
+            "issued_east_north_mps": [
+              18.0,
+              -4.0
+            ],
+            "actual_interval_mean_east_north_mps": [
+              18.0,
+              -4.000000000000001
+            ],
+            "wind_vector_error_mps": {
+              "persistence_mean": 8.881784197001252e-16,
+              "issued_mean": 8.881784197001252e-16,
+              "issued_minus_persistence": 0.0,
+              "paired_profile_bootstrap_95": [
+                0.0,
+                0.0
+              ]
+            },
+            "flow_endpoint_error_m": {
+              "persistence_mean": 10023.263187078133,
+              "issued_mean": 10023.263187078133,
+              "issued_minus_persistence": 0.0,
+              "paired_profile_bootstrap_95": [
+                0.0,
+                0.0
+              ]
+            },
+            "constant_velocity_endpoint_error_m": {
+              "persistence_mean": 9419.577171377037,
+              "issued_mean": 9419.577171377037,
+              "issued_minus_persistence": 0.0,
+              "paired_profile_bootstrap_95": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "false_alarm": {
+            "truth": "no_reversal",
+            "signal": "warning",
+            "issued_east_north_mps": [
+              -9.0,
+              2.0
+            ],
+            "actual_interval_mean_east_north_mps": [
+              18.0,
+              -4.000000000000001
+            ],
+            "wind_vector_error_mps": {
+              "persistence_mean": 8.881784197001252e-16,
+              "issued_mean": 27.65863337187866,
+              "issued_minus_persistence": 27.65863337187866,
+              "paired_profile_bootstrap_95": [
+                27.65863337187866,
+                27.65863337187866
+              ]
+            },
+            "flow_endpoint_error_m": {
+              "persistence_mean": 10023.263187078133,
+              "issued_mean": 21678.26253878497,
+              "issued_minus_persistence": 11654.999351706836,
+              "paired_profile_bootstrap_95": [
+                10181.086124614332,
+                13000.870569952036
+              ]
+            },
+            "constant_velocity_endpoint_error_m": {
+              "persistence_mean": 9419.577171377037,
+              "issued_mean": 21568.632588529777,
+              "issued_minus_persistence": 12149.055417152738,
+              "paired_profile_bootstrap_95": [
+                10544.219214802633,
+                13586.363883790411
+              ]
+            }
+          },
+          "missed_reversal": {
+            "truth": "reversal",
+            "signal": "quiet",
+            "issued_east_north_mps": [
+              18.0,
+              -4.0
+            ],
+            "actual_interval_mean_east_north_mps": [
+              -18.0,
+              3.9999999999999996
+            ],
+            "wind_vector_error_mps": {
+              "persistence_mean": 36.87817782917154,
+              "issued_mean": 36.87817782917154,
+              "issued_minus_persistence": 0.0,
+              "paired_profile_bootstrap_95": [
+                0.0,
+                0.0
+              ]
+            },
+            "flow_endpoint_error_m": {
+              "persistence_mean": 24831.011043050137,
+              "issued_mean": 24831.011043050137,
+              "issued_minus_persistence": 0.0,
+              "paired_profile_bootstrap_95": [
+                0.0,
+                0.0
+              ]
+            },
+            "constant_velocity_endpoint_error_m": {
+              "persistence_mean": 24694.11120959445,
+              "issued_mean": 24694.11120959445,
+              "issued_minus_persistence": 0.0,
+              "paired_profile_bootstrap_95": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "detected_reversal": {
+            "truth": "reversal",
+            "signal": "warning",
+            "issued_east_north_mps": [
+              -9.0,
+              2.0
+            ],
+            "actual_interval_mean_east_north_mps": [
+              -18.0,
+              3.9999999999999996
+            ],
+            "wind_vector_error_mps": {
+              "persistence_mean": 36.87817782917154,
+              "issued_mean": 9.219544457292885,
+              "issued_minus_persistence": -27.65863337187866,
+              "paired_profile_bootstrap_95": [
+                -27.65863337187866,
+                -27.65863337187866
+              ]
+            },
+            "flow_endpoint_error_m": {
+              "persistence_mean": 24831.011043050137,
+              "issued_mean": 12964.09867429346,
+              "issued_minus_persistence": -11866.912368756679,
+              "paired_profile_bootstrap_95": [
+                -12685.384281712544,
+                -10896.4777174322
+              ]
+            },
+            "constant_velocity_endpoint_error_m": {
+              "persistence_mean": 24694.11120959445,
+              "issued_mean": 12597.894236845183,
+              "issued_minus_persistence": -12096.216972749267,
+              "paired_profile_bootstrap_95": [
+                -13008.515780258604,
+                -11039.583081877632
+              ]
+            }
+          }
+        },
+        "symmetric_accuracy": {
+          "0.5": {
+            "wind_vector_error_mps": {
+              "persistence_mean": 18.43908891458577,
+              "issued_mean": 18.43908891458577,
+              "issued_minus_persistence": 0.0,
+              "paired_profile_bootstrap_95": [
+                0.0,
+                0.0
+              ]
+            },
+            "flow_endpoint_error_m": {
+              "persistence_mean": 17427.137115064135,
+              "issued_mean": 17374.158860801675,
+              "issued_minus_persistence": -52.978254262460254,
+              "paired_profile_bootstrap_95": [
+                -213.82741179195972,
+                100.51674861583
+              ]
+            },
+            "constant_velocity_endpoint_error_m": {
+              "persistence_mean": 17056.844190485743,
+              "issued_mean": 17070.05380158661,
+              "issued_minus_persistence": 13.209611100868074,
+              "paired_profile_bootstrap_95": [
+                -132.10115453516627,
+                154.37186515505775
+              ]
+            }
+          },
+          "0.75": {
+            "wind_vector_error_mps": {
+              "persistence_mean": 18.43908891458577,
+              "issued_mean": 11.52443057161611,
+              "issued_minus_persistence": -6.914658342969665,
+              "paired_profile_bootstrap_95": [
+                -6.914658342969665,
+                -6.914658342969665
+              ]
+            },
+            "flow_endpoint_error_m": {
+              "persistence_mean": 17427.137115064135,
+              "issued_mean": 14433.919895743737,
+              "issued_minus_persistence": -2993.2172193203996,
+              "paired_profile_bootstrap_95": [
+                -3158.428955689529,
+                -2791.34798116096
+              ]
+            },
+            "constant_velocity_endpoint_error_m": {
+              "persistence_mean": 17056.844190485746,
+              "issued_mean": 14039.39475284886,
+              "issued_minus_persistence": -3017.4494376368825,
+              "paired_profile_bootstrap_95": [
+                -3182.105211233816,
+                -2812.4147078160786
+              ]
+            }
+          },
+          "1.0": {
+            "wind_vector_error_mps": {
+              "persistence_mean": 18.43908891458577,
+              "issued_mean": 4.609772228646443,
+              "issued_minus_persistence": -13.82931668593933,
+              "paired_profile_bootstrap_95": [
+                -13.82931668593933,
+                -13.82931668593933
+              ]
+            },
+            "flow_endpoint_error_m": {
+              "persistence_mean": 17427.137115064135,
+              "issued_mean": 11493.680930685798,
+              "issued_minus_persistence": -5933.4561843783395,
+              "paired_profile_bootstrap_95": [
+                -6342.692140856272,
+                -5448.2388587161
+              ]
+            },
+            "constant_velocity_endpoint_error_m": {
+              "persistence_mean": 17056.844190485746,
+              "issued_mean": 11008.73570411111,
+              "issued_minus_persistence": -6048.108486374634,
+              "paired_profile_bootstrap_95": [
+                -6504.257890129302,
+                -5519.791540938816
+              ]
+            }
+          }
+        },
+        "break_even": {
+          "wind_vector_error_mps": {
+            "symmetric_accuracy": 0.5,
+            "all_accuracies_tie": false,
+            "delta_at_zero_accuracy": 13.829316685939343,
+            "delta_at_perfect_accuracy": -13.829316685939343
+          },
+          "flow_endpoint_error_m": {
+            "symmetric_accuracy": 0.4954954125419686,
+            "all_accuracies_tie": false,
+            "delta_at_zero_accuracy": 5827.499675853419,
+            "delta_at_perfect_accuracy": -5933.4561843783395
+          },
+          "constant_velocity_endpoint_error_m": {
+            "symmetric_accuracy": 0.5010896648953607,
+            "all_accuracies_tie": false,
+            "delta_at_zero_accuracy": 6074.527708576367,
+            "delta_at_perfect_accuracy": -6048.108486374634
+          }
+        }
+      }
+    }
+  }
+}

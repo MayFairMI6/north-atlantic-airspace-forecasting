@@ -15,6 +15,8 @@ The agent experiment asks which flights to simulate when a researcher can examin
 | How are boundary crossings and uncertain map readings handled? | [Bluebird profiles](airspace_geometry/budget_profiles.py) · [Signed clearance](airspace_geometry/clearance_challenge.py) · [Diversion reachability](airspace_geometry/score_diversion_reach.py) · [Second-reader rule](airspace_geometry/geometry_router.py) |
 | Who picks the cases, and how is their choice judged? | [Agent decisions](scenario_selection/budget_decisions.py) · [Direction and geometry weights](scenario_selection/budget_estimators.py) · [Paired evaluation](scenario_selection/budget_evaluation.py) |
 
+The [paired wind test](helper_scripts/study/outputs/forecast_pilot/atlantic_wind_pair_v1/REPORT.md) reuses the same aircraft histories to measure what an imperfect reversal warning adds to FlowATC and constant velocity. The warning’s accuracy is a scenario assumption. [Scoring code](forecasting/score_wind_pairs.py)
+
 ## Run it
 
 The three research folders contain the methods used in the paper. [Helper scripts](helper_scripts/README.md) covers setup, tests and exports. The complete runnable study, including its inputs and saved agent responses, is bundled in this repository and the submission ZIP.

@@ -73,7 +73,7 @@ The simulator checks that the straight and turning flights have identical histor
 
 ## Manuscript
 
-Run `tectonic Venkatesan_report.tex` inside `report/north_atlantic`. The [source archive](../report/north_atlantic/Venkatesan_report.zip) includes both figures and the style file. The PDF has six body pages and one page of references and disclosure.
+Run `tectonic Venkatesan_report.tex` inside `report/north_atlantic`. The current [LaTeX source](../report/north_atlantic/Venkatesan_report.tex), figures and style file are in that directory. The optional ZIP archives predate the paired wind revision. The PDF has six body pages and one page of references and disclosure.
 
 ### Page 6 post-hoc control
 
@@ -94,3 +94,7 @@ The default training seed is 42. It controls initialization, dropout, minibatch 
 Run `python scripts/score_diversion_reach.py` to score archived tracks and frozen forecast draws against nine assumed-available airports. Run `python tests/test_diversion_reach.py` to check the geometry. [Results and assumptions](../outputs/forecast_pilot/atlantic_diversion_diagnostic/REPORT.md).
 
 The standard `python scripts/check_release_studies.py` command recomputes the post-hoc 120-minute single-airport sensitivity. Its output includes the all-available baseline and each of the nine exclusions at each boundary.
+
+### Paired wind warnings (§4.2)
+
+`python scripts/score_wind_pairs.py` regenerates all four cells and both forecast methods from the archived endpoints. `python scripts/audit_wind_pairs.py` checks the full result independently, including WGS84 sensitivity. The regular study-check command includes the matched wind results. To rebuild the endpoints, run `"$BLUEBIRD_PYTHON" scripts/simulate_wind_reversals.py` in the study directory using the pinned Bluebird 0.4.0 interpreter. No provider calls are required. [Protocol, results, checks and assumptions](../outputs/forecast_pilot/atlantic_wind_pair_v1/REPORT.md).
