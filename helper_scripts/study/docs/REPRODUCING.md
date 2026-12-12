@@ -98,3 +98,5 @@ The standard `python scripts/check_release_studies.py` command recomputes the po
 ### Paired wind warnings (§4.2)
 
 `python scripts/score_wind_pairs.py` regenerates all four cells and both forecast methods from the archived endpoints. `python scripts/audit_wind_pairs.py` checks the full result independently, including WGS84 sensitivity. The regular study-check command includes the matched wind results. To rebuild the endpoints, run `"$BLUEBIRD_PYTHON" scripts/simulate_wind_reversals.py` in the study directory using the pinned Bluebird 0.4.0 interpreter. No provider calls are required. [Protocol, results, checks and assumptions](../outputs/forecast_pilot/atlantic_wind_pair_v1/REPORT.md).
+
+[Prevailing-wind follow-up](../outputs/forecast_pilot/atlantic_prevailing_winds_v1/REPORT.md) tests the same routes under the original wind, its opposite, and a crosswind from initialization. The reproduction command checks all 24 matched profile comparisons. The PDF and LaTeX on GitHub are current; earlier ZIPs predate these wind experiments.

@@ -36,3 +36,5 @@ python scripts/check_release_studies.py
 The first check runs on a small subset. The next command rebuilds the Atlantic comparison in Table 1. The final command checks the Bay Area and scenario-selection results in Tables 2 and 4. After installing the dependencies, all three run offline on CPU.
 
 If you edit the research files, run `python3.12 helper_scripts/prepare_study.py ../atlantic-study` from the repository root. This creates a runnable copy with your edits and the named constants shown above. For a copy that passes the historical source-hash checks, add `--archived` or run from `helper_scripts/study` as above. The [source map](helper_scripts/source_paths.json) lists the execution path of each file.
+
+[Prevailing-wind follow-up](helper_scripts/study/outputs/forecast_pilot/atlantic_prevailing_winds_v1/REPORT.md) tests the same routes under the original wind, its opposite, and a crosswind from initialization. The reproduction command checks all 24 matched profile comparisons. The PDF and LaTeX on GitHub are current; earlier ZIPs predate these wind experiments.

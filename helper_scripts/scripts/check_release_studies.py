@@ -10,6 +10,7 @@ sys.path.insert(0, str(ROOT))
 
 from score_wind_pairs import evaluate as score_wind_pairs
 from score_diversion_reach import evaluate as score_diversion_reach, evaluate_single_outages
+from forecast_agents.audit_prevailing_selection import OUTPUTS, audit as audit_prevailing
 from audit_sfo_matched import DEFAULT_RESULTS, DEFAULT_SOURCE, audit as audit_matched
 from audit_sfo_native_scores import archived_scores
 from forecast_agents.check_weighting import verify as verify_weighting
@@ -22,7 +23,12 @@ def main():
     native, manifest, scores, _ = archived_scores()
     pairs = audit_pairs(BASE)
     triplets = audit_triplets()
+    winds = audit_prevailing(OUTPUTS/'atlantic_prevailing_winds_v1', OUTPUTS/'atlantic_weighting_v1', numpy_intervals=True)
     summary = {
+        'Wind from initialization: matched profiles and heading ranking flips': {
+            'profiles': winds['matched_profiles'], 'flips': winds['heading_ranking_flips'],
+            'team_minus_direction': winds['team_minus_direction'],
+        },
         'Paired Bluebird wind information (four cells, mixtures and break-even)': score_wind_pairs()['overall'],
         'Bluebird diversion reachability': score_diversion_reach(),
         'Post-hoc single-airport outages': evaluate_single_outages(),

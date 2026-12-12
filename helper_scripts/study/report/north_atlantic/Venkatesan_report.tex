@@ -82,9 +82,9 @@ At the two-report center, flow's mean point error exceeded resampling's by 0.62 
 Resampling both aircraft and issue days kept the interaction below zero for both scores, although the separate three-report comparison then included zero. The interaction also persisted among the 1,028 windows from aircraft absent from source fitting and calibration.
 
 \subsection{Bay Area benchmark against FlowATC}
-FlowATC Table~3 reports April results on 63,016 held-out windows~\cite{flowatc}. Its test inputs and weights were unavailable. I used independent May 2026 adsb.lol trajectories within the same 60-nautical-mile geofence~\cite{adsblol}. Aircraft and dates were disjoint across training (May 4 and 7), validation (May 9) and test (May 12--15). Each window has 43 observed and 43 future reports with median final lead 159 s. The velocity baseline uses the last broadcast velocity and the actual query times.
+The published April comparison uses 63,016 Bay Area windows~\cite{flowatc}. Its test inputs and weights were unavailable. My May 2026 adsb.lol archive uses the same 60-nautical-mile geofence~\cite{adsblol}. Aircraft and dates are disjoint across training (May 4, 7), validation (May 9) and test (May 12--15). Each 43-report prefix predicts 43 future positions (median final lead 159 s). Constant velocity uses the latest broadcast velocity and target times.
 
-I trained one five-block Transformer (four heads, width 128, seed 42) on 51,916 standardized six-state windows using block-causal attention and 2,000 AdamW updates (batch 32, peak rate $10^{-4}$) on an Apple M5 Pro GPU. I used 20 Euler steps per draw. Table~\ref{tab:bay} minimizes path and final errors separately over nested draws in hindsight. At 20 draws, final error fell by 38.4\% but path error rose by 36.2\% versus velocity on the May cohort. The directions held on all four dates. The published model improved both measures, under a different training budget and reporting cadence.
+On 51,916 training windows I fit one five-block, four-head Transformer (width 128, seed 42) with standardized positions and velocities, block-causal attention and 2,000 AdamW updates (batch 32, peak rate $10^{-4}$, Apple M5 Pro GPU). Each draw uses 20 Euler steps. Table~\ref{tab:bay} scores path and final error separately in hindsight. Best of 20 lowered final error by 38.4\% and raised path error by 36.2\% versus velocity overall. The rankings held on all four dates. The published fit lowered both, with a different training budget and reporting cadence.
 
 \begin{table}[t]
 \centering
@@ -142,6 +142,9 @@ Heading-aligned flow & 9.43 & \textbf{7.89} & 83.3 & 1,832 \\
 \paragraph{Paired wind forecasts.}
 Following work on weather-conditioned trajectories~\cite{hodgkin}, I branched all 128 simulated aircraft cases at minute 20. The horizontal background stayed at $(18,-4)$ m/s (east, north) or reversed sign. I kept pre-issue reports, routes and gust innovations paired. Persistence used the original track forecast. A warning translated its ten-minute endpoint by $600(\hat{\mathbf w}-\mathbf w_0)$ metres, since the ground track already includes the prior wind $\mathbf w_0$. The issued wind is $(-9,2)$ m/s with a warning and unchanged otherwise. I crossed both signals with both outcomes. With a detected reversal, mean flow endpoint error fell from 24.76 to 12.81 km. A false alarm raised it from 9.95 to 21.66 km. Quiet and missed-warning cases left the forecast unchanged. Giving each wind outcome equal frequency and assuming 75\% sensitivity and specificity, mean wind-vector error fell from 18.50 to 11.57 m/s and flow error from 17.36 to 14.34 km (paired reduction 3.02 km, 95\% profile interval 2.81--3.19). Constant velocity gained 3.02 km under the same update. The assumed warning rates describe a stress test, not operational weather skill.
 
+\paragraph{Does the harder heading follow the wind?}
+I reran the 24 selection profiles with the original prevailing wind, its opposite, and a northward crosswind of equal speed from simulator initialization. Routes, gust seeds and report schedules stayed paired. Averaging error over the four maneuver--gap cells, eastbound flights were harder by 18.42 km under the original wind. Westbound flights were harder by 8.64 km after reversal (24/24 profile rankings flipped). Eastbound flights still had 4.49 km higher error in crosswind. For selecting three cases, heading and headwind/tailwind balance admitted the same triplets in the first two regimes. In crosswind all flights shared one unsigned exposure class. Two offline specialist-designed rules combined by rank improved on heading balance by 1.95 m on average (95\% interval $-0.43$ to $4.02$ m). This comparison used fixed rules throughout, without new model calls.
+
 \paragraph{Diversion coverage.}
 For nine assumed-available airports~\cite{ourairports}, a site is reachable in $T$ hours at 420 kt in still air if its WGS84 distance is at most $420T$ nautical miles. Actual alternate selection depends on authorization and airport conditions~\cite{alternates}. On the original winds, all 128 tracks stayed covered for their full 35 minutes at a 120-minute limit, including between states under geodesic interpolation. Removing Keflav\'ik alone left 32 of 64 Gander--Shanwick tracks outside at some point (post hoc). At 90 minutes every track had an excursion, although only 24 of 64 southern ten-minute endpoints were outside. Figure~\ref{fig:case} shows the separate forecast-error disk.
 
@@ -154,7 +157,14 @@ Frozen GPT-6 Luna agents retrieve reviewed sources. The read-only experience sto
 
 \subsection{Paired memory ablation}
 \label{sec:memory}
-On eight new Bluebird profiles, four per boundary, I offered four aircraft under two winds. Both teams read the same four sources per role. One also received three verified development results. Each specialist nominated one case. The analyst challenged one specialist, read its reply and chose one case. I sealed all 16 choices before computing outcomes.
+On eight Bluebird profiles (four per boundary), both teams saw the same four sources per role. One also saw three verified development results. Specialists nominated cases independently. The analyst challenged one proposal and chose one case per profile. All 16 choices were frozen before scoring.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.63\textwidth]{visual_issue_frame.png}
+\caption{Bluebird simulation, Gander--Shanwick. The issue frame from case V11 shows the latest position of NAT6906 east of the dashed boundary. The three outlines are forecasts, and the actual future position is withheld. The source archive includes the two earlier frames that precede this view.}
+\label{fig:visualreader}
+\end{figure*}
 
 \paragraph{Forecast interaction.}
 Each aircraft flew straight and turning ($20^\circ$) routes with identical positions and report times through minute 25. I scored the minute-35 endpoint for eight matched pairs of source-derived report schedules per profile. The final gap was typical (40th--60th percentile) or long (upper quartile), with preceding intervals matched within 30 seconds. The signed interaction in horizontal error is
@@ -177,19 +187,12 @@ With one choice, mean loss rose from 303.8 to 305.4 m after retrieval. One profi
 
 \subsection{Reading pre-issue forecast maps}
 \label{sec:maps}
-I tested two map readers on 12 Bluebird cases across the two boundaries. Each received the issue frame, a three-frame sequence ending at issue, or the corresponding coordinates and radii. I checked identity, clock, boundary side, motion, intersections and supporting timestamps against geometry. I also reviewed each explanation for claims to have observed a future turn.
-
-GPT-6.2 Astra (medium reasoning) passed every case in every view. GPT-6 Luna (low reasoning) missed one single-frame case and passed every sequence and numerical case. Neither claimed to observe a future turn. Both cleared the ten-case sequence threshold, so the prespecified tie rule selected Luna.
+On 12 cases per reader I checked aircraft identity, time, boundary side, movement, intersections and cited timestamps. Astra (medium effort) passed on the last frame, the ordered sequence and the numerical inputs. Luna (low effort) missed one single-frame case but passed on sequences and numbers. Both avoided claims about future turns. The registered tie rule selected Luna.
 
 \paragraph{One exchange.}
 From the issue frame alone, Luna placed NAT6906 west of the meridian (Fig.~\ref{fig:visualreader}). The ordered reports at 00:23:40, 00:24:40 and 00:25:40 showed the aircraft successively farther east. Luna then correctly reported the side and motion, citing all three clocks. Astra identified the east side in both views.
 
-\begin{figure*}[t]
-\centering
-\includegraphics[width=.63\textwidth]{visual_issue_frame.png}
-\caption{Bluebird simulation, Gander--Shanwick. The issue frame from case V11 shows the latest position of NAT6906 east of the dashed boundary. The three outlines are forecasts, and the actual future position is withheld. The source archive includes the two earlier frames that precede this view.}
-\label{fig:visualreader}
-\end{figure*}
+
 
 \subsection{When should the map reader ask for help?}
 On 12 development profiles the analyst sought advice at every opportunity. Of 49 intersection claims from maps, 22 were false positives. With numerical evidence, 26 of 27 claims were correct. I therefore gave the analyst an independent check.
@@ -239,18 +242,18 @@ Geometric representatives & 62.16 & 8.17 & 7.71 \\
 \end{table}
 
 \paragraph{What improved?}
-In the prespecified first round, direction weighting helped on all 24 selective triplets (Table~\ref{tab:budget}). Loss fell by 77.87 m (95\% interval 72.12--82.98 m). I resampled paired profiles 10,000 times within boundary and traffic mix (seed 1211). Reductions averaged 95.88 m on balanced and 41.86 m on asymmetric profiles. Averaging the two rounds within profile gave a 77.40 m reduction, though only four profiles repeated the identical triplet. With direction weights, three choices improved on two by 15.18 m (95\% interval 0.72--38.32 m). A fourth saved 1.44 m, with an interval spanning zero.
+On the same 24 triplets, direction weighting reduced first-round loss by 77.87 m (95\% interval 72.12--82.98 m; Table~\ref{tab:budget}). I resampled profiles within boundary and traffic mix 10,000 times (seed 1211). Reductions averaged 95.88 m on balanced profiles, 41.86 m on asymmetric ones and 77.40 m over both rounds. Three weighted choices improved on two by 15.18 m (0.72--38.32 m). A fourth saved 1.44 m with an interval spanning zero.
 
-The statistical rule sampled uniformly among sets closest to the panel's directional proportions. Eight development profiles determined its weights: equal for pairs and quartets, directional for triplets. At three choices the selective analyst's weighted loss exceeded the rule's by 0.11 m (95\% interval $-2.63$ to $3.53$ m). Selecting geometric representatives and weighting by cell size gave 8.17 m. This secondary comparison suggests that a researcher can cover important differences using only the issue-time geometry.
+Eight development profiles fixed the rule: sample uniformly among the most direction-balanced subsets, then use equal weights for pairs and quartets and direction weights for triplets. At three choices, the selective analyst exceeded the rule's error by 0.11 m (95\% interval $-2.63$ to $3.53$ m). Geometric selection with cell weights yielded 8.17 m.
 
 \paragraph{Post-hoc two-direction check.}
-For pairs, the selective workflow had lower mean loss than the prespecified rule (25.81 versus 61.98 m). In a 3:1 traffic mix, that rule can select two majority-direction cases. After inspecting the results, I required both directions in every set, averaged uniformly over eligible sets, and weighted each direction by its share of the full panel. This control averaged 13.44 m for pairs and 10.69 m for triplets, compared with 25.81 and 10.63 m for the selective workflow. The pair advantage therefore depended on the comparator. For triplets the two mean losses differed by just 0.06 m.
+For pairs, the selective analyst beat the prespecified rule (25.81 vs. 61.98 m), which can choose two majority cases in a 3:1 menu. Post hoc, I sampled uniformly from sets covering both directions and used population direction weights. This rule achieved 13.44 m for pairs and 10.69 m for triplets, against 25.81 and 10.63 m for the analyst.
 
 \paragraph{A specialist exchange.}
-In the first Gander profile, Luna described the A3 and A4 outlines as tangent. Astra reported overlap. The A3 gust region extended 0.87 km across the meridian. Both analysts kept A4 in steady wind, A1 in gusts and A2 in steady wind. The second reading sharpened the explanation without changing the selection.
+In the first Gander profile, Luna called the A3 and A4 outlines tangent. Astra reported overlap. The A3 gust outline extended 0.87 km across the meridian. Both analysts selected A4 steady, A1 gusts and A2 steady.
 
 \section{Limitations and failure analysis}
-Review increased first-round weighted triplet loss by 5.34 m on four routed profiles. Since advice came with a new analyst response, I would repeat both conditions on identical maps and proposals. Varying turns and crosswinds within each heading would test whether specialists add value beyond direction balancing.
+On four routed profiles, a second reading raised weighted triplet loss by 5.34 m. Advice and a new analyst response were confounded. A follow-up could hold the initial proposal fixed and vary route angles within each wind regime.
 
 Both recorded boundaries share Shanwick. The next report set the horizon retrospectively. I would freeze the model at a new boundary, issue ten-minute forecasts, and count independently timed targets. In the Bay Area, turns often left the forecast region. A pre-issue heading-change rule could be tested on later dates for both coverage and area.
 
