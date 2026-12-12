@@ -156,9 +156,14 @@ def run():
             rows=[r for r in detail if (r["domain"],r["method"])==(domain,method)]
             if not rows:
                 raise ValueError(f"No scored {domain} panels")
-            summary[domain][method]=dict(panels=len(rows),
-                mean={m:{p:fmean(r["scores"][m][p] for r in rows) for p in POLICIES}
-                      for m in METRICS},
+            mean = {m:{p:fmean(r["scores"][m][p] for r in rows) for p in POLICIES} for m in METRICS}
+            summary[domain][method]=dict(panels=len(rows), mean=mean,
+                # Convert a change in eight-case panel mean back to total
+                # gain and divide by the number of reviews used.
+                horizontal_gain_per_review_m={
+                    p:len(rows[0]["cases"])*(mean["horizontal_m"]["none"]-mean["horizontal_m"][p])/BUDGET
+                    for p in POLICIES if p!="none"
+                },
                 team_minus_spread={m:paired(rows,m,"endpoint_spread") for m in METRICS},
                 team_minus_single={m:paired(rows,m,"single") for m in METRICS},
                 nonpilot_team_minus_spread=paired([r for r in rows if not r["panel"].endswith("_01")],
