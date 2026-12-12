@@ -15,6 +15,8 @@ The agent experiment asks which flights to simulate when a researcher can examin
 | How are boundary crossings and uncertain map readings handled? | [Bluebird profiles](airspace_geometry/budget_profiles.py) · [Signed clearance](airspace_geometry/clearance_challenge.py) · [Diversion reachability](airspace_geometry/score_diversion_reach.py) · [Second-reader rule](airspace_geometry/geometry_router.py) |
 | Who picks the cases, and how is their choice judged? | [Agent decisions](scenario_selection/budget_decisions.py) · [Direction and geometry weights](scenario_selection/budget_estimators.py) · [Paired evaluation](scenario_selection/budget_evaluation.py) |
 
+In a [paired Bluebird wind experiment](https://github.com/MayFairMI6/north-atlantic-airspace-forecasting/blob/4aa757f3462364ada19b734a6e4602dfe8118e78/helper_scripts/study/outputs/forecast_pilot/atlantic_wind_pair_v1/REPORT.md), an imperfect reversal warning reduced ten-minute flow error from 17.36 to 14.34 km under an assumed 75% sensitivity and specificity. Constant velocity benefited by a similar amount. [Wind scoring code](forecasting/score_wind_pairs.py)
+
 ## Run it
 
 The folders above contain the research sources. The setup helper assembles them with the pinned environment, archived data and supporting modules in a new directory. From a clone of this repository, use Python 3.12 on macOS or Linux:

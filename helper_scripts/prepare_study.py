@@ -6,7 +6,7 @@ import shutil
 import subprocess
 
 ROOT = Path(__file__).resolve().parents[1]
-REVISION = "e4e22845a99bea9ca9f994941010c1a7f1d9fb5e"
+REVISION = "4aa757f3462364ada19b734a6e4602dfe8118e78"
 
 
 def prepare(destination, *, archived=False):
