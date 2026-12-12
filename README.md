@@ -1,6 +1,6 @@
 # North Atlantic Aircraft Forecasting and Multi-Agent Scenario Selection
 
-[Paper (PDF)](https://github.com/MayFairMI6/north-atlantic-airspace-forecasting/blob/87be8b6a44014586708a9d5049a1df654a02bda9/report/north_atlantic/Venkatesan_report.pdf) · [Full study and data](https://github.com/MayFairMI6/north-atlantic-airspace-forecasting/tree/submission/atlantic-weighting-2026-12-11) · [Helper scripts](helper_scripts/README.md)
+[Paper (PDF)](https://github.com/MayFairMI6/north-atlantic-airspace-forecasting/blob/371db5247e01b0871d03fc4a9433ba05697ab637/Venkatesan_report.pdf) · [Full study and data](https://github.com/MayFairMI6/north-atlantic-airspace-forecasting/tree/submission/atlantic-weighting-2026-12-11) · [Helper scripts](helper_scripts/README.md)
 
 An aircraft can turn between two position reports over the Atlantic. I trained a forecaster near the Gander–Shanwick boundary and tested it on 1,286 recorded observation windows farther south at Santa Maria–Shanwick. In Bluebird I could ask a question the recorded flights leave open: how much does a reporting gap matter if an aircraft turns instead of continuing straight?
 
