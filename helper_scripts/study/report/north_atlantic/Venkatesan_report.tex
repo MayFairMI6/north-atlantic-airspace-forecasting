@@ -49,7 +49,7 @@ I set the nominal 80\% horizontal disk radius for each method and fit to the $\l
 
 \section{Recorded transfer experiments}
 \subsection{Source, target, and forecast clock}
-The source fit used 273 Gander--Shanwick windows from July--August 2023 and the source calibration used a later 73-window block, both from the original ADS-C release~\cite{opensky1}. I measured transfer on the Santa Maria--Shanwick segment at $45^\circ$N from $29^\circ$W to $14^\circ$W. Its sampled extent shares Shanwick with the source and changes boundary orientation. The 2025 protocol was committed as \texttt{08cf743} before extracting or scoring target reports. It used the checksum-verified OpenSky ADS-C release 1.5 and a January 16 through April 23 UTC screening interval~\cite{opensky15}.
+The source fit used 273 Gander--Shanwick windows from July--August 2023 and the source calibration used a later 73-window block, both from the original ADS-C release~\cite{opensky1}. I measured transfer on the Santa Maria--Shanwick segment at $45^\circ$N from $29^\circ$W to $14^\circ$W. Its sampled extent shares Shanwick with the source and changes boundary orientation. I committed the 2025 protocol (\texttt{08cf743}) before extracting or scoring target reports. It used the checksum-verified OpenSky ADS-C release 1.5 and a January 16 through April 23 UTC screening interval~\cite{opensky15}.
 
 I grouped reports by aircraft session. Reports met the configured altitude range of 28,500--42,000 ft, and sessions split at gaps above 30 minutes or implied speeds outside 110--380 m/s. I issued a forecast at the first qualifying three-report history within 180 km of the boundary, with all three positions on the same side and moving toward it. The next eligible report supplied both the observed position and, retrospectively, the elapsed time given to each method. The median lead was 6.57 minutes. Aircraft could recur across the 74 issue dates.
 
@@ -82,7 +82,7 @@ At the two-report center, flow's mean point error exceeded resampling's by 0.62 
 Resampling both aircraft and issue days kept the interaction below zero for both scores, although the separate three-report comparison then included zero. The interaction also persisted among the 1,028 windows from aircraft absent from source fitting and calibration.
 
 \subsection{Bay Area benchmark against FlowATC}
-The published April comparison uses 63,016 Bay Area windows~\cite{flowatc}. Its test inputs and weights were unavailable. My May 2026 adsb.lol archive uses the same 60-nautical-mile geofence~\cite{adsblol}. Aircraft and dates are disjoint across training (May 4, 7), validation (May 9) and test (May 12--15). Each 43-report prefix predicts 43 future positions (median final lead 159 s). Constant velocity uses the latest broadcast velocity and target times.
+The published April comparison uses 63,016 Bay Area windows~\cite{flowatc}. Its test inputs and weights were unavailable. I applied the same 60-nautical-mile geofence to May 2026 adsb.lol records~\cite{adsblol}. Aircraft and dates are disjoint across training (May 4, 7), validation (May 9) and test (May 12--15). Each 43-report prefix predicts 43 future positions (median final lead 159 s). Constant velocity uses the latest broadcast velocity and target times.
 
 On 51,916 training windows I fit one five-block, four-head Transformer (width 128, seed 42) with standardized positions and velocities, block-causal attention and 2,000 AdamW updates (batch 32, peak rate $10^{-4}$, Apple M5 Pro GPU). Each draw uses 20 Euler steps. Table~\ref{tab:bay} scores path and final error separately in hindsight. Best of 20 lowered final error by 38.4\% and raised path error by 36.2\% versus velocity overall. The rankings held on all four dates. The published fit lowered both, with a different training budget and reporting cadence.
 
@@ -119,7 +119,7 @@ At two boundaries sharing neither source region, I sought a recorded target exac
 \end{figure*}
 
 \subsection{Cadence at a fixed issue time}
-I flew four aircraft in each of eight profiles at each boundary under steady wind and gusts (32 runs). From minute 20, I forecast 5, 10 and 15 minutes ahead using three reports spaced 1, 5 or 10 minutes apart. The 1,152 windows share trajectories. With the original Atlantic fits and radii, velocity gave the smallest point error in Table~\ref{tab:sim}, while flow gave the lowest energy score.
+I used Bluebird to simulate four aircraft per profile under steady wind and gusts (eight profiles per boundary, 32 runs). From minute 20, I forecast 5, 10 and 15 minutes ahead using three reports spaced 1, 5 or 10 minutes apart. The 1,152 windows share trajectories. With the original Atlantic fits and radii, velocity gave the smallest point error in Table~\ref{tab:sim}, while flow gave the lowest energy score.
 
 \begin{table}[t]
 \centering
@@ -157,7 +157,7 @@ Frozen GPT-6 Luna agents retrieve reviewed sources. The read-only experience sto
 
 \subsection{Paired memory ablation}
 \label{sec:memory}
-On eight Bluebird profiles (four per boundary), both teams saw the same four sources per role. One also saw three verified development results. Specialists nominated cases independently. The analyst challenged one proposal and chose one case per profile. All 16 choices were frozen before scoring.
+On eight Bluebird profiles (four per boundary), both teams saw the same four sources per role. One also saw three verified development results. Specialists nominated cases independently. The analyst challenged one proposal and chose one case per profile. I froze all 16 choices before scoring.
 
 \begin{figure*}[t]
 \centering
@@ -197,7 +197,7 @@ From the issue frame alone, Luna placed NAT6906 west of the meridian (Fig.~\ref{
 \subsection{When should the map reader ask for help?}
 On 12 development profiles the analyst sought advice at every opportunity. Of 49 intersection claims from maps, 22 were false positives. With numerical evidence, 26 of 27 claims were correct. I therefore gave the analyst an independent check.
 
-The ellipse spans eastings $[c-a,c+a]$ for center $c$ and east semiaxis $a$, so it reaches meridian $b$ iff $g=|c-b|-a\leq0$, including tangency. The intersection label is a geometric invariant: translating or reflecting both objects together preserves the sign of $g$. Paielli and Erzberger assess conformance to an assigned trajectory with tolerances~\cite{paielli}, whereas I measured forecast error against observed positions because active route clearances were unavailable. I requested Astra review for a label disagreement or $|g|$ within half the combined stroke widths plus one pixel.
+The ellipse spans eastings $[c-a,c+a]$ for center $c$ and east semiaxis $a$, so it reaches meridian $b$ iff $g=|c-b|-a\leq0$, including tangency. The intersection label is a geometric invariant: translating or reflecting both objects together preserves the sign of $g$. Paielli and Erzberger assess conformance to an assigned trajectory with tolerances~\cite{paielli}, whereas I measured forecast error against observed positions because active route clearances were unavailable. The router requested an Astra review when labels disagreed or $|g|$ fell within half the combined stroke widths plus one pixel.
 
 \subsection{Separating selection from estimation}
 On eight earlier profiles, mean loss with selective review rose from 42.2 m for pairs to 97.0 m for triplets. Uniform random selection improved from 143.9 to 135.3 m. In these balanced menus a triplet inevitably overrepresents one flight direction. Reweighting the same triplets after inspecting the results reduced loss to 15.1 m. I used these eight profiles only for development in the new test.
@@ -219,7 +219,7 @@ I enumerated every subset of sizes two through six. I compared uniform draws, ba
 Each case splits its mass $1/8$ equally among tied representatives, so these weights sum to one. Joint weighting matches both margins with the smallest squared change to equal weights. When infeasible I use direction weights, then equal weights.
 
 \subsection{Fresh Bluebird experiment}
-I fixed 12 profiles at each boundary, eight with equal eastbound and westbound counts and four with a 3:1 or 1:3 split. I varied starting distance, speed, altitude assignments, winds and observation schedules. For each budget of two, three or four, Luna chose alone, with independent specialist proposals and a first map reading, or with selective Astra review. The two teams shared decisions on unflagged profiles. A second round used fresh proposals and the same readings. I sealed all 432 decisions before generating outcomes.
+I fixed 12 profiles at each boundary, eight with equal eastbound and westbound counts and four with a 3:1 or 1:3 split. I varied starting distance, speed, altitude assignments, winds and observation schedules. For each budget of two, three or four, Luna chose alone, with independent specialist proposals and a first map reading, or with selective Astra review. The two teams shared decisions on unflagged profiles. I repeated the decisions with fresh specialist proposals and the same map readings. I sealed all 432 decisions before generating outcomes.
 
 \begin{table}[t]
 \centering
