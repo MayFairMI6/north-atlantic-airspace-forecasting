@@ -1,0 +1,16 @@
+{
+  "design": "Controlled Bluebird paired wind-information stress test",
+  "cohort": "All 32 Gander–Shanwick and New York Oceanic East–Santa Maria cadence runs, four aircraft per run; fixed 300 s report spacing, issue 1200 s and target 1800 s.",
+  "source_commit": "471e180115ad1300bc2c1bf087c4e01c9f70a2ee",
+  "truth": "Branch each flight immediately after the issue state; keep the background horizontal wind or reverse both components. Reuse original innovations, routes, simulator seeds, and wind control for all paired forecasts.",
+  "prior_wind_east_north_mps": [18,-4],
+  "reversal_wind_east_north_mps": [-18,4],
+  "issued_warning_wind_east_north_mps": [-9,2],
+  "no_warning_wind_east_north_mps": [18,-4],
+  "forecast_construction": "Use the existing track-only forecast as persistence. Apply only the issued forecast change relative to the prior background, integrated for 600 s, to the same flow point forecast. Repeat for constant velocity. No weights refit. Forecasts constructed for both possible signals without using the subsequent trajectory.",
+  "four_cells": ["correct quiet", "false alarm", "missed reversal", "detected reversal"],
+  "primary": "Paired mean 10-minute flow endpoint error difference (issued forecast minus persistence) for equally frequent truth states and 75% sensitivity and specificity. Forecast vector error against the realized interval-mean horizontal wind is reported separately.",
+  "sensitivity": "Show all four cells, then symmetric warning accuracy 50%, 75%, 100% and break-even accuracy with equal truth prevalence. These probabilities are imposed research assumptions.",
+  "uncertainty": "Resample profiles within each of the two boundaries. Aircraft, paired weather arms, truth and signal variants remain together.",
+  "validation": "Require same archived base trajectories, identical pre-issue position arrays, no forecast dependence on future truth, exact no-signal identity, and all 128 paired flight identities."
+}
