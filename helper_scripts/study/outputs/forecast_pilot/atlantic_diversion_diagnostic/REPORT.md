@@ -14,3 +14,7 @@ Each track spans 35 simulated minutes; aircraft and profiles recur across wind s
 Run `python scripts/score_diversion_reach.py` from the study directory for [all results](results.json). The calculation checks both source archive hashes and independently reconstructs simulator target coordinates. Run `python tests/test_diversion_reach.py` for the known-distance, nearest-site-switch and tangency fixtures.
 
 [OurAirports data](https://ourairports.com/data/) · [U.S. extended-operations alternate requirements](https://www.ecfr.gov/current/title-14/chapter-I/subchapter-G/part-121/subpart-U/section-121.624)
+
+## Post-hoc single-airport outages
+
+At 120 minutes and 420 kt, remove one candidate for each run and keep the track fixed. Removing Keflavík left 32 of the 64 Gander–Shanwick tracks outside coverage at least once (largest observed excess 0.86 minutes). Removing St. John’s or Lajes affected 16 of the 64 southern tracks apiece (2.67 and 2.09 minutes respectively). Removing any one of the six other sites left every track covered. All classifications were resolved. These outages are hypothetical. [Both boundaries for all nine outages](single_outages.json)

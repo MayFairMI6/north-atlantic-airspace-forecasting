@@ -141,7 +141,7 @@ Heading-aligned flow & 9.43 & \textbf{7.89} & 83.3 & 1,832 \\
 \subsection{Diversion reachability on simulated tracks}
 I tested the 35-minute Bluebird track segments against nine airport locations~\cite{ourairports}, assuming all nine available and direct travel in still air at 420~kt. For time limit $T$, a position is covered when its WGS84 distance to the nearest site is at most $420T$ nautical miles ($T$ in hours). These limits are illustrative. Operational alternate selection depends on authorization and airport conditions~\cite{alternates}.
 
-At 120 minutes, all 128 segments stayed within the union of the airport disks, including between successive states under geodesic interpolation. At 90 minutes, every segment had an outside state. At New York Oceanic East--Santa Maria only 24 of 64 ten-minute endpoints were outside, close to the flow draws' 37.2\%. Endpoint coverage alone would miss earlier excursions. Figure~\ref{fig:case} shows the separate forecast-error disk.
+All 128 tracks stayed covered at 120 minutes under geodesic interpolation. In a post-hoc check, removing Keflav\'ik alone left 32 of 64 Gander--Shanwick tracks outside coverage at some point. At 90 minutes, with all sites available, every track had an excursion. Only 24 of 64 southern endpoints lay outside at ten minutes (flow draws: 37.2\%). Figure~\ref{fig:case} shows the separate forecast-error disk.
 
 \section{Agents for experimental decisions}
 \subsection{Agent orchestration and decision flow}

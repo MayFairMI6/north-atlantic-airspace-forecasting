@@ -92,3 +92,5 @@ The default training seed is 42. It controls initialization, dropout, minibatch 
 ### Diversion reachability on Bluebird crossings
 
 Run `python scripts/score_diversion_reach.py` to score archived tracks and frozen forecast draws against nine assumed-available airports. Run `python tests/test_diversion_reach.py` to check the geometry. [Results and assumptions](../outputs/forecast_pilot/atlantic_diversion_diagnostic/REPORT.md).
+
+The standard `python scripts/check_release_studies.py` command recomputes the post-hoc 120-minute single-airport sensitivity. Its output includes the all-available baseline and each of the nine exclusions at each boundary.

@@ -8,7 +8,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from score_diversion_reach import evaluate as score_diversion_reach
+from score_diversion_reach import evaluate as score_diversion_reach, evaluate_single_outages
 from audit_sfo_matched import DEFAULT_RESULTS, DEFAULT_SOURCE, audit as audit_matched
 from audit_sfo_native_scores import archived_scores
 from forecast_agents.check_weighting import verify as verify_weighting
@@ -23,6 +23,7 @@ def main():
     triplets = audit_triplets()
     summary = {
         'Bluebird diversion reachability': score_diversion_reach(),
+        'Post-hoc single-airport outages': evaluate_single_outages(),
         'Fresh Bluebird profiles, first round mean loss in metres': verify_weighting(),
         'Bay Area matched 120-second endpoints': matched,
         'Bay Area native-time paths': {
