@@ -12,11 +12,11 @@
 \maketitle
 
 \begin{abstract}
-A gap between aircraft reports can hide a turn. I adapted FlowATC to forecast the next position from three oceanic reports. On 1,286 recorded forecasts, changing the velocity estimate reversed the ranking of historical error resampling and conditional flow. In Bluebird, I tested which flights specialist agents selected and how those choices represented the full experiment. On 24 fresh profiles, weighting three selected cases by the traffic share in each direction reduced mean estimation error from 88.50 to 10.63 m. A fixed statistical rule achieved 10.52 m. How I weighted the flights mattered more than which flights the agents chose.
+A turn between oceanic position reports can be hard to forecast. I adapted FlowATC to predict the next position from three reports. On 1,286 recorded forecasts, changing how I estimated velocity reversed the ranking of historical error resampling and conditional flow. In Bluebird, reversing the prevailing wind switched the higher-error heading in all 24 profiles. I then asked how three selected flights could represent the full experiment. Weighting the same flights by each direction's share reduced mean estimation error from 88.50 to 10.63 m. A simple sampling rule achieved 10.52 m.
 \end{abstract}
 
 \section{Introduction and research question}
-Can a model trained at one oceanic boundary forecast positions at another? Can specialists select a few flights that better represent the cost of missing reports than a direction-balanced rule?
+Can a model trained at one oceanic boundary forecast aircraft positions at another? Recorded flights test that transfer. Simulation lets me ask a second question: when only three flights can be examined, do specialists estimate the effect of reporting gaps on turns more accurately than a rule that balances flight directions?
 
 \paragraph{Related work.}
 Xapelli et al. showed how satellite reports extend coverage over oceans where ground receivers are sparse~\cite{xapelli,opensky15}. FlowATC generates paths from irregular Bay Area observations~\cite{flowatc}. I use its learning objective at a different scale, where three successive reports may span minutes. Bluebird supplies a known aircraft position between reports~\cite{bluebird}. Andriu\v{s}kevi\v{c}ius and Sun retrieved experience to resolve traffic conflicts~\cite{experience}. I test retrieval earlier in the process, when researchers choose which experiments to run.
@@ -119,7 +119,7 @@ At two boundaries sharing neither source region, I sought a recorded target exac
 \end{figure*}
 
 \subsection{Cadence at a fixed issue time}
-At Gander--Shanwick and New York Oceanic East--Santa Maria, eight profiles per boundary each flew four aircraft under steady wind and gusts. At minute 20, three reports spaced 1, 5 or 10 minutes apart predicted positions 5, 10 and 15 minutes ahead. The 32 runs yielded 1,152 overlapping windows. All fits and radii came from the Atlantic source. Table~\ref{tab:sim} favors velocity for point error and flow for energy score.
+I flew four aircraft in each of eight profiles at each boundary under steady wind and gusts (32 runs). From minute 20, I forecast 5, 10 and 15 minutes ahead using three reports spaced 1, 5 or 10 minutes apart. The 1,152 windows share trajectories. With the original Atlantic fits and radii, velocity gave the smallest point error in Table~\ref{tab:sim}, while flow gave the lowest energy score.
 
 \begin{table}[t]
 \centering
@@ -140,17 +140,17 @@ Heading-aligned flow & 9.43 & \textbf{7.89} & 83.3 & 1,832 \\
 
 \subsection{Wind information and diversion reachability}
 \paragraph{Paired wind forecasts.}
-Following work on weather-conditioned trajectories~\cite{hodgkin}, I branched all 128 simulated aircraft cases at minute 20. The horizontal background stayed at $(18,-4)$ m/s (east, north) or reversed sign. I kept pre-issue reports, routes and gust innovations paired. Persistence used the original track forecast. A warning translated its ten-minute endpoint by $600(\hat{\mathbf w}-\mathbf w_0)$ metres, since the ground track already includes the prior wind $\mathbf w_0$. The issued wind is $(-9,2)$ m/s with a warning and unchanged otherwise. I crossed both signals with both outcomes. With a detected reversal, mean flow endpoint error fell from 24.76 to 12.81 km. A false alarm raised it from 9.95 to 21.66 km. Quiet and missed-warning cases left the forecast unchanged. Giving each wind outcome equal frequency and assuming 75\% sensitivity and specificity, mean wind-vector error fell from 18.50 to 11.57 m/s and flow error from 17.36 to 14.34 km (paired reduction 3.02 km, 95\% profile interval 2.81--3.19). Constant velocity gained 3.02 km under the same update. The assumed warning rates describe a stress test, not operational weather skill.
+Following work on weather-conditioned trajectories~\cite{hodgkin}, I tested the value of a wind warning on those same 128 aircraft cases. At minute 20 the background wind either stayed at $(18,-4)$ m/s (east, north) or reversed sign. Each pair shared its history, route and gust sequence. Persistence kept the track forecast. A warning issued wind $\hat{\mathbf w}=(-9,2)$ m/s and shifted the ten-minute endpoint by $600(\hat{\mathbf w}-\mathbf w_0)$ metres. Subtracting the prior wind $\mathbf w_0$ avoids counting wind already present in ground velocity. A detected reversal cut flow error from 24.76 to 12.81 km. A false alarm raised it from 9.95 to 21.66 km. With no warning the forecast stayed fixed. Assuming equal reversal prevalence and 75\% sensitivity and specificity, wind-vector error fell from 18.50 to 11.57 m/s and flow error from 17.36 to 14.34 km (paired reduction 3.02 km, 95\% profile interval 2.81--3.19). Constant velocity gained the same 3.02 km. These warning rates were imposed in simulation.
 
 \paragraph{Does the harder heading follow the wind?}
-I reran the 24 selection profiles with the original prevailing wind, its opposite, and a northward crosswind of equal speed from simulator initialization. Routes, gust seeds and report schedules stayed paired. Averaging error over the four maneuver--gap cells, eastbound flights were harder by 18.42 km under the original wind. Westbound flights were harder by 8.64 km after reversal (24/24 profile rankings flipped). Eastbound flights still had 4.49 km higher error in crosswind. For selecting three cases, heading and headwind/tailwind balance admitted the same triplets in the first two regimes. In crosswind all flights shared one unsigned exposure class. Two offline specialist-designed rules combined by rank improved on heading balance by 1.95 m on average (95\% interval $-0.43$ to $4.02$ m). This comparison used fixed rules throughout, without new model calls.
+In a second test, the wind changed from the start of the flight. I ran the 24 scenario-selection profiles under the original wind, its opposite and a northward crosswind of equal speed. I held routes, gust seeds and report schedules fixed. Across straight and turning routes with typical and long gaps, mean endpoint error was 18.42 km higher eastbound under the original wind and 8.64 km higher westbound after reversal. The ranking flipped on all 24 profiles. In crosswind, eastbound error remained 4.49 km higher. On these opposing routes, balancing headwind and tailwind selects the same triplets as balancing heading. Grouping all crosswind flights together loses that distinction. Two specialist-designed rules combined by rank reduced mean selection loss by 1.95 m relative to heading balance (95\% interval $-0.43$ to $4.02$ m). These fixed policies required no new model calls.
 
 \paragraph{Diversion coverage.}
 For nine assumed-available airports~\cite{ourairports}, a site is reachable in $T$ hours at 420 kt in still air if its WGS84 distance is at most $420T$ nautical miles. Actual alternate selection depends on authorization and airport conditions~\cite{alternates}. On the original winds, all 128 tracks stayed covered for their full 35 minutes at a 120-minute limit, including between states under geodesic interpolation. Removing Keflav\'ik alone left 32 of 64 Gander--Shanwick tracks outside at some point (post hoc). At 90 minutes every track had an excursion, although only 24 of 64 southern ten-minute endpoints were outside. Figure~\ref{fig:case} shows the separate forecast-error disk.
 
 \section{Agents for experimental decisions}
 \subsection{Agent orchestration and decision flow}
-Airspace and surveillance specialists propose cases independently. The lead analyst sees both proposals, can receive a map reading via the OpenAI Agents SDK, and commits before outcome release. Comparisons share evidence and tools~\cite{kim}. Python scores geometry and outcomes.
+The wind test shows why a small selection of flights can misrepresent the experiment. To test the selection itself, I gave airspace and surveillance specialists the same menu and asked for independent proposals. The lead analyst could consult a map reader through the OpenAI Agents SDK, then committed its choice before scoring. The comparisons shared evidence and tools~\cite{kim}.
 
 \paragraph{Verified external memory.}
 Frozen GPT-6 Luna agents retrieve reviewed sources. The read-only experience store admits only independently reproduced development results. Response caching adds no new evidence.
@@ -281,7 +281,7 @@ Research agents & OpenAI models, Agents SDK and local scores & Memory, map revie
 The archive for Table~\ref{tab:contribution} includes 628 completed calls (estimated cost \$1.46). Its offline check reconstructs each interaction and enumerates the subsets.
 
 \section{Conclusion}
-In recorded Atlantic traffic, the velocity estimate reversed the ranking of the two forecast corrections. In Bluebird, changing how I combined the same three flights mattered more than a second map reading.
+In recorded Atlantic traffic, the choice of velocity estimate changed which forecast correction worked best. In Bluebird, the higher-error heading changed with the wind. Giving each heading its share of the simulated traffic recovered most of the gain in estimating the effect of missing reports. On these menus, a simple rule gave a useful reference for judging an additional specialist.
 
 \clearpage
 {\raggedright
