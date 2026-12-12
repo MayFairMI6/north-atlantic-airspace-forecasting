@@ -78,3 +78,13 @@ Run `tectonic Venkatesan_report.tex` inside `report/north_atlantic`. The [source
 ### Page 6 post-hoc control
 
 Run `python scripts/check_release_studies.py` from the study directory. In the fresh Bluebird results, `post_hoc_both_directions` uses every subset containing eastbound and westbound cases, with full-panel direction weights. It averages the absolute loss across eligible subsets within each profile, then equally across all 24 profiles. Compare it with `selective_direction` for the first-round analyst and `frozen_rule` for the prespecified comparator. All three columns are in metres.
+
+### Train Flow Tiny with a different seed
+
+After preparing the May windows, run the trainer from the study directory:
+
+```sh
+python scripts/train_sfo_flow_tiny.py --seed 43 --device mps --output local-results/sfo-seed-43
+```
+
+The default training seed is 42. It controls initialization, dropout, minibatch sampling and flow noise. Validation always uses seed 17 so its 256 windows and noise draws stay comparable. The new directory contains the seeds in `run_config.json`, `training_status.json` and the checkpoint. Select `--device cpu` for a CPU run. The archived Table 2 fit and its hash-pinned implementation remain available in their original locations.
