@@ -1,0 +1,15 @@
+{
+  "baseline": "4aa757f3462364ada19b734a6e4602dfe8118e78",
+  "design": "Simulation-only follow-up. Hold fixed 24 initial route profiles (12 per boundary), flight levels and headings, eight reporting-gap pairs, site, flight initialization, turn magnitude and gust innovations. Change the background horizontal wind from flight initialization; observed track coordinates consequently can differ across wind regimes.",
+  "regimes_east_north_mps": {"original":[18,-4],"reversed":[-18,4],"crosswind":[0,18.439088914585774]},
+  "selection_budget": 3,
+  "panel_size": 8,
+  "clock": "25-minute issue, 10-minute lead. Within each regime, require straight and turning aircraft to have identical observed positions through issue; verify the registered maneuver is present by target. Exclude a failing matched profile across all three regimes, record reasons and coverage.",
+  "target": "Representative selection: mean signed horizontal flow error interaction (long minus typical reporting gap during a 20-degree turn, minus same difference when straight), equally averaged over eight cases. Secondary: which heading has higher mean horizontal endpoint error, equal weight across the four cells.",
+  "controls": "Enumerate all 56 triplets. Compass policy minimizes squared difference between selected direction shares and eight-case direction shares, sampled uniformly among ties. Exposure policy uses dominant along/cross component and the sign of alongwind, categories headwind/tailwind/crosswind, ignoring left/right for the crosswind category. Balance category shares in the same way. In crosswind this rule therefore becomes uniform. Also show the conditional distribution when left/right crosswind is distinguished.",
+  "estimators": "Show ordinary mean, direction post-stratification, and exposure post-stratification for the same selections. Unrepresented population strata fall back to the ordinary mean and are counted. Primary comparison holds direction estimator fixed; separate complete policy compares each rule with its own weights.",
+  "agent_workflow": "Offline policies designed independently by two blinded Codex specialists using the same issue-time features. No new paid calls and no per-flight live LLM decision. Lead ranks each of the 56 subsets by each specialist's loss, ties share midrank, selects minimum sum of ranks. Exact ties broken by stable SHA256(case ID + sorted candidate IDs), independent of wind regime.",
+  "selection_before_scoring": "Persist issue features, all three selections and source digests before opening the new wind outcomes. Only issue-time information may influence selection.",
+  "uncertainty": "Primary differences paired by profile and averaged across wind regimes within profile; 10000 profile-level bootstrap replicates stratified by boundary and balanced/asymmetric roster, seed 1211. Also show per-regime results and high-error heading changes.",
+  "scope": "No inference about observed ocean climate, independent weather forecast skill, turbulence severity, or operational safety. Keep the verified six-page submission available."
+}
