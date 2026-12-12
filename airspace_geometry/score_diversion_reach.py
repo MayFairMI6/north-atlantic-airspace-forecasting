@@ -83,5 +83,46 @@ def evaluate():
     return results
 
 
+def evaluate_single_outages():
+    """Post hoc: remove each site for the full track, retaining the primary time limit."""
+    config = json.loads((OUT/'protocol.json').read_text())
+    baseline = json.loads((OUT/'results.json').read_text())
+    expected = json.loads((DATA/'source_manifest.json').read_text())['states_sha256']
+    states = DATA/'states.npz'
+    with states.open('rb') as stream:
+        assert hashlib.file_digest(stream,'sha256').hexdigest() == expected
+    with np.load(states) as src:
+        positions = src['states_lat_lon_fl'][...,:2]
+        boundary = src['boundary_id']
+    speed = config['speed_kt']*METRES_PER_NAUTICAL_MILE/MINUTES_PER_HOUR
+    limit = config['primary_minutes']
+    radius = speed*limit
+    sites = config['sites']
+    rows = []
+    for closed in [None, *(s['icao'] for s in sites)]:
+        remaining = [s for s in sites if s['icao']!=closed]
+        lower,upper = track_bounds(positions,remaining)
+        if closed is None:
+            full_low,full_high = lower,upper
+        else:
+            # Removing a site cannot improve any track's nearest-site distance.
+            assert np.all(lower>=full_low) and np.all(upper>=full_high)
+        for name in sorted(set(boundary)):
+            selected = boundary==name
+            lo,hi = lower[selected],upper[selected]
+            complete=int((hi<=radius).sum())
+            outside=int((lo>radius).sum())
+            unresolved=int(lo.size)-complete-outside
+            if closed is None:
+                assert complete==baseline[name][str(limit)]['certified_covered_segments']
+            rows.append(dict(closed=closed,boundary=str(name),tracks=int(lo.size),covered=complete,
+                             observed_excursion=outside,unresolved=unresolved,
+                             largest_observed_excess_minutes=max(0.,float(lo.max()/speed-limit))))
+    return dict(time_limit_minutes=limit, speed_knots=config['speed_kt'], states_sha256=expected,
+                protocol='Same tracks, still-air speed and listed candidates; remove one site for the entire track.',
+                results=rows)
+
+
+
 if __name__=='__main__':
     print(json.dumps(evaluate(),indent=2))
