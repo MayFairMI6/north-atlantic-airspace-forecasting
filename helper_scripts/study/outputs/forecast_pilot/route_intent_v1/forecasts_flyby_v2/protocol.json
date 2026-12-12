@@ -1,0 +1,95 @@
+{
+  "amendment": "An issue-only path audit of the original sealed forecasts found that 96 of 192 filed trajectories accumulated at least 270 degrees of turn at the dogleg; the largest cumulative turn was 467.2 degrees. The original protocol and forecasts remain sealed for the registered comparison. Cohort outcome release was stopped before any targets were published or read. The fly-by rule was checked on issue-only geometry before this sensitivity forecast was sealed.",
+  "clock": {
+    "issue_s": 1500,
+    "report_time_s": [
+      900,
+      1200,
+      1500
+    ],
+    "reports_available_by_issue": true,
+    "target_s": 2100,
+    "visible_command_available_s": 1500,
+    "withheld_arm_issue_count": 1,
+    "withheld_command_first_available_s": 1800
+  },
+  "design": {
+    "aircraft_ids": [
+      "A1",
+      "A2",
+      "A3",
+      "A4"
+    ],
+    "outcomes": "prospective simulated continuations",
+    "profile_ids": [
+      "budget_gander_01",
+      "budget_gander_02",
+      "budget_gander_03",
+      "budget_gander_04",
+      "budget_gander_05",
+      "budget_gander_06",
+      "budget_gander_07",
+      "budget_gander_08",
+      "budget_gander_09",
+      "budget_gander_10",
+      "budget_gander_11",
+      "budget_gander_12",
+      "budget_santa_maria_01",
+      "budget_santa_maria_02",
+      "budget_santa_maria_03",
+      "budget_santa_maria_04",
+      "budget_santa_maria_05",
+      "budget_santa_maria_06",
+      "budget_santa_maria_07",
+      "budget_santa_maria_08",
+      "budget_santa_maria_09",
+      "budget_santa_maria_10",
+      "budget_santa_maria_11",
+      "budget_santa_maria_12"
+    ],
+    "variants": [
+      "filed",
+      "direct",
+      "vector_rejoin"
+    ],
+    "weather_ids": [
+      "steady",
+      "gusts"
+    ]
+  },
+  "estimator": "flyby_v2",
+  "forecast_source_sha256": "466740d574e7ca13f0625bc11f981113e2b1d0057f2e1f87ec57436ddbd597ec",
+  "information_conditions": {
+    "filed_intent": "Use reports and the available ordered filing and reported next fix.",
+    "track_only": "Use report clocks and positions only.",
+    "visible_clearance": "Use filed inputs plus a direct or compound true-heading/vector/rejoin command available by issue. No issued change uses the filed forecast.",
+    "withheld_clearance": "Use the same issue inputs as filed intent. All instruction fields are withheld, with no updated forecast after disclosure."
+  },
+  "methods": [
+    "two_report_constant_velocity",
+    "source_heading_aligned_flow"
+  ],
+  "original_artifact_dir": "forecasts",
+  "original_forecast_source_sha256": "40f6d015636994d26a6ab9b438fd1fdb8b31b74831dd0dee990127902efde2b7",
+  "original_freeze_sha256": "0ff903816b002f28bdca4c5b663cc9dd6433b6e3814324e106cae1c473bb043d",
+  "original_protocol_sha256": "d9d065aa154d48c1e0a86f2d2f5a7eeccfbfbf4607906494c9aed28b792c6133",
+  "prediction": {
+    "available_forecast_inputs": "Scenario and regime identifiers, aircraft category, and true airspeed are retained for joins or descriptive purposes and do not enter the estimator.",
+    "bare_forecast_reuse": "Copy each original track-only coordinate pair and all archived bare flow draws byte for byte.",
+    "compound_clearance": "Hold the instructed true heading for the stated five minutes from issue, then proceed direct to its named rejoin fix and follow the remaining filed fixes. Handle true heading as a desired ground direction in this forecast approximation. No future wind estimates, simulator turn response, aircraft-specific dynamics, or true issue velocity are used.",
+    "coordinates": "Store east/north metres and corresponding WGS84 latitude and longitude in degrees; prescribed local conversion follows the archived baseline.",
+    "exact_aliases": "Withheld clearance equals filed intent in all rows. Visible clearance without a change equals filed intent.",
+    "flow_sampling": "Three model-fit seeds 17, 29, 41, 32 samples per seed, 20 flow steps, sample seed 150 reset for each track; all 96 draws weighted equally for the point forecast.",
+    "initial_state": "Latest report position plus terminal WGS84 bearing and mean ground speed from the latest two reports.",
+    "kinematic_step_s": 5,
+    "kinematics": "Keep the original WGS84, latest-two ground speed, turn cap and integration. For each intermediate fix, use a lead distance of R tan(theta/2), where R is ground speed divided by turn rate in radians per second and theta is the turn from the inbound bearing to the next leg. Limit the lead to half the outbound leg and use at least one step of travel. After sequencing, steer toward the next fix. Capture a final fix within one step of travel.",
+    "path_gate_max_cumulative_turn_deg": 270.0,
+    "path_gates": "Check sequencing order, require the filed route to progress through its inbound fix, dogleg and boundary fix, reject cumulative turn of 270 degrees or greater, and require each unreached active fix to get closer over the final minute. A named direct or rejoin fix beyond the forecast horizon need not be reached.",
+    "track_only": "Stored Gander source implementation. Use latest-two extrapolation or the mean of the heading-aligned residual flow draws, as declared by method.",
+    "translation": "In the source local east/north metres convention at the latest report, add (filed kinematic endpoint \u2212 straight kinematic endpoint) to the bare forecast. Then add (instructed kinematic endpoint \u2212 filed kinematic endpoint) for a timely command. Apply the same translation to every draw.",
+    "turn_lead_outbound_fraction_cap": 0.5,
+    "turn_rate_deg_per_s": 1.0
+  },
+  "purpose": "Sensitivity to the filed-route waypoint transition rule, established before cohort target access.",
+  "study": "North Atlantic route intent forecast"
+}
