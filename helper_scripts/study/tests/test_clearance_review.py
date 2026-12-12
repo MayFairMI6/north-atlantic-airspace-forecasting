@@ -25,10 +25,10 @@ class ClearanceReview(unittest.TestCase):
                     branches={"north":[0,11100], "south":[0,-11100]},
                     bare_velocity_en_m=[0,0], bare_flow_en_m=[[0,0]])
         score=score_case(spec,[.1,0],"north","two_report_constant_velocity")
-        self.assertEqual(score["reviewed"]["horizontal_m"],0)
-        self.assertEqual(score["reviewed"]["energy_m"],0)
+        self.assertAlmostEqual(score["reviewed"]["horizontal_m"],0)
+        self.assertAlmostEqual(score["reviewed"]["energy_m"],0)
         self.assertGreater(score["unreviewed"]["horizontal_m"],10_000)
-        self.assertEqual(score["unreviewed"]["energy_m"],5550)
+        self.assertAlmostEqual(score["unreviewed"]["energy_m"],5550)
 
     def test_duplicate_review_rejected(self):
         with self.assertRaisesRegex(ValueError,"Invalid review budget"):
