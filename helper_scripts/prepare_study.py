@@ -8,7 +8,7 @@ import tempfile
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def prepare(destination):
+def prepare(destination, *, archived=False):
     destination = destination.resolve()
     if destination.exists() or destination.is_relative_to(ROOT):
         raise SystemExit("Choose a new directory outside the submission folder.")
@@ -24,7 +24,7 @@ def prepare(destination):
         staged = Path(temporary) / "study"
         ignore = shutil.ignore_patterns(".venv*", "__pycache__", "*.pyc", "reproduced", "local-results")
         shutil.copytree(runtime, staged, ignore=ignore)
-        for source, target in paths.items():
+        for source, target in (() if archived else paths.items()):
             shutil.copyfile(ROOT / source, staged / target)
         staged.rename(destination)
     print(f"Runnable study: {destination}")
@@ -33,4 +33,6 @@ def prepare(destination):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("destination", type=Path)
-    prepare(parser.parse_args().destination)
+    parser.add_argument("--archived", action="store_true", help="Use the submitted byte-for-byte sources for hash-checked reproduction")
+    args = parser.parse_args()
+    prepare(args.destination, archived=args.archived)

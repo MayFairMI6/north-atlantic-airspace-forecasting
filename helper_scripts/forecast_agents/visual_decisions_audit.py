@@ -13,6 +13,14 @@ from . import visual_decisions as study
 
 stage_one = study.stage_one
 
+# Expected sizes from the two-round visual consultation study.
+NUMERICAL_CHECK_TOLERANCE = 1e-11
+DIRECTION_TIE_TOLERANCE = 1e-8
+EXPECTED_RECEIPTS = 144
+EXPECTED_PROPOSALS = 48
+EXPECTED_DECISIONS = 96
+DECISIONS_PER_ARM = 24
+PROFILE_COUNT = 12
 
 def require(condition, detail):
     if not condition:
@@ -20,7 +28,7 @@ def require(condition, detail):
 
 
 def close(actual, expected, detail):
-    require(isclose(actual, expected, rel_tol=1e-11, abs_tol=1e-11), detail)
+    require(isclose(actual, expected, rel_tol=NUMERICAL_CHECK_TOLERANCE, abs_tol=NUMERICAL_CHECK_TOLERANCE), detail)
 
 
 def receipt(directory, folder, reference, seen_paths):
@@ -150,7 +158,7 @@ def audit(directory, stage_one_directory):
 
     all_calls = proposal_calls + cell_calls
     require(seen_paths == set((directory / "runs").glob("**/api/*.json")), "Unreferenced Stage 2 receipt(s)")
-    require(len(seen_paths) == 144 and len(proposal_calls) == 48 and sum(map(len, arm_losses.values())) == 96,
+    require(len(seen_paths) == EXPECTED_RECEIPTS and len(proposal_calls) == EXPECTED_PROPOSALS and sum(map(len, arm_losses.values())) == EXPECTED_DECISIONS,
             "Stage 2 required decision count mismatch")
     for key in ("openai_request_id", "client_request_id", "response_id"):
         identifiers = {call[key] for call in all_calls}
@@ -158,16 +166,16 @@ def audit(directory, stage_one_directory):
     summary = results["summary"]
     for arm, values in arm_losses.items():
         record = summary["by_condition"][arm]
-        require(len(values) == record["decisions"] == 24 and consultations[arm] == record["decisions_with_consultation"]
+        require(len(values) == record["decisions"] == DECISIONS_PER_ARM and consultations[arm] == record["decisions_with_consultation"]
                 and changes[arm] == record["changes_of_mind"], f"Condition totals mismatch for {arm}")
         close(record["mean_loss_km"], mean(values), arm)
     for key, effects in profile_contrasts.items():
         overall = summary["paired_differences"][key]["overall"]
         close(overall["mean_difference_km"], mean(effects), key)
-        wins, losses = (sum(value * sign > 1e-8 for value in effects) for sign in (1, -1))
+        wins, losses = (sum(value * sign > DIRECTION_TIE_TOLERANCE for value in effects) for sign in (1, -1))
         n = wins + losses
         expected = min(1.0, 2 * sum(comb(n, k) / 2**n for k in range(min(wins, losses) + 1)))
-        require((wins, losses, 12 - n) == (overall["positive_profiles"], overall["negative_profiles"], overall["tied_profiles"]),
+        require((wins, losses, PROFILE_COUNT - n) == (overall["positive_profiles"], overall["negative_profiles"], overall["tied_profiles"]),
                 f"Sign counts differ for {key}")
         close(overall["two_sided_exact_sign_p"], expected, key)
     close(summary["expected_stratified_random_loss_km"], mean(baseline_losses), "Overall random baseline")

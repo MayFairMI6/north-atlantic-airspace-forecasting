@@ -20,9 +20,27 @@ ARMS = ("single", "team", "selective")
 ARM_LABELS = {"single": "Single agent", "team": "Specialist team", "selective": "Selective Astra"}
 WEIGHTS = estimators.WEIGHTS
 SELECTORS = estimators.SELECTORS
-RATIOS = {"2:2": 8, "3:1": 2, "1:3": 2}
+BALANCED_DIRECTION_RATIO = "2:2"
+PROFILES_PER_BOUNDARY_BY_DIRECTION_RATIO = {BALANCED_DIRECTION_RATIO: 8, "3:1": 2, "1:3": 2}
+HOLDOUT_PROFILE_COUNT = 24
+BOUNDARY_COUNT = 2
+CANDIDATES_PER_WIND = 4
+FIRST_ROUND = 1
+REPEAT_ROUND = 2
+FIRST_ROUND_KEY = str(FIRST_ROUND)
+REPEAT_ROUND_KEY = str(REPEAT_ROUND)
+SUPPORTED_ROUND_COUNTS = (FIRST_ROUND, REPEAT_ROUND)
+PRIMARY_BUDGET_KEY = "3"
+EASTBOUND_HEADING_DEG = 90
+WESTBOUND_HEADING_DEG = 270
+DIRECTION_LEVELS = ("east", "west")
+WIND_LEVELS = ("steady", "gusts")
+FAILURE_PROFILE_LIMIT = 5
+METRES_PER_KM = 1_000
+JSON_INDENT = 2
 BOOTSTRAP_SEED = 1211
 BOOTSTRAP_DRAWS = 10_000
+BOOTSTRAP_95_QUANTILES = (0.025, 0.975)
 TIE_TOLERANCE_M = 1e-9
 
 
@@ -46,26 +64,26 @@ def _write(path, content):
 
 
 def direction(candidate):
-    return {90: "east", 270: "west"}[candidate.heading_deg]
+    return {EASTBOUND_HEADING_DEG: "east", WESTBOUND_HEADING_DEG: "west"}[candidate.heading_deg]
 
 
 def _coverage(candidates):
     headings = Counter(direction(candidate) for candidate in candidates)
     winds = Counter(candidate.wind for candidate in candidates)
     return {
-        "direction_counts": {heading: headings[heading] for heading in ("east", "west")},
-        "wind_counts": {wind: winds[wind] for wind in ("steady", "gusts")},
-        "covers_both_directions": len(headings) == 2,
-        "covers_both_winds": len(winds) == 2,
+        "direction_counts": {heading: headings[heading] for heading in DIRECTION_LEVELS},
+        "wind_counts": {wind: winds[wind] for wind in WIND_LEVELS},
+        "covers_both_directions": len(headings) == len(DIRECTION_LEVELS),
+        "covers_both_winds": len(winds) == len(WIND_LEVELS),
     }
 
 
 def _composition(menu):
     counts = {
         wind: Counter(direction(candidate) for candidate in menu.candidates if candidate.wind == wind)
-        for wind in ("steady", "gusts")
+        for wind in WIND_LEVELS
     }
-    if counts["steady"] != counts["gusts"] or sum(counts["steady"].values()) != 4:
+    if counts["steady"] != counts["gusts"] or sum(counts["steady"].values()) != CANDIDATES_PER_WIND:
         raise ValueError(f"{menu.case_id}: expected the same four headings in each wind")
     return f"{counts['steady']['east']}:{counts['steady']['west']}"
 
@@ -106,11 +124,11 @@ def _frozen_decisions(seal, menus, rounds):
 def _validate_design(menus):
     compositions = {case_id: _composition(menu) for case_id, menu in menus.items()}
     boundaries = {menu.boundary_id for menu in menus.values()}
-    if len(boundaries) != 2:
+    if len(boundaries) != BOUNDARY_COUNT:
         raise ValueError("The frozen test requires exactly two boundaries")
     for boundary in boundaries:
         mix = Counter(compositions[case_id] for case_id, menu in menus.items() if menu.boundary_id == boundary)
-        if mix != RATIOS:
+        if mix != PROFILES_PER_BOUNDARY_BY_DIRECTION_RATIO:
             raise ValueError(f"{boundary}: unexpected per-wind east:west profile mix {dict(mix)}")
     return compositions
 
@@ -157,7 +175,8 @@ def paired_summary(pairs):
     for profile, left_values, right_values in by_profile.values():
         left, right = fmean(left_values), fmean(right_values)
         delta = left - right
-        stratum = (profile["boundary_id"], "balanced" if profile["direction_ratio"] == "2:2" else "asymmetric")
+        composition = "balanced" if profile["direction_ratio"] == BALANCED_DIRECTION_RATIO else "asymmetric"
+        stratum = (profile["boundary_id"], composition)
         strata.setdefault(stratum, []).append(delta)
         profiles.append({"case_id": profile["case_id"], "left_m": left, "right_m": right, "difference_m": delta})
     size = len(profiles)
@@ -176,7 +195,7 @@ def paired_summary(pairs):
         "mean_left_m": fmean(row["left_m"] for row in profiles),
         "mean_right_m": fmean(row["right_m"] for row in profiles),
         "mean_difference_m": fmean(differences),
-        "bootstrap_95_m": np.quantile(comparison / size, (0.025, 0.975)).tolist(),
+        "bootstrap_95_m": np.quantile(comparison / size, BOOTSTRAP_95_QUANTILES).tolist(),
         "lower_profiles": lower,
         "tied_profiles": size - lower - higher,
         "higher_profiles": higher,
@@ -192,10 +211,10 @@ def _subgroups(pairs):
         "boundary": {key: [item for item in pairs if item[0]["boundary_id"] == key]
                      for key in sorted({row["boundary_id"] for row in profiles})},
         "direction_ratio": {key: [item for item in pairs if item[0]["direction_ratio"] == key]
-                            for key in RATIOS},
+                            for key in PROFILES_PER_BOUNDARY_BY_DIRECTION_RATIO},
         "composition": {
-            "balanced": [item for item in pairs if item[0]["direction_ratio"] == "2:2"],
-            "asymmetric": [item for item in pairs if item[0]["direction_ratio"] != "2:2"],
+            "balanced": [item for item in pairs if item[0]["direction_ratio"] == BALANCED_DIRECTION_RATIO],
+            "asymmetric": [item for item in pairs if item[0]["direction_ratio"] != BALANCED_DIRECTION_RATIO],
         },
     }
     return {dimension: {key: paired_summary(group) for key, group in values.items()}
@@ -208,20 +227,20 @@ def _loss(row, budget, repeat, arm, weight):
 
 def _control_loss(row, budget, comparator):
     controls = row["budgets"][str(budget)]["controls"]
-    return 1_000 * controls[comparator["selector"]][comparator["weight"]]["mean_loss_km"]
+    return METRES_PER_KM * controls[comparator["selector"]][comparator["weight"]]["mean_loss_km"]
 
 
 def _comparisons(rows, comparators, rounds):
     def compare(pairs, *, by_group=False):
         result = {
-            "round_1": paired_summary([item for repeat, item in pairs if repeat == 1]),
-            "round_2": paired_summary([item for repeat, item in pairs if repeat == 2]),
-            "both_rounds": paired_summary([item for _, item in pairs]) if len(rounds) == 2 else None,
+            "round_1": paired_summary([item for repeat, item in pairs if repeat == FIRST_ROUND]),
+            "round_2": paired_summary([item for repeat, item in pairs if repeat == REPEAT_ROUND]),
+            "both_rounds": paired_summary([item for _, item in pairs]) if len(rounds) == REPEAT_ROUND else None,
         }
         if by_group:
             result["subgroups"] = {
-                "round_1": _subgroups([item for repeat, item in pairs if repeat == 1]),
-                "both_rounds": _subgroups([item for _, item in pairs]) if len(rounds) == 2 else None,
+                "round_1": _subgroups([item for repeat, item in pairs if repeat == FIRST_ROUND]),
+                "both_rounds": _subgroups([item for _, item in pairs]) if len(rounds) == REPEAT_ROUND else None,
             }
         return result
 
@@ -275,15 +294,16 @@ def _comparisons(rows, comparators, rounds):
 
 def _selection_diagnostics(rows, budget, arm):
     selections = [row["budgets"][str(budget)]["decisions"] for row in rows]
-    paired = [(repeats["1"][arm], repeats["2"][arm]) for repeats in selections if "2" in repeats]
+    paired = [(repeats[FIRST_ROUND_KEY][arm], repeats[REPEAT_ROUND_KEY][arm])
+              for repeats in selections if REPEAT_ROUND_KEY in repeats]
     decisions = [decision[arm] for repeats in selections for decision in repeats.values()]
     agreement = [(set(first["selection"]), set(second["selection"])) for first, second in paired]
     routes = Counter("routed" if row["routed"] else "unrouted" for row in decisions)
     return {
         "decisions": len(decisions),
         "direction_counts": {heading: sum(row["direction_counts"][heading] for row in decisions)
-                             for heading in ("east", "west")},
-        "wind_counts": {wind: sum(row["wind_counts"][wind] for row in decisions) for wind in ("steady", "gusts")},
+                             for heading in DIRECTION_LEVELS},
+        "wind_counts": {wind: sum(row["wind_counts"][wind] for row in decisions) for wind in WIND_LEVELS},
         "both_directions": sum(row["covers_both_directions"] for row in decisions),
         "both_winds": sum(row["covers_both_winds"] for row in decisions),
         "routes": dict(routes),
@@ -327,7 +347,7 @@ def _failure_diagnostics(rows):
     profiles = []
     for row in rows:
         rounds = []
-        for repeat, selection in row["budgets"]["3"]["decisions"].items():
+        for repeat, selection in row["budgets"][PRIMARY_BUDGET_KEY]["decisions"].items():
             item = selection["selective"]
             equal, direction_weight = (item["weights"][key] for key in ("equal", "direction"))
             rounds.append({
@@ -350,11 +370,13 @@ def _failure_diagnostics(rows):
             "rounds": rounds,
         })
     return {
-        "largest_direction_losses": sorted(profiles, key=lambda row: (-row["mean_direction_loss_m"], row["case_id"]))[:5],
+        "largest_direction_losses": sorted(
+            profiles, key=lambda row: (-row["mean_direction_loss_m"], row["case_id"]),
+        )[:FAILURE_PROFILE_LIMIT],
         "largest_weighting_harms": sorted(
             (row for row in profiles if row["mean_direction_minus_equal_m"] > TIE_TOLERANCE_M),
             key=lambda row: (-row["mean_direction_minus_equal_m"], row["case_id"]),
-        )[:5],
+        )[:FAILURE_PROFILE_LIMIT],
         "direction_fallback_rounds": [
             {"case_id": row["case_id"], **round_row}
             for row in profiles for round_row in row["rounds"] if not round_row["direction_weight_feasible"]
@@ -370,8 +392,8 @@ def _score_profile(out, menu, ratio, features, choices, rounds):
     record = {
         "case_id": case_id, "boundary_id": menu.boundary_id, "direction_ratio": ratio,
         "outcome_panel_sha256": _digest(out / "unblinded_panels" / f"{case_id}.json"),
-        "candidate_outcomes_m": {key: 1_000 * value for key, value in outcomes.items()},
-        "panel_mean_m": 1_000 * fmean(outcomes.values()),
+        "candidate_outcomes_m": {key: METRES_PER_KM * value for key, value in outcomes.items()},
+        "panel_mean_m": METRES_PER_KM * fmean(outcomes.values()),
         "panel_coverage": _coverage(menu.candidates),
         "budgets": {},
     }
@@ -384,8 +406,8 @@ def _score_profile(out, menu, ratio, features, choices, rounds):
                 frozen = choices[case_id, budget, repeat, arm]
                 selected = estimators.score_selection(menu, frozen["selection"], outcomes, features)
                 for weight in selected["weights"].values():
-                    weight["estimate_m"] = 1_000 * weight["estimate_km"]
-                    weight["loss_m"] = 1_000 * weight["loss_km"]
+                    weight["estimate_m"] = METRES_PER_KM * weight["estimate_km"]
+                    weight["loss_m"] = METRES_PER_KM * weight["loss_km"]
                 decisions[str(repeat)][arm] = {
                     **selected, "routed": frozen["routed"],
                     **_coverage([by_id[key] for key in selected["selection"]]),
@@ -404,16 +426,16 @@ def evaluate(out):
     if sealed["protocol_sha256"] != _digest(protocol_path):
         raise ValueError("The choice freeze does not match the study protocol")
     order = sealed["profile_order"]
-    if len(order) != 24 or len(set(order)) != 24:
+    if len(order) != HOLDOUT_PROFILE_COUNT or len(set(order)) != HOLDOUT_PROFILE_COUNT:
         raise ValueError("The choice freeze requires 24 distinct profile IDs")
     _verify_issue_inputs(out, _read(protocol_path), order)
     menus = {case_id: estimators.load_menu(out, case_id) for case_id in order}
     compositions = _validate_design(menus)
 
     round_count = sealed["rounds"]
-    if type(round_count) is not int or round_count not in (1, 2):
+    if type(round_count) is not int or round_count not in SUPPORTED_ROUND_COUNTS:
         raise ValueError("The choice freeze requires one or two complete rounds")
-    rounds = tuple(range(1, round_count + 1))
+    rounds = tuple(range(FIRST_ROUND, round_count + 1))
     choices = _frozen_decisions(sealed, menus, rounds)
     protocol = _read(estimator_path)
     comparators = protocol["comparators"]
@@ -444,7 +466,7 @@ def evaluate(out):
         }
         for budget in estimators.BUDGETS
     }
-    hindsight = {str(budget): 1_000 * fmean(row["budgets"][str(budget)]["hindsight"]["loss_km"] for row in rows)
+    hindsight = {str(budget): METRES_PER_KM * fmean(row["budgets"][str(budget)]["hindsight"]["loss_km"] for row in rows)
                  for budget in estimators.BUDGETS}
     return {
         "analysis": {
@@ -499,7 +521,7 @@ def _format_rounds(contrast):
 def report(result):
     summary = result["summary"]
     comparisons = result["comparisons"]["by_budget"]
-    primary = comparisons["3"]["direction_minus_equal"]["selective"]
+    primary = comparisons[PRIMARY_BUDGET_KEY]["direction_minus_equal"]["selective"]
     first = primary["round_1"]
     rounds = summary["complete_rounds"]
     sections = [
@@ -516,7 +538,7 @@ def report(result):
         "subset estimate and the eight-case mean, in metres.",
         "",
         f"The choice freeze contains {summary['frozen_decisions']} decisions across {rounds} complete "
-        f"{'round' if rounds == 1 else 'rounds'} for the single agent, specialist team and selective Astra arms. "
+        f"{'round' if rounds == FIRST_ROUND else 'rounds'} for the single agent, specialist team and selective Astra arms. "
         "The specialist team received the independent proposals and Luna map reading. On routed profiles the selective "
         "analyst also received Astra's independent map reading. On unrouted profiles it reused the team selection. "
         "Routing, visual readings and issue evidence stayed fixed across scenario budgets and decision rounds.",
@@ -530,7 +552,7 @@ def report(result):
         f"and tied on {first['tied_profiles']}.",
         "",
     ]
-    if rounds == 2:
+    if rounds == REPEAT_ROUND:
         pooled = primary["both_rounds"]
         sections.extend([
             f"Averaging two rounds within each profile gave {pooled['mean_left_m']:.2f} m with direction weighting "
@@ -603,10 +625,10 @@ def report(result):
         for arm, row in diagnostics.items():
             losses = " | ".join(f"{row['mean_loss_m'][weight]:.2f}" for weight in WEIGHTS)
             count = row["decisions"]
-            matches = f"{row['exact_repeat_matches']}/{summary['profiles']}" if rounds == 2 else "—"
+            matches = f"{row['exact_repeat_matches']}/{summary['profiles']}" if rounds == REPEAT_ROUND else "—"
             sections.append(f"| {budget} | {ARM_LABELS[arm]} | {losses} | {row['both_directions']}/{count} | "
                             f"{row['both_winds']}/{count} | {row['infeasible']['direction']}/{count} | {matches} |")
-    triple = summary["agent_diagnostics"]["3"]["selective"]
+    triple = summary["agent_diagnostics"][PRIMARY_BUDGET_KEY]["selective"]
     headings, winds = triple["direction_counts"], triple["wind_counts"]
     sections.extend([
         "",
@@ -614,7 +636,7 @@ def report(result):
         f"{headings['west']} westbound, {winds['steady']} steady-wind and {winds['gusts']} gust cases.",
         "",
     ])
-    if rounds == 2:
+    if rounds == REPEAT_ROUND:
         sections.extend([
             "Mean losses average both rounds within profile. Exact repeat matches count identical candidate sets regardless "
             "of the order returned. The results also give mean repeat Jaccard overlap and absolute repeat loss changes.",
@@ -715,7 +737,7 @@ def report(result):
 
 def score(out):
     result = evaluate(out)
-    content = json.dumps(result, indent=2, allow_nan=False) + "\n"
+    content = json.dumps(result, indent=JSON_INDENT, allow_nan=False) + "\n"
     markdown = report(result)
     _write(out / "results.json", content)
     _write(out / "REPORT.md", markdown)

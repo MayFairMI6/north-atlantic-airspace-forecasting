@@ -12,18 +12,40 @@ from torch import nn
 from run_atlantic_crossings import date_bootstrap
 from run_jfk_corridor_forecasts import digest
 
-SEEDS = (17, 29, 41)
-SAMPLES = 32
-FLOW_STEPS = 20
-FIT_STEPS = 900
-BATCH = 64
-WIDTH = 64
+# Compact flow recipe, also used by transfer and matched-control scorers.
+SEEDS = (17, 29, 41)  # Independent fits, weighted equally in the report.
+SAMPLES = 32  # Forecast draws per fit and case.
+FLOW_STEPS = 20  # Euler updates over unit-interval flow time.
+FIT_STEPS = 900  # Optimizer updates per fit.
+BATCH = 64  # Windows per optimizer update.
+WIDTH = 64  # Hidden units per layer.
+FLOW_LEARNING_RATE = .001
+FLOW_GRAD_NORM_CAP = 1.
+FLOW_SAMPLE_SEED = 150  # Fixed noise fixture for each sampled cohort.
+TORCH_THREADS = 2
+
+# Feature and residual scales use seconds and projected horizontal metres.
+HORIZONTAL_COMPONENTS = 2
+FLOW_CONDITION_COMPONENTS = 3  # Horizontal state plus scalar flow time.
+TIME_FEATURE_SCALE_S = 1800
+POSITION_FEATURE_SCALE_M = 200000
+HISTORY_POSITION_FEATURES = 4  # Two non-origin positions, each with two coordinates.
+RESIDUAL_SCALE_FLOOR_M = 100.
+RESIDUAL_SCALE_QUANTILE = .75  # Development-only residual norm quantile.
+RIDGE_PENALTY = 1.  # Penalizes feature coefficients, leaving the intercept free.
+
+# Scoring uses constant disk calibration and the standard energy-score weight.
+NOMINAL_DISK_COVERAGE = .8
+ENERGY_PAIR_WEIGHT = .5
+SQUARE_METRES_PER_SQUARE_KM = 1e6
+SECONDS_PER_MINUTE = 60
+HORIZON_QUANTILES = [.1, .5, .9]
 
 
 def prepare(path):
     with np.load(path) as data:
         t = data['history_time_s']
-        positions = data['positions_m'][:, :, :2]
+        positions = data['positions_m'][:, :, :HORIZONTAL_COMPONENTS]
         horizon = data['horizon_s']
         utc_day = data['cutoff'].astype('int64').astype('datetime64[s]').astype('datetime64[D]').astype(str)
         # Slopes use actual timestamp offsets, and the line is then anchored at
@@ -31,23 +53,26 @@ def prepare(path):
         centered = t - t.mean(axis=1, keepdims=True)
         three = np.einsum('nt,ntd->nd', centered, positions) / np.sum(centered ** 2, axis=1, keepdims=True)
         two = positions[:, 1] / t[:, 1, None]
-        x = np.column_stack((t[:, :2] / 1800, positions[:, :2].reshape(len(t), 4) / 200000,
-                             horizon / 1800, data['side']))
-        return dict(x=x, two=two * horizon[:, None], three=three * horizon[:, None], truth=data['target_m'][:, :2],
+        x = np.column_stack((
+            t[:, :2] / TIME_FEATURE_SCALE_S,
+            positions[:, :2].reshape(len(t), HISTORY_POSITION_FEATURES) / POSITION_FEATURE_SCALE_M,
+            horizon / TIME_FEATURE_SCALE_S, data['side'],
+        ))
+        return dict(x=x, two=two * horizon[:, None], three=three * horizon[:, None], truth=data['target_m'][:, :HORIZONTAL_COMPONENTS],
                     days=utc_day, side=data['side'], horizon=horizon)
 
 
 def flow_model(x, labels, seed):
     torch.manual_seed(seed)
-    net = nn.Sequential(nn.Linear(x.shape[1] + 3, WIDTH), nn.SiLU(), nn.Linear(WIDTH, WIDTH),
-                        nn.SiLU(), nn.Linear(WIDTH, 2))
+    net = nn.Sequential(nn.Linear(x.shape[1] + FLOW_CONDITION_COMPONENTS, WIDTH), nn.SiLU(), nn.Linear(WIDTH, WIDTH),
+                        nn.SiLU(), nn.Linear(WIDTH, HORIZONTAL_COMPONENTS))
     generator = torch.Generator().manual_seed(seed)
     context = torch.as_tensor(x, dtype=torch.float32)
     labels = torch.as_tensor(labels, dtype=torch.float32)
-    fit = torch.optim.AdamW(net.parameters(), lr=.001)
+    fit = torch.optim.AdamW(net.parameters(), lr=FLOW_LEARNING_RATE)
     for _ in range(FIT_STEPS):
         indices = torch.randint(len(context), (BATCH,), generator=generator)
-        initial = torch.randn((BATCH, 2), generator=generator)
+        initial = torch.randn((BATCH, HORIZONTAL_COMPONENTS), generator=generator)
         time = torch.rand((BATCH, 1), generator=generator)
         target = labels[indices]
         state = torch.lerp(initial, target, time)
@@ -55,7 +80,7 @@ def flow_model(x, labels, seed):
         loss = torch.mean((velocity - (target - initial)) ** 2)
         fit.zero_grad()
         loss.backward()
-        nn.utils.clip_grad_norm_(net.parameters(), 1.)
+        nn.utils.clip_grad_norm_(net.parameters(), FLOW_GRAD_NORM_CAP)
         fit.step()
     return net
 
@@ -63,18 +88,18 @@ def flow_model(x, labels, seed):
 @torch.no_grad()
 def sample(net, data, scale):
     context = torch.as_tensor(data['x'], dtype=torch.float32).repeat_interleave(SAMPLES, dim=0)
-    generator = torch.Generator().manual_seed(150)
-    state = torch.randn((len(context), 2), generator=generator)
+    generator = torch.Generator().manual_seed(FLOW_SAMPLE_SEED)
+    state = torch.randn((len(context), HORIZONTAL_COMPONENTS), generator=generator)
     for step in range(FLOW_STEPS):
         time = torch.full((len(context), 1), step / FLOW_STEPS)
         state += net(torch.cat((state, time, context), dim=1)) / FLOW_STEPS
-    return state.numpy().reshape(-1, SAMPLES, 2) * scale + data['three'][:, None]
+    return state.numpy().reshape(-1, SAMPLES, HORIZONTAL_COMPONENTS) * scale + data['three'][:, None]
 
 
 def errors(ensemble, truth):
     distance = np.linalg.norm(ensemble.mean(axis=1) - truth, axis=-1)
     energy = np.linalg.norm(ensemble - truth[:, None], axis=-1).mean(axis=1)
-    energy -= .5 * np.linalg.norm(ensemble[:, :, None] - ensemble[:, None], axis=-1).mean(axis=(1, 2))
+    energy -= ENERGY_PAIR_WEIGHT * np.linalg.norm(ensemble[:, :, None] - ensemble[:, None], axis=-1).mean(axis=(1, 2))
     return distance, energy
 
 
@@ -83,16 +108,16 @@ def main():
     p.add_argument('directory', type=Path)
     args = p.parse_args()
     train, cal, test = (prepare(args.directory / f'{name}_positions.npz') for name in ('development','calibration','held_out'))
-    torch.set_num_threads(2)
+    torch.set_num_threads(TORCH_THREADS)
     torch.use_deterministic_algorithms(True)
     target = train['truth'] - train['three']
     # Match residual scale for both learned correction baselines. Use robust
     # development-only scale to avoid letting a long-tail turn set the units.
-    scale = max(100., float(np.quantile(np.linalg.norm(target, axis=-1), .75)))
+    scale = max(RESIDUAL_SCALE_FLOOR_M, float(np.quantile(np.linalg.norm(target, axis=-1), RESIDUAL_SCALE_QUANTILE)))
     # Linear ridge is a cheap same-feature control for whether generative
     # residual forecasts add anything beyond a learned point correction.
     x = np.pad(train['x'], ((0, 0), (1, 0)), constant_values=1)
-    ridge = np.linalg.solve(x.T @ x + np.diag([0., *[1.] * train['x'].shape[1]]), x.T @ (target / scale))
+    ridge = np.linalg.solve(x.T @ x + np.diag([0., *[RIDGE_PENALTY] * train['x'].shape[1]]), x.T @ (target / scale))
     def residual(data):
         return np.pad(data['x'], ((0, 0), (1, 0)), constant_values=1) @ ridge * scale
     arms = {
@@ -106,7 +131,7 @@ def main():
         arms['flow_residual'].append((sample(model, cal, scale), sample(model, test, scale)))
     report, matched, paths = {}, {}, {}
     mask = {'all': np.ones(len(test['side']), bool), 'gander_origin': test['side'] < 0, 'shanwick_origin': test['side'] > 0}
-    rank = math.ceil((len(cal['truth']) + 1) * .8)
+    rank = math.ceil((len(cal['truth']) + 1) * NOMINAL_DISK_COVERAGE)
     for name, pairs in arms.items():
         matched[name] = []
         rows = {key: [] for key in mask}
@@ -122,7 +147,7 @@ def main():
             for group, keep in mask.items():
                 rows[group].append(dict(endpoint_mean_m=float(dist[keep].mean()), endpoint_median_m=float(np.median(dist[keep])),
                                         energy_m=float(energy[keep].mean()), coverage=float(np.mean(dist[keep] <= radius)),
-                                        region_area_km2=float(np.pi * radius ** 2 / 1e6)))
+                                        region_area_km2=float(np.pi * radius ** 2 / SQUARE_METRES_PER_SQUARE_KM)))
         report[name] = {group: {key: float(np.mean([r[key] for r in values])) for key in values[0]}
                         for group, values in rows.items()}
         for group, values in rows.items():
@@ -141,11 +166,11 @@ def main():
         differences[f'{treatment}_minus_{reference}'] = contrasts
     inputs = {f'{s}_positions.npz': digest(args.directory / f'{s}_positions.npz') for s in ('development','calibration','held_out')}
     settings = dict(seeds=SEEDS, draws=SAMPLES, euler_steps=FLOW_STEPS, batch=BATCH, hidden_width=WIDTH,
-                    updates=FIT_STEPS, residual_scale_m=scale, target_disk_coverage=.8, input_sha256=inputs,
+                    updates=FIT_STEPS, residual_scale_m=scale, target_disk_coverage=NOMINAL_DISK_COVERAGE, input_sha256=inputs,
                     target='horizontal position at first subsequent contiguous report, conditional on its elapsed time',
                     report_position_counts=dict(development=len(train['truth']), calibration=len(cal['truth']),
                                                 held_out={g: int(c.sum()) for g, c in mask.items()}),
-                    horizon_min_p10_p50_p90=np.quantile(test['horizon'] / 60, [.1,.5,.9]).tolist())
+                    horizon_min_p10_p50_p90=np.quantile(test['horizon'] / SECONDS_PER_MINUTE, HORIZON_QUANTILES).tolist())
     np.savez_compressed(args.directory / 'report_forecasts.npz', **paths)
     (args.directory / 'report_forecast_results.json').write_text(json.dumps(
         {'settings': settings, 'methods': report, 'paired_source_day_bootstrap': differences}, indent=2, allow_nan=False) + '\n')

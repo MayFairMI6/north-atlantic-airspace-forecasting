@@ -5,6 +5,9 @@ from functools import wraps
 from pathlib import Path
 import time
 
+
+SLOT_RETRY_SECONDS = 0.1
+
 LIMIT = 3
 
 
@@ -23,7 +26,7 @@ def live_slot():
                     continue
                 yield
                 return
-        time.sleep(0.1)
+        time.sleep(SLOT_RETRY_SECONDS)
 
 
 def install_limits():

@@ -9,6 +9,10 @@ from pathlib import Path
 from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
+
+DOWNLOAD_TIMEOUT_SECONDS = 120
+COPY_BUFFER_BYTES = 1024 * 1024
+
 DEFAULT_OUT = ROOT / 'data/private/international_surface_transfer_v1/raw'
 
 
@@ -28,8 +32,8 @@ def fetch(record, root, columns):
     with tempfile.TemporaryDirectory(dir=root) as work:
         download = Path(work) / 'original'
         request = Request(record['url'], headers={'User-Agent': 'FlowATC-reproducibility/1.0'})
-        with urlopen(request, timeout=120) as response, download.open('wb') as target:
-            shutil.copyfileobj(response, target, length=1024 * 1024)
+        with urlopen(request, timeout=DOWNLOAD_TIMEOUT_SECONDS) as response, download.open('wb') as target:
+            shutil.copyfileobj(response, target, length=COPY_BUFFER_BYTES)
         if destination.suffix == '.parquet':
             import pyarrow.parquet as pq
 

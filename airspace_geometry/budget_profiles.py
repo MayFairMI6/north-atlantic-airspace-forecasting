@@ -22,6 +22,12 @@ MIXED_PREFIX_SHA256 = "7f2e8ff82b2842dadacbad3792449fae92b90dd097ed1f3a3f796e785
 IDS = ("A1", "A2", "A3", "A4")
 LEVELS = (350, 360, 370, 380)
 LATITUDE_OFFSETS_DEG = (-0.65, -0.23, 0.23, 0.65)
+EASTBOUND_BEARING_DEG = 90
+WESTBOUND_BEARING_DEG = 270
+TRACK_MODES_PER_CASE_AND_WIND = 2  # Issue prefix and full maneuver paths.
+BLUEBIRD_TIMEOUT_S = 120
+BLUEBIRD_ERROR_TAIL_CHARS = 1800
+TRACK_STATE_FIELDS = 3  # Latitude, longitude and flight level.
 
 
 @dataclass(frozen=True)
@@ -37,7 +43,8 @@ class Profile:
     def aircraft(self):
         levels = LEVELS[self.level_rotation:] + LEVELS[:self.level_rotation]
         return [
-            {"id": name, "latitude_offset_deg": shift, "bearing_deg": 90 if direction == "E" else 270,
+            {"id": name, "latitude_offset_deg": shift,
+             "bearing_deg": EASTBOUND_BEARING_DEG if direction == "E" else WESTBOUND_BEARING_DEG,
              "flight_level": level}
             for name, shift, direction, level in zip(
                 IDS, LATITUDE_OFFSETS_DEG, self.direction_order, levels, strict=True
@@ -106,7 +113,7 @@ def stage_two(case_id):
     return lab
 
 
-@lru_cache(maxsize=len(GRID) * len(frozen.lab.WEATHERS) * 2)
+@lru_cache(maxsize=len(GRID) * len(frozen.lab.WEATHERS) * TRACK_MODES_PER_CASE_AND_WIND)
 def tracks(case_id, wind, prefix_only):
     mode = "prefix" if prefix_only else "full"
     with TemporaryDirectory() as directory:
@@ -114,17 +121,19 @@ def tracks(case_id, wind, prefix_only):
         result = subprocess.run(
             [str(frozen.benchmark._bluebird_python()), "-m", "forecast_agents.budget_profiles",
              case_id, wind, mode, str(output)],
-            cwd=frozen.lab.ROOT, capture_output=True, text=True, timeout=120, check=False,
+            cwd=frozen.lab.ROOT, capture_output=True, text=True, timeout=BLUEBIRD_TIMEOUT_S, check=False,
         )
         if result.returncode:
-            raise RuntimeError(f"Bluebird {mode} failed for {case_id} ({wind}): {result.stderr[-1800:]}")
+            raise RuntimeError(
+                f"Bluebird {mode} failed for {case_id} ({wind}): {result.stderr[-BLUEBIRD_ERROR_TAIL_CHARS:]}"
+            )
         with np.load(output) as archive:
             clock, states = archive["time_s"], archive["states"]
     design = _protocol(case_id)
     step = design["clock"]["step_s"]
     stop = frozen.lab.ISSUE_S if prefix_only else frozen.lab.TARGET_S
     np.testing.assert_array_equal(clock, np.arange(0, stop + 1, step))
-    shape = (len(clock), len(design["aircraft"]), 3)
+    shape = (len(clock), len(design["aircraft"]), TRACK_STATE_FIELDS)
     if not prefix_only:
         shape = (len(frozen.lab.TURNS), *shape)
     if states.shape != shape or not np.isfinite(states).all():

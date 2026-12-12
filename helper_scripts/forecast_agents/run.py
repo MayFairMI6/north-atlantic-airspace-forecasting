@@ -17,6 +17,12 @@ from .experiment import Experiment, text_evidence, tool_schema
 from .roles import COMMON, ROLES, question
 from .transport import Transport
 
+
+REPORT_AGE_MINUTES = frozenset((0, 10))
+MAX_MODEL_OUTPUT_TOKENS = 2048
+MAX_ORCHESTRATION_TURNS = 12
+ERROR_PREVIEW_CHARS = 450
+
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "outputs/forecast_pilot/atlantic_agent_comparison_v1"
 ARCHIVE = ROOT / "outputs/forecast_pilot/boundary_age_v1"
@@ -41,13 +47,13 @@ def body_for(exp, events):
     if names and set(names) <= {"observe","forecast","score"}:
         name = names[0]
         used = {"observe":exp.observed,"forecast":exp.forecasted,"score":exp.scored}[name]
-        prompt += f" Call {name} for remaining ages {sorted({0,10}-used)}. Send both calls together when both are pending."
+        prompt += f" Call {name} for remaining ages {sorted(REPORT_AGE_MINUTES-used)}. Send both calls together when both are pending."
     if not names:
         prompt += (" Return the final structured answer. For each view report all three baseline metrics from "
                    "the verified tool results. Use fractional coverage. Calculate change as age 10 minus age 0. "
                    "source_type is the simulated scenario described in the schema. Keep at least four decimal places.")
     body = {"model":MODEL, "store":False, "reasoning":{"effort":"low"},
-            "max_output_tokens":2048, "instructions":COMMON+"\n"+role_instruction,
+            "max_output_tokens":MAX_MODEL_OUTPUT_TOKENS, "instructions":COMMON+"\n"+role_instruction,
             "input":prompt+"\nExperiment transcript so far:\n"+text_evidence(events)}
     if names:
         body.update(tools=[tool_schema(n) for n in names],tool_choice="required",
@@ -77,7 +83,7 @@ def run_arm(case, arm, dest):
     final = None
     failure = None
     try:
-        for _ in range(12):
+        for _ in range(MAX_ORCHESTRATION_TURNS):
             role = exp.role
             names = exp.available()
             response = transport.request(role,body_for(exp,events))
@@ -100,7 +106,7 @@ def run_arm(case, arm, dest):
             raise RuntimeError("Final answer missing")
         write(dest/"final.json",final)
     except (RuntimeError,ValueError,OSError,KeyError) as error:
-        failure = f"{type(error).__name__}: {str(error)[:450]}"
+        failure = f"{type(error).__name__}: {str(error)[:ERROR_PREVIEW_CHARS]}"
     evaluation = evaluate_output(final or {}, reference_for(case))
     receipt = {"case":case, "architecture":LABEL[arm], "model":MODEL,
                "latency_s":round(time.monotonic()-started,3),"handoffs":exp.transfers,

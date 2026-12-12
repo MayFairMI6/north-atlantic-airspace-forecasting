@@ -13,6 +13,9 @@ import tempfile
 import uuid
 
 
+
+HTTP_TIMEOUT_SECONDS = 90
+
 MODEL = "gpt-6-luna"
 MAX_CALLS = 12
 MAX_OUTPUT_TOKENS = 2048
@@ -155,7 +158,7 @@ def _usage_cost(result):
 
 def _post(payload, api_key, organization, client_request_id):
     # HTTPSConnection sends precisely one POST to this host and follows no redirects.
-    connection = http.client.HTTPSConnection("api.openai.com", timeout=90)
+    connection = http.client.HTTPSConnection("api.openai.com", timeout=HTTP_TIMEOUT_SECONDS)
     try:
         connection.request("POST", "/v1/responses", body=payload, headers={
             "Authorization": "Bearer " + api_key,

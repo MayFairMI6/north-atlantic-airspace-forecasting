@@ -3,6 +3,12 @@ import hashlib
 import json
 from pathlib import Path
 
+
+# Published FlowATC Table 3: horizontal (path, endpoint) error in metres.
+PUBLISHED_CV_ERRORS_M = (1343.6, 3480.2)
+PUBLISHED_FLOW_ERRORS_M = ((1, (1313.5, 3147.7)), (5, (614.5, 1302.7)), (20, (390.5, 686.1)))
+CV_AUDIT_TOLERANCE_M = .02
+
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'outputs/forecast_pilot/sfo_anchor_v1'
 SOURCE = OUT.parent / 'sfo_independent_v1/windows.npz'
@@ -31,10 +37,10 @@ def main():
     scores = result['horizontal_metrics']
     cv = [scores[k]['mean_m'] for k in ('CV_ADE', 'CV_FDE')]
     for got, key in zip(cv, ('average_displacement_m','final_displacement_m')):
-        if abs(got-independent[key]) > .02:
+        if abs(got-independent[key]) > CV_AUDIT_TOLERANCE_M:
             raise ValueError('Constant-velocity score disagrees with independent implementation')
-    rows = [['Constant velocity', 1343.6,3480.2,*cv]]
-    for k, reference in [(1,(1313.5,3147.7)),(5,(614.5,1302.7)),(20,(390.5,686.1))]:
+    rows = [['Constant velocity', *PUBLISHED_CV_ERRORS_M,*cv]]
+    for k, reference in PUBLISHED_FLOW_ERRORS_M:
         measured = [scores[f'{metric}@{k}']['mean_m'] for metric in ('minADE','minFDE')]
         rows.append([f'Flow Tiny, {k} draw' + ('s' if k > 1 else ''),*reference,*measured])
     table = '\n'.join('| ' + row[0] + ' | ' + ' | '.join(f'{v:,.1f}' for v in row[1:]) + ' |' for row in rows)

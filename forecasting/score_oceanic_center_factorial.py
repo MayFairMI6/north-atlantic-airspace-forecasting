@@ -12,7 +12,10 @@ from confirm_oceanic_transfer_2025 import (
     FROZEN_COMMIT, FROZEN_PROTOCOL_SHA256, digest, load_protocol, verify_input_manifest, write_json,
 )
 from run_atlantic_crossings import date_bootstrap
-from run_oceanic_report_forecasts import BATCH, FIT_STEPS, FLOW_STEPS, SAMPLES, SEEDS, WIDTH
+from run_oceanic_report_forecasts import (
+    BATCH, FIT_STEPS, FLOW_STEPS, HORIZON_QUANTILES, RESIDUAL_SCALE_FLOOR_M, RESIDUAL_SCALE_QUANTILE,
+    SAMPLES, SECONDS_PER_MINUTE, SEEDS, WIDTH,
+)
 from run_oceanic_transfer import align_to_heading, flow_ensembles, heading_basis, prepare_relative, radii_and_score
 
 
@@ -20,6 +23,14 @@ ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_OUTPUT = ROOT / 'outputs/forecast_pilot/oceanic_center_factorial_v1'
 PLAN_PATH = DEFAULT_OUTPUT / 'protocol.json'
 PLAN_SHA256 = 'f639aabdd2660aa13787528f5b72ff503b813edafa1c1293f9a1660434c4fc2f'
+# Cross-check independently aggregated coverage as a dimensionless fraction.
+COVERAGE_AGGREGATION_ATOL = 1e-12
+METRES_PER_KM = 1000
+KM_PER_METRE = .001
+PERCENTAGE_POINTS_PER_FRACTION = 100
+ERROR_DECIMAL_PLACES = 2  # Table display in kilometres.
+COVERAGE_DECIMAL_PLACES = 1  # Table display in percentage points.
+
 ARM_LABELS = {
     'two_velocity': 'Two-report velocity',
     'three_velocity': 'Three-report velocity',
@@ -112,7 +123,7 @@ def score_arm(name, pairs, calibration, target, arrays, per_case):
     cal_draws, test_draws = (np.stack(draws) for draws in zip(*pairs, strict=True))
     seed_point = np.linalg.norm(test_draws.mean(axis=2) - target['truth'], axis=-1)
     coverage = (seed_point <= radius[:, None]).mean(axis=0)
-    np.testing.assert_allclose(coverage.mean(), summary['groups']['all']['coverage'], rtol=0, atol=1e-12)
+    np.testing.assert_allclose(coverage.mean(), summary['groups']['all']['coverage'], rtol=0, atol=COVERAGE_AGGREGATION_ATOL)
     arrays.update({name + '_target_m': test_draws, name + '_calibration_m': cal_draws, name + '_radius_m': radius})
     per_case[name] = {'point_m': point, 'energy_m': energy, 'coverage': coverage}
     return summary
@@ -231,9 +242,10 @@ def run(plan):
         'source_calibration_windows': len(calibration['truth']),
         'target_windows': len(target['truth']),
         'target_utc_issue_days': len(np.unique(target['days'])),
-        'target_query_minutes_p10_p50_p90': np.quantile(target['horizon'] / 60, [.1, .5, .9]).tolist(),
+        'target_query_minutes_p10_p50_p90': np.quantile(target['horizon'] / SECONDS_PER_MINUTE, HORIZON_QUANTILES).tolist(),
         'flow_scale_m': {
-            center: max(100., float(np.quantile(np.linalg.norm(train['truth'] - train[center], axis=-1), .75)))
+            center: max(RESIDUAL_SCALE_FLOOR_M, float(np.quantile(np.linalg.norm(train['truth'] - train[center], axis=-1),
+                                                            RESIDUAL_SCALE_QUANTILE)))
             for center in ('two', 'three')
         },
         'flow_hidden_width': WIDTH,
@@ -255,12 +267,15 @@ def render_report(results):
     rows = []
     for name, score in results['scores'].items():
         pooled = score['groups']['all']
-        rows.append(f"| {ARM_LABELS[name]} | {pooled['point_m'] / 1000:.2f} | {pooled['energy_m'] / 1000:.2f} "
-                    f"| {pooled['coverage']:.1%} | {score['region_area_km2']:,.0f} |")
+        rows.append(f"| {ARM_LABELS[name]} | {pooled['point_m'] / METRES_PER_KM:.2f} "
+                    f"| {pooled['energy_m'] / METRES_PER_KM:.2f} | {pooled['coverage']:.1%} "
+                    f"| {score['region_area_km2']:,.0f} |")
     contrasts = []
     for name, metrics in results['paired_day_bootstrap'].items():
         point, energy, coverage = (interval_text(metrics[key], scale, digits) for key, scale, digits in
-                                   (('point_m', .001, 2), ('energy_m', .001, 2), ('coverage', 100, 1)))
+                                   (('point_m', KM_PER_METRE, ERROR_DECIMAL_PLACES),
+                                    ('energy_m', KM_PER_METRE, ERROR_DECIMAL_PLACES),
+                                    ('coverage', PERCENTAGE_POINTS_PER_FRACTION, COVERAGE_DECIMAL_PLACES)))
         contrasts.append(f"| {CONTRAST_LABELS[name]} | {point} | {energy} | {coverage} "
                          f"| {metrics['region_area_km2']['delta']:+,.0f} |")
     arr_max = max(delta for arm in results['archive_reproduction']['arms'].values()
@@ -269,7 +284,7 @@ def render_report(results):
     within_two = paired['two_flow_minus_empirical']
     center_flow = paired['three_minus_two_flow']
     diagonal_point, diagonal_energy = (
-        (center_flow[metric]['delta'] + within_two[metric]['delta']) / 1000 for metric in ('point_m', 'energy_m')
+        (center_flow[metric]['delta'] + within_two[metric]['delta']) / METRES_PER_KM for metric in ('point_m', 'energy_m')
     )
     query = results['target_query_minutes_p10_p50_p90'][1]
     return f"""# Forecast center and residual method on the 2025 North Atlantic transfer cohort
@@ -296,7 +311,7 @@ Each difference averages the matched windows. Brackets give 95% percentile inter
 
 Empirical resampling scored lower on position error and energy with the two-report center. Conditional flow had lower mean errors with the three-report center. The interaction intervals lay below zero under both UTC-day and crossed day–aircraft resampling. The three-report flow advantage was sensitive to aircraft recurrence because its crossed-resampling intervals included zero. All three methods had lower observed errors with the two-report center. Two-report empirical resampling had the lowest pooled errors and smallest calibrated disk. [Independent audit](audit/REPORT.md)
 
-The archived comparison of three-report flow with two-report empirical resampling had differences of {diagonal_point:+.2f} km in position error and {diagonal_energy:+.2f} km in energy score. Comparing flow to empirical at the two-report center accounts for {within_two['point_m']['delta'] / 1000:+.2f} km and {within_two['energy_m']['delta'] / 1000:+.2f} km, respectively. Switching flow from the two-report to the three-report center accounts for the remaining {center_flow['point_m']['delta'] / 1000:+.2f} km and {center_flow['energy_m']['delta'] / 1000:+.2f} km. This decomposition describes the shared 2025 cohort and its report-time queries.
+The archived comparison of three-report flow with two-report empirical resampling had differences of {diagonal_point:+.2f} km in position error and {diagonal_energy:+.2f} km in energy score. Comparing flow to empirical at the two-report center accounts for {within_two['point_m']['delta'] / METRES_PER_KM:+.2f} km and {within_two['energy_m']['delta'] / METRES_PER_KM:+.2f} km, respectively. Switching flow from the two-report to the three-report center accounts for the remaining {center_flow['point_m']['delta'] / METRES_PER_KM:+.2f} km and {center_flow['energy_m']['delta'] / METRES_PER_KM:+.2f} km. This decomposition describes the shared 2025 cohort and its report-time queries.
 
 ## Reproduction
 

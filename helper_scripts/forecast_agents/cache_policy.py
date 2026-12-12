@@ -13,6 +13,8 @@ from .specialist_library import load_memory_snapshot
 from .transport import MODEL, NANODOLLARS_PER_USD, RATES, TOKEN_FIELDS, _payload, _usage_cost
 
 
+HASH_CHUNK_BYTES = 1024 * 1024  # Stream one MiB at a time when hashing replay inputs.
+
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST_NAME = "replay_manifest.json"
 SCHEMA_VERSION = 1
@@ -60,7 +62,7 @@ def _hash_file(path):
         raise ReplayError(f"Missing replay input {path}")
     digest = sha256()
     with path.open("rb") as handle:
-        for chunk in iter(lambda: handle.read(1024 * 1024), b""):
+        for chunk in iter(lambda: handle.read(HASH_CHUNK_BYTES), b""):
             digest.update(chunk)
     return digest.hexdigest()
 

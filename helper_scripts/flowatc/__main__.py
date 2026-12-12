@@ -7,6 +7,10 @@ from pathlib import Path
 from .execution import refit_benchmark, replay, smoke
 from .results import TERMINAL_ARMS, reproduce
 
+
+SQUARE_METRES_PER_SQUARE_KILOMETRE = 1e6
+DEFAULT_SMOKE_SEED = 17
+
 PHASES = ('arrival_proxy', 'departure_proxy')
 PHASE_LABELS = ('Original arrivals', 'Original departures', 'Later arrivals', 'Later departures')
 LABELS = {
@@ -52,7 +56,7 @@ def markdown(result):
     print_table(('Forecast', '3D ADE / FDE (m)', '+30 s coverage', '+30 s region area (km²)'), [
         (LABELS[arm], point_cell(row['three_d']),
          f'{heathrow["endpoint"][arm]["coverage"]:.1%}' if arm in heathrow['endpoint'] else '—',
-         f'{heathrow["endpoint"][arm]["area_m2"] / 1e6:.3f}' if arm in heathrow['endpoint'] else '—')
+         f'{heathrow["endpoint"][arm]["area_m2"] / SQUARE_METRES_PER_SQUARE_KILOMETRE:.3f}' if arm in heathrow['endpoint'] else '—')
         for arm, row in heathrow['point']['errors_m'].items()
     ])
     print('## September horizontal regions at +30 seconds\n')
@@ -62,7 +66,7 @@ def markdown(result):
             cells = []
             for method in ('raw_grid', 'jfk_flow_disk', 'jfk_cv_disk', 'heathrow_flow_disk', 'heathrow_cv_disk'):
                 data = details['methods'].get(method)
-                cells.append(f'{data["coverage"][-1]:.1%} / {data["mean_area_m2"][-1] / 1e6:.3f}' if data else '—')
+                cells.append(f'{data["coverage"][-1]:.1%} / {data["mean_area_m2"][-1] / SQUARE_METRES_PER_SQUARE_KILOMETRE:.3f}' if data else '—')
             rows.append((f'{name} {phase.split("_")[0]}s', details['flights'], *cells))
     print_table(('Cohort', 'Flights', 'Raw grid', 'JFK flow disk', 'JFK CV disk', 'Local flow disk', 'Local CV disk'),
                 rows)
@@ -79,7 +83,7 @@ def main():
     headline = commands.add_parser('reproduce', help='Recompute report metrics from individual archived predictions')
     headline.add_argument('--json', action='store_true', help='Write full metrics and intervals as JSON to stdout')
     smoke_parser = commands.add_parser('smoke', help='Train, forecast and score two tiny matched CPU runs')
-    smoke_parser.add_argument('--seed', type=int, default=17)
+    smoke_parser.add_argument('--seed', type=int, default=DEFAULT_SMOKE_SEED)
     commands.add_parser('replay', help='Regenerate sampled forecasts from archived checkpoints and inputs')
     refit = commands.add_parser('refit-benchmark', help='Retrain all twelve matched CPU model fits')
     refit.add_argument('--out', type=Path, required=True)
