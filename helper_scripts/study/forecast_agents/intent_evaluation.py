@@ -81,17 +81,24 @@ def validate_design(issues):
         raise ValueError("Incomplete or duplicate assignments in the issued design")
 
 
-def verify_freeze(root):
+def verify_freeze(root, *, flyby=False):
     """No target paths are opened until independent issue/forecast checks succeed."""
     evidence = root / "evidence/route_visible_inputs.jsonl"
-    points = root / "forecasts/frozen_predictions.jsonl"
-    manifest = json.loads((root / "forecasts/freeze_manifest.json").read_text())
+    forecast_dir = root / ("forecasts_flyby_v2" if flyby else "forecasts")
+    source = Path(__file__).with_name("intent_forecasts_flyby.py" if flyby else "intent_forecasts.py")
+    points = forecast_dir / "frozen_predictions.jsonl"
+    manifest = json.loads((forecast_dir / "freeze_manifest.json").read_text())
     for path, key in ((evidence, "issue_evidence_sha256"), (points, "predictions_sha256"),
-                      (root / "forecasts/protocol.json", "protocol_sha256"),
-                      (Path(__file__).with_name("intent_forecasts.py"), "forecast_source_sha256"),
-                      (root / "forecasts/bare_flow_draws.npz", "bare_flow_draws_sha256")):
+                      (forecast_dir / "protocol.json", "protocol_sha256"),
+                      (source, "forecast_source_sha256"),
+                      (forecast_dir / "bare_flow_draws.npz", "bare_flow_draws_sha256")):
         if sha256(path) != manifest[key]:
             raise ValueError(f"Freeze digest mismatch for {path.name}")
+    if flyby:
+        if (manifest["original_freeze_sha256"] != sha256(root / "forecasts/freeze_manifest.json")
+                or manifest["bare_flow_draws_sha256"] != sha256(root / "forecasts/bare_flow_draws.npz")
+                or manifest["issue_path_audit_sha256"] != sha256(forecast_dir / "issue_path_audit.json")):
+            raise ValueError("Amended predictor does not bind the original forecast and bare flow draws")
     issues = unique_index(rows(evidence), lambda r: r["scenario_id"])
     forecasts = unique_index(rows(points), lambda r: (r["scenario_id"], r["method"], r["information"]))
     if manifest["scenario_count"] != len(issues) or manifest["prediction_row_count"] != len(forecasts):
@@ -262,6 +269,7 @@ def independent_check(issues, targets, forecasts, scores, result):
     """
     differences = defaultdict(list)
     max_abs_error = 0.
+    max_component_error = 0.
     example = None
     for sid in sorted(targets):
         if targets[sid].get("target_position") is None:
@@ -269,6 +277,8 @@ def independent_check(issues, targets, forecasts, scores, result):
         target = targets[sid]
         lon, lat = lonlat(target["target_position"])
         projection = Proj(proj="aeqd", lon_0=lon, lat_0=lat, ellps="WGS84", units="m")
+        azimuth, _, _ = GEOD.inv(*lonlat(target["issue_position"]), *lonlat(target["next_filed_waypoint_at_issue"]))
+        azimuth = math.radians(azimuth)
         for method in METHODS:
             distances = {}
             for info in INFORMATION:
@@ -279,6 +289,11 @@ def independent_check(issues, targets, forecasts, scores, result):
                 distances[info] = math.hypot(x, y)
                 discrepancy = abs(distances[info] - scores[key]["horizontal_m"])
                 max_abs_error = max(max_abs_error, discrepancy)
+                # Independent rotation of east/north projection coordinates.
+                along = x * math.sin(azimuth) + y * math.cos(azimuth)
+                cross = x * math.cos(azimuth) - y * math.sin(azimuth)
+                max_component_error = max(max_component_error, abs(along - scores[key]["along_m"]),
+                                          abs(cross - scores[key]["cross_m"]))
             for candidate, baseline in COMPARISONS:
                 if candidate in distances and baseline in distances:
                     group = (issues[sid]["variant"], method, f"{candidate}_minus_{baseline}")
@@ -302,10 +317,10 @@ def independent_check(issues, targets, forecasts, scores, result):
         max_mean_difference = max(max_mean_difference, abs(mean - comparison["horizontal_m"]["mean_delta"]))
         if contrast == "visible_clearance_minus_filed_intent":
             independent.setdefault(variant, {})[method] = mean
-    if max(max_abs_error, max_mean_difference) > 1e-5:
+    if max(max_abs_error, max_component_error, max_mean_difference) > 1e-5:
         raise ValueError("Independent horizontal scoring disagreed by over 10 micrometres")
     return {"independent_visible_minus_filed_mean_m": independent, "comparisons_recomputed": len(differences),
-            "max_endpoint_discrepancy_m": max_abs_error, "max_mean_delta_discrepancy_m": max_mean_difference,
+            "max_endpoint_discrepancy_m": max_abs_error, "max_signed_component_discrepancy_m": max_component_error, "max_mean_delta_discrepancy_m": max_mean_difference,
             "worked_example_first_lexical_direct_flow": example}
 
 
@@ -315,6 +330,17 @@ def wrapped_delta(command, issue):
 
 def released_targets(root, issues):
     """Match every released endpoint to its own full-flight track and frozen issue receipt."""
+    # The release receipt links both pre-outcome forecasting decisions, including the
+    # initially stopped run. Verify these links before reading any realized coordinate.
+    receipt = json.loads((root / "audit/outcome_release_receipt.json").read_text())
+    links = {"primary_forecast_seal_sha256": "forecasts/freeze_manifest.json",
+             "flyby_forecast_seal_sha256": "forecasts_flyby_v2/freeze_manifest.json",
+             "issue_evidence_sha256": "evidence/route_visible_inputs.jsonl",
+             "primary_predictions_sha256": "forecasts/frozen_predictions.jsonl",
+             "flyby_predictions_sha256": "forecasts_flyby_v2/frozen_predictions.jsonl",
+             "outcome_manifest_sha256": "audit/outcome_manifest.json"}
+    if any(sha256(root / asset) != receipt[key] for key, asset in links.items()):
+        raise ValueError("Dual-forecast outcome release receipt disagrees")
     manifest = json.loads((root / "audit/outcome_manifest.json").read_text())
     if sha256(root / "forecasts/freeze_manifest.json") != manifest["forecast_seal_sha256"]:
         raise ValueError("Outcome ledger is linked to a different forecast freeze")
@@ -410,12 +436,36 @@ def intervention_counts(issues, targets):
     return ledger
 
 
+def changed_disclosure_effect(issues, initial_scores, revised_scores):
+    # On the same truth, the difference between each arm's revised and original
+    # loss is a paired quantity. Subtract the two arms' changes to form the interaction.
+    changes = {key: {m: revised_scores[key][m] - initial[m] for m in METRICS}
+               for key, initial in initial_scores.items() if key in revised_scores}
+    plan = cluster_plan(issues)
+    return {variant: {method: paired_summary(
+        sorted(sid for sid, row in issues.items() if row["variant"] == variant), method,
+        "visible_clearance", "filed_intent", issues, changes, *plan,
+    ) for method in METHODS} for variant in VARIANTS}
+
+
 def evaluate(root):
     issues, forecasts = verify_freeze(root)
+    revised_issues, revised_forecasts = verify_freeze(root, flyby=True)
+    if issues != revised_issues:
+        raise ValueError("Fly-by sensitivity changed the issued cohort")
+    for key, row in forecasts.items():
+        if key[2] == "track_only":
+            revised = revised_forecasts[key]
+            if row["status"] != revised["status"] or (row["status"] == "ok" and lonlat(row) != lonlat(revised)):
+                raise ValueError("Fly-by sensitivity changed the track-only baseline")
     target_path = root / "verification/route_targets.jsonl"
     targets, release, full_tracks = released_targets(root, issues)
     scores, axes, failures = geometry_and_scores(issues, forecasts, targets)
     summary = analyses(issues, scores, axes)
+    revised_scores, revised_axes, revised_failures = geometry_and_scores(issues, revised_forecasts, targets)
+    if revised_axes != axes or revised_failures != failures:
+        raise ValueError("Fly-by sensitivity has unmatched flight targets")
+    revised_summary = analyses(issues, revised_scores, axes)
     execution = intervention_counts(issues, targets)
     if sum(r["native_events_recorded"] for r in execution.values()) != release["native_clearance_events"]:
         raise ValueError("Native action count disagrees with release receipt")
@@ -436,11 +486,22 @@ def evaluate(root):
                "sensitivity_excluding_two_development_profiles": {
                    "excluded_profiles": sorted(PILOT_PROFILES), "method": METHODS[0],
                    "visible_minus_filed": pilot_exclusion(issues, scores)}}
+    outcome["waypoint_flyby_sensitivity"] = {
+        "status": "Pilot-driven predictor amendment frozen after initial issue and before target scoring.",
+        "issued_forecast_rows": len(revised_forecasts), "scored_forecast_target_pairs": len(revised_scores),
+        "forecast_status": dict(Counter(r["status"] for r in revised_forecasts.values())),
+        "by_flown_assignment": revised_summary,
+        "nonpilot_visible_minus_filed_flow": pilot_exclusion(issues, revised_scores),
+        "change_in_disclosure_effect_revised_minus_initial": changed_disclosure_effect(issues, scores, revised_scores),
+    }
     audit = independent_check(issues, targets, forecasts, scores, summary)
+    audit["flyby_sensitivity"] = independent_check(issues, targets, revised_forecasts, revised_scores, revised_summary)
     write_json(root / "results.json", outcome)
     audit["sha256"] = {str(p.relative_to(root)): sha256(p) for p in (
         root / "design.json", root / "evidence/route_visible_inputs.jsonl", root / "forecasts/frozen_predictions.jsonl",
-        root / "forecasts/freeze_manifest.json", root / "audit/outcome_manifest.json", target_path, root / "results.json")}
+        root / "forecasts/freeze_manifest.json", root / "forecasts_flyby_v2/freeze_manifest.json",
+        root / "forecasts_flyby_v2/frozen_predictions.jsonl", root / "audit/outcome_manifest.json",
+        root / "audit/outcome_release_receipt.json", target_path, root / "results.json")}
     audit["full_tracks_independently_matched"] = full_tracks
     audit["issue_target_pairs_independently_matched"] = len(issues) - len(failures)
     audit["scorer_sha256"] = sha256(Path(__file__))

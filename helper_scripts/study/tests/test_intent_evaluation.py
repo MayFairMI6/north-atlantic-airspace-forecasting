@@ -68,6 +68,26 @@ class IntentEvaluationTests(unittest.TestCase):
                     ev.evaluate(Path(directory))
                 read.assert_not_called()
 
+    def test_second_seal_failure_prevents_outcome_access(self):
+        issues, forecasts, _ = fixture()
+        with tempfile.TemporaryDirectory() as directory:
+            with patch.object(ev, "verify_freeze", side_effect=[(issues, forecasts), ValueError("flyby seal")]):
+                with patch.object(ev, "released_targets") as read:
+                    with self.assertRaisesRegex(ValueError, "flyby seal"):
+                        ev.evaluate(Path(directory))
+                    read.assert_not_called()
+
+    def test_version_interaction_uses_paired_absolute_losses(self):
+        issues, forecasts, targets = fixture()
+        before, _, _ = ev.geometry_and_scores(issues, forecasts, targets)
+        changed = deepcopy(forecasts)
+        changed["track-direct", ev.METHODS[0], "filed_intent"]["lon_deg"] = -28.9
+        after, _, _ = ev.geometry_and_scores(issues, changed, targets)
+        contrast = ev.changed_disclosure_effect(issues, before, after)
+        d = contrast["direct"][ev.METHODS[0]]["horizontal_m"]
+        self.assertAlmostEqual(d["mean_delta"], 11131.9490793, places=5)
+        self.assertEqual(contrast["filed"][ev.METHODS[0]]["horizontal_m"]["mean_delta"], 0.)
+
     def test_targets_are_matched_and_never_modify_frozen_forecasts(self):
         issues, forecasts, targets = fixture()
         original = deepcopy(forecasts)
@@ -99,6 +119,17 @@ class IntentEvaluationTests(unittest.TestCase):
                 self.assertAlmostEqual(value, expected, places=5)
         failed = summary["vector_rejoin"][ev.METHODS[0]]["comparisons"]["visible_clearance_minus_filed_intent"]
         self.assertEqual(failed, {"assigned": 1, "paired": 0, "unpaired": 1})
+
+    def test_independent_recalculation_respects_partial_forecast_pairs(self):
+        issues, forecasts, targets = fixture()
+        forecasts["track-filed", ev.METHODS[0], "filed_intent"]["status"] = "unable to forecast"
+        scores, axes, _ = ev.geometry_and_scores(issues, forecasts, targets)
+        summary = ev.analyses(issues, scores, axes)
+        audit = ev.independent_check(issues, targets, forecasts, scores, summary)
+        self.assertLess(audit["max_mean_delta_discrepancy_m"], 1e-5)
+        self.assertLess(audit["max_signed_component_discrepancy_m"], 1e-5)
+        self.assertEqual(audit["worked_example_first_lexical_direct_flow"]["scenario_id"], "track-direct")
+        self.assertEqual(summary["filed"][ev.METHODS[0]]["comparisons"]["visible_clearance_minus_filed_intent"]["unpaired"], 1)
 
     def test_bootstrap_keeps_whole_profiles_and_boundary_counts(self):
         rows = {f"{site}{profile}{wind}{ac}": {"boundary_id": site, "profile_id": profile}

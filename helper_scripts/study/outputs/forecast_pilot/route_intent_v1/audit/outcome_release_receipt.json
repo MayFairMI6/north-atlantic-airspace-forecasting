@@ -1,0 +1,26 @@
+{
+  "flyby_forecast_seal": "forecasts_flyby_v2/freeze_manifest.json",
+  "flyby_forecast_seal_sha256": "d5d7aa43a75f7c702fd39322eec234006c3afddf87df6ad2f6d1c4a241399454",
+  "flyby_predictions_sha256": "7eb8489bb814908ba0df36267caff5bd3c54375660d0e63bc68b0a8f61466432",
+  "issue_evidence_sha256": "75aa1038760947affd7ef801043d39fb34340c0ca137977816bc4887cef80d08",
+  "outcome_manifest": "audit/outcome_manifest.json",
+  "outcome_manifest_sha256": "74be34732134731ebd3a5bfde547740db98a6c636657f99cef82f0f19b3b69e9",
+  "primary_forecast_seal": "forecasts/freeze_manifest.json",
+  "primary_forecast_seal_sha256": "0ff903816b002f28bdca4c5b663cc9dd6433b6e3814324e106cae1c473bb043d",
+  "primary_predictions_sha256": "2260fe781b032aa5ec50cf9b6de847abd68f652d3d29d1e304bda58f978c52e3",
+  "release_attempts": [
+    {
+      "primary_forecast_seal_sha256": "0ff903816b002f28bdca4c5b663cc9dd6433b6e3814324e106cae1c473bb043d",
+      "reason": "A forecast turn-anticipation discrepancy was found in an issue-only geometry check. Target generation was stopped before it wrote any verification assets or outcome manifest.",
+      "status": "interrupted_before_publication",
+      "target_artifacts_published": false
+    },
+    {
+      "flyby_forecast_seal_sha256": "d5d7aa43a75f7c702fd39322eec234006c3afddf87df6ad2f6d1c4a241399454",
+      "primary_forecast_seal_sha256": "0ff903816b002f28bdca4c5b663cc9dd6433b6e3814324e106cae1c473bb043d",
+      "reason": "The original primary forecast and a separate fly-by sensitivity were both sealed before target publication. Both were verified against the same issue evidence.",
+      "status": "published",
+      "target_artifacts_published": true
+    }
+  ]
+}

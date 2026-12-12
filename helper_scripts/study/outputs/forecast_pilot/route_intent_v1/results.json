@@ -1,0 +1,5589 @@
+{
+  "scope": "Offline synthetic aircraft; fixed simulator, design, fitted forecasts and intent rule.",
+  "units": "metres",
+  "sign": "Candidate minus comparator absolute error; negative means improvement.",
+  "axis": "WGS84 azimuth from issue position to next filed fix; project target-to-prediction geodesic by bearing difference. Positive signed components point forward and right.",
+  "estimand": "Mean over assigned aircraft with a valid endpoint and both point forecasts; retain assigned maneuver even if response fails. Missing endpoints have unidentified error.",
+  "bootstrap": {
+    "draws": 4000,
+    "seed": 924,
+    "rng": "NumPy default_rng PCG64",
+    "interval": "2.5 and 97.5 percentiles (linear interpolation)",
+    "unit": "Whole profile, stratified by boundary, holding roster, weather and interventions together."
+  },
+  "availability": {
+    "assigned_aircraft_branches": 576,
+    "available_targets": 576,
+    "missing_targets_by_id": {},
+    "simulator_reported_failures": [],
+    "execution_by_assignment": {
+      "filed": {
+        "assigned_aircraft": 192,
+        "verified_native_action_sequences": 192,
+        "missing_event_records": 0,
+        "failed_observed_sequences": 0,
+        "native_events_recorded": 0
+      },
+      "direct": {
+        "assigned_aircraft": 192,
+        "verified_native_action_sequences": 192,
+        "missing_event_records": 0,
+        "failed_observed_sequences": 0,
+        "native_events_recorded": 192
+      },
+      "vector_rejoin": {
+        "assigned_aircraft": 192,
+        "verified_native_action_sequences": 192,
+        "missing_event_records": 0,
+        "failed_observed_sequences": 0,
+        "native_events_recorded": 384,
+        "rejoin_fix_reached_by_target": 0,
+        "absolute_commanded_change_deg": {
+          "min": 17.552148973202804,
+          "mean": 21.487233150084197,
+          "max": 22.478226771210927
+        },
+        "absolute_achieved_change_at_minute_30_deg": {
+          "min": 17.552148973202804,
+          "mean": 21.487233150084197,
+          "max": 22.478226771210927
+        },
+        "absolute_command_tracking_error_at_minute_30_deg": {
+          "min": 0.0,
+          "mean": 4.440892098500626e-15,
+          "max": 2.842170943040401e-14
+        }
+      }
+    },
+    "issued_forecast_rows": 4608,
+    "forecast_status": {
+      "ok": 4608
+    },
+    "scored_forecast_target_pairs": 4608
+  },
+  "by_flown_assignment": {
+    "filed": {
+      "source_heading_aligned_flow": {
+        "arms": {
+          "track_only": {
+            "assigned": 192,
+            "scored": 192,
+            "unscored": 0,
+            "mean": {
+              "horizontal_m": 11358.238902488789,
+              "along_m": 10872.561843698471,
+              "cross_m": -2152.126854766608,
+              "absolute_along_m": 10872.561843698471,
+              "absolute_cross_m": 2581.0312303618657
+            }
+          },
+          "filed_intent": {
+            "assigned": 192,
+            "scored": 192,
+            "unscored": 0,
+            "mean": {
+              "horizontal_m": 55084.347627720075,
+              "along_m": -44732.961118805084,
+              "cross_m": -6819.857779193083,
+              "absolute_along_m": 44783.306969573205,
+              "absolute_cross_m": 23790.422745339605
+            }
+          },
+          "visible_clearance": {
+            "assigned": 192,
+            "scored": 192,
+            "unscored": 0,
+            "mean": {
+              "horizontal_m": 55084.347627720075,
+              "along_m": -44732.961118805084,
+              "cross_m": -6819.857779193083,
+              "absolute_along_m": 44783.306969573205,
+              "absolute_cross_m": 23790.422745339605
+            }
+          },
+          "withheld_clearance": {
+            "assigned": 192,
+            "scored": 192,
+            "unscored": 0,
+            "mean": {
+              "horizontal_m": 55084.347627720075,
+              "along_m": -44732.961118805084,
+              "cross_m": -6819.857779193083,
+              "absolute_along_m": 44783.306969573205,
+              "absolute_cross_m": 23790.422745339605
+            }
+          }
+        },
+        "comparisons": {
+          "visible_clearance_minus_filed_intent": {
+            "assigned": 192,
+            "paired": 192,
+            "unpaired": 0,
+            "profiles_with_pairs": 24,
+            "valid_bootstrap_draws": 4000,
+            "horizontal_m": {
+              "mean_delta": 0.0,
+              "percentile_95": [
+                0.0,
+                0.0
+              ],
+              "lower": 0,
+              "equal": 192,
+              "higher": 0
+            },
+            "absolute_along_m": {
+              "mean_delta": 0.0,
+              "percentile_95": [
+                0.0,
+                0.0
+              ],
+              "lower": 0,
+              "equal": 192,
+              "higher": 0
+            },
+            "absolute_cross_m": {
+              "mean_delta": 0.0,
+              "percentile_95": [
+                0.0,
+                0.0
+              ],
+              "lower": 0,
+              "equal": 192,
+              "higher": 0
+            }
+          },
+          "filed_intent_minus_track_only": {
+            "assigned": 192,
+            "paired": 192,
+            "unpaired": 0,
+            "profiles_with_pairs": 24,
+            "valid_bootstrap_draws": 4000,
+            "horizontal_m": {
+              "mean_delta": 43726.108725231294,
+              "percentile_95": [
+                39496.97831561173,
+                47937.92985326558
+              ],
+              "lower": 0,
+              "equal": 0,
+              "higher": 192
+            },
+            "absolute_along_m": {
+              "mean_delta": 33910.74512587474,
+              "percentile_95": [
+                29194.53342104318,
+                38631.119617223296
+              ],
+              "lower": 96,
+              "equal": 0,
+              "higher": 96
+            },
+            "absolute_cross_m": {
+              "mean_delta": 21209.391514977742,
+              "percentile_95": [
+                20597.422921549543,
+                21833.20790962655
+              ],
+              "lower": 0,
+              "equal": 0,
+              "higher": 192
+            }
+          },
+          "withheld_clearance_minus_filed_intent": {
+            "assigned": 192,
+            "paired": 192,
+            "unpaired": 0,
+            "profiles_with_pairs": 24,
+            "valid_bootstrap_draws": 4000,
+            "horizontal_m": {
+              "mean_delta": 0.0,
+              "percentile_95": [
+                0.0,
+                0.0
+              ],
+              "lower": 0,
+              "equal": 192,
+              "higher": 0
+            },
+            "absolute_along_m": {
+              "mean_delta": 0.0,
+              "percentile_95": [
+                0.0,
+                0.0
+              ],
+              "lower": 0,
+              "equal": 192,
+              "higher": 0
+            },
+            "absolute_cross_m": {
+              "mean_delta": 0.0,
+              "percentile_95": [
+                0.0,
+                0.0
+              ],
+              "lower": 0,
+              "equal": 192,
+              "higher": 0
+            }
+          },
+          "visible_clearance_minus_track_only": {
+            "assigned": 192,
+            "paired": 192,
+            "unpaired": 0,
+            "profiles_with_pairs": 24,
+            "valid_bootstrap_draws": 4000,
+            "horizontal_m": {
+              "mean_delta": 43726.108725231294,
+              "percentile_95": [
+                39496.97831561173,
+                47937.92985326558
+              ],
+              "lower": 0,
+              "equal": 0,
+              "higher": 192
+            },
+            "absolute_along_m": {
+              "mean_delta": 33910.74512587474,
+              "percentile_95": [
+                29194.53342104318,
+                38631.119617223296
+              ],
+              "lower": 96,
+              "equal": 0,
+              "higher": 96
+            },
+            "absolute_cross_m": {
+              "mean_delta": 21209.391514977742,
+              "percentile_95": [
+                20597.422921549543,
+                21833.20790962655
+              ],
+              "lower": 0,
+              "equal": 0,
+              "higher": 192
+            }
+          }
+        },
+        "visible_minus_filed_by_stratum": {
+          "boundary:gander_shanwick": {
+            "assigned": 96,
+            "paired": 96,
+            "unpaired": 0,
+            "profiles_with_pairs": 12,
+            "valid_bootstrap_draws": 4000,
+            "horizontal_m": {
+              "mean_delta": 0.0,
+              "percentile_95": [
+                0.0,
+                0.0
+              ],
+              "lower": 0,
+              "equal": 96,
+              "higher": 0
+            },
+            "absolute_along_m": {
+              "mean_delta": 0.0,
+              "percentile_95": [
+                0.0,
+                0.0
+              ],
+              "lower": 0,
+              "equal": 96,
+              "higher": 0
+            },
+            "absolute_cross_m": {
+              "mean_delta": 0.0,
+              "percentile_95": [
+                0.0,
+                0.0
+              ],
+              "lower": 0,
+              "equal": 96,
+              "higher": 0
+            }
+          },
+          "boundary:new_york_santa_maria": {
+            "assigned": 96,
+            "paired": 96,
+            "unpaired": 0,
+            "profiles_with_pairs": 12,
+            "valid_bootstrap_draws": 4000,
+            "horizontal_m": {
+              "mean_delta": 0.0,
+              "percentile_95": [
+                0.0,
+                0.0
+              ],
+              "lower": 0,
+              "equal": 96,
+              "higher": 0
+            },
+            "absolute_along_m": {
+              "mean_delta": 0.0,
+              "percentile_95": [
+                0.0,
+                0.0
+              ],
+              "lower": 0,
+              "equal": 96,
+              "higher": 0
+            },
+            "absolute_cross_m": {
+              "mean_delta": 0.0,
+              "percentile_95": [
+                0.0,
+                0.0
+              ],
+              "lower": 0,
+              "equal": 96,
+              "higher": 0
+            }
+          },
+          "filed_bearing:east": {
+            "assigned": 96,
+            "paired": 96,
+            "unpaired": 0,
+            "profiles_with_pairs": 24,
+            "valid_bootstrap_draws": 4000,
+            "horizontal_m": {
+              "mean_delta": 0.0,
+              "percentile_95": [
+                0.0,
+                0.0
+              ],
+              "lower": 0,
+              "equal": 96,
+              "higher": 0
+            },
+            "absolute_along_m": {
+              "mean_delta": 0.0,
+              "percentile_95": [
+                0.0,
+                0.0
+              ],
+              "lower": 0,
+              "equal": 96,
+              "higher": 0
+            },
+            "absolute_cross_m": {
+              "mean_delta": 0.0,
+              "percentile_95": [
+                0.0,
+                0.0
+              ],
+              "lower": 0,
+              "equal": 96,
+              "higher": 0
+            }
+          },
+          "filed_bearing:west": {
+            "assigned": 96,
+            "paired": 96,
+            "unpaired": 0,
+            "profiles_with_pairs": 24,
+            "valid_bootstrap_draws": 4000,
+            "horizontal_m": {
+              "mean_delta": 0.0,
+              "percentile_95": [
+                0.0,
+                0.0
+              ],
+              "lower": 0,
+              "equal": 96,
+              "higher": 0
+            },
+            "absolute_along_m": {
+              "mean_delta": 0.0,
+              "percentile_95": [
+                0.0,
+                0.0
+              ],
+              "lower": 0,
+              "equal": 96,
+              "higher": 0
+            },
+            "absolute_cross_m": {
+              "mean_delta": 0.0,
+              "percentile_95": [
+                0.0,
+                0.0
+              ],
+              "lower": 0,
+              "equal": 96,
+              "higher": 0
+            }
+          },
+          "weather:gusts": {
+            "assigned": 96,
+            "paired": 96,
+            "unpaired": 0,
+            "profiles_with_pairs": 24,
+            "valid_bootstrap_draws": 4000,
+            "horizontal_m": {
+              "mean_delta": 0.0,
+              "percentile_95": [
+                0.0,
+                0.0
+              ],
+              "lower": 0,
+              "equal": 96,
+              "higher": 0
+            },
+            "absolute_along_m": {
+              "mean_delta": 0.0,
+              "percentile_95": [
+                0.0,
+                0.0
+              ],
+              "lower": 0,
+              "equal": 96,
+              "higher": 0
+            },
+            "absolute_cross_m": {
+              "mean_delta": 0.0,
+              "percentile_95": [
+                0.0,
+                0.0
+              ],
+              "lower": 0,
+              "equal": 96,
+              "higher": 0
+            }
+          },
+          "weather:steady": {
+            "assigned": 96,
+            "paired": 96,
+            "unpaired": 0,
+            "profiles_with_pairs": 24,
+            "valid_bootstrap_draws": 4000,
+            "horizontal_m": {
+              "mean_delta": 0.0,
+              "percentile_95": [
+                0.0,
+                0.0
+              ],
+              "lower": 0,
+              "equal": 96,
+              "higher": 0
+            },
+            "absolute_along_m": {
+              "mean_delta": 0.0,
+              "percentile_95": [
+                0.0,
+                0.0
+              ],
+              "lower": 0,
+              "equal": 96,
+              "higher": 0
+            },
+            "absolute_cross_m": {
+              "mean_delta": 0.0,
+              "percentile_95": [
+                0.0,
+                0.0
+              ],
+              "lower": 0,
+              "equal": 96,
+              "higher": 0
+            }
+          }
+        }
+      },
+      "two_report_constant_velocity": {
+        "arms": {
+          "track_only": {
+            "assigned": 192,
+            "scored": 192,
+            "unscored": 0,
+            "mean": {
+              "horizontal_m": 13076.61771873255,
+              "along_m": 12889.593817282692,
+              "cross_m": -352.021860027258,
+              "absolute_along_m": 12889.593817282692,
+              "absolute_cross_m": 2086.8928716049113
+            }
+          },
+          "filed_intent": {
+            "assigned": 192,
+            "scored": 192,
+            "unscored": 0,
+            "mean": {
+              "horizontal_m": 54444.64708590964,
+              "along_m": -42738.65152021722,
+              "cross_m": -5005.270260105025,
+              "absolute_along_m": 43578.47092736308,
+              "absolute_cross_m": 23427.802485102595
+            }
+          },
+          "visible_clearance": {
+            "assigned": 192,
+            "scored": 192,
+            "unscored": 0,
+            "mean": {
+              "horizontal_m": 54444.64708590964,
+              "along_m": -42738.65152021722,
+              "cross_m": -5005.270260105025,
+              "absolute_along_m": 43578.47092736308,
+              "absolute_cross_m": 23427.802485102595
+            }
+          },
+          "withheld_clearance": {
+            "assigned": 192,
+            "scored": 192,
+            "unscored": 0,
+            "mean": {
+              "horizontal_m": 54444.64708590964,
+              "along_m": -42738.65152021722,
+              "cross_m": -5005.270260105025,
+              "absolute_along_m": 43578.47092736308,
+              "absolute_cross_m": 23427.802485102595
+            }
+          }
+        },
+        "comparisons": {
+          "visible_clearance_minus_filed_intent": {
+            "assigned": 192,
+            "paired": 192,
+            "unpaired": 0,
+            "profiles_with_pairs": 24,
+            "valid_bootstrap_draws": 4000,
+            "horizontal_m": {
+              "mean_delta": 0.0,
+              "percentile_95": [
+                0.0,
+                0.0
+              ],
+              "lower": 0,
+              "equal": 192,
+              "higher": 0
+            },
+            "absolute_along_m": {
+              "mean_delta": 0.0,
+              "percentile_95": [
+                0.0,
+                0.0
+              ],
+              "lower": 0,
+              "equal": 192,
+              "higher": 0
+            },
+            "absolute_cross_m": {
+              "mean_delta": 0.0,
+              "percentile_95": [
+                0.0,
+                0.0
+              ],
+              "lower": 0,
+              "equal": 192,
+              "higher": 0
+            }
+          },
+          "filed_intent_minus_track_only": {
+            "assigned": 192,
+            "paired": 192,
+            "unpaired": 0,
+            "profiles_with_pairs": 24,
+            "valid_bootstrap_draws": 4000,
+            "horizontal_m": {
+              "mean_delta": 41368.02936717708,
+              "percentile_95": [
+                37339.10422853084,
+                45413.85440570872
+              ],
+              "lower": 0,
+              "equal": 0,
+              "higher": 192
+            },
+            "absolute_along_m": {
+              "mean_delta": 30688.877110080386,
+              "percentile_95": [
+                26033.180259557583,
+                35267.96380925725
+              ],
+              "lower": 96,
+              "equal": 0,
+              "higher": 96
+            },
+            "absolute_cross_m": {
+              "mean_delta": 21340.909613497683,
+              "percentile_95": [
+                20731.295380687283,
+                21962.632158984892
+              ],
+              "lower": 0,
+              "equal": 0,
+              "higher": 192
+            }
+          },
+          "withheld_clearance_minus_filed_intent": {
+            "assigned": 192,
+            "paired": 192,
+            "unpaired": 0,
+            "profiles_with_pairs": 24,
+            "valid_bootstrap_draws": 4000,
+            "horizontal_m": {
+              "mean_delta": 0.0,
+              "percentile_95": [
+                0.0,
+                0.0
+              ],
+              "lower": 0,
+              "equal": 192,
+              "higher": 0
+            },
+            "absolute_along_m": {
+              "mean_delta": 0.0,
+              "percentile_95": [
+                0.0,
+                0.0
+              ],
+              "lower": 0,
+              "equal": 192,
+              "higher": 0
+            },
+            "absolute_cross_m": {
+              "mean_delta": 0.0,
+              "percentile_95": [
+                0.0,
+                0.0
+              ],
+              "lower": 0,
+              "equal": 192,
+              "higher": 0
+            }
+          },
+          "visible_clearance_minus_track_only": {
+            "assigned": 192,
+            "paired": 192,
+            "unpaired": 0,
+            "profiles_with_pairs": 24,
+            "valid_bootstrap_draws": 4000,
+            "horizontal_m": {
+              "mean_delta": 41368.02936717708,
+              "percentile_95": [
+                37339.10422853084,
+                45413.85440570872
+              ],
+              "lower": 0,
+              "equal": 0,
+              "higher": 192
+            },
+            "absolute_along_m": {
+              "mean_delta": 30688.877110080386,
+              "percentile_95": [
+                26033.180259557583,
+                35267.96380925725
+              ],
+              "lower": 96,
+              "equal": 0,
+              "higher": 96
+            },
+            "absolute_cross_m": {
+              "mean_delta": 21340.909613497683,
+              "percentile_95": [
+                20731.295380687283,
+                21962.632158984892
+              ],
+              "lower": 0,
+              "equal": 0,
+              "higher": 192
+            }
+          }
+        },
+        "visible_minus_filed_by_stratum": {
+          "boundary:gander_shanwick": {
+            "assigned": 96,
+            "paired": 96,
+            "unpaired": 0,
+            "profiles_with_pairs": 12,
+            "valid_bootstrap_draws": 4000,
+            "horizontal_m": {
+              "mean_delta": 0.0,
+              "percentile_95": [
+                0.0,
+                0.0
+              ],
+              "lower": 0,
+              "equal": 96,
+              "higher": 0
+            },
+            "absolute_along_m": {
+              "mean_delta": 0.0,
+              "percentile_95": [
+                0.0,
+                0.0
+              ],
+              "lower": 0,
+              "equal": 96,
+              "higher": 0
+            },
+            "absolute_cross_m": {
+              "mean_delta": 0.0,
+              "percentile_95": [
+                0.0,
+                0.0
+              ],
+              "lower": 0,
+              "equal": 96,
+              "higher": 0
+            }
+          },
+          "boundary:new_york_santa_maria": {
+            "assigned": 96,
+            "paired": 96,
+            "unpaired": 0,
+            "profiles_with_pairs": 12,
+            "valid_bootstrap_draws": 4000,
+            "horizontal_m": {
+              "mean_delta": 0.0,
+              "percentile_95": [
+                0.0,
+                0.0
+              ],
+              "lower": 0,
+              "equal": 96,
+              "higher": 0
+            },
+            "absolute_along_m": {
+              "mean_delta": 0.0,
+              "percentile_95": [
+                0.0,
+                0.0
+              ],
+              "lower": 0,
+              "equal": 96,
+              "higher": 0
+            },
+            "absolute_cross_m": {
+              "mean_delta": 0.0,
+              "percentile_95": [
+                0.0,
+                0.0
+              ],
+              "lower": 0,
+              "equal": 96,
+              "higher": 0
+            }
+          },
+          "filed_bearing:east": {
+            "assigned": 96,
+            "paired": 96,
+            "unpaired": 0,
+            "profiles_with_pairs": 24,
+            "valid_bootstrap_draws": 4000,
+            "horizontal_m": {
+              "mean_delta": 0.0,
+              "percentile_95": [
+                0.0,
+                0.0
+              ],
+              "lower": 0,
+              "equal": 96,
+              "higher": 0
+            },
+            "absolute_along_m": {
+              "mean_delta": 0.0,
+              "percentile_95": [
+                0.0,
+                0.0
+              ],
+              "lower": 0,
+              "equal": 96,
+              "higher": 0
+            },
+            "absolute_cross_m": {
+              "mean_delta": 0.0,
+              "percentile_95": [
+                0.0,
+                0.0
+              ],
+              "lower": 0,
+              "equal": 96,
+              "higher": 0
+            }
+          },
+          "filed_bearing:west": {
+            "assigned": 96,
+            "paired": 96,
+            "unpaired": 0,
+            "profiles_with_pairs": 24,
+            "valid_bootstrap_draws": 4000,
+            "horizontal_m": {
+              "mean_delta": 0.0,
+              "percentile_95": [
+                0.0,
+                0.0
+              ],
+              "lower": 0,
+              "equal": 96,
+              "higher": 0
+            },
+            "absolute_along_m": {
+              "mean_delta": 0.0,
+              "percentile_95": [
+                0.0,
+                0.0
+              ],
+              "lower": 0,
+              "equal": 96,
+              "higher": 0
+            },
+            "absolute_cross_m": {
+              "mean_delta": 0.0,
+              "percentile_95": [
+                0.0,
+                0.0
+              ],
+              "lower": 0,
+              "equal": 96,
+              "higher": 0
+            }
+          },
+          "weather:gusts": {
+            "assigned": 96,
+            "paired": 96,
+            "unpaired": 0,
+            "profiles_with_pairs": 24,
+            "valid_bootstrap_draws": 4000,
+            "horizontal_m": {
+              "mean_delta": 0.0,
+              "percentile_95": [
+                0.0,
+                0.0
+              ],
+              "lower": 0,
+              "equal": 96,
+              "higher": 0
+            },
+            "absolute_along_m": {
+              "mean_delta": 0.0,
+              "percentile_95": [
+                0.0,
+                0.0
+              ],
+              "lower": 0,
+              "equal": 96,
+              "higher": 0
+            },
+            "absolute_cross_m": {
+              "mean_delta": 0.0,
+              "percentile_95": [
+                0.0,
+                0.0
+              ],
+              "lower": 0,
+              "equal": 96,
+              "higher": 0
+            }
+          },
+          "weather:steady": {
+            "assigned": 96,
+            "paired": 96,
+            "unpaired": 0,
+            "profiles_with_pairs": 24,
+            "valid_bootstrap_draws": 4000,
+            "horizontal_m": {
+              "mean_delta": 0.0,
+              "percentile_95": [
+                0.0,
+                0.0
+              ],
+              "lower": 0,
+              "equal": 96,
+              "higher": 0
+            },
+            "absolute_along_m": {
+              "mean_delta": 0.0,
+              "percentile_95": [
+                0.0,
+                0.0
+              ],
+              "lower": 0,
+              "equal": 96,
+              "higher": 0
+            },
+            "absolute_cross_m": {
+              "mean_delta": 0.0,
+              "percentile_95": [
+                0.0,
+                0.0
+              ],
+              "lower": 0,
+              "equal": 96,
+              "higher": 0
+            }
+          }
+        }
+      }
+    },
+    "direct": {
+      "source_heading_aligned_flow": {
+        "arms": {
+          "track_only": {
+            "assigned": 192,
+            "scored": 192,
+            "unscored": 0,
+            "mean": {
+              "horizontal_m": 3734.6778461073095,
+              "along_m": -2092.3302638493847,
+              "cross_m": -2162.2336829106557,
+              "absolute_along_m": 2092.3302638493847,
+              "absolute_cross_m": 2730.010906342468
+            }
+          },
+          "filed_intent": {
+            "assigned": 192,
+            "scored": 192,
+            "unscored": 0,
+            "mean": {
+              "horizontal_m": 64083.398738798765,
+              "along_m": -57653.13956463381,
+              "cross_m": -6920.509189347478,
+              "absolute_along_m": 57653.13956463381,
+              "absolute_cross_m": 24139.26130126878
+            }
+          },
+          "visible_clearance": {
+            "assigned": 192,
+            "scored": 192,
+            "unscored": 0,
+            "mean": {
+              "horizontal_m": 2987.503331465076,
+              "along_m": -2117.7054328228774,
+              "cross_m": -1924.2964746753748,
+              "absolute_along_m": 2117.7054328228774,
+              "absolute_cross_m": 1924.2964746753748
+            }
+          },
+          "withheld_clearance": {
+            "assigned": 192,
+            "scored": 192,
+            "unscored": 0,
+            "mean": {
+              "horizontal_m": 64083.398738798765,
+              "along_m": -57653.13956463381,
+              "cross_m": -6920.509189347478,
+              "absolute_along_m": 57653.13956463381,
+              "absolute_cross_m": 24139.26130126878
+            }
+          }
+        },
+        "comparisons": {
+          "visible_clearance_minus_filed_intent": {
+            "assigned": 192,
+            "paired": 192,
+            "unpaired": 0,
+            "profiles_with_pairs": 24,
+            "valid_bootstrap_draws": 4000,
+            "horizontal_m": {
+              "mean_delta": -61095.895407333686,
+              "percentile_95": [
+                -65481.59295624979,
+                -56679.04087362405
+              ],
+              "lower": 192,
+              "equal": 0,
+              "higher": 0
+            },
+            "absolute_along_m": {
+              "mean_delta": -55535.43413181094,
+              "percentile_95": [
+                -60262.99709627859,
+                -50783.901784122565
+              ],
+              "lower": 192,
+              "equal": 0,
+              "higher": 0
+            },
+            "absolute_cross_m": {
+              "mean_delta": -22214.964826593405,
+              "percentile_95": [
+                -22945.401116595396,
+                -21505.043635972575
+              ],
+              "lower": 192,
+              "equal": 0,
+              "higher": 0
+            }
+          },
+          "filed_intent_minus_track_only": {
+            "assigned": 192,
+            "paired": 192,
+            "unpaired": 0,
+            "profiles_with_pairs": 24,
+            "valid_bootstrap_draws": 4000,
+            "horizontal_m": {
+              "mean_delta": 60348.72089269146,
+              "percentile_95": [
+                56013.499922582196,
+                64650.00382772327
+              ],
+              "lower": 0,
+              "equal": 0,
+              "higher": 192
+            },
+            "absolute_along_m": {
+              "mean_delta": 55560.80930078443,
+              "percentile_95": [
+                50808.92618311264,
+                60288.953309399825
+              ],
+              "lower": 0,
+              "equal": 0,
+              "higher": 192
+            },
+            "absolute_cross_m": {
+              "mean_delta": 21409.250394926312,
+              "percentile_95": [
+                20785.482709040567,
+                22047.702029063763
+              ],
+              "lower": 0,
+              "equal": 0,
+              "higher": 192
+            }
+          },
+          "withheld_clearance_minus_filed_intent": {
+            "assigned": 192,
+            "paired": 192,
+            "unpaired": 0,
+            "profiles_with_pairs": 24,
+            "valid_bootstrap_draws": 4000,
+            "horizontal_m": {
+              "mean_delta": 0.0,
+              "percentile_95": [
+                0.0,
+                0.0
+              ],
+              "lower": 0,
+              "equal": 192,
+              "higher": 0
+            },
+            "absolute_along_m": {
+              "mean_delta": 0.0,
+              "percentile_95": [
+                0.0,
+                0.0
+              ],
+              "lower": 0,
+              "equal": 192,
+              "higher": 0
+            },
+            "absolute_cross_m": {
+              "mean_delta": 0.0,
+              "percentile_95": [
+                0.0,
+                0.0
+              ],
+              "lower": 0,
+              "equal": 192,
+              "higher": 0
+            }
+          },
+          "visible_clearance_minus_track_only": {
+            "assigned": 192,
+            "paired": 192,
+            "unpaired": 0,
+            "profiles_with_pairs": 24,
+            "valid_bootstrap_draws": 4000,
+            "horizontal_m": {
+              "mean_delta": -747.1745146422332,
+              "percentile_95": [
+                -839.1547440344139,
+                -657.8589785289176
+              ],
+              "lower": 144,
+              "equal": 0,
+              "higher": 48
+            },
+            "absolute_along_m": {
+              "mean_delta": 25.375168973492876,
+              "percentile_95": [
+                24.61031612841543,
+                26.264033398752527
+              ],
+              "lower": 0,
+              "equal": 0,
+              "higher": 192
+            },
+            "absolute_cross_m": {
+              "mean_delta": -805.7144316670932,
+              "percentile_95": [
+                -915.924190112953,
+                -693.533213820831
+              ],
+              "lower": 144,
+              "equal": 0,
+              "higher": 48
+            }
+          }
+        },
+        "visible_minus_filed_by_stratum": {
+          "boundary:gander_shanwick": {
+            "assigned": 96,
+            "paired": 96,
+            "unpaired": 0,
+            "profiles_with_pairs": 12,
+            "valid_bootstrap_draws": 4000,
+            "horizontal_m": {
+              "mean_delta": -61111.63169170598,
+              "percentile_95": [
+                -67936.66606013442,
+                -54513.66873269009
+              ],
+              "lower": 96,
+              "equal": 0,
+              "higher": 0
+            },
+            "absolute_along_m": {
+              "mean_delta": -55334.175731257244,
+              "percentile_95": [
+                -62615.70040216918,
+                -48136.95637904483
+              ],
+              "lower": 96,
+              "equal": 0,
+              "higher": 0
+            },
+            "absolute_cross_m": {
+              "mean_delta": -22877.75434123294,
+              "percentile_95": [
+                -23937.2736695174,
+                -21887.859211851122
+              ],
+              "lower": 96,
+              "equal": 0,
+              "higher": 0
+            }
+          },
+          "boundary:new_york_santa_maria": {
+            "assigned": 96,
+            "paired": 96,
+            "unpaired": 0,
+            "profiles_with_pairs": 12,
+            "valid_bootstrap_draws": 4000,
+            "horizontal_m": {
+              "mean_delta": -61080.1591229614,
+              "percentile_95": [
+                -67974.379268031,
+                -54254.848638326075
+              ],
+              "lower": 96,
+              "equal": 0,
+              "higher": 0
+            },
+            "absolute_along_m": {
+              "mean_delta": -55736.69253236463,
+              "percentile_95": [
+                -63078.79297396243,
+                -48374.3968956508
+              ],
+              "lower": 96,
+              "equal": 0,
+              "higher": 0
+            },
+            "absolute_cross_m": {
+              "mean_delta": -21552.175311953866,
+              "percentile_95": [
+                -22569.780736502595,
+                -20547.171523564473
+              ],
+              "lower": 96,
+              "equal": 0,
+              "higher": 0
+            }
+          },
+          "filed_bearing:east": {
+            "assigned": 96,
+            "paired": 96,
+            "unpaired": 0,
+            "profiles_with_pairs": 24,
+            "valid_bootstrap_draws": 4000,
+            "horizontal_m": {
+              "mean_delta": -101728.60935425824,
+              "percentile_95": [
+                -101984.90672412941,
+                -101450.14505794771
+              ],
+              "lower": 96,
+              "equal": 0,
+              "higher": 0
+            },
+            "absolute_along_m": {
+              "mean_delta": -98621.43063332634,
+              "percentile_95": [
+                -98895.88084162088,
+                -98319.42506505478
+              ],
+              "lower": 96,
+              "equal": 0,
+              "higher": 0
+            },
+            "absolute_cross_m": {
+              "mean_delta": -28000.46902039107,
+              "percentile_95": [
+                -28179.515451916548,
+                -27823.433160327775
+              ],
+              "lower": 96,
+              "equal": 0,
+              "higher": 0
+            }
+          },
+          "filed_bearing:west": {
+            "assigned": 96,
+            "paired": 96,
+            "unpaired": 0,
+            "profiles_with_pairs": 24,
+            "valid_bootstrap_draws": 4000,
+            "horizontal_m": {
+              "mean_delta": -20463.181460409138,
+              "percentile_95": [
+                -20747.21277366039,
+                -20170.660397520933
+              ],
+              "lower": 96,
+              "equal": 0,
+              "higher": 0
+            },
+            "absolute_along_m": {
+              "mean_delta": -12449.437630295555,
+              "percentile_95": [
+                -13109.18152992384,
+                -11836.446104164941
+              ],
+              "lower": 96,
+              "equal": 0,
+              "higher": 0
+            },
+            "absolute_cross_m": {
+              "mean_delta": -16429.460632795744,
+              "percentile_95": [
+                -17312.66931089272,
+                -15491.389448512675
+              ],
+              "lower": 96,
+              "equal": 0,
+              "higher": 0
+            }
+          },
+          "weather:gusts": {
+            "assigned": 96,
+            "paired": 96,
+            "unpaired": 0,
+            "profiles_with_pairs": 24,
+            "valid_bootstrap_draws": 4000,
+            "horizontal_m": {
+              "mean_delta": -61124.935495147445,
+              "percentile_95": [
+                -65516.449534645864,
+                -56699.815003629075
+              ],
+              "lower": 96,
+              "equal": 0,
+              "higher": 0
+            },
+            "absolute_along_m": {
+              "mean_delta": -55458.972044891074,
+              "percentile_95": [
+                -60196.05227270882,
+                -50711.39211081248
+              ],
+              "lower": 96,
+              "equal": 0,
+              "higher": 0
+            },
+            "absolute_cross_m": {
+              "mean_delta": -22310.55154542488,
+              "percentile_95": [
+                -23021.681570745604,
+                -21607.209465075528
+              ],
+              "lower": 96,
+              "equal": 0,
+              "higher": 0
+            }
+          },
+          "weather:steady": {
+            "assigned": 96,
+            "paired": 96,
+            "unpaired": 0,
+            "profiles_with_pairs": 24,
+            "valid_bootstrap_draws": 4000,
+            "horizontal_m": {
+              "mean_delta": -61066.855319519935,
+              "percentile_95": [
+                -65457.180866466966,
+                -56654.75064502887
+              ],
+              "lower": 96,
+              "equal": 0,
+              "higher": 0
+            },
+            "absolute_along_m": {
+              "mean_delta": -55611.896218730806,
+              "percentile_95": [
+                -60337.38858234474,
+                -50865.201414172334
+              ],
+              "lower": 96,
+              "equal": 0,
+              "higher": 0
+            },
+            "absolute_cross_m": {
+              "mean_delta": -22119.37810776193,
+              "percentile_95": [
+                -22862.228825114646,
+                -21396.82613048528
+              ],
+              "lower": 96,
+              "equal": 0,
+              "higher": 0
+            }
+          }
+        }
+      },
+      "two_report_constant_velocity": {
+        "arms": {
+          "track_only": {
+            "assigned": 192,
+            "scored": 192,
+            "unscored": 0,
+            "mean": {
+              "horizontal_m": 2324.5796269774232,
+              "along_m": -76.08890546780927,
+              "cross_m": -361.987581782053,
+              "absolute_along_m": 140.9719225786654,
+              "absolute_cross_m": 2315.1094660405092
+            }
+          },
+          "filed_intent": {
+            "assigned": 192,
+            "scored": 192,
+            "unscored": 0,
+            "mean": {
+              "horizontal_m": 62781.9034030326,
+              "along_m": -55659.665469080006,
+              "cross_m": -5105.814638644546,
+              "absolute_along_m": 55659.665469080006,
+              "absolute_cross_m": 23772.468913318193
+            }
+          },
+          "visible_clearance": {
+            "assigned": 192,
+            "scored": 192,
+            "unscored": 0,
+            "mean": {
+              "horizontal_m": 815.1641121143817,
+              "along_m": -100.92611996496197,
+              "cross_m": -124.05219433589798,
+              "absolute_along_m": 158.47646815449795,
+              "absolute_cross_m": 786.5488978098073
+            }
+          },
+          "withheld_clearance": {
+            "assigned": 192,
+            "scored": 192,
+            "unscored": 0,
+            "mean": {
+              "horizontal_m": 62781.9034030326,
+              "along_m": -55659.665469080006,
+              "cross_m": -5105.814638644546,
+              "absolute_along_m": 55659.665469080006,
+              "absolute_cross_m": 23772.468913318193
+            }
+          }
+        },
+        "comparisons": {
+          "visible_clearance_minus_filed_intent": {
+            "assigned": 192,
+            "paired": 192,
+            "unpaired": 0,
+            "profiles_with_pairs": 24,
+            "valid_bootstrap_draws": 4000,
+            "horizontal_m": {
+              "mean_delta": -61966.739290918216,
+              "percentile_95": [
+                -66304.99609384954,
+                -57595.25386982476
+              ],
+              "lower": 192,
+              "equal": 0,
+              "higher": 0
+            },
+            "absolute_along_m": {
+              "mean_delta": -55501.18900092551,
+              "percentile_95": [
+                -60242.62673122037,
+                -50744.84232537295
+              ],
+              "lower": 192,
+              "equal": 0,
+              "higher": 0
+            },
+            "absolute_cross_m": {
+              "mean_delta": -22985.920015508385,
+              "percentile_95": [
+                -23640.379815485896,
+                -22345.346600953664
+              ],
+              "lower": 192,
+              "equal": 0,
+              "higher": 0
+            }
+          },
+          "filed_intent_minus_track_only": {
+            "assigned": 192,
+            "paired": 192,
+            "unpaired": 0,
+            "profiles_with_pairs": 24,
+            "valid_bootstrap_draws": 4000,
+            "horizontal_m": {
+              "mean_delta": 60457.323776055164,
+              "percentile_95": [
+                56112.47600676595,
+                64766.71334682707
+              ],
+              "lower": 0,
+              "equal": 0,
+              "higher": 192
+            },
+            "absolute_along_m": {
+              "mean_delta": 55518.69354650134,
+              "percentile_95": [
+                50763.99631520656,
+                60261.333328359666
+              ],
+              "lower": 0,
+              "equal": 0,
+              "higher": 192
+            },
+            "absolute_cross_m": {
+              "mean_delta": 21457.359447277686,
+              "percentile_95": [
+                20841.970266062646,
+                22085.068853635115
+              ],
+              "lower": 0,
+              "equal": 0,
+              "higher": 192
+            }
+          },
+          "withheld_clearance_minus_filed_intent": {
+            "assigned": 192,
+            "paired": 192,
+            "unpaired": 0,
+            "profiles_with_pairs": 24,
+            "valid_bootstrap_draws": 4000,
+            "horizontal_m": {
+              "mean_delta": 0.0,
+              "percentile_95": [
+                0.0,
+                0.0
+              ],
+              "lower": 0,
+              "equal": 192,
+              "higher": 0
+            },
+            "absolute_along_m": {
+              "mean_delta": 0.0,
+              "percentile_95": [
+                0.0,
+                0.0
+              ],
+              "lower": 0,
+              "equal": 192,
+              "higher": 0
+            },
+            "absolute_cross_m": {
+              "mean_delta": 0.0,
+              "percentile_95": [
+                0.0,
+                0.0
+              ],
+              "lower": 0,
+              "equal": 192,
+              "higher": 0
+            }
+          },
+          "visible_clearance_minus_track_only": {
+            "assigned": 192,
+            "paired": 192,
+            "unpaired": 0,
+            "profiles_with_pairs": 24,
+            "valid_bootstrap_draws": 4000,
+            "horizontal_m": {
+              "mean_delta": -1509.4155148630414,
+              "percentile_95": [
+                -1541.880122720301,
+                -1480.6439739258778
+              ],
+              "lower": 192,
+              "equal": 0,
+              "higher": 0
+            },
+            "absolute_along_m": {
+              "mean_delta": 17.504545575832548,
+              "percentile_95": [
+                15.232115695767076,
+                19.680521771504242
+              ],
+              "lower": 31,
+              "equal": 0,
+              "higher": 161
+            },
+            "absolute_cross_m": {
+              "mean_delta": -1528.560568230702,
+              "percentile_95": [
+                -1561.3276021184033,
+                -1499.8125067484343
+              ],
+              "lower": 192,
+              "equal": 0,
+              "higher": 0
+            }
+          }
+        },
+        "visible_minus_filed_by_stratum": {
+          "boundary:gander_shanwick": {
+            "assigned": 96,
+            "paired": 96,
+            "unpaired": 0,
+            "profiles_with_pairs": 12,
+            "valid_bootstrap_draws": 4000,
+            "horizontal_m": {
+              "mean_delta": -61862.66101384803,
+              "percentile_95": [
+                -68587.68712054526,
+                -55384.31909759622
+              ],
+              "lower": 96,
+              "equal": 0,
+              "higher": 0
+            },
+            "absolute_along_m": {
+              "mean_delta": -55329.63542353539,
+              "percentile_95": [
+                -62600.13694141886,
+                -48129.08055762285
+              ],
+              "lower": 96,
+              "equal": 0,
+              "higher": 0
+            },
+            "absolute_cross_m": {
+              "mean_delta": -23384.448736264258,
+              "percentile_95": [
+                -24368.857679704124,
+                -22452.018169546343
+              ],
+              "lower": 96,
+              "equal": 0,
+              "higher": 0
+            }
+          },
+          "boundary:new_york_santa_maria": {
+            "assigned": 96,
+            "paired": 96,
+            "unpaired": 0,
+            "profiles_with_pairs": 12,
+            "valid_bootstrap_draws": 4000,
+            "horizontal_m": {
+              "mean_delta": -62070.81756798839,
+              "percentile_95": [
+                -68823.78811591005,
+                -55385.57067620579
+              ],
+              "lower": 96,
+              "equal": 0,
+              "higher": 0
+            },
+            "absolute_along_m": {
+              "mean_delta": -55672.74257831563,
+              "percentile_95": [
+                -63011.1363276382,
+                -48321.17787889855
+              ],
+              "lower": 96,
+              "equal": 0,
+              "higher": 0
+            },
+            "absolute_cross_m": {
+              "mean_delta": -22587.39129475251,
+              "percentile_95": [
+                -23466.396389191577,
+                -21710.252378432386
+              ],
+              "lower": 96,
+              "equal": 0,
+              "higher": 0
+            }
+          },
+          "filed_bearing:east": {
+            "assigned": 96,
+            "paired": 96,
+            "unpaired": 0,
+            "profiles_with_pairs": 24,
+            "valid_bootstrap_draws": 4000,
+            "horizontal_m": {
+              "mean_delta": -101983.75003911072,
+              "percentile_95": [
+                -102233.49937271047,
+                -101715.7805960023
+              ],
+              "lower": 96,
+              "equal": 0,
+              "higher": 0
+            },
+            "absolute_along_m": {
+              "mean_delta": -98606.0394810813,
+              "percentile_95": [
+                -98879.59006830011,
+                -98314.10996472139
+              ],
+              "lower": 96,
+              "equal": 0,
+              "higher": 0
+            },
+            "absolute_cross_m": {
+              "mean_delta": -27967.68245981703,
+              "percentile_95": [
+                -28146.192478752157,
+                -27790.552607580135
+              ],
+              "lower": 96,
+              "equal": 0,
+              "higher": 0
+            }
+          },
+          "filed_bearing:west": {
+            "assigned": 96,
+            "paired": 96,
+            "unpaired": 0,
+            "profiles_with_pairs": 24,
+            "valid_bootstrap_draws": 4000,
+            "horizontal_m": {
+              "mean_delta": -21949.728542725705,
+              "percentile_95": [
+                -22331.02442346207,
+                -21555.43125659746
+              ],
+              "lower": 96,
+              "equal": 0,
+              "higher": 0
+            },
+            "absolute_along_m": {
+              "mean_delta": -12396.338520769721,
+              "percentile_95": [
+                -13068.86252311614,
+                -11771.67897339816
+              ],
+              "lower": 96,
+              "equal": 0,
+              "higher": 0
+            },
+            "absolute_cross_m": {
+              "mean_delta": -18004.15757119974,
+              "percentile_95": [
+                -18879.374745653757,
+                -17067.05565682725
+              ],
+              "lower": 96,
+              "equal": 0,
+              "higher": 0
+            }
+          },
+          "weather:gusts": {
+            "assigned": 96,
+            "paired": 96,
+            "unpaired": 0,
+            "profiles_with_pairs": 24,
+            "valid_bootstrap_draws": 4000,
+            "horizontal_m": {
+              "mean_delta": -62004.588194885095,
+              "percentile_95": [
+                -66332.22646635721,
+                -57634.218610286654
+              ],
+              "lower": 96,
+              "equal": 0,
+              "higher": 0
+            },
+            "absolute_along_m": {
+              "mean_delta": -55367.15617879407,
+              "percentile_95": [
+                -60115.49178522563,
+                -50610.99617554596
+              ],
+              "lower": 96,
+              "equal": 0,
+              "higher": 0
+            },
+            "absolute_cross_m": {
+              "mean_delta": -23089.7765871509,
+              "percentile_95": [
+                -23738.463779557256,
+                -22452.569011173604
+              ],
+              "lower": 96,
+              "equal": 0,
+              "higher": 0
+            }
+          },
+          "weather:steady": {
+            "assigned": 96,
+            "paired": 96,
+            "unpaired": 0,
+            "profiles_with_pairs": 24,
+            "valid_bootstrap_draws": 4000,
+            "horizontal_m": {
+              "mean_delta": -61928.89038695134,
+              "percentile_95": [
+                -66273.35938743806,
+                -57550.25893350139
+              ],
+              "lower": 96,
+              "equal": 0,
+              "higher": 0
+            },
+            "absolute_along_m": {
+              "mean_delta": -55635.221823056956,
+              "percentile_95": [
+                -60362.12790845707,
+                -50886.597085788104
+              ],
+              "lower": 96,
+              "equal": 0,
+              "higher": 0
+            },
+            "absolute_cross_m": {
+              "mean_delta": -22882.06344386587,
+              "percentile_95": [
+                -23555.70020464465,
+                -22226.71491854356
+              ],
+              "lower": 96,
+              "equal": 0,
+              "higher": 0
+            }
+          }
+        }
+      }
+    },
+    "vector_rejoin": {
+      "source_heading_aligned_flow": {
+        "arms": {
+          "track_only": {
+            "assigned": 192,
+            "scored": 192,
+            "unscored": 0,
+            "mean": {
+              "horizontal_m": 16500.58879064536,
+              "along_m": 4286.230634235107,
+              "cross_m": 2180.203161975171,
+              "absolute_along_m": 4286.230634235107,
+              "absolute_cross_m": 15869.790560568146
+            }
+          },
+          "filed_intent": {
+            "assigned": 192,
+            "scored": 192,
+            "unscored": 0,
+            "mean": {
+              "horizontal_m": 68844.47719761737,
+              "along_m": -51296.86376830991,
+              "cross_m": -2525.8599407190172,
+              "absolute_along_m": 51296.86376830991,
+              "absolute_cross_m": 37282.8383887819
+            }
+          },
+          "visible_clearance": {
+            "assigned": 192,
+            "scored": 192,
+            "unscored": 0,
+            "mean": {
+              "horizontal_m": 3605.0473578469246,
+              "along_m": -1520.8235900945938,
+              "cross_m": -601.5241345114501,
+              "absolute_along_m": 1520.8235900945938,
+              "absolute_cross_m": 3262.125736089605
+            }
+          },
+          "withheld_clearance": {
+            "assigned": 192,
+            "scored": 192,
+            "unscored": 0,
+            "mean": {
+              "horizontal_m": 68844.47719761737,
+              "along_m": -51296.86376830991,
+              "cross_m": -2525.8599407190172,
+              "absolute_along_m": 51296.86376830991,
+              "absolute_cross_m": 37282.8383887819
+            }
+          }
+        },
+        "comparisons": {
+          "visible_clearance_minus_filed_intent": {
+            "assigned": 192,
+            "paired": 192,
+            "unpaired": 0,
+            "profiles_with_pairs": 24,
+            "valid_bootstrap_draws": 4000,
+            "horizontal_m": {
+              "mean_delta": -65239.42983977045,
+              "percentile_95": [
+                -68852.3067643498,
+                -61609.309648505536
+              ],
+              "lower": 192,
+              "equal": 0,
+              "higher": 0
+            },
+            "absolute_along_m": {
+              "mean_delta": -49776.04017821531,
+              "percentile_95": [
+                -54378.75896909765,
+                -45136.51386493696
+              ],
+              "lower": 192,
+              "equal": 0,
+              "higher": 0
+            },
+            "absolute_cross_m": {
+              "mean_delta": -34020.712652692295,
+              "percentile_95": [
+                -34546.7189444118,
+                -33471.45192739764
+              ],
+              "lower": 192,
+              "equal": 0,
+              "higher": 0
+            }
+          },
+          "filed_intent_minus_track_only": {
+            "assigned": 192,
+            "paired": 192,
+            "unpaired": 0,
+            "profiles_with_pairs": 24,
+            "valid_bootstrap_draws": 4000,
+            "horizontal_m": {
+              "mean_delta": 52343.888406972015,
+              "percentile_95": [
+                48441.46685910823,
+                56180.369848705865
+              ],
+              "lower": 0,
+              "equal": 0,
+              "higher": 192
+            },
+            "absolute_along_m": {
+              "mean_delta": 47010.6331340748,
+              "percentile_95": [
+                42400.85225680333,
+                51574.98710941045
+              ],
+              "lower": 0,
+              "equal": 0,
+              "higher": 192
+            },
+            "absolute_cross_m": {
+              "mean_delta": 21413.047828213752,
+              "percentile_95": [
+                20799.460595402266,
+                22038.41628444333
+              ],
+              "lower": 0,
+              "equal": 0,
+              "higher": 192
+            }
+          },
+          "withheld_clearance_minus_filed_intent": {
+            "assigned": 192,
+            "paired": 192,
+            "unpaired": 0,
+            "profiles_with_pairs": 24,
+            "valid_bootstrap_draws": 4000,
+            "horizontal_m": {
+              "mean_delta": 0.0,
+              "percentile_95": [
+                0.0,
+                0.0
+              ],
+              "lower": 0,
+              "equal": 192,
+              "higher": 0
+            },
+            "absolute_along_m": {
+              "mean_delta": 0.0,
+              "percentile_95": [
+                0.0,
+                0.0
+              ],
+              "lower": 0,
+              "equal": 192,
+              "higher": 0
+            },
+            "absolute_cross_m": {
+              "mean_delta": 0.0,
+              "percentile_95": [
+                0.0,
+                0.0
+              ],
+              "lower": 0,
+              "equal": 192,
+              "higher": 0
+            }
+          },
+          "visible_clearance_minus_track_only": {
+            "assigned": 192,
+            "paired": 192,
+            "unpaired": 0,
+            "profiles_with_pairs": 24,
+            "valid_bootstrap_draws": 4000,
+            "horizontal_m": {
+              "mean_delta": -12895.541432798434,
+              "percentile_95": [
+                -13230.029545587586,
+                -12571.066467483963
+              ],
+              "lower": 192,
+              "equal": 0,
+              "higher": 0
+            },
+            "absolute_along_m": {
+              "mean_delta": -2765.407044140513,
+              "percentile_95": [
+                -2862.2175361345157,
+                -2660.8449168972443
+              ],
+              "lower": 188,
+              "equal": 0,
+              "higher": 4
+            },
+            "absolute_cross_m": {
+              "mean_delta": -12607.664824478541,
+              "percentile_95": [
+                -12958.06080035027,
+                -12264.449258610155
+              ],
+              "lower": 192,
+              "equal": 0,
+              "higher": 0
+            }
+          }
+        },
+        "visible_minus_filed_by_stratum": {
+          "boundary:gander_shanwick": {
+            "assigned": 96,
+            "paired": 96,
+            "unpaired": 0,
+            "profiles_with_pairs": 12,
+            "valid_bootstrap_draws": 4000,
+            "horizontal_m": {
+              "mean_delta": -65133.988387920275,
+              "percentile_95": [
+                -70530.51556375371,
+                -60139.35551147564
+              ],
+              "lower": 96,
+              "equal": 0,
+              "higher": 0
+            },
+            "absolute_along_m": {
+              "mean_delta": -49519.87295616461,
+              "percentile_95": [
+                -56654.32052478246,
+                -42449.74742656503
+              ],
+              "lower": 96,
+              "equal": 0,
+              "higher": 0
+            },
+            "absolute_cross_m": {
+              "mean_delta": -34356.441625275154,
+              "percentile_95": [
+                -35078.91395814959,
+                -33606.47355713506
+              ],
+              "lower": 96,
+              "equal": 0,
+              "higher": 0
+            }
+          },
+          "boundary:new_york_santa_maria": {
+            "assigned": 96,
+            "paired": 96,
+            "unpaired": 0,
+            "profiles_with_pairs": 12,
+            "valid_bootstrap_draws": 4000,
+            "horizontal_m": {
+              "mean_delta": -65344.87129162062,
+              "percentile_95": [
+                -70759.47145213922,
+                -60079.7843061552
+              ],
+              "lower": 96,
+              "equal": 0,
+              "higher": 0
+            },
+            "absolute_along_m": {
+              "mean_delta": -50032.20740026602,
+              "percentile_95": [
+                -57178.18570625089,
+                -42835.39639858753
+              ],
+              "lower": 96,
+              "equal": 0,
+              "higher": 0
+            },
+            "absolute_cross_m": {
+              "mean_delta": -33684.983680109435,
+              "percentile_95": [
+                -34460.612381764346,
+                -32867.91918269255
+              ],
+              "lower": 96,
+              "equal": 0,
+              "higher": 0
+            }
+          },
+          "filed_bearing:east": {
+            "assigned": 96,
+            "paired": 96,
+            "unpaired": 0,
+            "profiles_with_pairs": 24,
+            "valid_bootstrap_draws": 4000,
+            "horizontal_m": {
+              "mean_delta": -97438.7272369843,
+              "percentile_95": [
+                -97713.08909848017,
+                -97146.53655326636
+              ],
+              "lower": 96,
+              "equal": 0,
+              "higher": 0
+            },
+            "absolute_along_m": {
+              "mean_delta": -91778.61407706926,
+              "percentile_95": [
+                -92080.34902934711,
+                -91469.5261466491
+              ],
+              "lower": 96,
+              "equal": 0,
+              "higher": 0
+            },
+            "absolute_cross_m": {
+              "mean_delta": -35945.04845889986,
+              "percentile_95": [
+                -36099.880535978045,
+                -35786.918184405964
+              ],
+              "lower": 96,
+              "equal": 0,
+              "higher": 0
+            }
+          },
+          "filed_bearing:west": {
+            "assigned": 96,
+            "paired": 96,
+            "unpaired": 0,
+            "profiles_with_pairs": 24,
+            "valid_bootstrap_draws": 4000,
+            "horizontal_m": {
+              "mean_delta": -33040.13244255659,
+              "percentile_95": [
+                -33798.3641403952,
+                -32247.9080946199
+              ],
+              "lower": 96,
+              "equal": 0,
+              "higher": 0
+            },
+            "absolute_along_m": {
+              "mean_delta": -7773.466279361393,
+              "percentile_95": [
+                -8438.784666516685,
+                -7157.4054151821565
+              ],
+              "lower": 96,
+              "equal": 0,
+              "higher": 0
+            },
+            "absolute_cross_m": {
+              "mean_delta": -32096.376846484727,
+              "percentile_95": [
+                -33044.74472749691,
+                -31101.90114865797
+              ],
+              "lower": 96,
+              "equal": 0,
+              "higher": 0
+            }
+          },
+          "weather:gusts": {
+            "assigned": 96,
+            "paired": 96,
+            "unpaired": 0,
+            "profiles_with_pairs": 24,
+            "valid_bootstrap_draws": 4000,
+            "horizontal_m": {
+              "mean_delta": -65219.10296502745,
+              "percentile_95": [
+                -68884.54418648055,
+                -61602.512537211674
+              ],
+              "lower": 96,
+              "equal": 0,
+              "higher": 0
+            },
+            "absolute_along_m": {
+              "mean_delta": -49806.956520742235,
+              "percentile_95": [
+                -54423.11722750579,
+                -45169.231215292755
+              ],
+              "lower": 96,
+              "equal": 0,
+              "higher": 0
+            },
+            "absolute_cross_m": {
+              "mean_delta": -33991.88518863418,
+              "percentile_95": [
+                -34548.228048488294,
+                -33456.326564293304
+              ],
+              "lower": 96,
+              "equal": 0,
+              "higher": 0
+            }
+          },
+          "weather:steady": {
+            "assigned": 96,
+            "paired": 96,
+            "unpaired": 0,
+            "profiles_with_pairs": 24,
+            "valid_bootstrap_draws": 4000,
+            "horizontal_m": {
+              "mean_delta": -65259.75671451344,
+              "percentile_95": [
+                -68875.83192132306,
+                -61619.65629923353
+              ],
+              "lower": 96,
+              "equal": 0,
+              "higher": 0
+            },
+            "absolute_along_m": {
+              "mean_delta": -49745.12383568838,
+              "percentile_95": [
+                -54352.905780756475,
+                -45110.0855495159
+              ],
+              "lower": 96,
+              "equal": 0,
+              "higher": 0
+            },
+            "absolute_cross_m": {
+              "mean_delta": -34049.54011675041,
+              "percentile_95": [
+                -34592.19599857498,
+                -33472.3559615743
+              ],
+              "lower": 96,
+              "equal": 0,
+              "higher": 0
+            }
+          }
+        }
+      },
+      "two_report_constant_velocity": {
+        "arms": {
+          "track_only": {
+            "assigned": 192,
+            "scored": 192,
+            "unscored": 0,
+            "mean": {
+              "horizontal_m": 16924.637522869536,
+              "along_m": 6303.1335403270905,
+              "cross_m": 3980.068826062294,
+              "absolute_along_m": 6303.1335403270905,
+              "absolute_cross_m": 15523.359070162156
+            }
+          },
+          "filed_intent": {
+            "assigned": 192,
+            "scored": 192,
+            "unscored": 0,
+            "mean": {
+              "horizontal_m": 67971.18768982452,
+              "along_m": -49302.69272094232,
+              "cross_m": -711.5381154903961,
+              "absolute_along_m": 49302.69272094232,
+              "absolute_cross_m": 36918.06060941713
+            }
+          },
+          "visible_clearance": {
+            "assigned": 192,
+            "scored": 192,
+            "unscored": 0,
+            "mean": {
+              "horizontal_m": 2964.0682831879744,
+              "along_m": 499.50296518968474,
+              "cross_m": 1198.71655186111,
+              "absolute_along_m": 511.5954887644034,
+              "absolute_cross_m": 2913.7951804881473
+            }
+          },
+          "withheld_clearance": {
+            "assigned": 192,
+            "scored": 192,
+            "unscored": 0,
+            "mean": {
+              "horizontal_m": 67971.18768982452,
+              "along_m": -49302.69272094232,
+              "cross_m": -711.5381154903961,
+              "absolute_along_m": 49302.69272094232,
+              "absolute_cross_m": 36918.06060941713
+            }
+          }
+        },
+        "comparisons": {
+          "visible_clearance_minus_filed_intent": {
+            "assigned": 192,
+            "paired": 192,
+            "unpaired": 0,
+            "profiles_with_pairs": 24,
+            "valid_bootstrap_draws": 4000,
+            "horizontal_m": {
+              "mean_delta": -65007.11940663655,
+              "percentile_95": [
+                -68625.60941754248,
+                -61378.79214001885
+              ],
+              "lower": 192,
+              "equal": 0,
+              "higher": 0
+            },
+            "absolute_along_m": {
+              "mean_delta": -48791.09723217791,
+              "percentile_95": [
+                -53441.09423300784,
+                -44098.39298136069
+              ],
+              "lower": 192,
+              "equal": 0,
+              "higher": 0
+            },
+            "absolute_cross_m": {
+              "mean_delta": -34004.265428928986,
+              "percentile_95": [
+                -34529.93667789866,
+                -33454.777700785766
+              ],
+              "lower": 192,
+              "equal": 0,
+              "higher": 0
+            }
+          },
+          "filed_intent_minus_track_only": {
+            "assigned": 192,
+            "paired": 192,
+            "unpaired": 0,
+            "profiles_with_pairs": 24,
+            "valid_bootstrap_draws": 4000,
+            "horizontal_m": {
+              "mean_delta": 51046.550166954985,
+              "percentile_95": [
+                47182.309177706215,
+                54847.83839925367
+              ],
+              "lower": 0,
+              "equal": 0,
+              "higher": 192
+            },
+            "absolute_along_m": {
+              "mean_delta": 42999.55918061523,
+              "percentile_95": [
+                38405.14763344381,
+                47541.24809043284
+              ],
+              "lower": 29,
+              "equal": 0,
+              "higher": 163
+            },
+            "absolute_cross_m": {
+              "mean_delta": 21394.70153925498,
+              "percentile_95": [
+                20782.119003166645,
+                22018.874153140063
+              ],
+              "lower": 0,
+              "equal": 0,
+              "higher": 192
+            }
+          },
+          "withheld_clearance_minus_filed_intent": {
+            "assigned": 192,
+            "paired": 192,
+            "unpaired": 0,
+            "profiles_with_pairs": 24,
+            "valid_bootstrap_draws": 4000,
+            "horizontal_m": {
+              "mean_delta": 0.0,
+              "percentile_95": [
+                0.0,
+                0.0
+              ],
+              "lower": 0,
+              "equal": 192,
+              "higher": 0
+            },
+            "absolute_along_m": {
+              "mean_delta": 0.0,
+              "percentile_95": [
+                0.0,
+                0.0
+              ],
+              "lower": 0,
+              "equal": 192,
+              "higher": 0
+            },
+            "absolute_cross_m": {
+              "mean_delta": 0.0,
+              "percentile_95": [
+                0.0,
+                0.0
+              ],
+              "lower": 0,
+              "equal": 192,
+              "higher": 0
+            }
+          },
+          "visible_clearance_minus_track_only": {
+            "assigned": 192,
+            "paired": 192,
+            "unpaired": 0,
+            "profiles_with_pairs": 24,
+            "valid_bootstrap_draws": 4000,
+            "horizontal_m": {
+              "mean_delta": -13960.569239681563,
+              "percentile_95": [
+                -14246.20573382248,
+                -13683.665134564526
+              ],
+              "lower": 192,
+              "equal": 0,
+              "higher": 0
+            },
+            "absolute_along_m": {
+              "mean_delta": -5791.538051562688,
+              "percentile_95": [
+                -5917.200775542588,
+                -5661.58514633413
+              ],
+              "lower": 192,
+              "equal": 0,
+              "higher": 0
+            },
+            "absolute_cross_m": {
+              "mean_delta": -12609.563889674007,
+              "percentile_95": [
+                -12959.912248988756,
+                -12266.420481483286
+              ],
+              "lower": 192,
+              "equal": 0,
+              "higher": 0
+            }
+          }
+        },
+        "visible_minus_filed_by_stratum": {
+          "boundary:gander_shanwick": {
+            "assigned": 96,
+            "paired": 96,
+            "unpaired": 0,
+            "profiles_with_pairs": 12,
+            "valid_bootstrap_draws": 4000,
+            "horizontal_m": {
+              "mean_delta": -64935.11418303178,
+              "percentile_95": [
+                -70327.10736842283,
+                -59958.22199965129
+              ],
+              "lower": 96,
+              "equal": 0,
+              "higher": 0
+            },
+            "absolute_along_m": {
+              "mean_delta": -48592.85020696092,
+              "percentile_95": [
+                -55798.49242960113,
+                -41449.83233357961
+              ],
+              "lower": 96,
+              "equal": 0,
+              "higher": 0
+            },
+            "absolute_cross_m": {
+              "mean_delta": -34335.35744470925,
+              "percentile_95": [
+                -35057.777244288955,
+                -33587.507344456615
+              ],
+              "lower": 96,
+              "equal": 0,
+              "higher": 0
+            }
+          },
+          "boundary:new_york_santa_maria": {
+            "assigned": 96,
+            "paired": 96,
+            "unpaired": 0,
+            "profiles_with_pairs": 12,
+            "valid_bootstrap_draws": 4000,
+            "horizontal_m": {
+              "mean_delta": -65079.12463024133,
+              "percentile_95": [
+                -70485.28576806266,
+                -59821.89653590299
+              ],
+              "lower": 96,
+              "equal": 0,
+              "higher": 0
+            },
+            "absolute_along_m": {
+              "mean_delta": -48989.34425739492,
+              "percentile_95": [
+                -56196.076025589995,
+                -41718.501074895335
+              ],
+              "lower": 96,
+              "equal": 0,
+              "higher": 0
+            },
+            "absolute_cross_m": {
+              "mean_delta": -33673.17341314873,
+              "percentile_95": [
+                -34449.23827725711,
+                -32856.13287537458
+              ],
+              "lower": 96,
+              "equal": 0,
+              "higher": 0
+            }
+          },
+          "filed_bearing:east": {
+            "assigned": 96,
+            "paired": 96,
+            "unpaired": 0,
+            "profiles_with_pairs": 24,
+            "valid_bootstrap_draws": 4000,
+            "horizontal_m": {
+              "mean_delta": -97243.25872033143,
+              "percentile_95": [
+                -97508.57635695237,
+                -96960.41813194127
+              ],
+              "lower": 96,
+              "equal": 0,
+              "higher": 0
+            },
+            "absolute_along_m": {
+              "mean_delta": -91262.57114207126,
+              "percentile_95": [
+                -91540.45142752313,
+                -90983.61595541972
+              ],
+              "lower": 96,
+              "equal": 0,
+              "higher": 0
+            },
+            "absolute_cross_m": {
+              "mean_delta": -35914.520096280496,
+              "percentile_95": [
+                -36068.99763860834,
+                -35756.865432984705
+              ],
+              "lower": 96,
+              "equal": 0,
+              "higher": 0
+            }
+          },
+          "filed_bearing:west": {
+            "assigned": 96,
+            "paired": 96,
+            "unpaired": 0,
+            "profiles_with_pairs": 24,
+            "valid_bootstrap_draws": 4000,
+            "horizontal_m": {
+              "mean_delta": -32770.980092941674,
+              "percentile_95": [
+                -33570.07826885748,
+                -31930.70206659747
+              ],
+              "lower": 96,
+              "equal": 0,
+              "higher": 0
+            },
+            "absolute_along_m": {
+              "mean_delta": -6319.623322284591,
+              "percentile_95": [
+                -7010.065320008248,
+                -5675.782657484873
+              ],
+              "lower": 96,
+              "equal": 0,
+              "higher": 0
+            },
+            "absolute_cross_m": {
+              "mean_delta": -32094.01076157748,
+              "percentile_95": [
+                -33042.52727684949,
+                -31099.375098880246
+              ],
+              "lower": 96,
+              "equal": 0,
+              "higher": 0
+            }
+          },
+          "weather:gusts": {
+            "assigned": 96,
+            "paired": 96,
+            "unpaired": 0,
+            "profiles_with_pairs": 24,
+            "valid_bootstrap_draws": 4000,
+            "horizontal_m": {
+              "mean_delta": -65004.8405033378,
+              "percentile_95": [
+                -68665.84433440308,
+                -61396.023174984104
+              ],
+              "lower": 96,
+              "equal": 0,
+              "higher": 0
+            },
+            "absolute_along_m": {
+              "mean_delta": -48878.74660557653,
+              "percentile_95": [
+                -53557.24243122772,
+                -44156.22489027064
+              ],
+              "lower": 96,
+              "equal": 0,
+              "higher": 0
+            },
+            "absolute_cross_m": {
+              "mean_delta": -33975.544350400945,
+              "percentile_95": [
+                -34531.79787014387,
+                -33439.72002704771
+              ],
+              "lower": 96,
+              "equal": 0,
+              "higher": 0
+            }
+          },
+          "weather:steady": {
+            "assigned": 96,
+            "paired": 96,
+            "unpaired": 0,
+            "profiles_with_pairs": 24,
+            "valid_bootstrap_draws": 4000,
+            "horizontal_m": {
+              "mean_delta": -65009.3983099353,
+              "percentile_95": [
+                -68639.98705311684,
+                -61377.900739049524
+              ],
+              "lower": 96,
+              "equal": 0,
+              "higher": 0
+            },
+            "absolute_along_m": {
+              "mean_delta": -48703.44785877932,
+              "percentile_95": [
+                -53349.49689647683,
+                -44024.049958242875
+              ],
+              "lower": 96,
+              "equal": 0,
+              "higher": 0
+            },
+            "absolute_cross_m": {
+              "mean_delta": -34032.986507457026,
+              "percentile_95": [
+                -34575.087703453966,
+                -33455.60278913483
+              ],
+              "lower": 96,
+              "equal": 0,
+              "higher": 0
+            }
+          }
+        }
+      }
+    }
+  },
+  "sensitivity_excluding_two_development_profiles": {
+    "excluded_profiles": [
+      "budget_gander_01",
+      "budget_santa_maria_01"
+    ],
+    "method": "source_heading_aligned_flow",
+    "visible_minus_filed": {
+      "direct": {
+        "assigned": 176,
+        "paired": 176,
+        "unpaired": 0,
+        "profiles_with_pairs": 22,
+        "valid_bootstrap_draws": 4000,
+        "horizontal_m": {
+          "mean_delta": -61180.64997323435,
+          "percentile_95": [
+            -65998.00327401506,
+            -56406.81065478791
+          ],
+          "lower": 176,
+          "equal": 0,
+          "higher": 0
+        },
+        "absolute_along_m": {
+          "mean_delta": -55475.2042215454,
+          "percentile_95": [
+            -60676.123044379754,
+            -50316.73322427212
+          ],
+          "lower": 176,
+          "equal": 0,
+          "higher": 0
+        },
+        "absolute_cross_m": {
+          "mean_delta": -22372.62279318519,
+          "percentile_95": [
+            -23154.426853031884,
+            -21641.91519689616
+          ],
+          "lower": 176,
+          "equal": 0,
+          "higher": 0
+        }
+      },
+      "vector_rejoin": {
+        "assigned": 176,
+        "paired": 176,
+        "unpaired": 0,
+        "profiles_with_pairs": 22,
+        "valid_bootstrap_draws": 4000,
+        "horizontal_m": {
+          "mean_delta": -65427.9963004472,
+          "percentile_95": [
+            -69470.775674578,
+            -61521.93442530916
+          ],
+          "lower": 176,
+          "equal": 0,
+          "higher": 0
+        },
+        "absolute_along_m": {
+          "mean_delta": -49709.91989970239,
+          "percentile_95": [
+            -54778.89209622012,
+            -44681.23477703532
+          ],
+          "lower": 176,
+          "equal": 0,
+          "higher": 0
+        },
+        "absolute_cross_m": {
+          "mean_delta": -34221.21039117114,
+          "percentile_95": [
+            -34728.99572461084,
+            -33697.143614204724
+          ],
+          "lower": 176,
+          "equal": 0,
+          "higher": 0
+        }
+      }
+    }
+  },
+  "waypoint_flyby_sensitivity": {
+    "status": "Pilot-driven predictor amendment frozen after initial issue and before target scoring.",
+    "issued_forecast_rows": 4608,
+    "scored_forecast_target_pairs": 4608,
+    "forecast_status": {
+      "ok": 4608
+    },
+    "by_flown_assignment": {
+      "filed": {
+        "source_heading_aligned_flow": {
+          "arms": {
+            "track_only": {
+              "assigned": 192,
+              "scored": 192,
+              "unscored": 0,
+              "mean": {
+                "horizontal_m": 11358.238902488789,
+                "along_m": 10872.561843698471,
+                "cross_m": -2152.126854766608,
+                "absolute_along_m": 10872.561843698471,
+                "absolute_cross_m": 2581.0312303618657
+              }
+            },
+            "filed_intent": {
+              "assigned": 192,
+              "scored": 192,
+              "unscored": 0,
+              "mean": {
+                "horizontal_m": 3699.7781171431384,
+                "along_m": 490.31732300528006,
+                "cross_m": -2158.832446309266,
+                "absolute_along_m": 1691.7177984576467,
+                "absolute_cross_m": 3167.5389259588023
+              }
+            },
+            "visible_clearance": {
+              "assigned": 192,
+              "scored": 192,
+              "unscored": 0,
+              "mean": {
+                "horizontal_m": 3699.7781171431384,
+                "along_m": 490.31732300528006,
+                "cross_m": -2158.832446309266,
+                "absolute_along_m": 1691.7177984576467,
+                "absolute_cross_m": 3167.5389259588023
+              }
+            },
+            "withheld_clearance": {
+              "assigned": 192,
+              "scored": 192,
+              "unscored": 0,
+              "mean": {
+                "horizontal_m": 3699.7781171431384,
+                "along_m": 490.31732300528006,
+                "cross_m": -2158.832446309266,
+                "absolute_along_m": 1691.7177984576467,
+                "absolute_cross_m": 3167.5389259588023
+              }
+            }
+          },
+          "comparisons": {
+            "visible_clearance_minus_filed_intent": {
+              "assigned": 192,
+              "paired": 192,
+              "unpaired": 0,
+              "profiles_with_pairs": 24,
+              "valid_bootstrap_draws": 4000,
+              "horizontal_m": {
+                "mean_delta": 0.0,
+                "percentile_95": [
+                  0.0,
+                  0.0
+                ],
+                "lower": 0,
+                "equal": 192,
+                "higher": 0
+              },
+              "absolute_along_m": {
+                "mean_delta": 0.0,
+                "percentile_95": [
+                  0.0,
+                  0.0
+                ],
+                "lower": 0,
+                "equal": 192,
+                "higher": 0
+              },
+              "absolute_cross_m": {
+                "mean_delta": 0.0,
+                "percentile_95": [
+                  0.0,
+                  0.0
+                ],
+                "lower": 0,
+                "equal": 192,
+                "higher": 0
+              }
+            },
+            "filed_intent_minus_track_only": {
+              "assigned": 192,
+              "paired": 192,
+              "unpaired": 0,
+              "profiles_with_pairs": 24,
+              "valid_bootstrap_draws": 4000,
+              "horizontal_m": {
+                "mean_delta": -7658.46078534565,
+                "percentile_95": [
+                  -7866.347945448583,
+                  -7431.595084110054
+                ],
+                "lower": 192,
+                "equal": 0,
+                "higher": 0
+              },
+              "absolute_along_m": {
+                "mean_delta": -9180.844045240825,
+                "percentile_95": [
+                  -9254.573446679946,
+                  -9106.404887884855
+                ],
+                "lower": 192,
+                "equal": 0,
+                "higher": 0
+              },
+              "absolute_cross_m": {
+                "mean_delta": 586.5076955969362,
+                "percentile_95": [
+                  480.71995653731915,
+                  693.6146325308257
+                ],
+                "lower": 20,
+                "equal": 0,
+                "higher": 172
+              }
+            },
+            "withheld_clearance_minus_filed_intent": {
+              "assigned": 192,
+              "paired": 192,
+              "unpaired": 0,
+              "profiles_with_pairs": 24,
+              "valid_bootstrap_draws": 4000,
+              "horizontal_m": {
+                "mean_delta": 0.0,
+                "percentile_95": [
+                  0.0,
+                  0.0
+                ],
+                "lower": 0,
+                "equal": 192,
+                "higher": 0
+              },
+              "absolute_along_m": {
+                "mean_delta": 0.0,
+                "percentile_95": [
+                  0.0,
+                  0.0
+                ],
+                "lower": 0,
+                "equal": 192,
+                "higher": 0
+              },
+              "absolute_cross_m": {
+                "mean_delta": 0.0,
+                "percentile_95": [
+                  0.0,
+                  0.0
+                ],
+                "lower": 0,
+                "equal": 192,
+                "higher": 0
+              }
+            },
+            "visible_clearance_minus_track_only": {
+              "assigned": 192,
+              "paired": 192,
+              "unpaired": 0,
+              "profiles_with_pairs": 24,
+              "valid_bootstrap_draws": 4000,
+              "horizontal_m": {
+                "mean_delta": -7658.46078534565,
+                "percentile_95": [
+                  -7866.347945448583,
+                  -7431.595084110054
+                ],
+                "lower": 192,
+                "equal": 0,
+                "higher": 0
+              },
+              "absolute_along_m": {
+                "mean_delta": -9180.844045240825,
+                "percentile_95": [
+                  -9254.573446679946,
+                  -9106.404887884855
+                ],
+                "lower": 192,
+                "equal": 0,
+                "higher": 0
+              },
+              "absolute_cross_m": {
+                "mean_delta": 586.5076955969362,
+                "percentile_95": [
+                  480.71995653731915,
+                  693.6146325308257
+                ],
+                "lower": 20,
+                "equal": 0,
+                "higher": 172
+              }
+            }
+          },
+          "visible_minus_filed_by_stratum": {
+            "boundary:gander_shanwick": {
+              "assigned": 96,
+              "paired": 96,
+              "unpaired": 0,
+              "profiles_with_pairs": 12,
+              "valid_bootstrap_draws": 4000,
+              "horizontal_m": {
+                "mean_delta": 0.0,
+                "percentile_95": [
+                  0.0,
+                  0.0
+                ],
+                "lower": 0,
+                "equal": 96,
+                "higher": 0
+              },
+              "absolute_along_m": {
+                "mean_delta": 0.0,
+                "percentile_95": [
+                  0.0,
+                  0.0
+                ],
+                "lower": 0,
+                "equal": 96,
+                "higher": 0
+              },
+              "absolute_cross_m": {
+                "mean_delta": 0.0,
+                "percentile_95": [
+                  0.0,
+                  0.0
+                ],
+                "lower": 0,
+                "equal": 96,
+                "higher": 0
+              }
+            },
+            "boundary:new_york_santa_maria": {
+              "assigned": 96,
+              "paired": 96,
+              "unpaired": 0,
+              "profiles_with_pairs": 12,
+              "valid_bootstrap_draws": 4000,
+              "horizontal_m": {
+                "mean_delta": 0.0,
+                "percentile_95": [
+                  0.0,
+                  0.0
+                ],
+                "lower": 0,
+                "equal": 96,
+                "higher": 0
+              },
+              "absolute_along_m": {
+                "mean_delta": 0.0,
+                "percentile_95": [
+                  0.0,
+                  0.0
+                ],
+                "lower": 0,
+                "equal": 96,
+                "higher": 0
+              },
+              "absolute_cross_m": {
+                "mean_delta": 0.0,
+                "percentile_95": [
+                  0.0,
+                  0.0
+                ],
+                "lower": 0,
+                "equal": 96,
+                "higher": 0
+              }
+            },
+            "filed_bearing:east": {
+              "assigned": 96,
+              "paired": 96,
+              "unpaired": 0,
+              "profiles_with_pairs": 24,
+              "valid_bootstrap_draws": 4000,
+              "horizontal_m": {
+                "mean_delta": 0.0,
+                "percentile_95": [
+                  0.0,
+                  0.0
+                ],
+                "lower": 0,
+                "equal": 96,
+                "higher": 0
+              },
+              "absolute_along_m": {
+                "mean_delta": 0.0,
+                "percentile_95": [
+                  0.0,
+                  0.0
+                ],
+                "lower": 0,
+                "equal": 96,
+                "higher": 0
+              },
+              "absolute_cross_m": {
+                "mean_delta": 0.0,
+                "percentile_95": [
+                  0.0,
+                  0.0
+                ],
+                "lower": 0,
+                "equal": 96,
+                "higher": 0
+              }
+            },
+            "filed_bearing:west": {
+              "assigned": 96,
+              "paired": 96,
+              "unpaired": 0,
+              "profiles_with_pairs": 24,
+              "valid_bootstrap_draws": 4000,
+              "horizontal_m": {
+                "mean_delta": 0.0,
+                "percentile_95": [
+                  0.0,
+                  0.0
+                ],
+                "lower": 0,
+                "equal": 96,
+                "higher": 0
+              },
+              "absolute_along_m": {
+                "mean_delta": 0.0,
+                "percentile_95": [
+                  0.0,
+                  0.0
+                ],
+                "lower": 0,
+                "equal": 96,
+                "higher": 0
+              },
+              "absolute_cross_m": {
+                "mean_delta": 0.0,
+                "percentile_95": [
+                  0.0,
+                  0.0
+                ],
+                "lower": 0,
+                "equal": 96,
+                "higher": 0
+              }
+            },
+            "weather:gusts": {
+              "assigned": 96,
+              "paired": 96,
+              "unpaired": 0,
+              "profiles_with_pairs": 24,
+              "valid_bootstrap_draws": 4000,
+              "horizontal_m": {
+                "mean_delta": 0.0,
+                "percentile_95": [
+                  0.0,
+                  0.0
+                ],
+                "lower": 0,
+                "equal": 96,
+                "higher": 0
+              },
+              "absolute_along_m": {
+                "mean_delta": 0.0,
+                "percentile_95": [
+                  0.0,
+                  0.0
+                ],
+                "lower": 0,
+                "equal": 96,
+                "higher": 0
+              },
+              "absolute_cross_m": {
+                "mean_delta": 0.0,
+                "percentile_95": [
+                  0.0,
+                  0.0
+                ],
+                "lower": 0,
+                "equal": 96,
+                "higher": 0
+              }
+            },
+            "weather:steady": {
+              "assigned": 96,
+              "paired": 96,
+              "unpaired": 0,
+              "profiles_with_pairs": 24,
+              "valid_bootstrap_draws": 4000,
+              "horizontal_m": {
+                "mean_delta": 0.0,
+                "percentile_95": [
+                  0.0,
+                  0.0
+                ],
+                "lower": 0,
+                "equal": 96,
+                "higher": 0
+              },
+              "absolute_along_m": {
+                "mean_delta": 0.0,
+                "percentile_95": [
+                  0.0,
+                  0.0
+                ],
+                "lower": 0,
+                "equal": 96,
+                "higher": 0
+              },
+              "absolute_cross_m": {
+                "mean_delta": 0.0,
+                "percentile_95": [
+                  0.0,
+                  0.0
+                ],
+                "lower": 0,
+                "equal": 96,
+                "higher": 0
+              }
+            }
+          }
+        },
+        "two_report_constant_velocity": {
+          "arms": {
+            "track_only": {
+              "assigned": 192,
+              "scored": 192,
+              "unscored": 0,
+              "mean": {
+                "horizontal_m": 13076.61771873255,
+                "along_m": 12889.593817282692,
+                "cross_m": -352.021860027258,
+                "absolute_along_m": 12889.593817282692,
+                "absolute_cross_m": 2086.8928716049113
+              }
+            },
+            "filed_intent": {
+              "assigned": 192,
+              "scored": 192,
+              "unscored": 0,
+              "mean": {
+                "horizontal_m": 3955.419192654486,
+                "along_m": 2507.0688610667335,
+                "cross_m": -359.18101706079557,
+                "absolute_along_m": 2507.0688610667335,
+                "absolute_cross_m": 2817.950773196156
+              }
+            },
+            "visible_clearance": {
+              "assigned": 192,
+              "scored": 192,
+              "unscored": 0,
+              "mean": {
+                "horizontal_m": 3955.419192654486,
+                "along_m": 2507.0688610667335,
+                "cross_m": -359.18101706079557,
+                "absolute_along_m": 2507.0688610667335,
+                "absolute_cross_m": 2817.950773196156
+              }
+            },
+            "withheld_clearance": {
+              "assigned": 192,
+              "scored": 192,
+              "unscored": 0,
+              "mean": {
+                "horizontal_m": 3955.419192654486,
+                "along_m": 2507.0688610667335,
+                "cross_m": -359.18101706079557,
+                "absolute_along_m": 2507.0688610667335,
+                "absolute_cross_m": 2817.950773196156
+              }
+            }
+          },
+          "comparisons": {
+            "visible_clearance_minus_filed_intent": {
+              "assigned": 192,
+              "paired": 192,
+              "unpaired": 0,
+              "profiles_with_pairs": 24,
+              "valid_bootstrap_draws": 4000,
+              "horizontal_m": {
+                "mean_delta": 0.0,
+                "percentile_95": [
+                  0.0,
+                  0.0
+                ],
+                "lower": 0,
+                "equal": 192,
+                "higher": 0
+              },
+              "absolute_along_m": {
+                "mean_delta": 0.0,
+                "percentile_95": [
+                  0.0,
+                  0.0
+                ],
+                "lower": 0,
+                "equal": 192,
+                "higher": 0
+              },
+              "absolute_cross_m": {
+                "mean_delta": 0.0,
+                "percentile_95": [
+                  0.0,
+                  0.0
+                ],
+                "lower": 0,
+                "equal": 192,
+                "higher": 0
+              }
+            },
+            "filed_intent_minus_track_only": {
+              "assigned": 192,
+              "paired": 192,
+              "unpaired": 0,
+              "profiles_with_pairs": 24,
+              "valid_bootstrap_draws": 4000,
+              "horizontal_m": {
+                "mean_delta": -9121.198526078064,
+                "percentile_95": [
+                  -9305.635647741432,
+                  -8926.617586840532
+                ],
+                "lower": 192,
+                "equal": 0,
+                "higher": 0
+              },
+              "absolute_along_m": {
+                "mean_delta": -10382.524956215957,
+                "percentile_95": [
+                  -10586.513182238796,
+                  -10180.485153411622
+                ],
+                "lower": 192,
+                "equal": 0,
+                "higher": 0
+              },
+              "absolute_cross_m": {
+                "mean_delta": 731.0579015912444,
+                "percentile_95": [
+                  613.330027934308,
+                  849.1257153514416
+                ],
+                "lower": 15,
+                "equal": 0,
+                "higher": 177
+              }
+            },
+            "withheld_clearance_minus_filed_intent": {
+              "assigned": 192,
+              "paired": 192,
+              "unpaired": 0,
+              "profiles_with_pairs": 24,
+              "valid_bootstrap_draws": 4000,
+              "horizontal_m": {
+                "mean_delta": 0.0,
+                "percentile_95": [
+                  0.0,
+                  0.0
+                ],
+                "lower": 0,
+                "equal": 192,
+                "higher": 0
+              },
+              "absolute_along_m": {
+                "mean_delta": 0.0,
+                "percentile_95": [
+                  0.0,
+                  0.0
+                ],
+                "lower": 0,
+                "equal": 192,
+                "higher": 0
+              },
+              "absolute_cross_m": {
+                "mean_delta": 0.0,
+                "percentile_95": [
+                  0.0,
+                  0.0
+                ],
+                "lower": 0,
+                "equal": 192,
+                "higher": 0
+              }
+            },
+            "visible_clearance_minus_track_only": {
+              "assigned": 192,
+              "paired": 192,
+              "unpaired": 0,
+              "profiles_with_pairs": 24,
+              "valid_bootstrap_draws": 4000,
+              "horizontal_m": {
+                "mean_delta": -9121.198526078064,
+                "percentile_95": [
+                  -9305.635647741432,
+                  -8926.617586840532
+                ],
+                "lower": 192,
+                "equal": 0,
+                "higher": 0
+              },
+              "absolute_along_m": {
+                "mean_delta": -10382.524956215957,
+                "percentile_95": [
+                  -10586.513182238796,
+                  -10180.485153411622
+                ],
+                "lower": 192,
+                "equal": 0,
+                "higher": 0
+              },
+              "absolute_cross_m": {
+                "mean_delta": 731.0579015912444,
+                "percentile_95": [
+                  613.330027934308,
+                  849.1257153514416
+                ],
+                "lower": 15,
+                "equal": 0,
+                "higher": 177
+              }
+            }
+          },
+          "visible_minus_filed_by_stratum": {
+            "boundary:gander_shanwick": {
+              "assigned": 96,
+              "paired": 96,
+              "unpaired": 0,
+              "profiles_with_pairs": 12,
+              "valid_bootstrap_draws": 4000,
+              "horizontal_m": {
+                "mean_delta": 0.0,
+                "percentile_95": [
+                  0.0,
+                  0.0
+                ],
+                "lower": 0,
+                "equal": 96,
+                "higher": 0
+              },
+              "absolute_along_m": {
+                "mean_delta": 0.0,
+                "percentile_95": [
+                  0.0,
+                  0.0
+                ],
+                "lower": 0,
+                "equal": 96,
+                "higher": 0
+              },
+              "absolute_cross_m": {
+                "mean_delta": 0.0,
+                "percentile_95": [
+                  0.0,
+                  0.0
+                ],
+                "lower": 0,
+                "equal": 96,
+                "higher": 0
+              }
+            },
+            "boundary:new_york_santa_maria": {
+              "assigned": 96,
+              "paired": 96,
+              "unpaired": 0,
+              "profiles_with_pairs": 12,
+              "valid_bootstrap_draws": 4000,
+              "horizontal_m": {
+                "mean_delta": 0.0,
+                "percentile_95": [
+                  0.0,
+                  0.0
+                ],
+                "lower": 0,
+                "equal": 96,
+                "higher": 0
+              },
+              "absolute_along_m": {
+                "mean_delta": 0.0,
+                "percentile_95": [
+                  0.0,
+                  0.0
+                ],
+                "lower": 0,
+                "equal": 96,
+                "higher": 0
+              },
+              "absolute_cross_m": {
+                "mean_delta": 0.0,
+                "percentile_95": [
+                  0.0,
+                  0.0
+                ],
+                "lower": 0,
+                "equal": 96,
+                "higher": 0
+              }
+            },
+            "filed_bearing:east": {
+              "assigned": 96,
+              "paired": 96,
+              "unpaired": 0,
+              "profiles_with_pairs": 24,
+              "valid_bootstrap_draws": 4000,
+              "horizontal_m": {
+                "mean_delta": 0.0,
+                "percentile_95": [
+                  0.0,
+                  0.0
+                ],
+                "lower": 0,
+                "equal": 96,
+                "higher": 0
+              },
+              "absolute_along_m": {
+                "mean_delta": 0.0,
+                "percentile_95": [
+                  0.0,
+                  0.0
+                ],
+                "lower": 0,
+                "equal": 96,
+                "higher": 0
+              },
+              "absolute_cross_m": {
+                "mean_delta": 0.0,
+                "percentile_95": [
+                  0.0,
+                  0.0
+                ],
+                "lower": 0,
+                "equal": 96,
+                "higher": 0
+              }
+            },
+            "filed_bearing:west": {
+              "assigned": 96,
+              "paired": 96,
+              "unpaired": 0,
+              "profiles_with_pairs": 24,
+              "valid_bootstrap_draws": 4000,
+              "horizontal_m": {
+                "mean_delta": 0.0,
+                "percentile_95": [
+                  0.0,
+                  0.0
+                ],
+                "lower": 0,
+                "equal": 96,
+                "higher": 0
+              },
+              "absolute_along_m": {
+                "mean_delta": 0.0,
+                "percentile_95": [
+                  0.0,
+                  0.0
+                ],
+                "lower": 0,
+                "equal": 96,
+                "higher": 0
+              },
+              "absolute_cross_m": {
+                "mean_delta": 0.0,
+                "percentile_95": [
+                  0.0,
+                  0.0
+                ],
+                "lower": 0,
+                "equal": 96,
+                "higher": 0
+              }
+            },
+            "weather:gusts": {
+              "assigned": 96,
+              "paired": 96,
+              "unpaired": 0,
+              "profiles_with_pairs": 24,
+              "valid_bootstrap_draws": 4000,
+              "horizontal_m": {
+                "mean_delta": 0.0,
+                "percentile_95": [
+                  0.0,
+                  0.0
+                ],
+                "lower": 0,
+                "equal": 96,
+                "higher": 0
+              },
+              "absolute_along_m": {
+                "mean_delta": 0.0,
+                "percentile_95": [
+                  0.0,
+                  0.0
+                ],
+                "lower": 0,
+                "equal": 96,
+                "higher": 0
+              },
+              "absolute_cross_m": {
+                "mean_delta": 0.0,
+                "percentile_95": [
+                  0.0,
+                  0.0
+                ],
+                "lower": 0,
+                "equal": 96,
+                "higher": 0
+              }
+            },
+            "weather:steady": {
+              "assigned": 96,
+              "paired": 96,
+              "unpaired": 0,
+              "profiles_with_pairs": 24,
+              "valid_bootstrap_draws": 4000,
+              "horizontal_m": {
+                "mean_delta": 0.0,
+                "percentile_95": [
+                  0.0,
+                  0.0
+                ],
+                "lower": 0,
+                "equal": 96,
+                "higher": 0
+              },
+              "absolute_along_m": {
+                "mean_delta": 0.0,
+                "percentile_95": [
+                  0.0,
+                  0.0
+                ],
+                "lower": 0,
+                "equal": 96,
+                "higher": 0
+              },
+              "absolute_cross_m": {
+                "mean_delta": 0.0,
+                "percentile_95": [
+                  0.0,
+                  0.0
+                ],
+                "lower": 0,
+                "equal": 96,
+                "higher": 0
+              }
+            }
+          }
+        }
+      },
+      "direct": {
+        "source_heading_aligned_flow": {
+          "arms": {
+            "track_only": {
+              "assigned": 192,
+              "scored": 192,
+              "unscored": 0,
+              "mean": {
+                "horizontal_m": 3734.6778461073095,
+                "along_m": -2092.3302638493847,
+                "cross_m": -2162.2336829106557,
+                "absolute_along_m": 2092.3302638493847,
+                "absolute_cross_m": 2730.010906342468
+              }
+            },
+            "filed_intent": {
+              "assigned": 192,
+              "scored": 192,
+              "unscored": 0,
+              "mean": {
+                "horizontal_m": 13189.256122554274,
+                "along_m": -12473.256452617075,
+                "cross_m": -2165.5240391609173,
+                "absolute_along_m": 12473.256452617075,
+                "absolute_cross_m": 3419.912538619386
+              }
+            },
+            "visible_clearance": {
+              "assigned": 192,
+              "scored": 192,
+              "unscored": 0,
+              "mean": {
+                "horizontal_m": 2987.5033314650723,
+                "along_m": -2117.7054328228733,
+                "cross_m": -1924.2964746753757,
+                "absolute_along_m": 2117.7054328228733,
+                "absolute_cross_m": 1924.2964746753757
+              }
+            },
+            "withheld_clearance": {
+              "assigned": 192,
+              "scored": 192,
+              "unscored": 0,
+              "mean": {
+                "horizontal_m": 13189.256122554274,
+                "along_m": -12473.256452617075,
+                "cross_m": -2165.5240391609173,
+                "absolute_along_m": 12473.256452617075,
+                "absolute_cross_m": 3419.912538619386
+              }
+            }
+          },
+          "comparisons": {
+            "visible_clearance_minus_filed_intent": {
+              "assigned": 192,
+              "paired": 192,
+              "unpaired": 0,
+              "profiles_with_pairs": 24,
+              "valid_bootstrap_draws": 4000,
+              "horizontal_m": {
+                "mean_delta": -10201.752791089202,
+                "percentile_95": [
+                  -10407.224500586188,
+                  -9995.838834185031
+                ],
+                "lower": 192,
+                "equal": 0,
+                "higher": 0
+              },
+              "absolute_along_m": {
+                "mean_delta": -10355.5510197942,
+                "percentile_95": [
+                  -10560.657642755048,
+                  -10152.317952475652
+                ],
+                "lower": 192,
+                "equal": 0,
+                "higher": 0
+              },
+              "absolute_cross_m": {
+                "mean_delta": -1495.6160639440102,
+                "percentile_95": [
+                  -1678.3562878262578,
+                  -1311.41031130557
+                ],
+                "lower": 159,
+                "equal": 0,
+                "higher": 33
+              }
+            },
+            "filed_intent_minus_track_only": {
+              "assigned": 192,
+              "paired": 192,
+              "unpaired": 0,
+              "profiles_with_pairs": 24,
+              "valid_bootstrap_draws": 4000,
+              "horizontal_m": {
+                "mean_delta": 9454.578276446964,
+                "percentile_95": [
+                  9157.37551591747,
+                  9747.215458626813
+                ],
+                "lower": 0,
+                "equal": 0,
+                "higher": 192
+              },
+              "absolute_along_m": {
+                "mean_delta": 10380.92618876769,
+                "percentile_95": [
+                  10178.549583394224,
+                  10585.33683855139
+                ],
+                "lower": 0,
+                "equal": 0,
+                "higher": 192
+              },
+              "absolute_cross_m": {
+                "mean_delta": 689.9016322769181,
+                "percentile_95": [
+                  568.674368388047,
+                  811.182727218824
+                ],
+                "lower": 17,
+                "equal": 0,
+                "higher": 175
+              }
+            },
+            "withheld_clearance_minus_filed_intent": {
+              "assigned": 192,
+              "paired": 192,
+              "unpaired": 0,
+              "profiles_with_pairs": 24,
+              "valid_bootstrap_draws": 4000,
+              "horizontal_m": {
+                "mean_delta": 0.0,
+                "percentile_95": [
+                  0.0,
+                  0.0
+                ],
+                "lower": 0,
+                "equal": 192,
+                "higher": 0
+              },
+              "absolute_along_m": {
+                "mean_delta": 0.0,
+                "percentile_95": [
+                  0.0,
+                  0.0
+                ],
+                "lower": 0,
+                "equal": 192,
+                "higher": 0
+              },
+              "absolute_cross_m": {
+                "mean_delta": 0.0,
+                "percentile_95": [
+                  0.0,
+                  0.0
+                ],
+                "lower": 0,
+                "equal": 192,
+                "higher": 0
+              }
+            },
+            "visible_clearance_minus_track_only": {
+              "assigned": 192,
+              "paired": 192,
+              "unpaired": 0,
+              "profiles_with_pairs": 24,
+              "valid_bootstrap_draws": 4000,
+              "horizontal_m": {
+                "mean_delta": -747.1745146422367,
+                "percentile_95": [
+                  -839.1547440344166,
+                  -657.858978528921
+                ],
+                "lower": 144,
+                "equal": 0,
+                "higher": 48
+              },
+              "absolute_along_m": {
+                "mean_delta": 25.37516897348841,
+                "percentile_95": [
+                  24.61031612841539,
+                  26.264033398747983
+                ],
+                "lower": 0,
+                "equal": 0,
+                "higher": 192
+              },
+              "absolute_cross_m": {
+                "mean_delta": -805.7144316670923,
+                "percentile_95": [
+                  -915.9241901129498,
+                  -693.5332138208321
+                ],
+                "lower": 144,
+                "equal": 0,
+                "higher": 48
+              }
+            }
+          },
+          "visible_minus_filed_by_stratum": {
+            "boundary:gander_shanwick": {
+              "assigned": 96,
+              "paired": 96,
+              "unpaired": 0,
+              "profiles_with_pairs": 12,
+              "valid_bootstrap_draws": 4000,
+              "horizontal_m": {
+                "mean_delta": -10207.21942844513,
+                "percentile_95": [
+                  -10521.571567973919,
+                  -9879.16299508584
+                ],
+                "lower": 96,
+                "equal": 0,
+                "higher": 0
+              },
+              "absolute_along_m": {
+                "mean_delta": -10340.183409392796,
+                "percentile_95": [
+                  -10617.4238997019,
+                  -10033.52054557128
+                ],
+                "lower": 96,
+                "equal": 0,
+                "higher": 0
+              },
+              "absolute_cross_m": {
+                "mean_delta": -1818.678780966625,
+                "percentile_95": [
+                  -2031.4999808289301,
+                  -1607.4790345040583
+                ],
+                "lower": 96,
+                "equal": 0,
+                "higher": 0
+              }
+            },
+            "boundary:new_york_santa_maria": {
+              "assigned": 96,
+              "paired": 96,
+              "unpaired": 0,
+              "profiles_with_pairs": 12,
+              "valid_bootstrap_draws": 4000,
+              "horizontal_m": {
+                "mean_delta": -10196.286153733272,
+                "percentile_95": [
+                  -10487.995316173301,
+                  -9911.03886588793
+                ],
+                "lower": 96,
+                "equal": 0,
+                "higher": 0
+              },
+              "absolute_along_m": {
+                "mean_delta": -10370.918630195607,
+                "percentile_95": [
+                  -10675.177367882148,
+                  -10068.298647032152
+                ],
+                "lower": 96,
+                "equal": 0,
+                "higher": 0
+              },
+              "absolute_cross_m": {
+                "mean_delta": -1172.5533469213954,
+                "percentile_95": [
+                  -1465.7275129989719,
+                  -872.0487940360483
+                ],
+                "lower": 63,
+                "equal": 0,
+                "higher": 33
+              }
+            },
+            "filed_bearing:east": {
+              "assigned": 96,
+              "paired": 96,
+              "unpaired": 0,
+              "profiles_with_pairs": 24,
+              "valid_bootstrap_draws": 4000,
+              "horizontal_m": {
+                "mean_delta": -8434.82731018177,
+                "percentile_95": [
+                  -8470.01782341641,
+                  -8398.14465768883
+                ],
+                "lower": 96,
+                "equal": 0,
+                "higher": 0
+              },
+              "absolute_along_m": {
+                "mean_delta": -8648.673921101918,
+                "percentile_95": [
+                  -8692.67540514828,
+                  -8615.590890379395
+                ],
+                "lower": 96,
+                "equal": 0,
+                "higher": 0
+              },
+              "absolute_cross_m": {
+                "mean_delta": -2525.8188360786717,
+                "percentile_95": [
+                  -2599.9011532221525,
+                  -2447.6946003740654
+                ],
+                "lower": 96,
+                "equal": 0,
+                "higher": 0
+              }
+            },
+            "filed_bearing:west": {
+              "assigned": 96,
+              "paired": 96,
+              "unpaired": 0,
+              "profiles_with_pairs": 24,
+              "valid_bootstrap_draws": 4000,
+              "horizontal_m": {
+                "mean_delta": -11968.67827199663,
+                "percentile_95": [
+                  -12002.120842062124,
+                  -11927.986024688398
+                ],
+                "lower": 96,
+                "equal": 0,
+                "higher": 0
+              },
+              "absolute_along_m": {
+                "mean_delta": -12062.428118486487,
+                "percentile_95": [
+                  -12106.38441039583,
+                  -12008.861676095794
+                ],
+                "lower": 96,
+                "equal": 0,
+                "higher": 0
+              },
+              "absolute_cross_m": {
+                "mean_delta": -465.41329180934855,
+                "percentile_95": [
+                  -675.7382142919038,
+                  -260.55668348073226
+                ],
+                "lower": 63,
+                "equal": 0,
+                "higher": 33
+              }
+            },
+            "weather:gusts": {
+              "assigned": 96,
+              "paired": 96,
+              "unpaired": 0,
+              "profiles_with_pairs": 24,
+              "valid_bootstrap_draws": 4000,
+              "horizontal_m": {
+                "mean_delta": -10233.593471410664,
+                "percentile_95": [
+                  -10435.958117191,
+                  -10032.990617301863
+                ],
+                "lower": 96,
+                "equal": 0,
+                "higher": 0
+              },
+              "absolute_along_m": {
+                "mean_delta": -10388.161295129412,
+                "percentile_95": [
+                  -10589.242117587204,
+                  -10187.768833474121
+                ],
+                "lower": 96,
+                "equal": 0,
+                "higher": 0
+              },
+              "absolute_cross_m": {
+                "mean_delta": -1462.5177310228376,
+                "percentile_95": [
+                  -1648.9464799341567,
+                  -1272.9870593864368
+                ],
+                "lower": 79,
+                "equal": 0,
+                "higher": 17
+              }
+            },
+            "weather:steady": {
+              "assigned": 96,
+              "paired": 96,
+              "unpaired": 0,
+              "profiles_with_pairs": 24,
+              "valid_bootstrap_draws": 4000,
+              "horizontal_m": {
+                "mean_delta": -10169.912110767738,
+                "percentile_95": [
+                  -10393.597490646822,
+                  -9948.492614034405
+                ],
+                "lower": 96,
+                "equal": 0,
+                "higher": 0
+              },
+              "absolute_along_m": {
+                "mean_delta": -10322.94074445899,
+                "percentile_95": [
+                  -10537.276508446912,
+                  -10104.238165368066
+                ],
+                "lower": 96,
+                "equal": 0,
+                "higher": 0
+              },
+              "absolute_cross_m": {
+                "mean_delta": -1528.7143968651828,
+                "percentile_95": [
+                  -1718.0252986798544,
+                  -1341.813245586982
+                ],
+                "lower": 80,
+                "equal": 0,
+                "higher": 16
+              }
+            }
+          }
+        },
+        "two_report_constant_velocity": {
+          "arms": {
+            "track_only": {
+              "assigned": 192,
+              "scored": 192,
+              "unscored": 0,
+              "mean": {
+                "horizontal_m": 2324.5796269774232,
+                "along_m": -76.08890546780927,
+                "cross_m": -361.987581782053,
+                "absolute_along_m": 140.9719225786654,
+                "absolute_cross_m": 2315.1094660405092
+              }
+            },
+            "filed_intent": {
+              "assigned": 192,
+              "scored": 192,
+              "unscored": 0,
+              "mean": {
+                "horizontal_m": 10941.633851610773,
+                "along_m": -10457.303174345243,
+                "cross_m": -365.73621000556585,
+                "absolute_along_m": 10457.303174345243,
+                "absolute_cross_m": 3067.7936096647786
+              }
+            },
+            "visible_clearance": {
+              "assigned": 192,
+              "scored": 192,
+              "unscored": 0,
+              "mean": {
+                "horizontal_m": 815.1641121143817,
+                "along_m": -100.92611996496197,
+                "cross_m": -124.05219433589798,
+                "absolute_along_m": 158.47646815449795,
+                "absolute_cross_m": 786.5488978098073
+              }
+            },
+            "withheld_clearance": {
+              "assigned": 192,
+              "scored": 192,
+              "unscored": 0,
+              "mean": {
+                "horizontal_m": 10941.633851610773,
+                "along_m": -10457.303174345243,
+                "cross_m": -365.73621000556585,
+                "absolute_along_m": 10457.303174345243,
+                "absolute_cross_m": 3067.7936096647786
+              }
+            }
+          },
+          "comparisons": {
+            "visible_clearance_minus_filed_intent": {
+              "assigned": 192,
+              "paired": 192,
+              "unpaired": 0,
+              "profiles_with_pairs": 24,
+              "valid_bootstrap_draws": 4000,
+              "horizontal_m": {
+                "mean_delta": -10126.469739496393,
+                "percentile_95": [
+                  -10321.75331036743,
+                  -9932.803922076857
+                ],
+                "lower": 192,
+                "equal": 0,
+                "higher": 0
+              },
+              "absolute_along_m": {
+                "mean_delta": -10298.826706190746,
+                "percentile_95": [
+                  -10509.494970611724,
+                  -10089.214201270865
+                ],
+                "lower": 192,
+                "equal": 0,
+                "higher": 0
+              },
+              "absolute_cross_m": {
+                "mean_delta": -2281.2447118549712,
+                "percentile_95": [
+                  -2409.024198334021,
+                  -2154.46575778068
+                ],
+                "lower": 192,
+                "equal": 0,
+                "higher": 0
+              }
+            },
+            "filed_intent_minus_track_only": {
+              "assigned": 192,
+              "paired": 192,
+              "unpaired": 0,
+              "profiles_with_pairs": 24,
+              "valid_bootstrap_draws": 4000,
+              "horizontal_m": {
+                "mean_delta": 8617.054224633352,
+                "percentile_95": [
+                  8393.87351329082,
+                  8837.701710978234
+                ],
+                "lower": 0,
+                "equal": 0,
+                "higher": 192
+              },
+              "absolute_along_m": {
+                "mean_delta": 10316.331251766578,
+                "percentile_95": [
+                  10107.119319028714,
+                  10526.19700380368
+                ],
+                "lower": 0,
+                "equal": 0,
+                "higher": 192
+              },
+              "absolute_cross_m": {
+                "mean_delta": 752.6841436242694,
+                "percentile_95": [
+                  635.026150565938,
+                  870.6434656153327
+                ],
+                "lower": 15,
+                "equal": 0,
+                "higher": 177
+              }
+            },
+            "withheld_clearance_minus_filed_intent": {
+              "assigned": 192,
+              "paired": 192,
+              "unpaired": 0,
+              "profiles_with_pairs": 24,
+              "valid_bootstrap_draws": 4000,
+              "horizontal_m": {
+                "mean_delta": 0.0,
+                "percentile_95": [
+                  0.0,
+                  0.0
+                ],
+                "lower": 0,
+                "equal": 192,
+                "higher": 0
+              },
+              "absolute_along_m": {
+                "mean_delta": 0.0,
+                "percentile_95": [
+                  0.0,
+                  0.0
+                ],
+                "lower": 0,
+                "equal": 192,
+                "higher": 0
+              },
+              "absolute_cross_m": {
+                "mean_delta": 0.0,
+                "percentile_95": [
+                  0.0,
+                  0.0
+                ],
+                "lower": 0,
+                "equal": 192,
+                "higher": 0
+              }
+            },
+            "visible_clearance_minus_track_only": {
+              "assigned": 192,
+              "paired": 192,
+              "unpaired": 0,
+              "profiles_with_pairs": 24,
+              "valid_bootstrap_draws": 4000,
+              "horizontal_m": {
+                "mean_delta": -1509.4155148630414,
+                "percentile_95": [
+                  -1541.880122720301,
+                  -1480.6439739258778
+                ],
+                "lower": 192,
+                "equal": 0,
+                "higher": 0
+              },
+              "absolute_along_m": {
+                "mean_delta": 17.504545575832548,
+                "percentile_95": [
+                  15.232115695767076,
+                  19.680521771504242
+                ],
+                "lower": 31,
+                "equal": 0,
+                "higher": 161
+              },
+              "absolute_cross_m": {
+                "mean_delta": -1528.560568230702,
+                "percentile_95": [
+                  -1561.3276021184033,
+                  -1499.8125067484343
+                ],
+                "lower": 192,
+                "equal": 0,
+                "higher": 0
+              }
+            }
+          },
+          "visible_minus_filed_by_stratum": {
+            "boundary:gander_shanwick": {
+              "assigned": 96,
+              "paired": 96,
+              "unpaired": 0,
+              "profiles_with_pairs": 12,
+              "valid_bootstrap_draws": 4000,
+              "horizontal_m": {
+                "mean_delta": -10013.71287431182,
+                "percentile_95": [
+                  -10280.943286262474,
+                  -9719.293713051893
+                ],
+                "lower": 96,
+                "equal": 0,
+                "higher": 0
+              },
+              "absolute_along_m": {
+                "mean_delta": -10305.925602714295,
+                "percentile_95": [
+                  -10580.124580867632,
+                  -9993.289035009753
+                ],
+                "lower": 96,
+                "equal": 0,
+                "higher": 0
+              },
+              "absolute_cross_m": {
+                "mean_delta": -2344.5674110654413,
+                "percentile_95": [
+                  -2521.341399193236,
+                  -2167.107022555822
+                ],
+                "lower": 96,
+                "equal": 0,
+                "higher": 0
+              }
+            },
+            "boundary:new_york_santa_maria": {
+              "assigned": 96,
+              "paired": 96,
+              "unpaired": 0,
+              "profiles_with_pairs": 12,
+              "valid_bootstrap_draws": 4000,
+              "horizontal_m": {
+                "mean_delta": -10239.226604680967,
+                "percentile_95": [
+                  -10529.824505591636,
+                  -9958.25885644188
+                ],
+                "lower": 96,
+                "equal": 0,
+                "higher": 0
+              },
+              "absolute_along_m": {
+                "mean_delta": -10291.727809667196,
+                "percentile_95": [
+                  -10598.205147028075,
+                  -9992.771225885643
+                ],
+                "lower": 96,
+                "equal": 0,
+                "higher": 0
+              },
+              "absolute_cross_m": {
+                "mean_delta": -2217.922012644501,
+                "percentile_95": [
+                  -2401.910829975465,
+                  -2030.0982038163081
+                ],
+                "lower": 96,
+                "equal": 0,
+                "higher": 0
+              }
+            },
+            "filed_bearing:east": {
+              "assigned": 96,
+              "paired": 96,
+              "unpaired": 0,
+              "profiles_with_pairs": 24,
+              "valid_bootstrap_draws": 4000,
+              "horizontal_m": {
+                "mean_delta": -8486.654036262693,
+                "percentile_95": [
+                  -8539.02855281912,
+                  -8439.39794352357
+                ],
+                "lower": 96,
+                "equal": 0,
+                "higher": 0
+              },
+              "absolute_along_m": {
+                "mean_delta": -8593.130741342922,
+                "percentile_95": [
+                  -8655.147705140336,
+                  -8537.663036650612
+                ],
+                "lower": 96,
+                "equal": 0,
+                "higher": 0
+              },
+              "absolute_cross_m": {
+                "mean_delta": -2522.9287275246393,
+                "percentile_95": [
+                  -2597.007796557931,
+                  -2444.9510763278854
+                ],
+                "lower": 96,
+                "equal": 0,
+                "higher": 0
+              }
+            },
+            "filed_bearing:west": {
+              "assigned": 96,
+              "paired": 96,
+              "unpaired": 0,
+              "profiles_with_pairs": 24,
+              "valid_bootstrap_draws": 4000,
+              "horizontal_m": {
+                "mean_delta": -11766.285442730094,
+                "percentile_95": [
+                  -11803.986982920302,
+                  -11725.676349990797
+                ],
+                "lower": 96,
+                "equal": 0,
+                "higher": 0
+              },
+              "absolute_along_m": {
+                "mean_delta": -12004.522671038569,
+                "percentile_95": [
+                  -12058.279218562036,
+                  -11940.497060515181
+                ],
+                "lower": 96,
+                "equal": 0,
+                "higher": 0
+              },
+              "absolute_cross_m": {
+                "mean_delta": -2039.5606961853036,
+                "percentile_95": [
+                  -2229.850842823951,
+                  -1852.5288814965588
+                ],
+                "lower": 96,
+                "equal": 0,
+                "higher": 0
+              }
+            },
+            "weather:gusts": {
+              "assigned": 96,
+              "paired": 96,
+              "unpaired": 0,
+              "profiles_with_pairs": 24,
+              "valid_bootstrap_draws": 4000,
+              "horizontal_m": {
+                "mean_delta": -10155.025353463803,
+                "percentile_95": [
+                  -10352.164014006266,
+                  -9957.866268046258
+                ],
+                "lower": 96,
+                "equal": 0,
+                "higher": 0
+              },
+              "absolute_along_m": {
+                "mean_delta": -10273.878759792684,
+                "percentile_95": [
+                  -10484.175840160467,
+                  -10062.6616263336
+                ],
+                "lower": 96,
+                "equal": 0,
+                "higher": 0
+              },
+              "absolute_cross_m": {
+                "mean_delta": -2255.951058738119,
+                "percentile_95": [
+                  -2384.324952341017,
+                  -2124.8895776351437
+                ],
+                "lower": 96,
+                "equal": 0,
+                "higher": 0
+              }
+            },
+            "weather:steady": {
+              "assigned": 96,
+              "paired": 96,
+              "unpaired": 0,
+              "profiles_with_pairs": 24,
+              "valid_bootstrap_draws": 4000,
+              "horizontal_m": {
+                "mean_delta": -10097.914125528981,
+                "percentile_95": [
+                  -10304.456919405351,
+                  -9892.394482607267
+                ],
+                "lower": 96,
+                "equal": 0,
+                "higher": 0
+              },
+              "absolute_along_m": {
+                "mean_delta": -10323.774652588805,
+                "percentile_95": [
+                  -10537.808937175478,
+                  -10105.447493056703
+                ],
+                "lower": 96,
+                "equal": 0,
+                "higher": 0
+              },
+              "absolute_cross_m": {
+                "mean_delta": -2306.538364971824,
+                "percentile_95": [
+                  -2446.5786206222983,
+                  -2174.45462055303
+                ],
+                "lower": 96,
+                "equal": 0,
+                "higher": 0
+              }
+            }
+          }
+        }
+      },
+      "vector_rejoin": {
+        "source_heading_aligned_flow": {
+          "arms": {
+            "track_only": {
+              "assigned": 192,
+              "scored": 192,
+              "unscored": 0,
+              "mean": {
+                "horizontal_m": 16500.58879064536,
+                "along_m": 4286.230634235107,
+                "cross_m": 2180.203161975171,
+                "absolute_along_m": 4286.230634235107,
+                "absolute_cross_m": 15869.790560568146
+              }
+            },
+            "filed_intent": {
+              "assigned": 192,
+              "scored": 192,
+              "unscored": 0,
+              "mean": {
+                "horizontal_m": 17793.437491210025,
+                "along_m": -6095.338968395378,
+                "cross_m": 2176.8889802790145,
+                "absolute_along_m": 6095.338968395378,
+                "absolute_cross_m": 16615.75545391886
+              }
+            },
+            "visible_clearance": {
+              "assigned": 192,
+              "scored": 192,
+              "unscored": 0,
+              "mean": {
+                "horizontal_m": 3605.0473578469278,
+                "along_m": -1520.823590094593,
+                "cross_m": -601.5241345114458,
+                "absolute_along_m": 1520.823590094593,
+                "absolute_cross_m": 3262.1257360896093
+              }
+            },
+            "withheld_clearance": {
+              "assigned": 192,
+              "scored": 192,
+              "unscored": 0,
+              "mean": {
+                "horizontal_m": 17793.437491210025,
+                "along_m": -6095.338968395378,
+                "cross_m": 2176.8889802790145,
+                "absolute_along_m": 6095.338968395378,
+                "absolute_cross_m": 16615.75545391886
+              }
+            }
+          },
+          "comparisons": {
+            "visible_clearance_minus_filed_intent": {
+              "assigned": 192,
+              "paired": 192,
+              "unpaired": 0,
+              "profiles_with_pairs": 24,
+              "valid_bootstrap_draws": 4000,
+              "horizontal_m": {
+                "mean_delta": -14188.390133363098,
+                "percentile_95": [
+                  -14633.657081624002,
+                  -13751.535157963743
+                ],
+                "lower": 192,
+                "equal": 0,
+                "higher": 0
+              },
+              "absolute_along_m": {
+                "mean_delta": -4574.5153783007845,
+                "percentile_95": [
+                  -4896.312455806755,
+                  -4254.0621476387105
+                ],
+                "lower": 192,
+                "equal": 0,
+                "higher": 0
+              },
+              "absolute_cross_m": {
+                "mean_delta": -13353.629717829252,
+                "percentile_95": [
+                  -13737.918904749575,
+                  -12973.901800347245
+                ],
+                "lower": 192,
+                "equal": 0,
+                "higher": 0
+              }
+            },
+            "filed_intent_minus_track_only": {
+              "assigned": 192,
+              "paired": 192,
+              "unpaired": 0,
+              "profiles_with_pairs": 24,
+              "valid_bootstrap_draws": 4000,
+              "horizontal_m": {
+                "mean_delta": 1292.848700564666,
+                "percentile_95": [
+                  1128.0205857265976,
+                  1466.2105143433894
+                ],
+                "lower": 37,
+                "equal": 0,
+                "higher": 155
+              },
+              "absolute_along_m": {
+                "mean_delta": 1809.1083341602716,
+                "percentile_95": [
+                  1421.9860989895776,
+                  2194.6771694441622
+                ],
+                "lower": 94,
+                "equal": 0,
+                "higher": 98
+              },
+              "absolute_cross_m": {
+                "mean_delta": 745.9648933507142,
+                "percentile_95": [
+                  628.2446413694831,
+                  863.8918518855475
+                ],
+                "lower": 15,
+                "equal": 0,
+                "higher": 177
+              }
+            },
+            "withheld_clearance_minus_filed_intent": {
+              "assigned": 192,
+              "paired": 192,
+              "unpaired": 0,
+              "profiles_with_pairs": 24,
+              "valid_bootstrap_draws": 4000,
+              "horizontal_m": {
+                "mean_delta": 0.0,
+                "percentile_95": [
+                  0.0,
+                  0.0
+                ],
+                "lower": 0,
+                "equal": 192,
+                "higher": 0
+              },
+              "absolute_along_m": {
+                "mean_delta": 0.0,
+                "percentile_95": [
+                  0.0,
+                  0.0
+                ],
+                "lower": 0,
+                "equal": 192,
+                "higher": 0
+              },
+              "absolute_cross_m": {
+                "mean_delta": 0.0,
+                "percentile_95": [
+                  0.0,
+                  0.0
+                ],
+                "lower": 0,
+                "equal": 192,
+                "higher": 0
+              }
+            },
+            "visible_clearance_minus_track_only": {
+              "assigned": 192,
+              "paired": 192,
+              "unpaired": 0,
+              "profiles_with_pairs": 24,
+              "valid_bootstrap_draws": 4000,
+              "horizontal_m": {
+                "mean_delta": -12895.541432798433,
+                "percentile_95": [
+                  -13230.029545587586,
+                  -12571.066467483955
+                ],
+                "lower": 192,
+                "equal": 0,
+                "higher": 0
+              },
+              "absolute_along_m": {
+                "mean_delta": -2765.4070441405142,
+                "percentile_95": [
+                  -2862.2175361345157,
+                  -2660.844916897246
+                ],
+                "lower": 188,
+                "equal": 0,
+                "higher": 4
+              },
+              "absolute_cross_m": {
+                "mean_delta": -12607.664824478537,
+                "percentile_95": [
+                  -12958.06080035027,
+                  -12264.44925861015
+                ],
+                "lower": 192,
+                "equal": 0,
+                "higher": 0
+              }
+            }
+          },
+          "visible_minus_filed_by_stratum": {
+            "boundary:gander_shanwick": {
+              "assigned": 96,
+              "paired": 96,
+              "unpaired": 0,
+              "profiles_with_pairs": 12,
+              "valid_bootstrap_draws": 4000,
+              "horizontal_m": {
+                "mean_delta": -14185.9123812874,
+                "percentile_95": [
+                  -14804.551092680067,
+                  -13556.264085972123
+                ],
+                "lower": 96,
+                "equal": 0,
+                "higher": 0
+              },
+              "absolute_along_m": {
+                "mean_delta": -4497.568204757444,
+                "percentile_95": [
+                  -4939.281930793129,
+                  -4040.056032776552
+                ],
+                "lower": 96,
+                "equal": 0,
+                "higher": 0
+              },
+              "absolute_cross_m": {
+                "mean_delta": -13365.178245861855,
+                "percentile_95": [
+                  -13880.090573951957,
+                  -12825.080745424446
+                ],
+                "lower": 96,
+                "equal": 0,
+                "higher": 0
+              }
+            },
+            "boundary:new_york_santa_maria": {
+              "assigned": 96,
+              "paired": 96,
+              "unpaired": 0,
+              "profiles_with_pairs": 12,
+              "valid_bootstrap_draws": 4000,
+              "horizontal_m": {
+                "mean_delta": -14190.867885438798,
+                "percentile_95": [
+                  -14882.15645829934,
+                  -13590.575285309948
+                ],
+                "lower": 96,
+                "equal": 0,
+                "higher": 0
+              },
+              "absolute_along_m": {
+                "mean_delta": -4651.462551844126,
+                "percentile_95": [
+                  -5119.65489887295,
+                  -4165.24774104704
+                ],
+                "lower": 96,
+                "equal": 0,
+                "higher": 0
+              },
+              "absolute_cross_m": {
+                "mean_delta": -13342.081189796649,
+                "percentile_95": [
+                  -13927.053469479793,
+                  -12834.140023101616
+                ],
+                "lower": 96,
+                "equal": 0,
+                "higher": 0
+              }
+            },
+            "filed_bearing:east": {
+              "assigned": 96,
+              "paired": 96,
+              "unpaired": 0,
+              "profiles_with_pairs": 24,
+              "valid_bootstrap_draws": 4000,
+              "horizontal_m": {
+                "mean_delta": -10612.521702044423,
+                "percentile_95": [
+                  -10849.347531586403,
+                  -10373.65015329032
+                ],
+                "lower": 96,
+                "equal": 0,
+                "higher": 0
+              },
+              "absolute_along_m": {
+                "mean_delta": -1775.9269035853515,
+                "percentile_95": [
+                  -1843.738048150362,
+                  -1714.1888677614777
+                ],
+                "lower": 96,
+                "equal": 0,
+                "higher": 0
+              },
+              "absolute_cross_m": {
+                "mean_delta": -10575.21660303879,
+                "percentile_95": [
+                  -10812.614296250167,
+                  -10337.024221377795
+                ],
+                "lower": 96,
+                "equal": 0,
+                "higher": 0
+              }
+            },
+            "filed_bearing:west": {
+              "assigned": 96,
+              "paired": 96,
+              "unpaired": 0,
+              "profiles_with_pairs": 24,
+              "valid_bootstrap_draws": 4000,
+              "horizontal_m": {
+                "mean_delta": -17764.25856468177,
+                "percentile_95": [
+                  -17978.858365605898,
+                  -17567.9686754311
+                ],
+                "lower": 96,
+                "equal": 0,
+                "higher": 0
+              },
+              "absolute_along_m": {
+                "mean_delta": -7373.103853016219,
+                "percentile_95": [
+                  -7507.500304799267,
+                  -7243.259553234272
+                ],
+                "lower": 96,
+                "equal": 0,
+                "higher": 0
+              },
+              "absolute_cross_m": {
+                "mean_delta": -16132.042832619712,
+                "percentile_95": [
+                  -16413.012783948594,
+                  -15867.165293842954
+                ],
+                "lower": 96,
+                "equal": 0,
+                "higher": 0
+              }
+            },
+            "weather:gusts": {
+              "assigned": 96,
+              "paired": 96,
+              "unpaired": 0,
+              "profiles_with_pairs": 24,
+              "valid_bootstrap_draws": 4000,
+              "horizontal_m": {
+                "mean_delta": -14102.99355885076,
+                "percentile_95": [
+                  -14549.453583295579,
+                  -13662.704698132942
+                ],
+                "lower": 96,
+                "equal": 0,
+                "higher": 0
+              },
+              "absolute_along_m": {
+                "mean_delta": -4714.775551648221,
+                "percentile_95": [
+                  -5042.356743425359,
+                  -4390.0093843500445
+                ],
+                "lower": 96,
+                "equal": 0,
+                "higher": 0
+              },
+              "absolute_cross_m": {
+                "mean_delta": -13195.321906923571,
+                "percentile_95": [
+                  -13608.42971145228,
+                  -12796.300219877754
+                ],
+                "lower": 96,
+                "equal": 0,
+                "higher": 0
+              }
+            },
+            "weather:steady": {
+              "assigned": 96,
+              "paired": 96,
+              "unpaired": 0,
+              "profiles_with_pairs": 24,
+              "valid_bootstrap_draws": 4000,
+              "horizontal_m": {
+                "mean_delta": -14273.786707875435,
+                "percentile_95": [
+                  -14743.87592653648,
+                  -13829.593872858652
+                ],
+                "lower": 96,
+                "equal": 0,
+                "higher": 0
+              },
+              "absolute_along_m": {
+                "mean_delta": -4434.255204953348,
+                "percentile_95": [
+                  -4763.215064211204,
+                  -4103.145547953803
+                ],
+                "lower": 96,
+                "equal": 0,
+                "higher": 0
+              },
+              "absolute_cross_m": {
+                "mean_delta": -13511.937528734934,
+                "percentile_95": [
+                  -13918.756943316415,
+                  -13125.11672506308
+                ],
+                "lower": 96,
+                "equal": 0,
+                "higher": 0
+              }
+            }
+          }
+        },
+        "two_report_constant_velocity": {
+          "arms": {
+            "track_only": {
+              "assigned": 192,
+              "scored": 192,
+              "unscored": 0,
+              "mean": {
+                "horizontal_m": 16924.637522869536,
+                "along_m": 6303.1335403270905,
+                "cross_m": 3980.068826062294,
+                "absolute_along_m": 6303.1335403270905,
+                "absolute_cross_m": 15523.359070162156
+              }
+            },
+            "filed_intent": {
+              "assigned": 192,
+              "scored": 192,
+              "unscored": 0,
+              "mean": {
+                "horizontal_m": 16861.151904118735,
+                "along_m": -4078.7209667914262,
+                "cross_m": 3976.300721938989,
+                "absolute_along_m": 4078.7209667914262,
+                "absolute_cross_m": 16265.973534382152
+              }
+            },
+            "visible_clearance": {
+              "assigned": 192,
+              "scored": 192,
+              "unscored": 0,
+              "mean": {
+                "horizontal_m": 2964.0682831879744,
+                "along_m": 499.50296518968474,
+                "cross_m": 1198.71655186111,
+                "absolute_along_m": 511.5954887644034,
+                "absolute_cross_m": 2913.7951804881473
+              }
+            },
+            "withheld_clearance": {
+              "assigned": 192,
+              "scored": 192,
+              "unscored": 0,
+              "mean": {
+                "horizontal_m": 16861.151904118735,
+                "along_m": -4078.7209667914262,
+                "cross_m": 3976.300721938989,
+                "absolute_along_m": 4078.7209667914262,
+                "absolute_cross_m": 16265.973534382152
+              }
+            }
+          },
+          "comparisons": {
+            "visible_clearance_minus_filed_intent": {
+              "assigned": 192,
+              "paired": 192,
+              "unpaired": 0,
+              "profiles_with_pairs": 24,
+              "valid_bootstrap_draws": 4000,
+              "horizontal_m": {
+                "mean_delta": -13897.083620930762,
+                "percentile_95": [
+                  -14315.454004715648,
+                  -13489.32490398119
+                ],
+                "lower": 192,
+                "equal": 0,
+                "higher": 0
+              },
+              "absolute_along_m": {
+                "mean_delta": -3567.1254780270224,
+                "percentile_95": [
+                  -3848.4956584933543,
+                  -3283.808733819908
+                ],
+                "lower": 190,
+                "equal": 0,
+                "higher": 2
+              },
+              "absolute_cross_m": {
+                "mean_delta": -13352.178353894005,
+                "percentile_95": [
+                  -13736.364622311274,
+                  -12972.516818841688
+                ],
+                "lower": 192,
+                "equal": 0,
+                "higher": 0
+              }
+            },
+            "filed_intent_minus_track_only": {
+              "assigned": 192,
+              "paired": 192,
+              "unpaired": 0,
+              "profiles_with_pairs": 24,
+              "valid_bootstrap_draws": 4000,
+              "horizontal_m": {
+                "mean_delta": -63.48561875080287,
+                "percentile_95": [
+                  -241.81205306898897,
+                  123.05832817809723
+                ],
+                "lower": 100,
+                "equal": 0,
+                "higher": 92
+              },
+              "absolute_along_m": {
+                "mean_delta": -2224.412573535665,
+                "percentile_95": [
+                  -2631.4384908309285,
+                  -1822.0751710541388
+                ],
+                "lower": 100,
+                "equal": 0,
+                "higher": 92
+              },
+              "absolute_cross_m": {
+                "mean_delta": 742.6144642199971,
+                "percentile_95": [
+                  624.8863640046746,
+                  860.5628997918119
+                ],
+                "lower": 15,
+                "equal": 0,
+                "higher": 177
+              }
+            },
+            "withheld_clearance_minus_filed_intent": {
+              "assigned": 192,
+              "paired": 192,
+              "unpaired": 0,
+              "profiles_with_pairs": 24,
+              "valid_bootstrap_draws": 4000,
+              "horizontal_m": {
+                "mean_delta": 0.0,
+                "percentile_95": [
+                  0.0,
+                  0.0
+                ],
+                "lower": 0,
+                "equal": 192,
+                "higher": 0
+              },
+              "absolute_along_m": {
+                "mean_delta": 0.0,
+                "percentile_95": [
+                  0.0,
+                  0.0
+                ],
+                "lower": 0,
+                "equal": 192,
+                "higher": 0
+              },
+              "absolute_cross_m": {
+                "mean_delta": 0.0,
+                "percentile_95": [
+                  0.0,
+                  0.0
+                ],
+                "lower": 0,
+                "equal": 192,
+                "higher": 0
+              }
+            },
+            "visible_clearance_minus_track_only": {
+              "assigned": 192,
+              "paired": 192,
+              "unpaired": 0,
+              "profiles_with_pairs": 24,
+              "valid_bootstrap_draws": 4000,
+              "horizontal_m": {
+                "mean_delta": -13960.569239681563,
+                "percentile_95": [
+                  -14246.20573382248,
+                  -13683.665134564526
+                ],
+                "lower": 192,
+                "equal": 0,
+                "higher": 0
+              },
+              "absolute_along_m": {
+                "mean_delta": -5791.538051562688,
+                "percentile_95": [
+                  -5917.200775542588,
+                  -5661.58514633413
+                ],
+                "lower": 192,
+                "equal": 0,
+                "higher": 0
+              },
+              "absolute_cross_m": {
+                "mean_delta": -12609.563889674007,
+                "percentile_95": [
+                  -12959.912248988756,
+                  -12266.420481483286
+                ],
+                "lower": 192,
+                "equal": 0,
+                "higher": 0
+              }
+            }
+          },
+          "visible_minus_filed_by_stratum": {
+            "boundary:gander_shanwick": {
+              "assigned": 96,
+              "paired": 96,
+              "unpaired": 0,
+              "profiles_with_pairs": 12,
+              "valid_bootstrap_draws": 4000,
+              "horizontal_m": {
+                "mean_delta": -13902.515564213618,
+                "percentile_95": [
+                  -14475.652446110338,
+                  -13318.473672195603
+                ],
+                "lower": 96,
+                "equal": 0,
+                "higher": 0
+              },
+              "absolute_along_m": {
+                "mean_delta": -3540.870715910373,
+                "percentile_95": [
+                  -3924.1213924951994,
+                  -3132.350431004977
+                ],
+                "lower": 96,
+                "equal": 0,
+                "higher": 0
+              },
+              "absolute_cross_m": {
+                "mean_delta": -13363.310005552965,
+                "percentile_95": [
+                  -13878.05138821901,
+                  -12823.400321110148
+                ],
+                "lower": 96,
+                "equal": 0,
+                "higher": 0
+              }
+            },
+            "boundary:new_york_santa_maria": {
+              "assigned": 96,
+              "paired": 96,
+              "unpaired": 0,
+              "profiles_with_pairs": 12,
+              "valid_bootstrap_draws": 4000,
+              "horizontal_m": {
+                "mean_delta": -13891.651677647906,
+                "percentile_95": [
+                  -14534.913266404752,
+                  -13340.578717220968
+                ],
+                "lower": 96,
+                "equal": 0,
+                "higher": 0
+              },
+              "absolute_along_m": {
+                "mean_delta": -3593.380240143672,
+                "percentile_95": [
+                  -3999.649596212171,
+                  -3178.9699778976697
+                ],
+                "lower": 94,
+                "equal": 0,
+                "higher": 2
+              },
+              "absolute_cross_m": {
+                "mean_delta": -13341.046702235044,
+                "percentile_95": [
+                  -13925.928528066022,
+                  -12833.128324563764
+                ],
+                "lower": 96,
+                "equal": 0,
+                "higher": 0
+              }
+            },
+            "filed_bearing:east": {
+              "assigned": 96,
+              "paired": 96,
+              "unpaired": 0,
+              "profiles_with_pairs": 24,
+              "valid_bootstrap_draws": 4000,
+              "horizontal_m": {
+                "mean_delta": -10641.821793689258,
+                "percentile_95": [
+                  -10874.167126377619,
+                  -10403.288101302021
+                ],
+                "lower": 96,
+                "equal": 0,
+                "higher": 0
+              },
+              "absolute_along_m": {
+                "mean_delta": -1219.7939932458783,
+                "percentile_95": [
+                  -1319.9456861836743,
+                  -1127.213292896837
+                ],
+                "lower": 94,
+                "equal": 0,
+                "higher": 2
+              },
+              "absolute_cross_m": {
+                "mean_delta": -10574.594183816125,
+                "percentile_95": [
+                  -10811.987759059164,
+                  -10336.41648604826
+                ],
+                "lower": 96,
+                "equal": 0,
+                "higher": 0
+              }
+            },
+            "filed_bearing:west": {
+              "assigned": 96,
+              "paired": 96,
+              "unpaired": 0,
+              "profiles_with_pairs": 24,
+              "valid_bootstrap_draws": 4000,
+              "horizontal_m": {
+                "mean_delta": -17152.345448172266,
+                "percentile_95": [
+                  -17376.86579931111,
+                  -16944.456696454672
+                ],
+                "lower": 96,
+                "equal": 0,
+                "higher": 0
+              },
+              "absolute_along_m": {
+                "mean_delta": -5914.456962808166,
+                "percentile_95": [
+                  -6092.753168259868,
+                  -5743.97252267771
+                ],
+                "lower": 96,
+                "equal": 0,
+                "higher": 0
+              },
+              "absolute_cross_m": {
+                "mean_delta": -16129.762523971885,
+                "percentile_95": [
+                  -16410.784281453085,
+                  -15864.81389664721
+                ],
+                "lower": 96,
+                "equal": 0,
+                "higher": 0
+              }
+            },
+            "weather:gusts": {
+              "assigned": 96,
+              "paired": 96,
+              "unpaired": 0,
+              "profiles_with_pairs": 24,
+              "valid_bootstrap_draws": 4000,
+              "horizontal_m": {
+                "mean_delta": -13801.705261501156,
+                "percentile_95": [
+                  -14221.64918830643,
+                  -13383.567313236586
+                ],
+                "lower": 96,
+                "equal": 0,
+                "higher": 0
+              },
+              "absolute_along_m": {
+                "mean_delta": -3764.130823879484,
+                "percentile_95": [
+                  -4077.176102652624,
+                  -3458.1328194524453
+                ],
+                "lower": 94,
+                "equal": 0,
+                "higher": 2
+              },
+              "absolute_cross_m": {
+                "mean_delta": -13193.827847123364,
+                "percentile_95": [
+                  -13606.82144463243,
+                  -12794.839858338595
+                ],
+                "lower": 96,
+                "equal": 0,
+                "higher": 0
+              }
+            },
+            "weather:steady": {
+              "assigned": 96,
+              "paired": 96,
+              "unpaired": 0,
+              "profiles_with_pairs": 24,
+              "valid_bootstrap_draws": 4000,
+              "horizontal_m": {
+                "mean_delta": -13992.461980360365,
+                "percentile_95": [
+                  -14436.276188990954,
+                  -13569.678446732023
+                ],
+                "lower": 96,
+                "equal": 0,
+                "higher": 0
+              },
+              "absolute_along_m": {
+                "mean_delta": -3370.1201321745616,
+                "percentile_95": [
+                  -3649.570503627705,
+                  -3084.907555252511
+                ],
+                "lower": 96,
+                "equal": 0,
+                "higher": 0
+              },
+              "absolute_cross_m": {
+                "mean_delta": -13510.52886066465,
+                "percentile_95": [
+                  -13917.27514695362,
+                  -13123.788983883247
+                ],
+                "lower": 96,
+                "equal": 0,
+                "higher": 0
+              }
+            }
+          }
+        }
+      }
+    },
+    "nonpilot_visible_minus_filed_flow": {
+      "direct": {
+        "assigned": 176,
+        "paired": 176,
+        "unpaired": 0,
+        "profiles_with_pairs": 22,
+        "valid_bootstrap_draws": 4000,
+        "horizontal_m": {
+          "mean_delta": -10203.369810645536,
+          "percentile_95": [
+            -10429.46999854266,
+            -9973.50984581923
+          ],
+          "lower": 176,
+          "equal": 0,
+          "higher": 0
+        },
+        "absolute_along_m": {
+          "mean_delta": -10348.424166877428,
+          "percentile_95": [
+            -10570.487857234662,
+            -10122.053213379819
+          ],
+          "lower": 176,
+          "equal": 0,
+          "higher": 0
+        },
+        "absolute_cross_m": {
+          "mean_delta": -1523.0553164637922,
+          "percentile_95": [
+            -1718.8083102919277,
+            -1327.2555916440117
+          ],
+          "lower": 147,
+          "equal": 0,
+          "higher": 29
+        }
+      },
+      "vector_rejoin": {
+        "assigned": 176,
+        "paired": 176,
+        "unpaired": 0,
+        "profiles_with_pairs": 22,
+        "valid_bootstrap_draws": 4000,
+        "horizontal_m": {
+          "mean_delta": -14249.351945677628,
+          "percentile_95": [
+            -14730.78172122107,
+            -13771.564293601954
+          ],
+          "lower": 176,
+          "equal": 0,
+          "higher": 0
+        },
+        "absolute_along_m": {
+          "mean_delta": -4561.39788225503,
+          "percentile_95": [
+            -4919.636825652932,
+            -4204.095746971429
+          ],
+          "lower": 176,
+          "equal": 0,
+          "higher": 0
+        },
+        "absolute_cross_m": {
+          "mean_delta": -13423.846596121382,
+          "percentile_95": [
+            -13831.801423730469,
+            -13016.311370630163
+          ],
+          "lower": 176,
+          "equal": 0,
+          "higher": 0
+        }
+      }
+    },
+    "change_in_disclosure_effect_revised_minus_initial": {
+      "filed": {
+        "source_heading_aligned_flow": {
+          "assigned": 192,
+          "paired": 192,
+          "unpaired": 0,
+          "profiles_with_pairs": 24,
+          "valid_bootstrap_draws": 4000,
+          "horizontal_m": {
+            "mean_delta": 0.0,
+            "percentile_95": [
+              0.0,
+              0.0
+            ],
+            "lower": 0,
+            "equal": 192,
+            "higher": 0
+          },
+          "absolute_along_m": {
+            "mean_delta": 0.0,
+            "percentile_95": [
+              0.0,
+              0.0
+            ],
+            "lower": 0,
+            "equal": 192,
+            "higher": 0
+          },
+          "absolute_cross_m": {
+            "mean_delta": 0.0,
+            "percentile_95": [
+              0.0,
+              0.0
+            ],
+            "lower": 0,
+            "equal": 192,
+            "higher": 0
+          }
+        },
+        "two_report_constant_velocity": {
+          "assigned": 192,
+          "paired": 192,
+          "unpaired": 0,
+          "profiles_with_pairs": 24,
+          "valid_bootstrap_draws": 4000,
+          "horizontal_m": {
+            "mean_delta": 0.0,
+            "percentile_95": [
+              0.0,
+              0.0
+            ],
+            "lower": 0,
+            "equal": 192,
+            "higher": 0
+          },
+          "absolute_along_m": {
+            "mean_delta": 0.0,
+            "percentile_95": [
+              0.0,
+              0.0
+            ],
+            "lower": 0,
+            "equal": 192,
+            "higher": 0
+          },
+          "absolute_cross_m": {
+            "mean_delta": 0.0,
+            "percentile_95": [
+              0.0,
+              0.0
+            ],
+            "lower": 0,
+            "equal": 192,
+            "higher": 0
+          }
+        }
+      },
+      "direct": {
+        "source_heading_aligned_flow": {
+          "assigned": 192,
+          "paired": 192,
+          "unpaired": 0,
+          "profiles_with_pairs": 24,
+          "valid_bootstrap_draws": 4000,
+          "horizontal_m": {
+            "mean_delta": 50894.14261624449,
+            "percentile_95": [
+              46281.770364724514,
+              55470.45457323665
+            ],
+            "lower": 0,
+            "equal": 0,
+            "higher": 192
+          },
+          "absolute_along_m": {
+            "mean_delta": 45179.88311201674,
+            "percentile_95": [
+              40253.332126561254,
+              50080.83565841009
+            ],
+            "lower": 41,
+            "equal": 0,
+            "higher": 151
+          },
+          "absolute_cross_m": {
+            "mean_delta": 20719.3487626494,
+            "percentile_95": [
+              20162.29949698123,
+              21298.536739754727
+            ],
+            "lower": 0,
+            "equal": 0,
+            "higher": 192
+          }
+        },
+        "two_report_constant_velocity": {
+          "assigned": 192,
+          "paired": 192,
+          "unpaired": 0,
+          "profiles_with_pairs": 24,
+          "valid_bootstrap_draws": 4000,
+          "horizontal_m": {
+            "mean_delta": 51840.26955142183,
+            "percentile_95": [
+              47279.256082523716,
+              56356.14362144075
+            ],
+            "lower": 0,
+            "equal": 0,
+            "higher": 192
+          },
+          "absolute_along_m": {
+            "mean_delta": 45202.36229473477,
+            "percentile_95": [
+              40274.0488080675,
+              50105.003152036545
+            ],
+            "lower": 41,
+            "equal": 0,
+            "higher": 151
+          },
+          "absolute_cross_m": {
+            "mean_delta": 20704.675303653417,
+            "percentile_95": [
+              20148.52126338351,
+              21282.810505199366
+            ],
+            "lower": 0,
+            "equal": 0,
+            "higher": 192
+          }
+        }
+      },
+      "vector_rejoin": {
+        "source_heading_aligned_flow": {
+          "assigned": 192,
+          "paired": 192,
+          "unpaired": 0,
+          "profiles_with_pairs": 24,
+          "valid_bootstrap_draws": 4000,
+          "horizontal_m": {
+            "mean_delta": 51051.03970640735,
+            "percentile_95": [
+              47135.03885605672,
+              54937.519571083634
+            ],
+            "lower": 0,
+            "equal": 0,
+            "higher": 192
+          },
+          "absolute_along_m": {
+            "mean_delta": 45201.52479991453,
+            "percentile_95": [
+              40274.400412676754,
+              50103.20045760654
+            ],
+            "lower": 41,
+            "equal": 0,
+            "higher": 151
+          },
+          "absolute_cross_m": {
+            "mean_delta": 20667.08293486304,
+            "percentile_95": [
+              20115.4294617533,
+              21241.890785202493
+            ],
+            "lower": 0,
+            "equal": 0,
+            "higher": 192
+          }
+        },
+        "two_report_constant_velocity": {
+          "assigned": 192,
+          "paired": 192,
+          "unpaired": 0,
+          "profiles_with_pairs": 24,
+          "valid_bootstrap_draws": 4000,
+          "horizontal_m": {
+            "mean_delta": 51110.03578570579,
+            "percentile_95": [
+              47211.73380995297,
+              54965.166089773644
+            ],
+            "lower": 0,
+            "equal": 0,
+            "higher": 192
+          },
+          "absolute_along_m": {
+            "mean_delta": 45223.9717541509,
+            "percentile_95": [
+              40295.08808539149,
+              50127.33272641925
+            ],
+            "lower": 41,
+            "equal": 0,
+            "higher": 151
+          },
+          "absolute_cross_m": {
+            "mean_delta": 20652.087075034982,
+            "percentile_95": [
+              20102.103878881328,
+              21224.972919396892
+            ],
+            "lower": 0,
+            "equal": 0,
+            "higher": 192
+          }
+        }
+      }
+    }
+  }
+}
