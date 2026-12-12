@@ -12,6 +12,10 @@ This branch contains two subsequent Bluebird experiments. The first tests when a
 
 [Route intent: methods, results and one worked flight](helper_scripts/study/outputs/forecast_pilot/route_intent_v1/REPORT.md) · [Storm detours](helper_scripts/study/outputs/forecast_pilot/storm_detour_v1/REPORT.md) · [Offline reproduction](helper_scripts/study/docs/ROUTE_INTENT_REPRODUCING.md)
 
+## Follow-up: which clearances deserve review?
+
+On 48 fresh Bluebird panels, a live specialist team and a solo analyst each reviewed two of eight uncertain cases. In the storm study both selected the same cases as the endpoint-spread rule on all 24 panels. In the route study the small estimated team advantage had an interval spanning zero. [Results and worked cases](helper_scripts/study/outputs/forecast_pilot/clearance_review_v1/REPORT.md) · [Offline reproduction](helper_scripts/study/docs/CLEARANCE_REVIEW_REPRODUCING.md)
+
 ## Research code
 
 | Question | Where to start |

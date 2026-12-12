@@ -6,6 +6,7 @@ Run these commands from `helper_scripts/study` in the research checkout. Use Pyt
 python tests/test_clearance_review.py
 python -m forecast_agents.review_decisions replay
 python -m forecast_agents.review_evaluation
+python -m forecast_agents.audit_clearance_review
 git diff --exit-code -- outputs/forecast_pilot/clearance_review_v1
 ```
 
@@ -24,6 +25,7 @@ Use the pinned simulator interpreter and the visual-study Python environment des
 python -m forecast_agents.review_decisions replay
 "$BLUEBIRD_PYTHON" -m forecast_agents.review_panels targets --workers 8
 python -m forecast_agents.review_evaluation
+python -m forecast_agents.audit_clearance_review
 ```
 
 In an issue-only copy, run `python -m forecast_agents.review_forecasts` after the issue stage to rebuild the fixed conditional forecasts. This command checks that targets are still absent. The archived evaluation command uses the published frozen predictions. Bluebird target regeneration verifies that the new full trajectories agree with the issue evidence before publishing their endpoints.
