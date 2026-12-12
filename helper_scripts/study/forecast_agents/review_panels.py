@@ -112,7 +112,10 @@ def route_panel(panel, spec, full):
             group=rows[start:start+len(route.VARIANTS)]
             if full:
                 wanted=targets[start:start+len(route.VARIANTS)]
-                answer[key]={r["variant"]:r["target_position"] for r in wanted}
+                answer[key] = {
+                    "branches": {r["variant"]:r["target_position"] for r in wanted},
+                    "verified_reports":group[0]["reports"],
+                }
             else:
                 answer[key]=dict(weather=weather,route_branches=group)
     return answer
@@ -157,6 +160,19 @@ def batch(stage,workers):
           if stage!="pilot" or k.endswith("_01")]
     with ProcessPoolExecutor(max_workers=workers) as pool:
         output=list(pool.map(job,jobs))
+    if stage=="targets":
+        issued=read(OUT/"issue.json")["panels"]
+        for panel,cases,error in output:
+            if error is not None:
+                continue
+            for case, result in cases.items():
+                original=issued[panel][case]
+                if registered[panel]["domain"]=="route":
+                    if result["verified_reports"]!=original["route_branches"][0]["reports"]:
+                        raise ValueError(f"Issue reports changed: {panel}/{case}")
+                else:
+                    if any(v["prefix_sha256"]!=original["prefix"]["prefix_sha256"] for v in result.values()):
+                        raise ValueError(f"Storm issue prefix changed: {panel}/{case}")
     result={"panels":{k:v for k,v,e in output if e is None},
             "failures":{k:e for k,v,e in output if e is not None}}
     if stage=="pilot":
