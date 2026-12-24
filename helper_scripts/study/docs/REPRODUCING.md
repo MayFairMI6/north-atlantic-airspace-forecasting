@@ -7,12 +7,21 @@ Start with the [installation and smoke test](../README.md#run-the-analysis). Run
 | Table 1 | Recorded Atlantic forecasts | [Scores](../outputs/forecast_pilot/oceanic_center_factorial_v1/REPORT.md) and [sensitivity to repeated aircraft and dates](../outputs/forecast_pilot/oceanic_center_factorial_v1/audit/REPORT.md) |
 | Table 2 | Bay Area trajectories | [Published and independent results](../outputs/forecast_pilot/sfo_anchor_v1/REPORT.md) and [two-minute endpoint study](../outputs/forecast_pilot/sfo_matched_v1/REPORT.md) |
 | Table 3 | Bluebird flight simulations | [Reporting intervals and forecast horizons](../outputs/forecast_pilot/oceanic_twin_cadence_v1/REPORT.md) |
-| Table 4 | Scenario selection | [Fresh profiles](../outputs/forecast_pilot/atlantic_weighting_v1/REPORT.md) and [earlier development profiles](../outputs/forecast_pilot/atlantic_three_scenario_v1/REPORT.md) |
+| Table 4 | Scenario selection | [Fresh profiles](../outputs/forecast_pilot/atlantic_weighting_v1/REPORT.md), [best-triplet gaps and paired tests](../outputs/forecast_pilot/atlantic_selection_gaps_v1/REPORT.md) and [earlier development profiles](../outputs/forecast_pilot/atlantic_three_scenario_v1/REPORT.md) |
 | Table 5 | Implementation and sources | [Contributions](../CONTRIBUTIONS.md) and [code index](../CODE_INDEX.md) |
 
 ## Recorded flights
 
 The [Atlantic scorer](../scripts/score_oceanic_center_factorial.py) retrains the endpoint model on CPU with seeds 17, 29 and 41. The smoke test uses 16 training windows and four test windows. To inspect variation across the three full fits, run `python scripts/atlantic_fit_variation.py`.
+
+For a quick check of the forecast fits, refit one seed of both flow rows and recompute the velocity and resampling rows:
+
+```sh
+python scripts/refit_atlantic_one_seed.py              # seed 17
+python scripts/refit_atlantic_one_seed.py --seed 29 --output local-results/refit-29
+```
+
+It compares every draw with the archived fit for that seed (protocol tolerance 0.02 m) and prints each row next to Table 1. Flow rows are one seed, so they differ from the three-seed Table 1 values by the across-fit variation above. With a torch or numpy build other than the pinned one, the script reports the size of any draw differences and whether each flow score lies within the range of the three archived fits. The full three-seed rebuild is `python scripts/score_oceanic_center_factorial.py --output reproduced/center_comparison`.
 
 The April figures in Table 2 come from [FlowATC Table 3](https://arxiv.org/html/2609.16528v1). I trained a separate Transformer on May flights using an Apple M5 Pro GPU and a [smaller training budget](../outputs/forecast_pilot/sfo_anchor_v1/protocol.md). The seven filtered [adsb.lol extracts and queries](../outputs/forecast_pilot/sfo_independent_v1/data_protocol.md) came through adsb.exposed under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/).
 
@@ -39,6 +48,15 @@ python -m unittest forecast_agents.test_budget_estimators forecast_agents.test_b
 The [receipt audit](../outputs/forecast_pilot/atlantic_weighting_v1/decision_audit.json) checks 628 completed calls and accounts separately for one rejected attempt. The weighting check reconstructs the four error measurements behind each interaction and enumerates every subset of two to six cases. See the [derivations](SCENARIO_GEOMETRY.md) for the boundary test, direction weights and nearest representatives.
 
 To regenerate the report and its 10,000 paired bootstrap resamples, run `python -m forecast_agents.budget_evaluation` in a working copy. This rewrites the study’s `results.json` and `REPORT.md`.
+
+### Best triplet and agents versus the rule
+
+```sh
+python -m forecast_agents.selection_gaps
+python -m unittest forecast_agents.test_selection_gaps
+```
+
+The first command scores all 56 triplets on each profile, finds the best direction-weighted triplet with the outcomes in hand, and reports each method's gap to it and its rank among the 56. It then compares the agents with the frozen rule profile by profile: the stratified bootstrap from the paper, a two-sided sign test and an exact sign-flip test over all 2^24 sign patterns. It checks the Table 4 values and the published paired interval before writing [results](../outputs/forecast_pilot/atlantic_selection_gaps_v1/REPORT.md), and makes no provider calls. Add `--check-only` to verify without writing.
 
 ## Replay the specialist exchanges
 
@@ -69,7 +87,16 @@ python -m forecast_agents.budget_inputs verify
 python -m forecast_agents.budget_inputs outcomes --workers 3 --freeze-sha256 HASH
 ```
 
-The simulator checks that the straight and turning flights have identical histories through the issue time. The [Unity project](../unity/NorthAtlanticReplay/README.md) shows an archived crossing. The [fixed-horizon screen](../outputs/forecast_pilot/oceanic_center_factorial_v1/fixed_horizon_status.md) explains the gaps in recorded coverage.
+The simulator checks that the straight and turning flights have identical histories through the issue time.
+
+The `outcomes` step writes into the study archive and refuses to overwrite released panels. To compare a fresh simulation with the archive instead, replay into a separate directory:
+
+```sh
+python -m forecast_agents.replay_bluebird_panels --cases budget_gander_01 budget_santa_maria_01
+python -m forecast_agents.replay_bluebird_panels --workers 3
+```
+
+Each regenerated panel is checked for byte identity with its manifest hash and for the largest difference in the four error cells and the signed interaction (metres). A full 24-profile replay also recomputes the k=3 Table 4 losses for the rule and the selective analyst. The [expected outcomes](../outputs/forecast_pilot/atlantic_bluebird_replay_v1/expected_outcomes.json) list the archived values a replay must match; `--expected-only` rebuilds that file from the released panels without the simulator. The [Unity project](../unity/NorthAtlanticReplay/README.md) shows an archived crossing. The [fixed-horizon screen](../outputs/forecast_pilot/oceanic_center_factorial_v1/fixed_horizon_status.md) explains the gaps in recorded coverage.
 
 ## Manuscript
 

@@ -4,7 +4,7 @@
 
 An aircraft can turn between two position reports over the Atlantic. I trained a forecaster near the Gander–Shanwick boundary and tested it on 1,286 recorded observation windows farther south at Santa Maria–Shanwick. In Bluebird I could ask a question the recorded flights leave open: how much does a reporting gap matter if an aircraft turns instead of continuing straight?
 
-The agent experiment asks which flights to simulate when a researcher can examine only three of eight cases. On 24 fresh profiles, weighting the same three choices by the proportion of traffic in each direction reduced the average error in estimating the effect of a reporting gap from **88.50 m to 10.63 m**. A fixed sampling rule reached **10.52 m**. [Results by profile](helper_scripts/study/outputs/forecast_pilot/atlantic_weighting_v1/REPORT.md)
+The agent experiment asks which flights to simulate when a researcher can examine only three of eight cases. On 24 fresh profiles, weighting the same three choices by the proportion of traffic in each direction reduced the average error in estimating the effect of a reporting gap from **88.50 m to 10.63 m**. A fixed sampling rule reached **10.52 m**. The agents and the rule are statistically tied (paired difference 0.11 m, 95% interval −2.63 to 3.53 m), so the result supports weighting, not agent selection. With the outcomes in hand, the best of all 56 triplets averages 0.55 m, and every method lands 7.6 to 10.1 m above it. [Results by profile](helper_scripts/study/outputs/forecast_pilot/atlantic_weighting_v1/REPORT.md) · [Best-triplet gaps and paired tests](helper_scripts/study/outputs/forecast_pilot/atlantic_selection_gaps_v1/REPORT.md)
 
 ## Research code
 
@@ -13,7 +13,7 @@ The agent experiment asks which flights to simulate when a researcher can examin
 | How does the model learn a correction to a velocity forecast? | [Flow-matching training loop](forecasting/run_oceanic_report_forecasts.py) · [Matched Atlantic comparison](forecasting/score_oceanic_center_factorial.py) |
 | How was the model compared with FlowATC? | [Bay Area Transformer](forecasting/benchmark_sfo_flow_tiny.py) · [Seeded training](forecasting/train_sfo_flow_tiny.py) · [Trajectory scoring](forecasting/score_sfo_flow_tiny.py) |
 | How are boundary crossings and uncertain map readings handled? | [Bluebird profiles](airspace_geometry/budget_profiles.py) · [Signed clearance](airspace_geometry/clearance_challenge.py) · [Diversion reachability](airspace_geometry/score_diversion_reach.py) · [Second-reader rule](airspace_geometry/geometry_router.py) |
-| Who picks the cases, and how is their choice judged? | [Agent decisions](scenario_selection/budget_decisions.py) · [Direction and geometry weights](scenario_selection/budget_estimators.py) · [Paired evaluation](scenario_selection/budget_evaluation.py) |
+| Who picks the cases, and how is their choice judged? | [Agent decisions](scenario_selection/budget_decisions.py) · [Direction and geometry weights](scenario_selection/budget_estimators.py) · [Paired evaluation](scenario_selection/budget_evaluation.py) · [Best-triplet gaps](helper_scripts/study/forecast_agents/selection_gaps.py) |
 
 The [paired wind test](helper_scripts/study/outputs/forecast_pilot/atlantic_wind_pair_v1/REPORT.md) reuses the same aircraft histories to measure what an imperfect reversal warning adds to FlowATC and constant velocity. The warning’s accuracy is a scenario assumption. [Scoring code](forecasting/score_wind_pairs.py)
 

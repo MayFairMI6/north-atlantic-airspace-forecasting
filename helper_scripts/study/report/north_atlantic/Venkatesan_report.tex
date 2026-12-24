@@ -12,7 +12,7 @@
 \maketitle
 
 \begin{abstract}
-A turn between oceanic position reports can be hard to forecast. I adapted FlowATC to predict the next position from three reports. On 1,286 recorded forecasts, changing how I estimated velocity reversed the ranking of historical error resampling and conditional flow. In Bluebird, reversing the prevailing wind switched the higher-error heading in all 24 profiles. I then asked how three selected flights could represent the full experiment. Weighting the same flights by each direction's share reduced mean estimation error from 88.50 to 10.63 m. A simple sampling rule achieved 10.52 m.
+A turn between oceanic position reports can be hard to forecast. I adapted FlowATC to predict the next position from three reports. On 1,286 recorded forecasts, changing how I estimated velocity reversed the ranking of historical error resampling and conditional flow. In Bluebird, reversing the prevailing wind switched the higher-error heading in all 24 profiles. I then asked how three selected flights could represent the full experiment. Weighting the same flights by each direction's share reduced mean estimation error from 88.50 to 10.63 m. A simple sampling rule achieved 10.52 m, and the paired difference of 0.11 m was indistinguishable from zero. The gain came from weighting, not from the agents' choice of flights.
 \end{abstract}
 
 \section{Introduction and research question}
@@ -244,7 +244,10 @@ Geometric representatives & 62.16 & 8.17 & 7.71 \\
 \paragraph{What improved?}
 On the same 24 triplets, direction weighting reduced first-round loss by 77.87 m (95\% interval 72.12--82.98 m; Table~\ref{tab:budget}). I resampled profiles within boundary and traffic mix 10,000 times (seed 1211). Reductions averaged 95.88 m on balanced profiles, 41.86 m on asymmetric ones and 77.40 m over both rounds. Three weighted choices improved on two by 15.18 m (0.72--38.32 m). A fourth saved 1.44 m with an interval spanning zero.
 
-Eight development profiles fixed the rule: sample uniformly among the most direction-balanced subsets, then use equal weights for pairs and quartets and direction weights for triplets. At three choices, the selective analyst exceeded the rule's error by 0.11 m (95\% interval $-2.63$ to $3.53$ m). Geometric selection with cell weights yielded 8.17 m.
+Eight development profiles fixed the rule: sample uniformly among the most direction-balanced subsets, then use equal weights for pairs and quartets and direction weights for triplets. At three choices, the selective analyst exceeded the rule's error by 0.11 m (95\% interval $-2.63$ to $3.53$ m). It was lower on 13 profiles and higher on 11 (two-sided sign test $p=0.84$; exact sign-flip test over all $2^{24}$ patterns, $p=0.95$), while single profiles differed by a median of 3.78 m. The single analyst and the team differed from the rule by $-1.32$ and $-0.78$ m, with intervals spanning zero, so these data do not show that agent selection improves on the rule. Geometric selection with cell weights yielded 8.17 m, 2.35 m below the rule ($-4.23$ to $-0.36$ m) in a post-hoc comparison that was not registered.
+
+\paragraph{Distance from the best triplet.}
+With the outcomes in hand, the best of all 56 direction-weighted triplets averaged 0.55 m. This hindsight choice is a reference, not a usable method. The rule, the three direction-weighted analysts and geometric selection were 7.61--10.08 m above it. On average 17 to 21 of the 56 triplets beat each of them, and none reached the best triplet on more than two profiles. Weighting removed about 78 m of error; roughly 10 m of room remained for better selection, and no method used most of it.
 
 \paragraph{Post-hoc two-direction check.}
 For pairs, the selective analyst beat the prespecified rule (25.81 vs. 61.98 m), which can choose two majority cases in a 3:1 menu. Post hoc, I sampled uniformly from sets covering both directions and used population direction weights. This rule achieved 13.44 m for pairs and 10.69 m for triplets, against 25.81 and 10.63 m for the analyst.
@@ -278,10 +281,10 @@ Research agents & OpenAI models, Agents SDK and local scores & Memory, map revie
 \end{tabular}
 \end{minipage}
 \end{center}
-The archive for Table~\ref{tab:contribution} includes 628 completed calls (estimated cost \$1.46). Its offline check reconstructs each interaction and enumerates the subsets.
+The archive for Table~\ref{tab:contribution} includes 628 completed calls (estimated cost \$1.46). Its offline check reconstructs each interaction and enumerates the subsets. A one-seed refit checks the Table~\ref{tab:observed} forecasts against the archived draws, and a separate replay regenerates the Bluebird outcome panels from the pinned simulator into a new directory for comparison with the archive. The hindsight and paired selection checks above use only the sealed choices and released outcomes.
 
 \section{Conclusion}
-In recorded Atlantic traffic, the choice of velocity estimate changed which forecast correction worked best. In Bluebird, the higher-error heading changed with the wind. Giving each heading its share of the simulated traffic recovered most of the gain in estimating the effect of missing reports. On these menus, a simple rule gave a useful reference for judging an additional specialist.
+In recorded Atlantic traffic, the choice of velocity estimate changed which forecast correction worked best. In Bluebird, the higher-error heading changed with the wind. Giving each heading its share of the simulated traffic recovered most of the gain in estimating the effect of missing reports. The specialists did not pick better flights than a rule that balances directions, so the result supports weighting rather than agent selection. On these menus, a simple rule gave a useful reference for judging an additional specialist.
 
 \clearpage
 {\raggedright
