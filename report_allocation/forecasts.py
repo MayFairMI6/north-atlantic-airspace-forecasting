@@ -16,10 +16,11 @@ uncertainty grows with report age.  The calibration windows are the
 repository's own calibration split, and errors are computed separately for
 each reporting state.
 
-This stand-in needs only NumPy.  The flow-matching forecaster plugs in through
-the same ``draw_paths`` contract once it can be rerun on withheld-report
-prefixes (see DESIGN.md, "Flow-matching forecasts").
+This stand-in needs only NumPy.  ``FlowDraws`` supplies the flow-matching
+forecaster through the same ``draw_paths`` contract.
 """
+from pathlib import Path
+
 import numpy as np
 
 SPARSE = "sparse"
@@ -86,6 +87,32 @@ class ResidualConstantVelocity:
         draw_velocity = velocity[:, None, :] + drift
         start = p_last[:, None, :] + draw_velocity * (0.0 - t_last)[:, None, None]
         return start, draw_velocity
+
+
+class FlowDraws:
+    """Flow-matching endpoint draws saved by ``report_allocation.flow``.
+
+    Each draw is an endpoint at the window's next report time.  Its path runs
+    straight from the state's latest report to that endpoint, the same linear
+    contract as the other forecaster.
+    """
+
+    name = "flow_matching"
+
+    def __init__(self, directory):
+        # site -> state -> (cohort rows, draws, 2), metres about the cutoff report
+        self.saved = {path.stem: dict(np.load(path)) for path in Path(directory).glob("*.npz")}
+        if not self.saved:
+            raise FileNotFoundError(f"No flow draws in {directory}; run report_allocation.flow first.")
+        self.draws = next(iter(self.saved.values()))[SPARSE].shape[1]
+
+    def draw_paths(self, windows, state):
+        t_last, p_last, _, _ = latest_report(windows, state)
+        local = self.saved[windows.site][state][windows.index]  # (n, S, 2)
+        end = windows.report_xy[:, 2][:, None, :] + local * windows.scale[:, None, :]
+        velocity = (end - p_last[:, None, :]) / (windows.horizon_s - t_last)[:, None, None]
+        start = p_last[:, None, :] - velocity * t_last[:, None, None]
+        return start, velocity
 
 
 def truth_paths(windows):

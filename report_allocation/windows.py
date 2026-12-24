@@ -45,6 +45,8 @@ class Windows:
     horizon_s: np.ndarray     # (n,) time from cutoff to the next recorded report
     truth_xy: np.ndarray      # (n, 2) next recorded report
     cutoff_utc_s: np.ndarray  # (n,)
+    index: np.ndarray = None  # (n,) row in the source cohort file; keys saved forecast draws
+    scale: np.ndarray = None  # (n, 2) local east/north metres to site-frame metres
 
     def __len__(self):
         return len(self.horizon_s)
@@ -61,7 +63,7 @@ class Windows:
         index = np.asarray(index)
         return Windows(self.site, self.report_t[index], self.report_xy[index],
                        self.altitude_ft[index], self.horizon_s[index],
-                       self.truth_xy[index], self.cutoff_utc_s[index])
+                       self.truth_xy[index], self.cutoff_utc_s[index], self.index[index], self.scale[index])
 
 
 def to_site_frame(origin_lat_lon, local_en, lat0_deg):
@@ -83,9 +85,11 @@ def load_npz(path, site, lat0_deg=None):
         lat0_deg = float(np.mean(origin[:, 0]))
     reports = to_site_frame(origin, data["positions_m"], lat0_deg)
     truth = to_site_frame(origin, data["target_m"][:, None, :], lat0_deg)[:, 0]
+    east = np.cos(np.radians(lat0_deg)) / np.cos(np.radians(origin[:, 0]))
+    scale = np.stack([east, np.ones_like(east)], axis=-1)
     return Windows(site, data["history_time_s"].astype(float), reports,
                    origin[:, 2].astype(float), data["horizon_s"].astype(float),
-                   truth, data["cutoff"].astype(float))
+                   truth, data["cutoff"].astype(float), np.arange(len(truth)), scale)
 
 
 def load_site(study, site):
