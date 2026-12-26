@@ -1,0 +1,78 @@
+{
+ "recipe": "forecasting/run_oceanic_report_forecasts.py",
+ "seeds": [
+  17,
+  29,
+  41
+ ],
+ "draws_per_seed": 32,
+ "torch": "2.10.0",
+ "input_sha256": {
+  "development": "5712a19b873814c2c7c808cd4e559146a9583d2ce9f8fe273ba342a1e8705a19",
+  "calibration": "f7dff1ca61f58fa0fee13b1897f3a9ba4cd88f057cb5878ab82d7d4670a20870",
+  "gander_shanwick": "9e49ae2bc40bbec9b3267d0623bc07a407af5292054eb58b5afaee1751b0530f",
+  "santa_maria_shanwick": "839c13051cb29e1f48580e772d80a5fbfc48d450c9d94627b808507a684da22a"
+ },
+ "diagnostics": {
+  "calibration": {
+   "sparse": {
+    "windows": 73,
+    "flow_mean_error_km": 13.266495486013271,
+    "flow_median_error_km": 8.780769000524586,
+    "velocity_mean_error_km": 22.96317539019941,
+    "velocity_median_error_km": 15.332467159023404,
+    "draw_spread_median_km": 8.643711313999232,
+    "coverage_of_calibration_80pct_disk": 0.7945205479452054
+   },
+   "extra": {
+    "windows": 73,
+    "flow_mean_error_km": 10.79274178166026,
+    "flow_median_error_km": 6.824959947684506,
+    "velocity_mean_error_km": 16.107006389962912,
+    "velocity_median_error_km": 9.371220032478902,
+    "draw_spread_median_km": 6.176707370011072,
+    "coverage_of_calibration_80pct_disk": 0.7945205479452054
+   }
+  },
+  "gander_shanwick": {
+   "sparse": {
+    "windows": 455,
+    "flow_mean_error_km": 13.224080322728014,
+    "flow_median_error_km": 8.00020202126494,
+    "velocity_mean_error_km": 15.643086567168547,
+    "velocity_median_error_km": 10.412296444157638,
+    "draw_spread_median_km": 8.297064975367787,
+    "coverage_of_calibration_80pct_disk": 0.810989010989011
+   },
+   "extra": {
+    "windows": 455,
+    "flow_mean_error_km": 11.059559453033247,
+    "flow_median_error_km": 5.998336707496199,
+    "velocity_mean_error_km": 11.121254384083398,
+    "velocity_median_error_km": 6.712065389849135,
+    "draw_spread_median_km": 6.091840239019971,
+    "coverage_of_calibration_80pct_disk": 0.789010989010989
+   }
+  },
+  "santa_maria_shanwick": {
+   "sparse": {
+    "windows": 1286,
+    "flow_mean_error_km": 15.603505959119833,
+    "flow_median_error_km": 8.681950522431055,
+    "velocity_mean_error_km": 17.234116566446783,
+    "velocity_median_error_km": 9.312122030367767,
+    "draw_spread_median_km": 6.636503103729372,
+    "coverage_of_calibration_80pct_disk": 0.7659409020217729
+   },
+   "extra": {
+    "windows": 1286,
+    "flow_mean_error_km": 8.394247143699507,
+    "flow_median_error_km": 4.971697214937001,
+    "velocity_mean_error_km": 8.013232391229476,
+    "velocity_median_error_km": 4.09371606460203,
+    "draw_spread_median_km": 5.123383414456599,
+    "coverage_of_calibration_80pct_disk": 0.8499222395023328
+   }
+  }
+ }
+}
