@@ -27,7 +27,7 @@ def fake_send(payload, key):
     """Answer each level the way a model would, choosing ids 0 to 3."""
     request = json.loads(payload)
     if "tools" in request:
-        if "lookup(" not in request["input"] and "list_pairs(" not in request["input"]:
+        if "list_pairs(" not in request["input"]:
             return reply([{"type": "function_call", "name": "list_pairs", "arguments": '{"aircraft": 0}'}])
         return reply([{"type": "function_call", "name": "submit_selection",
                        "arguments": '{"aircraft": [0, 1, 2, 3], "reason": "x"}'}])

@@ -60,6 +60,10 @@ Full runs (400 snapshots per site, flow and stand-in, 50 and 23 NM) with day-res
 (dry run and scoring), `test_allocation.py` (offline). Levels see only sparse-state tables. The self-chosen
 level's choice reuses the chosen level's identical requests, so those calls are paid once. The full
 procedure was written after the 60-snapshot trial had been seen, so it is not blind to that result.
+A 5-snapshot-per-site live check (88 calls, 2026-12-26) showed the free agent spending its turns rebuilding the
+pair table one aircraft at a time and hitting the turn limit. Before the full run it was given the same tables
+as levels 3 and 4, so levels differ in autonomy and not in information. The change followed from the tool logs;
+the check's scores (11 near-conflicts) had been printed but were not used. No other prompt was changed.
 `next_report_in_min` is the recorded time to the next report; it is shown to every policy as if the periodic
 reporting schedule were known to the controller.
 

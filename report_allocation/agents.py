@@ -129,8 +129,9 @@ def free_request(view, budget, transcript, turn):
                       f"{MAX_TOOL_TURNS} turns in total and this is turn {turn}; up to {MAX_TOOLS_PER_TURN} "
                       "tool calls are answered per turn.")
     index = listed_pairs(view["pairs"], view["separation_nm"])
-    prompt = (f"Aircraft:\n{aircraft_rows(view['aircraft'])}\n\n{len(index)} same-level pairs are either close or "
-              f"have some forecast draws in conflict.\n\nTool results so far:\n" + ("\n".join(transcript) or "none"))
+    # Same tables as levels 3 and 4: the levels differ in autonomy, not in information.
+    prompt = (f"Aircraft:\n{aircraft_rows(view['aircraft'])}\n\nSame-level pairs:\n{pair_rows(view['pairs'], index)}"
+              "\n\nTool results so far:\n" + ("\n".join(transcript) or "none"))
     choice = {"type": "function", "name": "submit_selection"} if turn == MAX_TOOL_TURNS else "required"
     return instructions, prompt, TOOLS, choice
 
