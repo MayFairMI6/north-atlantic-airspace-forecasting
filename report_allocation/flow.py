@@ -74,6 +74,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--study", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--simulated", type=Path, help="directory of Bluebird cohorts to forecast instead of the sites")
     args = parser.parse_args()
     root = Path(__file__).resolve().parents[1]
     sys.path[:0] = [str(root / "forecasting"), str(args.study / "scripts")]
@@ -82,7 +83,10 @@ def main():
 
     torch.set_num_threads(recipe.TORCH_THREADS)
     torch.use_deterministic_algorithms(True)
-    paths = {"development": DEVELOPMENT, "calibration": CALIBRATION, **SITES}
+    # Simulated cohorts are forecast by the same fits; they never enter one.
+    sites = SITES if args.simulated is None else {
+        site: (args.simulated / f"{site}_positions.npz").resolve() for site in SITES}
+    paths = {"development": DEVELOPMENT, "calibration": CALIBRATION, **sites}
     cohorts = {name: dict(np.load(args.study / path)) for name, path in paths.items()}
     draws = {site: {} for site in ["calibration", *SITES]}
     diagnostics = {}

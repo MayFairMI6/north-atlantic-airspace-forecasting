@@ -81,8 +81,12 @@ class SnapshotScore:
 
 
 def score_snapshot(windows, forecaster, *, separation_nm=DEFAULT_SEPARATION_NM,
-                   flag_probability=DEFAULT_FLAG_PROBABILITY, screen_km=400.0):
-    """Scorable pairs and flag probabilities for windows forming one snapshot."""
+                   flag_probability=DEFAULT_FLAG_PROBABILITY, screen_km=400.0, track=None):
+    """Scorable pairs and flag probabilities for windows forming one snapshot.
+
+    track: optional (time_s (steps,), xy (n, steps, 2)) known positions from the
+    decision onward, used as truth in place of the straight line between reports.
+    """
     n = len(windows)
     separation = separation_nm * NM
     i, j = np.triu_indices(n, 1)
@@ -100,6 +104,12 @@ def score_snapshot(windows, forecaster, *, separation_nm=DEFAULT_SEPARATION_NM,
     cpa, _ = closest_approach(rel0[keep], relv, horizon)
     developing = cpa < separation
     loss = first_loss_time(rel0[keep], relv, separation, horizon)
+    if track is not None:
+        time_s, xy = track
+        distance = np.linalg.norm(xy[i] - xy[j], axis=-1)                # (q, steps)
+        inside = (distance < separation) & (time_s[None] <= horizon[:, None])
+        developing = inside.any(axis=1)
+        loss = np.where(developing, time_s[inside.argmax(axis=1)], np.nan)
 
     paths = {state: forecaster.draw_paths(windows, state) for state in (SPARSE, EXTRA)}
     probability = np.zeros((len(i), 4))

@@ -1,11 +1,14 @@
 # Extra position reports: allocation task and autonomy ladder (design note, work in progress)
 
-## Question
-Oceanic aircraft that rely on ADS-C report their position every few minutes. A controller can ask chosen
-aircraft for an extra report (a demand contract, or a shorter periodic interval). With a budget of B extra
-reports per traffic snapshot, which aircraft should get them so that the most near-conflicts are flagged in
-time? How much freedom should an agent get in that choice, and does the best level change when the
-forecaster moves from Gander-Shanwick to Santa Maria-Shanwick?
+## Research question
+When only a few extra position reports can be requested over the North Atlantic, does giving an AI agent more
+freedom over **who** to ask, and **when**, flag more developing near-conflicts in time, with fewer false flags,
+than a simple rule that asks about the most uncertain pairs?
+
+- **Q1, who (recorded traffic, done):** one decision, 4 reports, six levels of autonomy, two boundaries.
+- **Q2, when (Bluebird, proposed):** a shared budget over an hour, with the option to wait.
+
+Aim: find the least autonomy that is worth its cost, and the conditions under which more would be.
 
 ## Data, as checked in the repository
 - Both sites use OpenSky's public satellite ADS-C archive (basic position reports): Gander-Shanwick 2023
@@ -92,3 +95,39 @@ reporting schedule were known to the controller.
 6. Self-chosen level per snapshot: 1 to 2 calls per snapshot, 800 to 1,600.
 Run `python -m report_allocation.run_agents --study STUDY --snapshots N` for the current estimate
 (no key, no network).
+
+## Q1 result (`results/agents_v2/`, 2026-12-26)
+800 snapshots, 0 failed requests, $2.42. No level clearly beats the free borderline-risk rule at either site on
+caught conflicts or false flags; every interval includes zero. Against the weaker closest-approach rule,
+partial guidance has fewer false flags at both sites (Gander-Shanwick -31 [-70, -3], Santa Maria-Shanwick
+-34 [-69, -6]) with no clear change in catches. The free agent used 3.7 times the calls of a one-call level
+without a clear gain. There is no clear evidence that the best level differs between sites. Intervals are not
+adjusted for multiple comparisons.
+
+## Bluebird check (`results/bluebird_check_v1/`, no model calls)
+`bluebird_airspace.py` flies about 24 aircraft on one clock; `bluebird_check.py` compares them with recorded
+flights. One turn scale per site was set from odd recorded days (1.1, 1.3) and checked on even days with a new seed.
+Constant-velocity error, median km, simulated vs recorded even days: Gander-Shanwick sparse 11.8 vs 11.6, extra
+4.6 vs 5.8; Santa Maria-Shanwick sparse 8.7 vs 9.8, extra 2.2 vs 2.7. The match is close for the sparse state;
+errors after an extra report are about 20% too small.
+With one decision per scenario, 40 scenarios gave 29 near-conflicts, and the hindsight-best choice caught no more
+than the rules at either site (it only removed false flags). A one-decision Bluebird run would repeat Q1, so
+agents should not be run on it.
+
+## Q2 protocol (proposed, not run)
+One simulated hour, about 24 aircraft, a decision every 5 minutes, 8 extra reports for the hour; unused reports can
+be kept. Scenario seeds are independent, so the scenario is the unit for intervals.
+Policies: borderline rule spent evenly; borderline rule that waits until a pair is uncertain enough; partial
+guidance; full procedure; free agent; hindsight-best schedule (exact or a stated bound).
+Main outcome: near-conflicts first flagged at least 5 minutes before loss of separation. Secondary: false flags,
+reports used, calls and cost.
+Gate before any model call: over 100 scenarios per site, the hindsight schedule must beat the better rule on the
+main outcome with an interval above zero. If it does not, timing has no room to matter and Q2 ends there.
+
+What each outcome would show:
+- agents beat the waiting rule: freedom over timing is worth paying for in this simulated setting;
+- agents match it: a simple rule is enough for both who and when;
+- agents do worse: freedom over timing has a cost, with the logs showing whether they spend early or hoard.
+
+Bluebird evidence is about simulated traffic with turns and speeds drawn from recorded flights. It cannot show
+how often conflicts occur in real oceanic traffic, or how controllers would act.
