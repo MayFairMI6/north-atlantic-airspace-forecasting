@@ -21,10 +21,9 @@ from pathlib import Path
 
 import numpy as np
 
-from . import agents, conflicts, features, llm, policies, snapshots
+from . import agents, analysis, conflicts, features, llm, policies, snapshots
 from .forecasts import FlowDraws
 from .run_baselines import FLOW_DRAWS
-from .uncertainty import day_bootstrap
 from .windows import SITES, load_site
 
 MAX_OUTPUT_TOKENS = 4096
@@ -40,6 +39,8 @@ def body(args, instructions, prompt, *, text=None, tools=None, tool_choice=None)
            "max_output_tokens": MAX_OUTPUT_TOKENS, "instructions": instructions, "input": prompt}
     if text:
         out["text"] = {"format": text}
+    if args.repeat:  # metadata is not shown to the model; it makes the request a fresh sample
+        out["metadata"] = {"repeat": str(args.repeat)}
     if tools:
         out.update(tools=tools, tool_choice=tool_choice, parallel_tool_calls=True)
     return out
@@ -70,7 +71,8 @@ def run_level(args, client, view, level):
     n, budget = len(view["windows"]), args.budget
     label = f"{view['site']}/{view['snapshot']}/{agents.LEVELS[level]}"
     if level == 1:
-        return policies.rule_closest(view["aircraft"], view["pairs"], budget), True, {}
+        pairs = features.developing_pairs(view["pairs"], view["separation_nm"])
+        return policies.rule_closest(view["aircraft"], pairs, budget), True, {}
     if level in (2, 3, 4):
         instructions, prompt, schema, shortlist = agents.one_shot_request(level, view, budget)
         receipt = client.request(label, body(args, instructions, prompt, text=schema))
@@ -150,81 +152,6 @@ def estimate(args, views):
             "input_tokens_estimated": int(total_input), "cost": costs}
 
 
-def score(args, finished):
-    """Totals per site and level, against the rule and no extra reports, on finished snapshots."""
-    out = {}
-    for site in SITES:
-        rows = sorted((f for f in finished if f[0]["site"] == site), key=lambda f: f[0]["snapshot"])
-        if not rows:
-            continue
-        names = ["no_extra_reports", *agents.LEVELS.values(), "best_in_hindsight"]
-        flags = {name: [] for name in names}
-        meta = {name: {"reports": 0, "calls": 0, "cost_usd": 0.0, "invalid": 0} for name in names}
-        chosen_levels, days, truth = {}, [], []
-        for view, results in rows:
-            w = view["windows"]
-            sealed = conflicts.score_snapshot(w, view["forecaster"], separation_nm=args.separation_nm,
-                                              flag_probability=args.flag_probability)
-            days.append(w.utc_day[sealed.pairs])
-            truth.append(sealed.developing)
-            flags["no_extra_reports"].append(sealed.flags(np.zeros(len(w), bool)))
-            best, _ = policies.best_allocation(sealed, args.budget)
-            flags["best_in_hindsight"].append(sealed.flags(best))
-            meta["best_in_hindsight"]["reports"] += int(best.sum())
-            for level, (mask, valid, info) in results.items():
-                name = agents.LEVELS[level]
-                flags[name].append(sealed.flags(mask))
-                meta[name]["reports"] += int(mask.sum())
-                meta[name]["invalid"] += int(not valid)
-                receipts = info.get("receipts", [])
-                meta[name]["calls"] += len(receipts)
-                meta[name]["cost_usd"] += sum(r["cost_usd"] for r in receipts)
-                if level == 6:
-                    key = str(info.get("chosen_level"))
-                    chosen_levels[key] = chosen_levels.get(key, 0) + 1
-        days, truth = np.concatenate(days), np.concatenate(truth)
-        flags = {name: np.concatenate(v) for name, v in flags.items()}
-        table = {}
-        for name in names:
-            row = dict(meta[name], caught=int(np.sum(flags[name] & truth)),
-                       false_flags=int(np.sum(flags[name] & ~truth)))
-            for reference in ("fixed_rule", "no_extra_reports"):
-                difference = flags[name].astype(int) - flags[reference].astype(int)
-                row[f"vs_{reference}"] = {
-                    "caught": day_bootstrap(days[:, 0], days[:, 1], difference * truth, seed=args.seed),
-                    "false_flags": day_bootstrap(days[:, 0], days[:, 1], difference * ~truth, seed=args.seed)}
-            table[name] = row
-        out[site] = {"snapshots": len(rows), "developing_conflicts": int(truth.sum()),
-                     "levels": table, "level_6_choices": chosen_levels}
-    return out
-
-
-def report(args, results, spent):
-    lines = ["# Extra-report allocation: agent levels", "",
-             f"Model {args.model} (reasoning {args.effort}), budget {args.budget} extra reports per snapshot, "
-             f"{args.separation_nm:.0f} NM, flow-matching forecasts. Total ledger spend ${spent:.4f}.", "",
-             "Differences are total pairs with a 95% interval from resampling UTC days.", ""]
-    for site, r in results.items():
-        none = r["levels"]["no_extra_reports"]
-        lines += [f"## {site}", "",
-                  f"{r['snapshots']} snapshots, {r['developing_conflicts']} developing near-conflicts.", "",
-                  "| Policy | caught | false flags | caught per extra report, over none | false flags removed per "
-                  "extra report | caught minus rule | false flags minus rule | calls | cost USD | invalid |",
-                  "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|"]
-        for name, row in r["levels"].items():
-            reports = row["reports"]
-            per = ["-", "-"] if not reports else [f"{(row['caught'] - none['caught']) / reports:+.4f}",
-                                                  f"{(none['false_flags'] - row['false_flags']) / reports:+.4f}"]
-            contrast = ["{:+.0f} [{:+.0f}, {:+.0f}]".format(*row["vs_fixed_rule"][k])
-                        for k in ("caught", "false_flags")]
-            lines.append(f"| {name} | {row['caught']} | {row['false_flags']} | {per[0]} | {per[1]} | {contrast[0]} | "
-                         f"{contrast[1]} | {row['calls']} | {row['cost_usd']:.4f} | {row['invalid']} |")
-        lines += ["", f"Level chosen by the self-chosen agent: {r['level_6_choices']}", ""]
-    lines += ["The self-chosen row's calls and cost include the chosen level's calls, which are shared with that "
-              "level's row and paid once.", ""]
-    return "\n".join(lines)
-
-
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--study", type=Path, required=True)
@@ -237,6 +164,7 @@ def main():
     parser.add_argument("--model", choices=sorted(llm.RATES), default="gpt-6-luna")
     parser.add_argument("--effort", default="low")
     parser.add_argument("--workers", type=int, default=8)
+    parser.add_argument("--repeat", type=int, default=0, help="independent resample of every model choice")
     parser.add_argument("--live", action="store_true")
     parser.add_argument("--cap-usd", type=float)
     args = parser.parse_args()
@@ -263,13 +191,19 @@ def main():
             else:
                 if len(finished) % 20 == 0:
                     print(f"{len(finished)} snapshots done, ${client.spent:.4f} spent", flush=True)
-    results = score(args, finished)
+    # Decisions are saved so that every score can be recomputed without the ledger.
+    decisions = [{"site": view["site"], "snapshot": view["snapshot"],
+                  "levels": {agents.LEVELS[level]: {
+                      "aircraft": np.flatnonzero(mask).tolist(), "valid": bool(valid),
+                      "calls": len(info.get("receipts", [])), "chosen_level": info.get("chosen_level"),
+                      "cost_usd": sum(r["cost_usd"] for r in info.get("receipts", []))}
+                      for level, (mask, valid, info) in results.items()}}
+                 for view, results in sorted(finished, key=lambda f: (f[0]["site"], f[0]["snapshot"]))]
+    config = {k: v for k, v in vars(args).items() if k not in ("study", "out", "live")}
     args.out.mkdir(parents=True, exist_ok=True)
-    config = {k: str(v) if isinstance(v, Path) else v for k, v in vars(args).items() if k != "study"}
-    (args.out / "results.json").write_text(json.dumps(
-        {"config": config, "spent_usd": client.spent, "stopped": stopped, "sites": results}, indent=1) + "\n")
-    (args.out / "REPORT.md").write_text(report(args, results, client.spent))
-    print(report(args, results, client.spent))
+    (args.out / "decisions.json").write_text(json.dumps(
+        {"config": config, "spent_usd": client.spent, "stopped": stopped, "decisions": decisions}) + "\n")
+    print(analysis.write(args.study, args.out))
     print("stopped early:" if stopped else "complete.", stopped or "")
 
 

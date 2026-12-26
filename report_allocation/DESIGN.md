@@ -64,6 +64,22 @@ A 5-snapshot-per-site live check (88 calls, 2026-12-26) showed the free agent sp
 pair table one aircraft at a time and hitting the turn limit. Before the full run it was given the same tables
 as levels 3 and 4, so levels differ in autonomy and not in information. The change followed from the tool logs;
 the check's scores (11 near-conflicts) had been printed but were not used. No other prompt was changed.
+The first full run was stopped at about 250 of 800 snapshots ($0.82 at most). Its prompts did not say that pairs
+already inside the threshold are left out of scoring, and 32 to 49% of picks went to aircraft whose only close
+pairs were such pairs. Its scores were never computed. The prompts now state the scoring rule, the procedure
+skips those pairs, and the fixed rule (and the shortlist built from it) ranks only pairs still outside the
+threshold. The `closest_approach` row in `results/baselines_v1/` is the earlier rule without that exclusion.
+`results/agents_v2/` is the corrected run.
+
+Fixed before the corrected run: budget 4, 50 NM, 20% cutoff, 400 snapshots per site, `gpt-6-luna` at low effort.
+Main comparison: each agent level minus the borderline-risk rule (a free rule, applied to the same pairs), caught
+and false flags, per site. Secondary: minus the fixed rule; other cutoffs; catches with 2 and 5 minutes of
+warning; Brier score; agreement with the procedure computed in code.
+
+Limits on what this can show: encounters are stacked across days and did not happen; the 400 snapshots reuse
+flights (121 distinct conflicting pairs from 29 days at Gander, 231 from 74 days at Santa Maria); in 60% of
+Gander and 46% of Santa Maria snapshots no extra report can change any flag; half the conflicts begin within
+about 5 minutes (Gander) or 4 minutes (Santa Maria) of the decision.
 `next_report_in_min` is the recorded time to the next report; it is shown to every policy as if the periodic
 reporting schedule were known to the controller.
 

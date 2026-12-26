@@ -10,7 +10,7 @@ import json
 
 import numpy as np
 
-from . import policies
+from . import features, policies
 from .conflicts import NM, closest_approach
 from .forecasts import SPARSE
 
@@ -32,6 +32,9 @@ def task_text(budget, separation_nm, flag_probability):
         f"{flag_probability:.0%} of its forecast draws come within {separation_nm:.0f} NM. An extra report sharpens "
         "that aircraft's forecast, which can add a missed flag or remove a false one. You cannot know the report "
         "before requesting it.\n"
+        f"Pairs already within {separation_nm:.0f} NM right now are known to the controller and do not count, "
+        "either as near-conflicts or as false flags. Only pairs that are still farther apart count. "
+        "distance_now_nm is an estimate from the last reports.\n"
         "Goal, in order: (1) as many real near-conflicts flagged as possible; (2) as few false flags as possible.")
 
 
@@ -81,7 +84,8 @@ def one_shot_request(level, view, budget):
     aircraft, pairs, separation = view["aircraft"], view["pairs"], view["separation_nm"]
     instructions = task_text(budget, separation, view["flag_probability"])
     if level == 2:
-        rule = policies.rule_closest(aircraft, pairs, min(SHORTLIST_FACTOR * budget, len(aircraft["report_age_min"])))
+        rule = policies.rule_closest(aircraft, features.developing_pairs(pairs, separation),
+                                     min(SHORTLIST_FACTOR * budget, len(aircraft["report_age_min"])))
         shortlist = np.flatnonzero(rule)
         instructions += (f"\nA screening rule has shortlisted these aircraft: {shortlist.tolist()}. "
                          f"Choose exactly {budget} of the shortlisted ids.")
@@ -95,7 +99,8 @@ def one_shot_request(level, view, budget):
         else:
             instructions += (
                 "\nFollow this procedure exactly.\n"
-                "1. For each listed pair set u. If share > 0: u = 1 - min(1, abs(share - 0.2) / 0.8). If share = 0 "
+                f"0. Ignore every pair with distance_now_nm below {separation:.0f}.\n"
+                "1. For each remaining pair set u. If share > 0: u = 1 - min(1, abs(share - 0.2) / 0.8). If share = 0 "
                 f"and predicted_min_nm < {1.5 * separation:.0f}: u = 0.25. Otherwise u = 0.\n"
                 "2. Multiply u by (mean report_age_min of the two aircraft) / (median report_age_min of all "
                 "aircraft).\n"
@@ -105,6 +110,24 @@ def one_shot_request(level, view, budget):
                 "5. Break ties by the older report, then the lower id.")
     prompt = f"Aircraft:\n{aircraft_rows(aircraft)}\n\nSame-level pairs:\n{pair_rows(pairs, index)}"
     return instructions, prompt, selection_schema(), shortlist
+
+
+def procedure_in_code(view, budget):
+    """The level 4 procedure computed exactly, to separate its merit from the agent's arithmetic."""
+    aircraft, separation = view["aircraft"], view["separation_nm"]
+    pairs = features.developing_pairs(view["pairs"], separation)
+    share, age = pairs["conflict_share"], aircraft["report_age_min"]
+    u = np.where(share > 0, 1 - np.minimum(1, np.abs(share - 0.2) / 0.8),
+                 np.where(pairs["predicted_min_nm"] < 1.5 * separation, 0.25, 0.0))
+    u = u * (age[pairs["i"]] + age[pairs["j"]]) / 2 / np.median(age)
+    mask = np.zeros(len(age), bool)
+    for _ in range(min(budget, len(age))):
+        total = np.bincount(pairs["i"], u, len(age)) + np.bincount(pairs["j"], u, len(age))
+        total[mask] = -1
+        pick = np.lexsort((np.arange(len(age)), -age, -total))[0]
+        mask[pick] = True
+        u = np.where((pairs["i"] == pick) | (pairs["j"] == pick), u / 2, u)
+    return mask
 
 
 def _tool(name, description, properties):
@@ -167,7 +190,7 @@ def choose_level_request(view, budget):
     instructions = (
         task_text(budget, separation, view["flag_probability"])
         + "\nBefore anyone chooses aircraft, pick how this snapshot should be handled:\n"
-          "1 = fixed rule, no model call: aircraft in the closest predicted approaches.\n"
+          "1 = fixed rule, no model call: aircraft in the closest predicted approaches among pairs that count.\n"
           "2 = one call: choose from the fixed rule's shortlist.\n"
           "3 = one call: full pair table with general guidance.\n"
           "4 = one call: full pair table with a step-by-step scoring procedure.\n"

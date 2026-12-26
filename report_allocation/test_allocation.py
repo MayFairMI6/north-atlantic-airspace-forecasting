@@ -10,7 +10,7 @@ import unittest
 
 import numpy as np
 
-from . import agents, llm, run_agents
+from . import agents, features, llm, run_agents
 from .conflicts import closest_approach
 from .forecasts import FlowDraws
 from .uncertainty import day_bootstrap
@@ -48,7 +48,6 @@ def toy_view(n=10):
         draws = (velocity * 600)[:, None, :] + rng.normal(0, 8000, (n, 16, 2))
         np.savez(Path(folder) / "toy.npz", sparse=draws, extra=draws)
         forecaster = FlowDraws(folder)
-    from . import features
     return {"site": "toy", "snapshot": 0, "windows": windows, "forecaster": forecaster, "separation_nm": 50.0,
             "flag_probability": 0.2, "aircraft": features.aircraft_table(windows),
             "pairs": features.pair_table(windows, forecaster, separation_nm=50.0)}
@@ -69,7 +68,7 @@ class AllocationTests(unittest.TestCase):
 
     def test_every_level_runs_and_self_choice_is_not_paid_twice(self):
         view = toy_view()
-        args = argparse.Namespace(model="gpt-6-luna", effort="low", budget=4)
+        args = argparse.Namespace(model="gpt-6-luna", effort="low", budget=4, repeat=0)
         with tempfile.TemporaryDirectory() as folder:
             client = llm.Client(Path(folder) / "calls.jsonl", 1.0, send=fake_send)
             _, results = run_agents.run_snapshot(args, client, view)
@@ -80,6 +79,12 @@ class AllocationTests(unittest.TestCase):
             again = llm.Client(Path(folder) / "calls.jsonl", 1.0, send=fake_send)
             self.assertAlmostEqual(again.spent, client.spent)
             self.assertEqual(len(again.done), 6)
+
+    def test_rules_ignore_pairs_already_inside(self):
+        view = toy_view()
+        kept = features.developing_pairs(view["pairs"], 50.0)
+        self.assertTrue((kept["distance_now_nm"] >= 50).all())
+        self.assertEqual(agents.procedure_in_code(view, 4).sum(), 4)
 
     def test_cap_blocks_before_sending(self):
         sent = []

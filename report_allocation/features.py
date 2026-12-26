@@ -54,3 +54,13 @@ def pair_table(windows, forecaster, *, separation_nm, screen_km=400.0):
         "closure_kt": closure * 3600.0 / NM,
         "conflict_share": share,
     }
+
+
+def developing_pairs(pairs, separation_nm):
+    """Pairs whose estimated distance now is still outside the threshold.
+
+    Pairs already inside need no forecast and are not scored, so a rule that
+    ranks by closest approach must leave them out or it spends its reports there.
+    """
+    keep = pairs["distance_now_nm"] >= separation_nm
+    return {name: values[keep] for name, values in pairs.items()}
